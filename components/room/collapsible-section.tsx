@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 interface CollapsibleSectionProps {
   title: string;
@@ -19,6 +19,7 @@ export function CollapsibleSection({
   accentColor = "rgba(99,102,241,0.2)",
   children,
 }: CollapsibleSectionProps) {
+  const bodyId = useId();
   const [open, setOpen] = useState(defaultOpen);
 
   return (
@@ -32,6 +33,8 @@ export function CollapsibleSection({
       {/* Drawer header — always visible */}
       <button
         type="button"
+        aria-expanded={open}
+        aria-controls={bodyId}
         onClick={() => setOpen((v) => !v)}
         style={{
           width: "100%",
@@ -73,6 +76,7 @@ export function CollapsibleSection({
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
+          aria-hidden="true"
           style={{
             transition: "transform 0.2s ease",
             transform: open ? "rotate(180deg)" : "rotate(0deg)",
@@ -86,7 +90,7 @@ export function CollapsibleSection({
 
       {/* Collapsible body */}
       {open && (
-        <div style={{ padding: "1.2rem" }}>
+        <div id={bodyId} style={{ padding: "1.2rem" }}>
           {children}
         </div>
       )}
