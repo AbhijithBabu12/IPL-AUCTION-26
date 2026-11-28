@@ -81,8 +81,12 @@ export function TimerBar({
               : urgency === "warning"  ? "var(--warning)"
               : undefined,
           }}
+          // The server and the browser read their clocks at different moments, so
+          // this number may differ by a second. Without this, React throws away the
+          // whole server page (error #418). The next tick shows the right value.
+          suppressHydrationWarning
         >
-          {remainingSeconds}s
+          {`${remainingSeconds}s`}
         </motion.strong>
       </div>
     </div>
