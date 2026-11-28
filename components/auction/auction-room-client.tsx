@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { startTransition, useCallback, useEffect, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
   AuctionChatPanel,
@@ -19,7 +19,8 @@ import { TimerBar } from "@/components/auction/timer-bar";
 import { SoldPlayerShowcase } from "@/components/sold-player-showcase";
 import { TradePanel } from "@/components/trades/trade-panel";
 import { hasBrowserSupabaseEnv } from "@/lib/config";
-import { getAllowedIncrements, MAX_AUCTION_ROUNDS } from "@/lib/domain/auction";
+import { getAllowedIncrements, getNextBidAmount, MAX_AUCTION_ROUNDS } from "@/lib/domain/auction";
+import { autoAdvanceDelayMs, mergeAuctionState } from "@/lib/domain/auction-sync";
 import { ROOM_EVENTS, getRoomChannelName } from "@/lib/domain/realtime";
 import { auctionPhaseLabel, type AuctionSnapshot } from "@/lib/domain/types";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -31,11 +32,6 @@ type BidPlacedPayload = {
   amount: number;
   expiresAt: string;
   timerSeconds: number;
-  version: number;
-};
-
-type SkipVotePayload = {
-  teamId: string;
   version: number;
 };
 
@@ -201,9 +197,13 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
   const unsoldCount = localPlayers.filter((p) => p.status === "UNSOLD").length;
   const hasAvailablePlayers = localPlayers.some((p) => p.status === "AVAILABLE");
   const nextRound = localAuctionState.currentRound + 1;
-  const unsoldPlayers = localPlayers
-    .filter((player) => player.status === "UNSOLD")
-    .sort((left, right) => left.orderIndex - right.orderIndex);
+  const unsoldPlayers = useMemo(
+    () =>
+      localPlayers
+        .filter((player) => player.status === "UNSOLD")
+        .sort((left, right) => left.orderIndex - right.orderIndex),
+    [localPlayers],
+  );
   const interestForNextRound = localRoundInterests.filter(
     (entry) =>
       entry.round === nextRound &&
@@ -223,14 +223,17 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
   const totalBallotTeams = hasAssignedTeams ? teamsWithOwners.length : 0;
   const submittedBallotCount = submittingTeamIds.size;
   const shouldAdminManuallySelectNextRound = isAdmin && !hasAssignedTeams;
-  const auctionPoolPlayers = localPlayers
-    .filter(
-      (player) =>
-        player.status === "AVAILABLE" ||
-        player.id === localAuctionState.currentPlayerId,
-    )
-    .slice()
-    .sort((left, right) => left.name.localeCompare(right.name));
+  const auctionPoolPlayers = useMemo(
+    () =>
+      localPlayers
+        .filter(
+          (player) =>
+            player.status === "AVAILABLE" ||
+            player.id === localAuctionState.currentPlayerId,
+        )
+        .sort((left, right) => left.name.localeCompare(right.name)),
+    [localPlayers, localAuctionState.currentPlayerId],
+  );
   const franchise =
     (currentPlayer?.stats?.["franchise"] as string | undefined) ??
     (currentPlayer?.stats?.["team"] as string | undefined) ??
@@ -243,13 +246,13 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
 
   useEffect(() => {
     setLocalTimerSeconds(snapshot.room.timerSeconds);
-    setLocalBids(snapshot.bids);
-    setLocalRoundInterests(snapshot.roundInterests);
 
     if (snapshot.auctionState.version < localAuctionStateRef.current.version) {
       return;
     }
 
+    setLocalBids(snapshot.bids);
+    setLocalRoundInterests(snapshot.roundInterests);
     setLocalAuctionState(snapshot.auctionState);
     localAuctionStateRef.current = snapshot.auctionState;
     setLocalPlayers(snapshot.players);
@@ -288,76 +291,138 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
 
   const routerRef = useRef(router);
   routerRef.current = router;
-  const refreshTimeoutRef = useRef<number | null>(null);
+  const tradeRefreshTimeoutRef = useRef<number | null>(null);
+  const fullSyncTimeoutRef = useRef<number | null>(null);
+  const overlayTimeoutRef = useRef<number | null>(null);
+  // Version of the last FULL snapshot applied. The poll sends this (not the
+  // local state's version, which broadcasts move ahead of players/teams).
+  const syncedVersionRef = useRef<number | null>(null);
+  const syncRef = useRef({ busy: false, again: false, full: false });
+  const realtimeUpRef = useRef(false);
+  const [advanceRetry, setAdvanceRetry] = useState(0);
 
-  const refreshRoom = useCallback(() => {
-    if (refreshTimeoutRef.current !== null) return;
-    refreshTimeoutRef.current = window.setTimeout(() => {
+  // Only trades come from the server render; everything else uses syncNow, so
+  // one sale no longer makes every viewer re-render the page on the server.
+  const refreshTrades = useCallback(() => {
+    if (tradeRefreshTimeoutRef.current !== null) return;
+    tradeRefreshTimeoutRef.current = window.setTimeout(() => {
+      tradeRefreshTimeoutRef.current = null;
       startTransition(() => {
         routerRef.current.refresh();
       });
-      refreshTimeoutRef.current = null;
     }, 250);
   }, []);
 
-  const applyAuctionLivePayload = useCallback((payload: AuctionLivePayload) => {
-    if (payload.serverTime && typeof window !== "undefined") {
-      window.__SFL_SERVER_DRIFT__ = Date.now() - payload.serverTime;
-    }
+  const showResult = useCallback((result: NonNullable<typeof resultOverlay>) => {
+    if (overlayTimeoutRef.current !== null) window.clearTimeout(overlayTimeoutRef.current);
+    setResultOverlay(result);
+    overlayTimeoutRef.current = window.setTimeout(() => setResultOverlay(null), 2500);
+  }, []);
 
+  const applyAuctionLivePayload = useCallback((payload: AuctionLivePayload) => {
     if (typeof payload.roomTimerSeconds === "number") {
       setLocalTimerSeconds(payload.roomTimerSeconds);
     }
 
-    if (payload.auctionState) {
-      setLocalAuctionState((curr) => {
-        if (payload.auctionState.version < curr.version) return curr;
-        localAuctionStateRef.current = payload.auctionState;
-        return payload.auctionState;
-      });
-    }
+    // A snapshot older than what we show is ignored as a whole, not just its
+    // auction state; otherwise it would roll purses and squads back.
+    if (payload.auctionState.version < localAuctionStateRef.current.version) return;
+    syncedVersionRef.current = payload.auctionState.version;
 
-    if (payload.players) {
-      setLocalPlayers(payload.players);
-      localPlayersRef.current = payload.players;
-    }
-    if (payload.teams) {
-      setLocalTeams(payload.teams);
-      localTeamsRef.current = payload.teams;
-    }
-    if (payload.squads) setLocalSquads(payload.squads);
-    if (payload.bids) setLocalBids(payload.bids);
-    if (payload.roundInterests) setLocalRoundInterests(payload.roundInterests);
+    localAuctionStateRef.current = payload.auctionState;
+    setLocalAuctionState((curr) => mergeAuctionState(curr, payload.auctionState));
+    setLocalPlayers(payload.players);
+    localPlayersRef.current = payload.players;
+    setLocalTeams(payload.teams);
+    localTeamsRef.current = payload.teams;
+    setLocalSquads(payload.squads);
+    setLocalBids(payload.bids);
+    setLocalRoundInterests(payload.roundInterests);
   }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    const pollAuctionState = async () => {
-      try {
-        const response = await fetch(`/api/rooms/${snapshot.room.code}/auction/state`, {
-          cache: "no-store",
-        });
-        if (!response.ok) return;
-        const payload = (await response.json()) as Partial<AuctionLivePayload>;
-        if (!cancelled && payload.auctionState) {
-          applyAuctionLivePayload(payload as AuctionLivePayload);
-        } else if (!cancelled && payload.serverTime && typeof window !== "undefined") {
-          window.__SFL_SERVER_DRIFT__ = Date.now() - payload.serverTime;
-        }
-      } catch {
-        // Realtime remains primary; polling is just a Redis-backed safety net.
+  const syncNow = useCallback(
+    async (full: boolean) => {
+      const sync = syncRef.current;
+      sync.full = sync.full || full;
+      if (sync.busy) {
+        sync.again = true;
+        return;
       }
+      sync.busy = true;
+      try {
+        do {
+          sync.again = false;
+          const version = sync.full ? null : syncedVersionRef.current;
+          sync.full = false;
+          try {
+            const response = await fetch(
+              `/api/rooms/${snapshot.room.code}/auction/state${version === null ? "" : `?v=${version}`}`,
+              { cache: "no-store" },
+            );
+            if (!response.ok) continue;
+            const payload = (await response.json()) as Partial<AuctionLivePayload>;
+            if (payload.serverTime) {
+              window.__SFL_SERVER_DRIFT__ = Date.now() - payload.serverTime;
+            }
+            if (payload.auctionState) {
+              applyAuctionLivePayload(payload as AuctionLivePayload);
+            }
+          } catch {
+            // Offline or aborted; the next tick tries again.
+          }
+        } while (sync.again);
+      } finally {
+        sync.busy = false;
+      }
+    },
+    [applyAuctionLivePayload, snapshot.room.code],
+  );
+
+  // Several table events arrive for one sale; fetch once.
+  const requestFullSync = useCallback(() => {
+    if (fullSyncTimeoutRef.current !== null) return;
+    fullSyncTimeoutRef.current = window.setTimeout(() => {
+      fullSyncTimeoutRef.current = null;
+      void syncNow(true);
+    }, 250);
+  }, [syncNow]);
+
+  // Realtime is the primary channel; this poll is the safety net. A version
+  // check is one small query, a full snapshot is sent only when needed.
+  useEffect(() => {
+    let stopped = false;
+    let timer: number | undefined;
+    let ticks = 0;
+
+    const tick = async () => {
+      if (!document.hidden) {
+        ticks += 1;
+        // Occasionally take a full snapshot anyway, for changes that do not
+        // bump the version (purse edits, renames) in case an event was missed.
+        await syncNow(ticks % (realtimeUpRef.current ? 15 : 8) === 0);
+      }
+      if (stopped) return;
+      const live = localAuctionStateRef.current.phase === "LIVE";
+      timer = window.setTimeout(tick, !live ? 5000 : realtimeUpRef.current ? 2000 : 1000);
     };
 
-    void pollAuctionState();
-    const interval = window.setInterval(() => void pollAuctionState(), 500);
+    const onVisible = () => {
+      if (!document.hidden) void syncNow(true);
+    };
+
+    void tick();
+    document.addEventListener("visibilitychange", onVisible);
 
     return () => {
-      cancelled = true;
-      window.clearInterval(interval);
+      stopped = true;
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+      for (const ref of [tradeRefreshTimeoutRef, fullSyncTimeoutRef, overlayTimeoutRef]) {
+        if (ref.current !== null) window.clearTimeout(ref.current);
+        ref.current = null;
+      }
     };
-  }, [applyAuctionLivePayload, snapshot.room.code]);
+  }, [syncNow]);
 
   // Timer — single source of truth.
   // remainingSeconds is a PURE DERIVATION of (phase, expiresAt, pausedRemainingMs):
@@ -407,7 +472,9 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
     const channel = supabase
       .channel(getRoomChannelName(snapshot.room.code), {
         config: {
-          broadcast: { ack: true, self: true },
+          // self:false: every sender already applies its own change from the
+          // HTTP response.
+          broadcast: { ack: true, self: false },
         },
       })
       .on(
@@ -425,6 +492,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
             if (newDoc.version < curr.version) return curr; // protect optimistic local state
             return {
               ...curr,
+              skipVoteTeamIds: newDoc.skip_vote_team_ids ?? curr.skipVoteTeamIds,
               phase: newDoc.phase ?? curr.phase,
               expiresAt: newDoc.expires_at !== undefined ? newDoc.expires_at : curr.expiresAt,
               currentBid: newDoc.current_bid !== undefined ? newDoc.current_bid : curr.currentBid,
@@ -440,28 +508,23 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
       )
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "bids", filter: `room_id=eq.${snapshot.room.id}` },
-        () => {}, // Let optimistic UI & broadcast events handle the rapid state changes
-      )
-      .on(
-        "postgres_changes",
         { event: "*", schema: "public", table: "players", filter: `room_id=eq.${snapshot.room.id}` },
-        () => refreshRoom(),
+        () => requestFullSync(),
       )
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "teams", filter: `room_id=eq.${snapshot.room.id}` },
-        () => refreshRoom(),
+        () => requestFullSync(),
       )
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "squad", filter: `room_id=eq.${snapshot.room.id}` },
-        () => refreshRoom(),
+        () => requestFullSync(),
       )
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "trades", filter: `room_id=eq.${snapshot.room.id}` },
-        () => refreshRoom(),
+        () => refreshTrades(),
       )
       .on("broadcast", { event: ROOM_EVENTS.chatMessage }, ({ payload }) => {
         const message = payload as ChatMessagePayload;
@@ -486,14 +549,15 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
       .on("broadcast", { event: ROOM_EVENTS.newBid }, ({ payload }) => {
         const next = payload as BidPlacedPayload;
         setLocalTimerSeconds(next.timerSeconds);
-        setLocalAuctionState((curr) => ({
-          ...curr,
-          currentBid: next.amount,
-          currentTeamId: next.teamId,
-          expiresAt: next.expiresAt,
-          version: Math.max(curr.version + 1, next.version),
-          lastEvent: "NEW_BID",
-        }));
+        setLocalAuctionState((curr) =>
+          mergeAuctionState(curr, {
+            currentBid: next.amount,
+            currentTeamId: next.teamId,
+            expiresAt: next.expiresAt,
+            version: next.version,
+            lastEvent: "NEW_BID",
+          }),
+        );
         setLocalBids((curr) => [
           {
             id: `broadcast-bid-${next.version}-${next.teamId}`,
@@ -510,20 +574,13 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
           ),
         ]);
       })
-      .on("broadcast", { event: "SKIP_VOTED" }, ({ payload }) => {
-        const next = payload as SkipVotePayload;
-        setLocalAuctionState((curr) => {
-          if (curr.skipVoteTeamIds.includes(next.teamId)) return curr;
-          return {
-            ...curr,
-            skipVoteTeamIds: [...curr.skipVoteTeamIds, next.teamId],
-            version: Math.max(curr.version + 1, next.version),
-          };
-        });
-      })
       .on("broadcast", { event: "AUCTION_ADVANCED" }, ({ payload }) => {
         const next = payload as AdvancePayload;
-        if (next.previousPlayerId) {
+        // The realtime row or a poll may have delivered this transition first.
+        // Patch lists only once, or the purse is deducted twice.
+        const isNews = next.version > localAuctionStateRef.current.version;
+        requestFullSync();
+        if (isNews && next.previousPlayerId) {
           setLocalPlayers((curr) =>
             curr.map((player) =>
               player.id === next.previousPlayerId
@@ -539,6 +596,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
           );
         }
         if (
+          isNews &&
           next.previousPlayerStatus === "SOLD" &&
           next.winningTeamId &&
           next.previousPlayerId &&
@@ -561,24 +619,27 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
               teamId: winningTeamId,
               playerId: previousPlayerId,
               purchasePrice: winningBid,
-              acquiredInRound: localAuctionState.currentRound,
+              acquiredInRound: next.round,
               createdAt: new Date().toISOString(),
             },
             ...curr.filter((item) => item.playerId !== previousPlayerId),
           ]);
         }
-        setLocalAuctionState((curr) => ({
-          ...curr,
-          phase: next.phase as typeof curr.phase,
-          currentRound: next.round,
-          currentPlayerId: next.playerId,
-          currentBid: null,
-          currentTeamId: null,
-          expiresAt: next.expiresAt,
-          pausedRemainingMs: null,
-          skipVoteTeamIds: [],
-          version: Math.max(curr.version + 1, next.version),
-        }));
+        setLocalAuctionState((curr) =>
+          next.version <= curr.version
+            ? curr
+            : mergeAuctionState(curr, {
+                phase: next.phase as typeof curr.phase,
+                currentRound: next.round,
+                currentPlayerId: next.playerId,
+                currentBid: null,
+                currentTeamId: null,
+                expiresAt: next.expiresAt,
+                pausedRemainingMs: null,
+                skipVoteTeamIds: [],
+                version: next.version,
+              }),
+        );
 
         // Show SOLD/UNSOLD overlay directly from the broadcast payload â€”
         // this is reliable for ALL clients, including members who didn't place the bid.
@@ -589,35 +650,34 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
           const winningTeamName = next.winningTeamId
             ? localTeamsRef.current.find((t) => t.id === next.winningTeamId)?.name
             : undefined;
-          setResultOverlay({
+          showResult({
             kind: next.previousPlayerStatus,
             playerName: prevPlayerName,
             teamName: next.previousPlayerStatus === "SOLD" ? winningTeamName : undefined,
             price: next.previousPlayerStatus === "SOLD" && next.winningBid !== null ? next.winningBid : undefined,
           });
-          const overlayTimer = window.setTimeout(() => setResultOverlay(null), 2500);
-          // cleanup is handled by the component unmount; this is fire-and-forget
-          void overlayTimer;
         }
       })
-      .on("broadcast", { event: "REFRESH_ROOM" }, () => {
-         // Throttled to prevent full freeze
-         refreshRoom();
-      })
-      .subscribe();
+      .on("broadcast", { event: "REFRESH_ROOM" }, () => requestFullSync())
+      .on("broadcast", { event: "TRADES_CHANGED" }, () => refreshTrades())
+      .subscribe((status) => {
+        realtimeUpRef.current = status === "SUBSCRIBED";
+        if (status === "SUBSCRIBED") requestFullSync();
+      });
 
     channelRef.current = channel;
 
     return () => {
       channelRef.current = null;
+      realtimeUpRef.current = false;
       void supabase.removeChannel(channel);
     };
-  }, [refreshRoom, snapshot.room.code, snapshot.room.id]);
+  }, [refreshTrades, requestFullSync, showResult, snapshot.room.code, snapshot.room.id]);
 
-  // Auto-advance when timer hits zero. Any browser (admin or member) can fire;
-  // the advance route is idempotent (returns noop if state already moved past
-  // the player/version we sent). Keyed by (player, version) so a single
-  // browser only fires once per player. 100ms grace absorbs minor clock skew.
+  // Auto-advance when the timer hits zero. Any browser can fire (admins first,
+  // see autoAdvanceDelayMs); the route is idempotent. Keyed by (player,
+  // version) so a browser fires once per state. A refused or failed attempt
+  // clears the key and retries, so one bad answer cannot stall the auction.
   useEffect(() => {
     if (effectivePhase !== "LIVE") return;
     if (!localAuctionState.currentPlayerId || !localAuctionState.expiresAt) return;
@@ -626,22 +686,16 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
     const key = `${localAuctionState.currentPlayerId}:${localAuctionState.version}`;
     if (autoAdvanceKey.current === key) return;
 
-    const expiresMs = new Date(localAuctionState.expiresAt).getTime();
-    const graceMs = Math.max(0, expiresMs + 100 - getCorrectedNowMs());
-    if (typeof window !== "undefined" && process.env.NODE_ENV !== "production") {
-      console.info("[auction] timer hit 0 — auto-advance scheduled in", graceMs, "ms", { key });
-    }
+    const msUntilExpiry = new Date(localAuctionState.expiresAt).getTime() - getCorrectedNowMs();
     const timer = window.setTimeout(() => {
       if (autoAdvanceKey.current === key) return;
       autoAdvanceKey.current = key;
-      if (typeof window !== "undefined" && process.env.NODE_ENV !== "production") {
-        console.info("[auction] firing auto-advance", { key });
-      }
-      void runAdvance({ guardVersion: true });
-    }, graceMs);
+      void runAdvance({ auto: true });
+    }, autoAdvanceDelayMs(msUntilExpiry, isAdmin));
 
     return () => window.clearTimeout(timer);
   }, [
+    advanceRetry,
     effectivePhase,
     localAuctionState.currentPlayerId,
     localAuctionState.expiresAt,
@@ -671,15 +725,21 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
     setSelectedPlayerIds([]);
   }, [effectivePhase, hasAssignedTeams, localAuctionState.currentRound]);
 
-  // When a member re-enters ROUND_END, pre-fill their draft from any existing ballot
+  // When a member re-enters ROUND_END, pre-fill their draft from any existing ballot.
+  // Depend on the CONTENT of the submitted ballot, never on array identity: every
+  // background sync makes new arrays, which would wipe unsubmitted ticks.
+  const myBallotKey = localRoundInterests
+    .filter((entry) => entry.round === nextRound && entry.teamId === myOwnedTeam?.id)
+    .map((entry) => entry.playerId)
+    .sort()
+    .join(",");
+  const myTeamId = myOwnedTeam?.id;
   useEffect(() => {
-    if (effectivePhase !== "ROUND_END" || !myOwnedTeam) return;
-    const existing = localRoundInterests
-      .filter((entry) => entry.round === nextRound && entry.teamId === myOwnedTeam.id)
-      .map((entry) => entry.playerId);
+    if (effectivePhase !== "ROUND_END" || !myTeamId) return;
+    const existing = myBallotKey ? myBallotKey.split(",") : [];
     setInterestDraft(existing);
     setInterestSubmitted(existing.length > 0);
-  }, [effectivePhase, localAuctionState.currentRound, localRoundInterests, myOwnedTeam]);
+  }, [effectivePhase, localAuctionState.currentRound, myBallotKey, myTeamId]);
 
   async function runControlAction(
     url: string,
@@ -716,16 +776,17 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
         throw new Error(payload.error ?? "Auction action failed.");
       }
       if (payload.phase) {
-        setLocalAuctionState((curr) => ({
-          ...curr,
-          phase: payload.phase as typeof curr.phase,
-          expiresAt: payload.expiresAt ?? null,
-          pausedRemainingMs: payload.pausedRemainingMs ?? null,
-          version: payload.version ?? curr.version + 1,
-          lastEvent: payload.lastEvent ?? curr.lastEvent,
-        }));
+        setLocalAuctionState((curr) =>
+          mergeAuctionState(curr, {
+            phase: payload.phase as typeof curr.phase,
+            expiresAt: payload.expiresAt ?? null,
+            pausedRemainingMs: payload.pausedRemainingMs ?? null,
+            version: payload.version,
+            lastEvent: payload.lastEvent ?? curr.lastEvent,
+          }),
+        );
       }
-      refreshRoom();
+      requestFullSync();
       try {
         channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
       } catch (e) {}
@@ -736,18 +797,27 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
     }
   }
 
-  async function runAdvance({ guardVersion = false }: { guardVersion?: boolean } = {}) {
+  function retryAutoAdvance() {
+    window.setTimeout(() => {
+      autoAdvanceKey.current = null;
+      setAdvanceRetry((count) => count + 1);
+    }, 1500);
+  }
+
+  async function runAdvance({ auto = false }: { auto?: boolean } = {}) {
     setAdvancePending(true);
     setActionError(null);
     try {
       const requestBody: {
         expectedPlayerId: string | null;
         expectedVersion?: number;
+        auto?: boolean;
       } = {
         expectedPlayerId: localAuctionState.currentPlayerId,
       };
-      if (guardVersion) {
+      if (auto) {
         requestBody.expectedVersion = localAuctionState.version;
+        requestBody.auto = true;
       }
 
       const response = await fetch(
@@ -771,20 +841,15 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
         winningBid?: number | null;
         winningTeamId?: string | null;
       };
-      if (response.status === 409) {
-        // Another tab / auto-advance claimed this resolution first. Refresh.
-        refreshRoom();
-        channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
+      if (response.status === 409 || (response.ok && payload.noop)) {
+        // Another tab resolved it first, or our state is stale. Fetch the
+        // truth; no broadcast, the winning tab already sent one.
+        requestFullSync();
+        if (auto) retryAutoAdvance();
         return;
       }
       if (!response.ok) throw new Error(payload.error ?? "Auction action failed.");
-      if (payload.noop) {
-        // Server already advanced (race with auto-advance or another tab).
-        // Just refresh — no optimistic update needed.
-        refreshRoom();
-        channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
-        return;
-      }
+      const isNews = (payload.version ?? 0) > localAuctionStateRef.current.version;
       const resolvedAt = new Date().toISOString();
       const optimisticExpiresAt = payload.expiresAt ?? null;
       const previousPlayerId = payload.previousPlayerId ?? currentPlayer?.id ?? null;
@@ -802,7 +867,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
         ? localTeamsRef.current.find((team) => team.id === winningTeamId) ?? currentTeam
         : null;
 
-      if (previousPlayer) {
+      if (isNews && previousPlayer) {
         if (previousPlayerStatus === "SOLD" && winningTeamId && winningBid !== null) {
           setLocalPlayers((curr) =>
             curr.map((player) =>
@@ -845,30 +910,29 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
           );
         }
       }
-      setLocalAuctionState((curr) => ({
-        ...curr,
-        phase: (payload.phase as typeof curr.phase | undefined) ?? curr.phase,
-        currentRound: payload.round ?? curr.currentRound,
-        currentPlayerId: payload.playerId ?? null,
-        currentBid: null,
-        currentTeamId: null,
-        expiresAt: optimisticExpiresAt,
-        pausedRemainingMs: null,
-        skipVoteTeamIds: [],
-        version: payload.version ?? curr.version + 1,
-      }));
+      setLocalAuctionState((curr) =>
+        mergeAuctionState(curr, {
+          phase: (payload.phase as typeof curr.phase | undefined) ?? curr.phase,
+          currentRound: payload.round ?? curr.currentRound,
+          currentPlayerId: payload.playerId ?? null,
+          currentBid: null,
+          currentTeamId: null,
+          expiresAt: optimisticExpiresAt,
+          pausedRemainingMs: null,
+          skipVoteTeamIds: [],
+          version: payload.version,
+        }),
+      );
 
       // Fire the overlay directly for the admin (other users get it from the AUCTION_ADVANCED broadcast handler)
       if (previousPlayer) {
         const isSold = previousPlayerStatus === "SOLD" && winningTeam && winningBid !== null;
-        setResultOverlay({
+        showResult({
           kind: isSold ? "SOLD" : "UNSOLD",
           playerName: previousPlayer.name,
           teamName: isSold ? winningTeam.name : undefined,
           price: isSold ? winningBid : undefined,
         });
-        const overlayTimer = window.setTimeout(() => setResultOverlay(null), 2500);
-        void overlayTimer;
       }
       channelRef.current?.send({
         type: "broadcast",
@@ -882,15 +946,15 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
           winningTeamId,
           winningBid,
           expiresAt: optimisticExpiresAt,
-          version: payload.version ?? localAuctionState.version + 2,
+          version: payload.version ?? localAuctionState.version,
         } satisfies AdvancePayload,
       });
-      channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
-      refreshRoom();
+      requestFullSync();
     } catch (err) {
-      setActionError(toErrorMessage(err));
-      // Reset the auto-advance key so it can be retried if this was a clock skew issue
-      autoAdvanceKey.current = null;
+      // Members should not see errors from a request they did not make.
+      if (!auto || isAdmin) setActionError(toErrorMessage(err));
+      if (auto) retryAutoAdvance();
+      else autoAdvanceKey.current = null;
     } finally {
       setAdvancePending(false);
     }
@@ -912,7 +976,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
         return;
       }
       channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
-      refreshRoom();
+      requestFullSync();
     } catch (err) {
       setActionError(toErrorMessage(err));
     } finally {
@@ -942,6 +1006,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
         playerId?: string | null;
         round?: number;
         selectedPlayerIds?: string[];
+        version?: number;
       };
       if (!res.ok) throw new Error(payload.error ?? "Failed to start next round.");
       const nextPlayerIds = payload.selectedPlayerIds ?? selectedPlayerIds;
@@ -952,21 +1017,22 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
             : player,
         ),
       );
-      setLocalAuctionState((curr) => ({
-        ...curr,
-        phase: "LIVE",
-        currentRound: payload.round ?? curr.currentRound + 1,
-        currentPlayerId: payload.playerId ?? nextPlayerIds[0] ?? null,
-        currentBid: null,
-        currentTeamId: null,
-        expiresAt: payload.expiresAt ?? null,
-        pausedRemainingMs: null,
-        skipVoteTeamIds: [],
-        version: curr.version + 1,
-      }));
+      setLocalAuctionState((curr) =>
+        mergeAuctionState(curr, {
+          phase: "LIVE",
+          currentRound: payload.round ?? curr.currentRound,
+          currentPlayerId: payload.playerId ?? nextPlayerIds[0] ?? null,
+          currentBid: null,
+          currentTeamId: null,
+          expiresAt: payload.expiresAt ?? null,
+          pausedRemainingMs: null,
+          skipVoteTeamIds: [],
+          version: payload.version,
+        }),
+      );
       setSelectedPlayerIds([]);
       channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
-      refreshRoom();
+      requestFullSync();
     } catch (err) {
       setActionError(toErrorMessage(err));
     } finally {
@@ -1001,7 +1067,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
         })),
       ]);
       setInterestSubmitted(true);
-      refreshRoom();
+      requestFullSync();
       channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
     } catch (err) {
       setActionError(toErrorMessage(err));
@@ -1031,15 +1097,17 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
         setBidError(payload.error ?? "Failed to vote.");
         return;
       }
-      setLocalAuctionState((curr) => ({
-        ...curr,
-        expiresAt: payload.expiresAt ?? curr.expiresAt,
-        lastEvent: payload.allVoted ? "ALL_SKIPPED" : "SKIP_VOTED",
-        skipVoteTeamIds: curr.skipVoteTeamIds.includes(myOwnedTeam.id)
-          ? curr.skipVoteTeamIds
-          : [...curr.skipVoteTeamIds, myOwnedTeam.id],
-        version: payload.version ?? curr.version + 1,
-      }));
+      setLocalAuctionState((curr) =>
+        mergeAuctionState(curr, {
+          expiresAt: payload.expiresAt ?? curr.expiresAt,
+          lastEvent: payload.allVoted ? "ALL_SKIPPED" : "SKIP_VOTED",
+          skipVoteTeamIds: curr.skipVoteTeamIds.includes(myOwnedTeam.id)
+            ? curr.skipVoteTeamIds
+            : [...curr.skipVoteTeamIds, myOwnedTeam.id],
+          version: payload.version,
+        }),
+      );
+      requestFullSync();
     } catch (err) {
       setBidError(toErrorMessage(err));
     } finally {
@@ -1057,45 +1125,46 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
       const res = await fetch(`/api/rooms/${snapshot.room.code}/auction/bid`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ teamId, increment }),
+        // What this screen shows right now, so the server never bids on another
+        // player or at a higher price than the button said.
+        body: JSON.stringify({
+          teamId,
+          increment,
+          expectedPlayerId: currentPlayer?.id,
+          expectedAmount: currentPlayer
+            ? getNextBidAmount(currentPlayer, localAuctionState, increment)
+            : undefined,
+        }),
       });
       const payload = (await res.json()) as {
         error?: string;
         amount?: number;
         expiresAt?: string | null;
         timerSeconds?: number;
-        timing?: {
-          totalMs: number;
-          steps: Array<{ step: string; ms: number }>;
-        };
         version?: number;
       };
       if (!res.ok) {
         const message = payload.error ?? "Bid failed.";
         setBidError(message);
+        requestFullSync(); // a refused bid usually means our view is behind
         return message;
       } else {
-        if (payload.timing) {
-          console.info(
-            "[auction-bid-client-timing]",
-            `total=${payload.timing.totalMs}ms`,
-            payload.timing.steps.map((step) => `${step.step}:${step.ms}ms`).join(" | "),
-          );
-        }
         const nextAmount = payload.amount ?? currentBid ?? currentPlayer?.basePrice ?? 0;
         const nextTimerSeconds = payload.timerSeconds ?? localTimerSeconds;
         const nextExpiresAt =
           payload.expiresAt ??
           new Date(getCorrectedNowMs() + nextTimerSeconds * 1000).toISOString();
         setLocalTimerSeconds(nextTimerSeconds);
-        setLocalAuctionState((curr) => ({
-          ...curr,
-          currentBid: nextAmount,
-          currentTeamId: teamId,
-          expiresAt: nextExpiresAt,
-          version: payload.version ?? curr.version + 1,
-          lastEvent: "NEW_BID",
-        }));
+        // Rejected if someone has already outbid us (higher version).
+        setLocalAuctionState((curr) =>
+          mergeAuctionState(curr, {
+            currentBid: nextAmount,
+            currentTeamId: teamId,
+            expiresAt: nextExpiresAt,
+            version: payload.version,
+            lastEvent: "NEW_BID",
+          }),
+        );
         setLocalBids((curr) => [
           {
             id: `optimistic-bid-${Date.now()}`,
@@ -1117,7 +1186,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
             amount: nextAmount,
             expiresAt: nextExpiresAt,
             timerSeconds: nextTimerSeconds,
-            version: payload.version ?? localAuctionState.version + 1,
+            version: payload.version ?? localAuctionState.version,
           } satisfies BidPlacedPayload,
         });
         return null;
@@ -1296,16 +1365,27 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
     });
   }
 
-  const feedItems = [...localBids.map(b => ({
-    type: "BID" as const, id: b.id, createdAt: b.createdAt, teamId: b.teamId, playerId: b.playerId, amount: b.amount
-  })), ...localSquads.map(sq => ({
-    type: "SOLD" as const, id: `sq-${sq.id}`, createdAt: sq.createdAt, teamId: sq.teamId, playerId: sq.playerId, amount: sq.purchasePrice
-  }))].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0, 12);
-  const soldTickerItems = [...localSquads]
-    .slice()
-    .map((entry) => {
-      const player = localPlayers.find((item) => item.id === entry.playerId);
-      const team = localTeams.find((item) => item.id === entry.teamId);
+  const feedItems = useMemo(
+    () =>
+      [
+        ...localBids.map((b) => ({
+          type: "BID" as const, id: b.id, createdAt: b.createdAt, teamId: b.teamId, playerId: b.playerId, amount: b.amount,
+        })),
+        ...localSquads.map((sq) => ({
+          type: "SOLD" as const, id: `sq-${sq.id}`, createdAt: sq.createdAt, teamId: sq.teamId, playerId: sq.playerId, amount: sq.purchasePrice,
+        })),
+      ]
+        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+        .slice(0, 12),
+    [localBids, localSquads],
+  );
+  // Must stay stable between timer ticks so the memoized ticker does not re-render.
+  const soldTickerItems = useMemo(() => {
+    const playerById = new Map(localPlayers.map((item) => [item.id, item]));
+    const teamById = new Map(localTeams.map((item) => [item.id, item]));
+    return localSquads.map((entry) => {
+      const player = playerById.get(entry.playerId);
+      const team = teamById.get(entry.teamId);
       return {
         id: entry.id,
         playerName: player?.name ?? "Unknown player",
@@ -1315,6 +1395,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
         role: player?.role ?? null,
       };
     });
+  }, [localPlayers, localSquads, localTeams]);
 
   return (
     <>

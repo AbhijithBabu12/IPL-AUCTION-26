@@ -8,7 +8,7 @@ import { UpdateScoresButton } from "@/components/results/update-scores-button";
 import { CollapsibleSection } from "@/components/room/collapsible-section";
 import { LiveScoreSyncDrawer } from "@/components/room/live-score-sync-drawer";
 import { PointsSyncPanel } from "@/components/room/points-sync-panel";
-import { hasServiceRoleEnv } from "@/lib/config";
+import { hasSecretKeyEnv } from "@/lib/config";
 import { requireSessionUser } from "@/lib/server/auth";
 import { getResultsSnapshot } from "@/lib/server/queries";
 import { getFeatureFlags } from "@/lib/server/settings";
@@ -21,13 +21,13 @@ export default async function ResultsPage({
   const { code } = await params;
   const user = await requireSessionUser();
 
-  if (!hasServiceRoleEnv) {
+  if (!hasSecretKeyEnv) {
     return (
       <main className="shell">
         <div className="panel">
           <h1 className="page-title">Configuration required</h1>
           <p className="subtle">
-            Add the Supabase service role key before opening the results view.
+            Add the Supabase secret key before opening the results view.
           </p>
           <Link className="button" href="/lobby">
             Back to lobby

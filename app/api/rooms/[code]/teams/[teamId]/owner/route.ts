@@ -5,7 +5,7 @@ import { AppError } from "@/lib/domain/errors";
 import { teamOwnerSchema } from "@/lib/domain/schemas";
 import { readJson, handleRouteError } from "@/lib/server/api";
 import { requireApiUser } from "@/lib/server/auth";
-import { getAuctionStateOnly, requireRoomAdmin } from "@/lib/server/room";
+import { getAuctionStateOnly, requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export async function PATCH(
@@ -86,6 +86,7 @@ export async function PATCH(
       throw new AppError(updateError.message, 500, "TEAM_OWNER_UPDATE_FAILED");
     }
 
+    await invalidateRoomCache(room.id, room.code);
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/auction/${room.code}`);
     revalidatePath(`/results/${room.code}`);

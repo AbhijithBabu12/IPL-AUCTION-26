@@ -6,7 +6,7 @@ import * as path from "path";
 import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { requireApiUser } from "@/lib/server/auth";
-import { requireRoomAdmin } from "@/lib/server/room";
+import { requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(
@@ -76,6 +76,7 @@ export async function POST(
       if (playerError) throw new AppError(playerError.message, 500);
     }
 
+    await invalidateRoomCache(room.id, room.code);
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/auction/${room.code}`);
 

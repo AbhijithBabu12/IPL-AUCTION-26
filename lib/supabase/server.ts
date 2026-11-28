@@ -9,7 +9,7 @@ export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return createServerClient<any>(appConfig.supabaseUrl, appConfig.supabaseAnonKey, {
+  return createServerClient<any>(appConfig.supabaseUrl, appConfig.supabasePublishableKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll();

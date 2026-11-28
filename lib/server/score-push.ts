@@ -12,6 +12,7 @@ import path from "path";
 import { revalidatePath } from "next/cache";
 
 import type { PlayerStats } from "@/lib/domain/scoring";
+import { writePlayerStats, type PlayerStatsRow } from "@/lib/server/bulk-player-stats";
 import { invalidateRoomCache } from "@/lib/server/room";
 import type { PlayerMatchStats } from "@/lib/server/webscrape/parser";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -169,6 +170,98 @@ function buildSeasonStatsPayload(
   };
 }
 
+// ── Matching ──────────────────────────────────────────────────────────────────
+
+type RoomPlayer = {
+  id: string;
+  name: string;
+  stats: Record<string, unknown> | null;
+  cricsheet_uuid?: string | null;
+};
+
+// UUID match → exact normalised name → initials short-name match.
+function buildPlayerStatRows(
+  players: RoomPlayer[],
+  aggregated: Record<string, PlayerStats>,
+): { rows: PlayerStatsRow[]; matchedIds: string[] } {
+  const normToOriginal = new Map<string, string>();
+  for (const name of Object.keys(aggregated)) {
+    normToOriginal.set(normalizeName(name), name);
+  }
+
+  // fullName → 8-char uuid (for storing cricsheet_uuid on players)
+  const fullNameToUuid = new Map<string, string>();
+  for (const [uuid, fullName] of CRICSHEET_UUID_MAP.entries()) {
+    if (uuid.length === 8) fullNameToUuid.set(fullName, uuid);
+  }
+
+  const matchedIds: string[] = [];
+  const rows = players.map((player) => {
+    const normKey = normalizeName(String(player.name));
+    const storedUuid = player.cricsheet_uuid;
+    let statsKey: string | undefined;
+    let clearStoredUuid = false;
+
+    if (storedUuid) {
+      const fullName = CRICSHEET_UUID_MAP.get(storedUuid);
+      if (fullName && normalizeName(fullName) === normKey && aggregated[fullName]) {
+        statsKey = fullName;
+      } else if (fullName && normalizeName(fullName) !== normKey) {
+        clearStoredUuid = true; // UUID points to a different player — clear it
+      }
+    }
+
+    if (!statsKey) statsKey = normToOriginal.get(normKey);
+
+    // Initials-based short-name match (e.g. "V Kohli" → "Virat Kohli")
+    if (!statsKey) {
+      const candidates = Array.from(normToOriginal.entries()).filter(
+        ([key]) => isShortNameFormat(key) && matchesShortName(key, normKey),
+      );
+      if (candidates.length === 1) statsKey = candidates[0]?.[1];
+    }
+
+    const row: PlayerStatsRow = {
+      id: player.id,
+      stats: buildSeasonStatsPayload(
+        player.stats ?? {},
+        statsKey ? aggregated[statsKey] : undefined,
+      ),
+    };
+
+    if (statsKey) {
+      matchedIds.push(player.id);
+      const resolvedUuid = fullNameToUuid.get(statsKey);
+      if (resolvedUuid && !storedUuid) row.cricsheet_uuid = resolvedUuid;
+    } else if (clearStoredUuid) {
+      row.cricsheet_uuid = null;
+    }
+
+    return row;
+  });
+
+  return { rows, matchedIds };
+}
+
+async function applySeasonStats(
+  roomId: string,
+  allMatchStats: Array<Record<string, PlayerMatchStats>>,
+) {
+  const admin = getSupabaseAdminClient();
+  const { data: players, error } = await admin
+    .from("players")
+    .select("id, name, stats, cricsheet_uuid")
+    .eq("room_id", roomId);
+  if (error) throw new Error(error.message);
+
+  const { rows, matchedIds } = buildPlayerStatRows(
+    (players ?? []) as RoomPlayer[],
+    aggregateToPlayerStats(allMatchStats),
+  );
+  const failed = await writePlayerStats(rows);
+  return matchedIds.filter((id) => !failed.has(id)).length;
+}
+
 // ── Per-room helpers (reset + recalculate) ────────────────────────────────────
 
 /**
@@ -188,13 +281,14 @@ export async function resetRoomStats(
     .eq("room_id", roomId);
   if (error) throw new Error(error.message);
 
-  let count = 0;
-  for (const player of players ?? []) {
-    const existing = (player.stats ?? {}) as Record<string, unknown>;
-    const zeroed = buildSeasonStatsPayload(existing, undefined); // zeroes all scoring fields
-    await admin.from("players").update({ stats: zeroed }).eq("id", player.id as string);
-    count += 1;
-  }
+  // zeroes all scoring fields, keeps meta fields
+  const failed = await writePlayerStats(
+    (players ?? []).map((player) => ({
+      id: String(player.id),
+      stats: buildSeasonStatsPayload((player.stats ?? {}) as Record<string, unknown>, undefined),
+    })),
+  );
+  const count = (players ?? []).length - failed.size;
 
   await invalidateRoomCache(roomId, roomCode);
   revalidatePath(`/room/${roomCode}`);
@@ -239,69 +333,7 @@ export async function recalculateRoomStats(
   const allMatchStats = (allAccepted ?? []).map(
     (row) => (row.player_stats ?? {}) as Record<string, PlayerMatchStats>,
   );
-  const aggregated = aggregateToPlayerStats(allMatchStats);
-
-  const normToOriginal = new Map<string, string>();
-  for (const name of Object.keys(aggregated)) {
-    normToOriginal.set(normalizeName(name), name);
-  }
-
-  const fullNameToUuid = new Map<string, string>();
-  for (const [uuid, fullName] of CRICSHEET_UUID_MAP.entries()) {
-    if (uuid.length === 8) fullNameToUuid.set(fullName, uuid);
-  }
-
-  const { data: players } = await admin
-    .from("players")
-    .select("id, name, stats, cricsheet_uuid")
-    .eq("room_id", roomId);
-
-  // Batch all player updates concurrently instead of serial
-  const matchCounts = await Promise.all(
-    (players ?? []).map(async (player) => {
-      const playerName = String(player.name);
-      const normKey = normalizeName(playerName);
-      const storedUuid = (player as { cricsheet_uuid?: string | null }).cricsheet_uuid;
-      const existing = (player.stats ?? {}) as Record<string, unknown>;
-
-      let statsKey: string | undefined;
-      let clearStoredUuid = false;
-
-      if (storedUuid) {
-        const fullName = CRICSHEET_UUID_MAP.get(storedUuid);
-        if (fullName && normalizeName(fullName) === normKey && aggregated[fullName]) {
-          statsKey = fullName;
-        } else if (fullName && normalizeName(fullName) !== normKey) {
-          clearStoredUuid = true;
-        }
-      }
-
-      if (!statsKey) statsKey = normToOriginal.get(normKey);
-
-      if (!statsKey) {
-        const candidates = Array.from(normToOriginal.entries()).filter(
-          ([key]) => isShortNameFormat(key) && matchesShortName(key, normKey),
-        );
-        if (candidates.length === 1) statsKey = candidates[0]?.[1];
-      }
-
-      const agg = statsKey ? aggregated[statsKey] : undefined;
-      const updatePayload: Record<string, unknown> = {
-        stats: buildSeasonStatsPayload(existing, agg),
-      };
-
-      if (statsKey) {
-        const resolvedUuid = fullNameToUuid.get(statsKey);
-        if (resolvedUuid && !storedUuid) updatePayload.cricsheet_uuid = resolvedUuid;
-      } else if (clearStoredUuid) {
-        updatePayload.cricsheet_uuid = null;
-      }
-
-      await admin.from("players").update(updatePayload).eq("id", player.id as string);
-      return statsKey ? 1 : 0;
-    }),
-  );
-  const matched = matchCounts.reduce<number>((s, v) => s + v, 0);
+  const matched = await applySeasonStats(roomId, allMatchStats);
 
   await invalidateRoomCache(roomId, roomCode);
   revalidatePath(`/room/${roomCode}`);
@@ -338,16 +370,10 @@ export async function pushMatchToAllRooms(
 
   if (roomsError) throw new Error(roomsError.message);
 
-  // fullName → 8-char uuid (for storing cricsheet_uuid on players)
-  const fullNameToUuid = new Map<string, string>();
-  for (const [uuid, fullName] of CRICSHEET_UUID_MAP.entries()) {
-    if (uuid.length === 8) fullNameToUuid.set(fullName, uuid);
-  }
-
   let roomsUpdated = 0;
   let totalPlayersUpdated = 0;
 
-  for (const room of rooms ?? []) {
+  const pushToRoom = async (room: { id: string; code: string }) => {
     // 3. Upsert this match into the room-scoped match_results
     await admin.from("match_results").upsert(
       {
@@ -374,82 +400,28 @@ export async function pushMatchToAllRooms(
       .eq("season", String(globalMatch.season))
       .eq("accepted", true);
 
-    const allMatchStats = (allAccepted ?? []).map(
-      (row) => (row.player_stats ?? {}) as Record<string, PlayerMatchStats>,
+    // 5. Update every player's season stats in one write
+    const matched = await applySeasonStats(
+      room.id,
+      (allAccepted ?? []).map(
+        (row) => (row.player_stats ?? {}) as Record<string, PlayerMatchStats>,
+      ),
     );
-    const aggregated = aggregateToPlayerStats(allMatchStats);
-
-    const normToOriginal = new Map<string, string>();
-    for (const name of Object.keys(aggregated)) {
-      normToOriginal.set(normalizeName(name), name);
-    }
-
-    // 5. Fetch all players in this room and update their season stats
-    const { data: players } = await admin
-      .from("players")
-      .select("id, name, stats, cricsheet_uuid")
-      .eq("room_id", room.id);
-
-    let matched = 0;
-
-    for (const player of players ?? []) {
-      const playerName = String(player.name);
-      const normKey = normalizeName(playerName);
-      const storedUuid = (player as { cricsheet_uuid?: string | null }).cricsheet_uuid;
-      const existing = (player.stats ?? {}) as Record<string, unknown>;
-
-      let statsKey: string | undefined;
-      let clearStoredUuid = false;
-
-      // UUID-based match (most precise)
-      if (storedUuid) {
-        const fullName = CRICSHEET_UUID_MAP.get(storedUuid);
-        if (fullName && normalizeName(fullName) === normKey && aggregated[fullName]) {
-          statsKey = fullName;
-        } else if (fullName && normalizeName(fullName) !== normKey) {
-          clearStoredUuid = true; // UUID points to a different player — clear it
-        }
-      }
-
-      // Exact normalised name match
-      if (!statsKey) statsKey = normToOriginal.get(normKey);
-
-      // Initials-based short-name match (e.g. "V Kohli" → "Virat Kohli")
-      if (!statsKey) {
-        const candidates = Array.from(normToOriginal.entries()).filter(
-          ([key]) => isShortNameFormat(key) && matchesShortName(key, normKey),
-        );
-        if (candidates.length === 1) statsKey = candidates[0]?.[1];
-      }
-
-      const agg = statsKey ? aggregated[statsKey] : undefined;
-      const updatePayload: Record<string, unknown> = {
-        stats: buildSeasonStatsPayload(existing, agg),
-      };
-
-      if (statsKey) {
-        const resolvedUuid = fullNameToUuid.get(statsKey);
-        if (resolvedUuid && !storedUuid) updatePayload.cricsheet_uuid = resolvedUuid;
-      } else if (clearStoredUuid) {
-        updatePayload.cricsheet_uuid = null;
-      }
-
-      const { error: updateError } = await admin
-        .from("players")
-        .update(updatePayload)
-        .eq("id", player.id as string);
-
-      if (!updateError && statsKey) matched += 1;
-    }
-
+    // Add AFTER the await: rooms run in parallel, and `total += await ...`
+    // reads the total before waiting, losing other rooms' counts.
     totalPlayersUpdated += matched;
 
     // 6. Invalidate Redis + Next.js path cache for this room
     await invalidateRoomCache(room.id, room.code);
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/results/${room.code}`);
-
     roomsUpdated += 1;
+  };
+
+  const allRooms = (rooms ?? []) as Array<{ id: string; code: string }>;
+  const ROOM_CONCURRENCY = 3;
+  for (let i = 0; i < allRooms.length; i += ROOM_CONCURRENCY) {
+    await Promise.all(allRooms.slice(i, i + ROOM_CONCURRENCY).map(pushToRoom));
   }
 
   // 7. Stamp pushed_at on the global match

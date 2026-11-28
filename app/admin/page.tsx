@@ -9,14 +9,14 @@ import { redirect } from "next/navigation";
 
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSessionUser } from "@/lib/server/auth";
-import { hasServiceRoleEnv } from "@/lib/config";
+import { hasSecretKeyEnv } from "@/lib/config";
 import { AdminShell } from "@/components/admin/admin-shell";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   // Supabase must be configured for this page to function
-  if (!hasServiceRoleEnv) {
+  if (!hasSecretKeyEnv) {
     return (
       <main style={{ padding: "3rem", fontFamily: "var(--font-body, system-ui)" }}>
         <h1>503 — Service Not Ready</h1>

@@ -2,17 +2,17 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { Space_Grotesk, Manrope, JetBrains_Mono } from "next/font/google";
 import IntroSplashWrapper from "@/components/intro-splash-wrapper";
-import { AmbientBackground } from "@/components/ambient-background";
-import AuctionAIWidget from "@/components/ai/auction-ai-widget";
+import AiLauncher from "@/components/ai/ai-launcher";
 import { AppSidebar } from "@/components/sidebar/app-sidebar";
 import { getSessionUser } from "@/lib/server/auth";
 
 import "./globals.css";
 
+// No `weight` list: for static weights Google returns URLs without a file
+// extension, and next/font then fails the build. The variable font covers them.
 const displayFont = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
 });
 
 const bodyFont = Manrope({
@@ -22,6 +22,7 @@ const bodyFont = Manrope({
 
 const monoFont = JetBrains_Mono({
   subsets: ["latin"],
+  preload: false, // only a few codes and numbers use it
   variable: "--font-mono",
   weight: ["400", "500", "600", "700"],
 });
@@ -33,7 +34,7 @@ const base =
 const SITE_NAME = "SFL — St. Thomas Fantasy League";
 const SITE_DESCRIPTION =
   "SFL is a live fantasy IPL auction game where you build your IPL squad by bidding on real players. Create private auction rooms, manage your purse, draft your team, and track results — all in real time.";
-const OG_IMAGE = `${base}/images/sfl.png`;
+const OG_IMAGE = `${base}/images/sfl-512.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(base),
@@ -87,9 +88,9 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/images/sfl.png", type: "image/png" }],
+    icon: [{ url: "/favicon.ico", sizes: "any" }],
     shortcut: "/favicon.ico",
-    apple: "/images/sfl.png",
+    apple: "/images/apple-touch-icon.png",
   },
 
   robots: {
@@ -213,13 +214,12 @@ export default async function RootLayout({
       </head>
       <body className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}>
         <a href="#main-content" className="skip-to-main">Skip to main content</a>
-        <AmbientBackground />
         <IntroSplashWrapper />
         <AppSidebar user={user} />
 
         {children}
 
-        <AuctionAIWidget />
+        <AiLauncher />
       </body>
     </html>
   );

@@ -5,7 +5,7 @@ import { z } from "zod";
 import { AppError } from "@/lib/domain/errors";
 import { readJson, handleRouteError } from "@/lib/server/api";
 import { requireApiUser, syncUserProfileFromAuthUser } from "@/lib/server/auth";
-import { getRoomEntities, requireRoomMember } from "@/lib/server/room";
+import { getRoomEntities, requireRoomMember, invalidateRoomCache } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const createSelfTeamSchema = z.object({
@@ -68,6 +68,7 @@ export async function POST(
       throw new AppError(error.message, 500, "TEAM_CREATION_FAILED");
     }
 
+    await invalidateRoomCache(room.id, room.code);
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/auction/${room.code}`);
     revalidatePath(`/results/${room.code}`);

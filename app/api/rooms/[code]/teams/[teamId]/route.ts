@@ -6,7 +6,7 @@ import { AppError } from "@/lib/domain/errors";
 import { teamPurseSchema, teamRenameSchema } from "@/lib/domain/schemas";
 import { handleRouteError } from "@/lib/server/api";
 import { requireApiUser } from "@/lib/server/auth";
-import { getAuctionStateOnly, getRoomEntities, requireRoomMember } from "@/lib/server/room";
+import { getAuctionStateOnly, getRoomEntities, requireRoomMember, invalidateRoomCache } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const teamUpdateSchema = z
@@ -79,6 +79,7 @@ export async function PATCH(
       throw new AppError(error.message, 500, "TEAM_UPDATE_FAILED");
     }
 
+    await invalidateRoomCache(room.id, room.code);
     revalidatePath(`/auction/${room.code}`);
     revalidatePath(`/room/${room.code}`);
 

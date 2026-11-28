@@ -13,7 +13,7 @@ import { DrawerSection } from "@/components/room/drawer-section";
 import { SelfCreateTeamForm } from "@/components/room/self-create-team-form";
 import { TradePanel } from "@/components/trades/trade-panel";
 import { SoldPlayerShowcase } from "@/components/sold-player-showcase";
-import { hasServiceRoleEnv } from "@/lib/config";
+import { hasSecretKeyEnv } from "@/lib/config";
 import { auctionPhaseLabel } from "@/lib/domain/types";
 import { requireSessionUser } from "@/lib/server/auth";
 import { getRoomSnapshot } from "@/lib/server/queries";
@@ -27,7 +27,7 @@ export default async function RoomPage({
   const { code } = await params;
   const user = await requireSessionUser();
 
-  if (!hasServiceRoleEnv) {
+  if (!hasSecretKeyEnv) {
     return (
       <main className="shell">
         <div className="panel">
@@ -192,10 +192,15 @@ export default async function RoomPage({
                       />
                     );
                   }
+                // The admin creates a team the same way a member does. Without this,
+                // a new room with no member teams has nothing to assign or start.
                 return (
-                  <div className="subtle" style={{ fontSize: "0.9rem" }}>
-                      You do not have a team yet. Assign one below to see your squad here.
-                  </div>
+                  <>
+                    <p className="subtle" style={{ fontSize: "0.9rem" }}>
+                      You do not have a team yet. Create one here, or assign one below.
+                    </p>
+                    <SelfCreateTeamForm roomCode={snapshot.room.code} />
+                  </>
                 );
               })()}
               </div>

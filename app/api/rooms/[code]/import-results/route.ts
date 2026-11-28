@@ -5,7 +5,7 @@ import * as XLSX from "xlsx";
 import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { requireApiUser } from "@/lib/server/auth";
-import { requireRoomAdmin } from "@/lib/server/room";
+import { requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 // ── Price parsing ────────────────────────────────────────────────────────────
@@ -276,6 +276,7 @@ export async function POST(
       });
     }
 
+    await invalidateRoomCache(room.id, room.code);
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/auction/${room.code}`);
     revalidatePath(`/results/${room.code}`);

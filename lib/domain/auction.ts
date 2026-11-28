@@ -23,10 +23,14 @@ export function shuffleItems<T>(items: T[]) {
   return shuffled;
 }
 
+// Same array instance every call: React effects depend on this value.
+const NO_INCREMENTS: number[] = [];
+const HIGH_INCREMENTS = [2_500_000, 5_000_000, 10_000_000];
+const LOW_INCREMENTS = [1_000_000, 2_500_000, 5_000_000, 10_000_000];
+
 export function getAllowedIncrements(currentBid: number | null): number[] {
-  if (currentBid === null) return [];
-  if (currentBid >= 10_000_000) return [2_500_000, 5_000_000, 10_000_000];
-  return [1_000_000, 2_500_000, 5_000_000, 10_000_000];
+  if (currentBid === null) return NO_INCREMENTS;
+  return currentBid >= 10_000_000 ? HIGH_INCREMENTS : LOW_INCREMENTS;
 }
 
 interface BuildAuctionStateInput {

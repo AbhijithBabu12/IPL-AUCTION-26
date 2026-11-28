@@ -5,7 +5,6 @@ import { buildResumedAuctionState } from "@/lib/domain/auction";
 import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { isMissingColumnError, omitOptionalColumns } from "@/lib/server/auction-state";
-import { clearAuctionLiveSnapshot } from "@/lib/server/auction-live";
 import { requireApiUser } from "@/lib/server/auth";
 import { getAuctionStateOnly, invalidateRoomCache, requireRoomAdmin } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -62,10 +61,7 @@ export async function POST(
       throw new AppError("Auction state changed. Refresh and retry.", 409, "VERSION_CONFLICT");
     }
 
-    await Promise.all([
-      invalidateRoomCache(room.id, room.code),
-      clearAuctionLiveSnapshot(room.id),
-    ]);
+    await invalidateRoomCache(room.id, room.code);
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/auction/${room.code}`);
 

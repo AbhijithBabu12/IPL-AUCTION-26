@@ -14,7 +14,7 @@ export function getSupabaseBrowserClient() {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     browserClient = createBrowserClient<any>(
       appConfig.supabaseUrl,
-      appConfig.supabaseAnonKey,
+      appConfig.supabasePublishableKey,
     );
   }
 

@@ -26,6 +26,8 @@ function toClientMessage(status: number, code: string, originalMessage: string):
     "TEAM_NOT_FOUND",
     "NOT_FOUND",
     "VERSION_CONFLICT",
+    "PRICE_CHANGED",
+    "PLAYER_CHANGED",
     "INVALID_PHASE",
     "DUPLICATE_BID",
     "TIMER_EXPIRED",

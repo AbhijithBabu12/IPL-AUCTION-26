@@ -4,9 +4,14 @@ import { resolveExpiredAuction } from "@/lib/domain/auction";
 import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { isMissingColumnError, omitOptionalColumns } from "@/lib/server/auction-state";
-import { clearAuctionLiveSnapshot } from "@/lib/server/auction-live";
-import { requireApiUser } from "@/lib/server/auth";
-import { getRoomEntities, requireRoomMember, invalidateRoomCache } from "@/lib/server/room";
+import { requireApiUserId } from "@/lib/server/auth";
+import {
+  getAuctionStateOnly,
+  getRoomEntities,
+  requireRoomMember,
+  invalidateRoomCache,
+} from "@/lib/server/room";
+import { isMissingRpc } from "@/lib/server/rpc";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(
@@ -15,10 +20,12 @@ export async function POST(
 ) {
   try {
     const { code } = await context.params;
-    const authUser = await requireApiUser();
-    const { room, member } = await requireRoomMember(code, authUser.id);
+    const userId = await requireApiUserId();
+    const { room, member } = await requireRoomMember(code, userId);
     const admin = getSupabaseAdminClient();
-    const { players, teams, auctionState } = await getRoomEntities(room.id, true);
+    // Read the one-row state first: most callers lose the race and stop here,
+    // without loading players and teams.
+    const auctionState = await getAuctionStateOnly(room.id);
 
     if (!auctionState) {
       throw new AppError("Auction has not started yet.", 400, "NO_AUCTION_STATE");
@@ -30,14 +37,17 @@ export async function POST(
     const rawBody = await request.text().catch(() => "");
     let expectedPlayerId: string | undefined;
     let expectedVersion: number | undefined;
+    let auto = false;
     if (rawBody) {
       try {
         const parsed = JSON.parse(rawBody) as {
           expectedPlayerId?: string;
           expectedVersion?: number;
+          auto?: boolean;
         };
         expectedPlayerId = parsed?.expectedPlayerId;
         expectedVersion = parsed?.expectedVersion;
+        auto = parsed?.auto === true;
       } catch {
         // malformed body — proceed without guard
       }
@@ -56,16 +66,60 @@ export async function POST(
         phase: auctionState.phase,
         round: auctionState.currentRound,
         playerId: auctionState.currentPlayerId,
+        version: auctionState.version,
       });
     }
+
+    const { players, teams } = await getRoomEntities(room.id, true);
 
     const resolution = resolveExpiredAuction({
       room,
       auctionState,
       players,
       now: new Date(),
-      forceResolution: member.isAdmin,
+      // Only an admin's deliberate click may cut the timer short; an admin tab's
+      // automatic call must not, even if that tab's state is stale.
+      forceResolution: member.isAdmin && !auto,
     });
+
+    const respond = (version: number) =>
+      NextResponse.json({
+        expiresAt: resolution.expiresAt,
+        phase: resolution.nextPhase,
+        previousPlayerId: resolution.currentPlayer.id,
+        previousPlayerStatus: resolution.sold ? "SOLD" : "UNSOLD",
+        round: resolution.nextRound,
+        playerId: resolution.nextPlayerId,
+        version,
+        winningBid: resolution.sold ? auctionState.currentBid : null,
+        winningTeamId: resolution.sold ? auctionState.currentTeamId : null,
+      });
+
+    // One transaction (migration 015): sale, purse, squad and next player.
+    const { data: rpcRows, error: rpcError } = await admin.rpc("resolve_auction_player", {
+      p_room_id: room.id,
+      p_expected_version: auctionState.version,
+      p_next_phase: resolution.nextPhase,
+      p_next_player_id: resolution.nextPlayerId,
+      p_next_round: resolution.nextRound,
+      p_expires_at: resolution.expiresAt,
+      p_last_event: resolution.lastEvent,
+    });
+
+    if (!rpcError) {
+      const row = (rpcRows as Array<{ version: number }> | null)?.[0];
+      if (!row) {
+        throw new AppError("Auction state changed. Refresh and retry.", 409, "VERSION_CONFLICT");
+      }
+      await invalidateRoomCache(room.id, room.code);
+      return respond(Number(row.version));
+    }
+
+    if (!isMissingRpc(rpcError)) {
+      throw new AppError(rpcError.message, 500, "AUCTION_FINALIZE_FAILED");
+    }
+
+    // ── Fallback until migration 015 is applied (not atomic) ──
 
     const { data: claimState, error: claimError } = await admin
       .from("auction_state")
@@ -192,21 +246,9 @@ export async function POST(
       throw new AppError("Final auction update conflicted. Refresh the room.", 409, "VERSION_CONFLICT");
     }
 
-    // Invalidate room entities cache — player status, team purse, squads changed
     await invalidateRoomCache(room.id, room.code);
-    await clearAuctionLiveSnapshot(room.id);
 
-    return NextResponse.json({
-      expiresAt: finalExpiresAt,
-      phase: finalPhase,
-      previousPlayerId: resolution.currentPlayer.id,
-      previousPlayerStatus: resolution.sold ? "SOLD" : "UNSOLD",
-      round: resolution.nextRound,
-      playerId: finalPlayerId,
-      version: Number(finalState.version),
-      winningBid: resolution.sold ? auctionState.currentBid : null,
-      winningTeamId: resolution.sold ? auctionState.currentTeamId : null,
-    });
+    return respond(Number(finalState.version));
   } catch (error) {
     return handleRouteError(error);
   }

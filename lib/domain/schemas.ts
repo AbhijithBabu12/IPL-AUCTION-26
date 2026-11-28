@@ -38,6 +38,9 @@ export const teamUploadSchema = z.object({
 export const bidSchema = z.object({
   teamId: z.string().uuid(),
   increment: z.number().int().positive().optional(),
+  // The player and price on the user's screen. The bid is refused if either moved.
+  expectedPlayerId: z.string().uuid().optional(),
+  expectedAmount: z.number().int().nonnegative().optional(),
 });
 
 export const removePlayersSchema = z

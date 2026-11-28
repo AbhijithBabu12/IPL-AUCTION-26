@@ -1,3 +1,13 @@
-import nextVitals from "eslint-config-next/core-web-vitals.js";
+import { FlatCompat } from "@eslint/eslintrc";
 
-export default Array.isArray(nextVitals) ? nextVitals : [nextVitals];
+// eslint-config-next 15 still ships the old config format.
+const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
+
+const config = [
+  { ignores: [".next/**", "node_modules/**", "next-env.d.ts"] },
+  ...compat.extends("next/core-web-vitals"),
+  // Registered (no rules added) so existing eslint-disable comments resolve.
+  ...compat.plugins("@typescript-eslint"),
+];
+
+export default config;

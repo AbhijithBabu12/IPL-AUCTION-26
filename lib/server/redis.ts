@@ -25,11 +25,14 @@ function createRedisClient(): Redis | null {
   const url = process.env.REDIS_URL;
   if (!url) return null;
 
+  // Do NOT set lazyConnect or enableOfflineQueue:false. Together or alone they
+  // reject the first command on a new connection ("Stream isn't writeable"), so
+  // a cache clear after a bid is silently lost on every cold start/reconnect.
+  // commandTimeout keeps a dead Redis from hanging a request.
   const client = new Redis(url, {
     maxRetriesPerRequest: 1,
     connectTimeout: 5_000,
-    lazyConnect: true,
-    enableOfflineQueue: false,
+    commandTimeout: 1_000,
   });
 
   client.on("error", (err) => {
@@ -56,17 +59,53 @@ function getRedis(): Redis | null {
   return global.__redis;
 }
 
+let lastWarnAt = 0;
+
+// A dead Redis must cost one timeout per window, not one per call: with the
+// offline queue on, every command would otherwise wait up to commandTimeout.
+const SKIP_AFTER_FAILURE_MS = 10_000;
+let skipUntil = 0;
+// Cache clears that could not be sent. Applied before the next cache use, so a
+// short outage cannot leave stale data behind.
+const pendingDeletes = new Set<string>();
+
+// Cache failures are survivable but must not be invisible. At most one a minute.
+function markCacheFailure(op: string, error: unknown) {
+  skipUntil = Date.now() + SKIP_AFTER_FAILURE_MS;
+  if (Date.now() - lastWarnAt < 60_000) return;
+  lastWarnAt = Date.now();
+  console.warn(`[redis] ${op} failed:`, error instanceof Error ? error.message : error);
+}
+
+/** The client, or null when there is none or it is failing. */
+async function usableRedis(): Promise<Redis | null> {
+  const redis = getRedis();
+  if (!redis || Date.now() < skipUntil) return null;
+  if (pendingDeletes.size === 0) return redis;
+
+  const keys = [...pendingDeletes];
+  try {
+    await redis.del(...keys);
+    keys.forEach((key) => pendingDeletes.delete(key));
+    return redis;
+  } catch (error) {
+    markCacheFailure("del", error);
+    return null;
+  }
+}
+
 /**
  * Get a cached JSON value. Returns null on miss or Redis error.
  */
 export async function cacheGet<T>(key: string): Promise<T | null> {
-  const redis = getRedis();
+  const redis = await usableRedis();
   if (!redis) return null;
   try {
     const val = await redis.get(key);
     if (!val) return null;
     return JSON.parse(val) as T;
-  } catch {
+  } catch (error) {
+    markCacheFailure("get", error);
     return null;
   }
 }
@@ -75,12 +114,12 @@ export async function cacheGet<T>(key: string): Promise<T | null> {
  * Set a JSON value with TTL. Silently fails on Redis error.
  */
 export async function cacheSet(key: string, value: unknown, ttlSeconds: number): Promise<void> {
-  const redis = getRedis();
+  const redis = await usableRedis();
   if (!redis) return;
   try {
     await redis.set(key, JSON.stringify(value), "EX", ttlSeconds);
-  } catch {
-    // Ignore — cache is best-effort
+  } catch (error) {
+    markCacheFailure("set", error); // cache is best-effort
   }
 }
 
@@ -104,40 +143,7 @@ export async function withCache<T>(
  * Delete one or more cache keys (e.g. after accepting a match).
  */
 export async function cacheDel(...keys: string[]): Promise<void> {
-  const redis = getRedis();
-  if (!redis || keys.length === 0) return;
-  try {
-    await redis.del(...keys);
-  } catch {
-    // Ignore
-  }
-}
-
-export async function withRedisLock<T>(
-  key: string,
-  ttlMs: number,
-  fn: () => Promise<T>,
-): Promise<T> {
-  const redis = getRedis();
-  if (!redis) return fn();
-
-  const token = `${process.pid}:${Date.now()}:${Math.random().toString(36).slice(2)}`;
-
-  try {
-    const acquired = await redis.set(key, token, "PX", ttlMs, "NX");
-    if (acquired !== "OK") {
-      return fn();
-    }
-
-    try {
-      return await fn();
-    } finally {
-      const current = await redis.get(key).catch(() => null);
-      if (current === token) {
-        await redis.del(key).catch(() => undefined);
-      }
-    }
-  } catch {
-    return fn();
-  }
+  if (!getRedis()) return;
+  keys.forEach((key) => pendingDeletes.add(key));
+  await usableRedis(); // sends everything pending
 }

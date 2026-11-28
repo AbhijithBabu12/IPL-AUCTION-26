@@ -5,7 +5,7 @@ import { AppError } from "@/lib/domain/errors";
 import { joinRoomSchema } from "@/lib/domain/schemas";
 import { readJson, handleRouteError } from "@/lib/server/api";
 import { requireApiUser, syncUserProfileFromAuthUser } from "@/lib/server/auth";
-import { findRoomByCode, getRoomMember } from "@/lib/server/room";
+import { findRoomByCode, getRoomMember, invalidateRoomCache } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(request: Request) {
@@ -30,6 +30,7 @@ export async function POST(request: Request) {
       }
     }
 
+    await invalidateRoomCache(room.id, room.code);
     revalidatePath("/lobby");
     revalidatePath(`/room/${room.code}`);
 

@@ -7,15 +7,17 @@ import {
 import { AppError } from "@/lib/domain/errors";
 import { bidSchema } from "@/lib/domain/schemas";
 import { readJson, handleRouteError } from "@/lib/server/api";
-import { requireApiUser } from "@/lib/server/auth";
-import { clearAuctionLiveSnapshot } from "@/lib/server/auction-live";
+import { requireApiUserId } from "@/lib/server/auth";
 import { recordBidTiming } from "@/lib/server/bid-timing-stats";
 import {
+  findRoomByCode,
+  invalidateRoomCache,
   mapAuctionState,
   mapPlayer,
   mapTeam,
   requireRoomMember,
 } from "@/lib/server/room";
+import { isMissingRpc } from "@/lib/server/rpc";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 // Map RPC raise-exception messages back to AppError codes that
@@ -38,7 +40,25 @@ function mapRpcErrorToCode(message: string): string {
   if (m.includes("no player is currently on the block")) return "NO_ACTIVE_PLAYER";
   if (m.includes("no active player is available")) return "NO_PLAYER";
   if (m.includes("auction state changed")) return "VERSION_CONFLICT";
+  if (m.includes("price changed")) return "PRICE_CHANGED";
+  if (m.includes("player is closed")) return "PLAYER_CHANGED";
   return "BID_RPC_FAILED";
+}
+
+function respond(
+  body: { amount: number; expiresAt: string | null; timerSeconds?: number; version: number },
+  code: string,
+  startedAt: number,
+  marks: Array<{ step: string; ms: number }>,
+) {
+  const totalMs = Date.now() - startedAt;
+  const roomCode = code.toUpperCase();
+  recordBidTiming({ totalMs, steps: marks, roomCode, outcome: "ok" });
+  // Log only slow bids in production; every bid while developing.
+  if (totalMs > 1000 || process.env.NODE_ENV !== "production") {
+    console.info("[auction-bid-timing]", JSON.stringify({ roomCode, totalMs, steps: marks }));
+  }
+  return NextResponse.json(body, { headers: { "x-auction-bid-ms": String(totalMs) } });
 }
 
 export async function POST(
@@ -53,100 +73,73 @@ export async function POST(
   try {
     const { code } = await context.params;
     mark("params");
-    const authUser = await requireApiUser();
+    const userId = await requireApiUserId();
     mark("requireApiUser");
     const input = await readJson(request, bidSchema);
     mark("readJson");
     const admin = getSupabaseAdminClient();
+    // Room id/timer come from the 1h room cache, fetched alongside the RPC so
+    // they add no latency. The RPC re-checks the room itself.
+    const roomPromise = findRoomByCode(code).catch(() => null);
     const { data, error } = await admin.rpc("place_auction_bid", {
       p_room_code: code,
-      p_user_id: authUser.id,
+      p_user_id: userId,
       p_team_id: input.teamId,
       p_increment: input.increment ?? null,
+      p_expected_player_id: input.expectedPlayerId ?? null,
+      p_expected_amount: input.expectedAmount ?? null,
     });
     mark("placeAuctionBidRpc");
 
     if (error) {
-      const isMissingRpc =
-        error.message?.includes("Could not find the function public.place_auction_bid") ||
-        error.message?.includes("schema cache");
-
-      if (!isMissingRpc) {
+      // "Missing" also covers a database that has the old function but not
+      // migration 016. The path below makes the same checks, only slower.
+      if (!isMissingRpc(error)) {
         // Map RPC raise-exception messages to safe-passthrough codes so the
         // UI shows the actual reason (e.g. "Highest bidder cannot bid again
         // immediately") instead of the generic "Something went wrong."
-        const msg = error.message || "Bid failed.";
+        const msg = /auction state changed/i.test(error.message)
+          ? "Auction state changed: someone bid first. Check the new price and bid again."
+          : error.message || "Bid failed.";
         const code = mapRpcErrorToCode(msg);
         throw new AppError(msg, 400, code);
       }
 
       const result = await placeBidWithoutRpc({
         admin,
-        authUserId: authUser.id,
+        authUserId: userId,
         code,
         increment: input.increment,
+        expectedPlayerId: input.expectedPlayerId,
+        expectedAmount: input.expectedAmount,
         mark,
         teamId: input.teamId,
       });
 
-      const timing = {
-        totalMs: Date.now() - startedAt,
-        steps: marks,
-      };
-      console.info("[auction-bid-timing]", JSON.stringify({ roomCode: code.toUpperCase(), timing }));
-      recordBidTiming({ totalMs: timing.totalMs, steps: timing.steps, roomCode: code.toUpperCase(), outcome: "ok" });
-      return NextResponse.json(
-        {
-          amount: result.amount,
-          expiresAt: result.expiresAt,
-          timerSeconds: result.timerSeconds,
-          timing,
-          version: result.version,
-        },
-        {
-          headers: {
-            "x-auction-bid-ms": String(timing.totalMs),
-          },
-        },
-      );
+      return respond(result, code, startedAt, marks);
     }
 
     const result = Array.isArray(data) ? data[0] : data;
     if (!result) {
       throw new AppError("Bid failed.", 500, "BID_RPC_EMPTY");
     }
-    const { data: roomRow } = await admin
-      .from("rooms")
-      .select("id, timer_seconds")
-      .eq("code", code.toUpperCase())
-      .maybeSingle();
+    const room = await roomPromise;
     mark("roomForCache");
-    const roomId = String(roomRow?.id ?? "");
-    const timerSeconds = Number(roomRow?.timer_seconds ?? 0) || undefined;
-    if (roomId) {
-      await clearAuctionLiveSnapshot(roomId);
-      mark("auctionLiveCacheClear");
+    if (room) {
+      await invalidateRoomCache(room.id);
+      mark("cacheClear");
     }
 
-    const timing = {
-      totalMs: Date.now() - startedAt,
-      steps: marks,
-    };
-    console.info("[auction-bid-timing]", JSON.stringify({ roomCode: code.toUpperCase(), timing }));
-    recordBidTiming({ totalMs: timing.totalMs, steps: timing.steps, roomCode: code.toUpperCase(), outcome: "ok" });
-    return NextResponse.json(
+    return respond(
       {
         amount: Number(result.amount),
         expiresAt: result.expires_at ? String(result.expires_at) : null,
-        timerSeconds,
-        timing,
+        timerSeconds: room?.timerSeconds,
         version: Number(result.version),
       },
-      {
-        headers: {
-          "x-auction-bid-ms": String(timing.totalMs),
-        },
-      },
+      code,
+      startedAt,
+      marks,
     );
   } catch (error) {
     console.error("[auction-bid-error-timing]", JSON.stringify({
@@ -164,6 +157,8 @@ async function placeBidWithoutRpc({
   authUserId,
   code,
   increment,
+  expectedPlayerId,
+  expectedAmount,
   mark,
   teamId,
 }: {
@@ -171,6 +166,8 @@ async function placeBidWithoutRpc({
   authUserId: string;
   code: string;
   increment?: number;
+  expectedPlayerId?: string;
+  expectedAmount?: number;
   mark: (step: string) => void;
   teamId: string;
 }) {
@@ -179,7 +176,7 @@ async function placeBidWithoutRpc({
 
   const [{ data: auctionRow }, { data: teamRow }, { count: teamSquadCount }] = await Promise.all([
     admin.from("auction_state").select("*").eq("room_id", room.id).maybeSingle(),
-    admin.from("teams").select("*").eq("id", teamId).maybeSingle(),
+    admin.from("teams").select("*").eq("id", teamId).eq("room_id", room.id).maybeSingle(),
     admin
       .from("squad")
       .select("id", { count: "exact", head: true })
@@ -220,6 +217,10 @@ async function placeBidWithoutRpc({
     );
   }
 
+  if (expectedPlayerId && auctionState.currentPlayerId !== expectedPlayerId) {
+    throw new AppError("That player is closed. Check the new player and bid again.", 409, "PLAYER_CHANGED");
+  }
+
   const { nextExpiresAt } = validateBidPlacement({
     room,
     auctionState,
@@ -230,6 +231,10 @@ async function placeBidWithoutRpc({
   });
 
   const nextBidAmount = getNextBidAmount(currentPlayer, auctionState, increment);
+
+  if (expectedAmount !== undefined && nextBidAmount !== expectedAmount) {
+    throw new AppError("The price changed. Check the new price and bid again.", 409, "PRICE_CHANGED");
+  }
 
   if (team.purseRemaining < nextBidAmount) {
     throw new AppError("Team does not have enough purse for this bid.", 400, "LOW_PURSE");
@@ -256,7 +261,7 @@ async function placeBidWithoutRpc({
 
   if (!updatedState) {
     throw new AppError(
-      "Auction state changed. Refresh and try again.",
+      "Someone bid first. Check the new price and bid again.",
       409,
       "VERSION_CONFLICT",
     );
@@ -275,8 +280,8 @@ async function placeBidWithoutRpc({
     throw new AppError(bidError.message, 500, "BID_LOG_FAILED");
   }
 
-  await clearAuctionLiveSnapshot(room.id);
-  mark("auctionLiveCacheClear");
+  await invalidateRoomCache(room.id);
+  mark("cacheClear");
 
   return {
     amount: nextBidAmount,

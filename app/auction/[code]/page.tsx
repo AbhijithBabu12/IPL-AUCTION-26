@@ -3,7 +3,7 @@ import Link from "next/link";
 export const dynamic = "force-dynamic";
 
 import { AuctionRoomClient } from "@/components/auction/auction-room-client";
-import { hasServiceRoleEnv } from "@/lib/config";
+import { hasSecretKeyEnv } from "@/lib/config";
 import { requireSessionUser } from "@/lib/server/auth";
 import { getAuctionSnapshot } from "@/lib/server/queries";
 
@@ -15,13 +15,13 @@ export default async function AuctionPage({
   const { code } = await params;
   const user = await requireSessionUser();
 
-  if (!hasServiceRoleEnv) {
+  if (!hasSecretKeyEnv) {
     return (
       <main className="shell">
         <div className="panel">
           <h1 className="page-title">Configuration required</h1>
           <p className="subtle">
-            Add the Supabase service role key before opening the live auction.
+            Add the Supabase secret key before opening the live auction.
           </p>
           <Link className="button" href="/lobby">
             Back to lobby

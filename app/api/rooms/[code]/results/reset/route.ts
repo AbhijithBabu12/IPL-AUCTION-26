@@ -4,7 +4,8 @@ import { NextResponse } from "next/server";
 import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { requireApiUser } from "@/lib/server/auth";
-import { requireRoomAdmin } from "@/lib/server/room";
+import { writePlayerStats } from "@/lib/server/bulk-player-stats";
+import { requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 function buildResetStatsPayload(existing: Record<string, unknown>) {
@@ -56,16 +57,15 @@ export async function POST(
       throw new AppError(fetchError.message, 500, "PLAYER_FETCH_FAILED");
     }
 
-    for (const player of players ?? []) {
-      const existing = ((player.stats ?? {}) as Record<string, unknown>) ?? {};
-      const { error: updateError } = await admin
-        .from("players")
-        .update({ stats: buildResetStatsPayload(existing) })
-        .eq("id", String(player.id));
+    const failed = await writePlayerStats(
+      (players ?? []).map((player) => ({
+        id: String(player.id),
+        stats: buildResetStatsPayload((player.stats ?? {}) as Record<string, unknown>),
+      })),
+    );
 
-      if (updateError) {
-        throw new AppError(updateError.message, 500, "POINT_RESET_FAILED");
-      }
+    if (failed.size > 0) {
+      throw new AppError(`${failed.size} players were not reset.`, 500, "POINT_RESET_FAILED");
     }
 
     const { error: syncResetError, count: syncRowsCleared } = await admin
@@ -77,6 +77,7 @@ export async function POST(
       throw new AppError(syncResetError.message, 500, "MATCH_RESULTS_RESET_FAILED");
     }
 
+    await invalidateRoomCache(room.id, room.code);
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/results/${room.code}`);
 

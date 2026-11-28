@@ -31,7 +31,12 @@ export function isMissingSupabaseTableError(message?: string | null) {
   );
 }
 
+// A schema that exists does not disappear: probe until it succeeds once.
+let schemaReady = false;
+
 export async function getSupabaseSchemaStatus(): Promise<SupabaseSchemaStatus> {
+  if (schemaReady) return { ready: true };
+
   const admin = getSupabaseAdminClient();
 
   const checks = await Promise.all([
@@ -54,5 +59,6 @@ export async function getSupabaseSchemaStatus(): Promise<SupabaseSchemaStatus> {
     }
   }
 
+  schemaReady = true;
   return { ready: true };
 }

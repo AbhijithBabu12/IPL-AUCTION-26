@@ -58,8 +58,18 @@ XYZ.md
 changes.md
 PM.md
 
-# Simulation scripts
-scripts/
+# Simulation scripts (the build step stays tracked)
+scripts/*
+!scripts/copy-standalone.mjs
 .mcp.json
-.env.local.backup-qmvmxmfi-PRIMARY-2026-04-25
+.env*.backup*
 supabase/setup-test-db.sql
+
+# Database SQL stays on this machine. The leading slash matters:
+# lib/supabase/ and utils/supabase/ are app code and must stay tracked.
+/supabase/
+
+# Performance reviews describe weak points of the app. Local only.
+PERFORMANCE-AUDIT.md
+PERFORMANCE-FIXES.md
+INDEPENDENT-AUCTION-PERFORMANCE-REVIEW.md

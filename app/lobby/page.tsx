@@ -6,7 +6,7 @@ import { CreateRoomForm } from "@/components/lobby/create-room-form";
 import { JoinRoomForm } from "@/components/lobby/join-room-form";
 import { RoomCardList } from "@/components/lobby/room-card-list";
 import { DrawerSection } from "@/components/room/drawer-section";
-import { hasBrowserSupabaseEnv, hasServiceRoleEnv } from "@/lib/config";
+import { hasBrowserSupabaseEnv, hasSecretKeyEnv } from "@/lib/config";
 import { requireSessionUser } from "@/lib/server/auth";
 import { getLobbySnapshot } from "@/lib/server/queries";
 import { getSupabaseSchemaStatus } from "@/lib/supabase/schema";
@@ -14,7 +14,7 @@ import { getSupabaseSchemaStatus } from "@/lib/supabase/schema";
 export default async function LobbyPage() {
   const user = await requireSessionUser();
 
-  if (!hasServiceRoleEnv) {
+  if (!hasSecretKeyEnv) {
     return (
       <main className="shell">
         <div className="nav">
@@ -87,7 +87,7 @@ export default async function LobbyPage() {
         </div>
       </div>
 
-      {!hasBrowserSupabaseEnv || !hasServiceRoleEnv ? (
+      {!hasBrowserSupabaseEnv || !hasSecretKeyEnv ? (
         <div className="notice warning">
           Some room features are still being prepared.
         </div>

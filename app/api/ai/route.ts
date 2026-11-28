@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSupabaseAdminClient } from "@/lib/supabase/admin";
-import { findRoomByCode, getRoomEntities } from "@/lib/server/room";
+import { requireApiUser } from "@/lib/server/auth";
+import { getRoomEntities, requireRoomMember } from "@/lib/server/room";
 import { buildTeamLeaderboard } from "@/lib/domain/scoring";
 
 type AiResponse =
@@ -86,6 +86,24 @@ function parseDirectCommand(input: string): AiResponse | null {
   return null;
 }
 
+const MAX_MESSAGE_CHARS = 500;
+const RATE_LIMIT = 20; // model calls per user per minute
+
+// ponytail: per server instance; move to Redis INCR if instances multiply.
+const recentCalls = new Map<string, number[]>();
+
+function isRateLimited(userId: string) {
+  const cutoff = Date.now() - 60_000;
+  const calls = (recentCalls.get(userId) ?? []).filter((at) => at > cutoff);
+  const limited = calls.length >= RATE_LIMIT;
+  if (!limited) calls.push(Date.now());
+  recentCalls.set(userId, calls);
+  return limited;
+}
+
+const info = (message: string, status = 200) =>
+  NextResponse.json({ type: "info", message }, { status });
+
 export async function POST(req: NextRequest) {
   try {
     const { message, roomCode } = (await req.json()) as { message?: string; roomCode?: string };
@@ -98,9 +116,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (trimmed.length > MAX_MESSAGE_CHARS) {
+      return info(`Please keep messages under ${MAX_MESSAGE_CHARS} characters.`, 400);
+    }
+
+    // Direct commands are free (no DB, no model) and stay open to everyone.
     const direct = parseDirectCommand(trimmed);
     if (direct) {
       return NextResponse.json(direct);
+    }
+
+    // Everything past here costs money and may read room data.
+    const user = await requireApiUser().catch(() => null);
+    if (!user) {
+      return info("Sign in and I can answer that.", 401);
+    }
+    if (isRateLimited(user.id)) {
+      return info("Too many questions at once. Try again in a minute.", 429);
     }
 
     let roomContext = "";
@@ -108,7 +140,8 @@ export async function POST(req: NextRequest) {
 
     if (roomCode) {
       try {
-        const room = await findRoomByCode(roomCode);
+        // Members only: the room data includes every team's purse and squad.
+        const { room } = await requireRoomMember(roomCode, user.id);
         const { players, teams, squads } = await getRoomEntities(room.id);
         const leaderboard = buildTeamLeaderboard(teams, squads, players);
 
@@ -138,17 +171,6 @@ export async function POST(req: NextRequest) {
       } catch (err) {
         console.error("Failed to load room context for AI", err);
       }
-    } else {
-      try {
-        const admin = getSupabaseAdminClient();
-        const { data: openRooms } = await admin.from("rooms").select("name, code, status").neq("status", "COMPLETED").order("created_at", { ascending: false }).limit(10);
-        if (openRooms && openRooms.length > 0) {
-          const roomText = openRooms.map(r => `- Room Code: ${r.code} (Name: ${r.name}, Status: ${r.status})`).join("\n");
-          roomContext = `\n[LOBBY DATA]: The user is currently in the Lobby. Below is a list of active open rooms they can join:\n${roomText}\nCRITICAL RULE: If the user asks to "join a room", specifically ask them which room they want to join and list the available rooms to them.`;
-        } else {
-          roomContext = `\n[LOBBY DATA]: The user is currently in the Lobby. There are NO active rooms right now.\nCRITICAL RULE: If they ask about joining a room, tell them none exist right now and instruct them to create a new room.`;
-        }
-      } catch (err) {}
     }
 
     const identityPrompt = `
@@ -199,6 +221,7 @@ If the user says "create teams" or "make teams" or "add teams" or "setup teams":
 
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
+      signal: AbortSignal.timeout(8_000),
       headers: {
         Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
         "Content-Type": "application/json",
@@ -232,6 +255,9 @@ If the user says "create teams" or "make teams" or "add teams" or "setup teams":
       return NextResponse.json({ type: "info", message: cleanContent || "I could not understand that." });
     }
   } catch (error) {
+    if (error instanceof Error && error.name === "TimeoutError") {
+      return info("I took too long to answer. Please try again.", 504);
+    }
     console.error(error);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }

@@ -111,18 +111,20 @@ export async function getRoomSnapshot(
   user: UserProfile,
 ): Promise<RoomSnapshot> {
   const room = await findRoomByCode(code);
-  const currentMember = await getRoomMember(room.id, user.id);
-  const { teams, players, auctionState, squads } = await getRoomEntities(room.id);
-  const members = await listRoomMembers(room.id);
-  
   const admin = getSupabaseAdminClient();
-  const { data: tradeRows } = await admin
-    .from("trades")
-    .select("*")
-    .eq("room_id", room.id)
-    .in("status", ["PENDING", "EXECUTED"])
-    .order("created_at", { ascending: false })
-    .limit(40);
+  const [currentMember, entities, members, { data: tradeRows }] = await Promise.all([
+    getRoomMember(room.id, user.id),
+    getRoomEntities(room.id),
+    listRoomMembers(room.id),
+    admin
+      .from("trades")
+      .select("*")
+      .eq("room_id", room.id)
+      .in("status", ["PENDING", "EXECUTED"])
+      .order("created_at", { ascending: false })
+      .limit(40),
+  ]);
+  const { teams, players, auctionState, squads } = entities;
 
   return {
     room,
@@ -187,12 +189,14 @@ export async function getResultsSnapshot(
   }
 
   const admin = getSupabaseAdminClient();
-  const { teams, players, squads } = await getRoomEntities(room.id);
-  const { data: tradeRows } = await admin
-    .from("trades")
-    .select("*")
-    .eq("room_id", room.id)
-    .order("created_at", { ascending: false });
+  const [{ teams, players, squads }, { data: tradeRows }] = await Promise.all([
+    getRoomEntities(room.id),
+    admin
+      .from("trades")
+      .select("*")
+      .eq("room_id", room.id)
+      .order("created_at", { ascending: false }),
+  ]);
 
   const playerById = new Map(players.map((player) => [player.id, player]));
   const leaderboard = buildTeamLeaderboard(teams, squads, players);

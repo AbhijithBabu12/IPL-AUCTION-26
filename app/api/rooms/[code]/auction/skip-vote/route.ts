@@ -3,9 +3,13 @@ import { NextResponse } from "next/server";
 import { AppError } from "@/lib/domain/errors";
 import { skipVoteSchema } from "@/lib/domain/schemas";
 import { readJson, handleRouteError } from "@/lib/server/api";
-import { clearAuctionLiveSnapshot } from "@/lib/server/auction-live";
 import { requireApiUser } from "@/lib/server/auth";
-import { getAuctionStateOnly, getRoomEntities, requireRoomMember } from "@/lib/server/room";
+import {
+  getAuctionStateOnly,
+  getRoomEntities,
+  invalidateRoomCache,
+  requireRoomMember,
+} from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(
@@ -80,7 +84,7 @@ export async function POST(
       throw new AppError("Auction state changed. Try again.", 409, "VERSION_CONFLICT");
     }
 
-    await clearAuctionLiveSnapshot(room.id);
+    await invalidateRoomCache(room.id);
 
     return NextResponse.json({
       expiresAt: nextExpiresAt,

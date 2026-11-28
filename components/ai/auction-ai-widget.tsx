@@ -91,8 +91,8 @@ function waitForAuctionResponse(command: AiAuctionCommand) {
   });
 }
 
-export default function AuctionAIWidget() {
-  const [open, setOpen] = useState(false);
+export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(false);

@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { requireApiUser, syncUserProfileFromAuthUser } from "@/lib/server/auth";
-import { getRoomEntities, requireRoomAdmin } from "@/lib/server/room";
+import { getRoomEntities, requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const DEFAULT_IPL_TEAMS = [
@@ -63,6 +63,7 @@ export async function POST(
       throw new AppError(error.message, 500, "TEAM_IMPORT_FAILED");
     }
 
+    await invalidateRoomCache(room.id, room.code);
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/auction/${room.code}`);
     revalidatePath(`/results/${room.code}`);

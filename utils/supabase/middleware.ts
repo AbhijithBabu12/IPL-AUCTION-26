@@ -18,7 +18,7 @@ export async function updateSession(request: NextRequest) {
 
   const supabase = createServerClient(
     appConfig.supabaseUrl,
-    appConfig.supabaseAnonKey,
+    appConfig.supabasePublishableKey,
     {
       cookies: {
         getAll() {

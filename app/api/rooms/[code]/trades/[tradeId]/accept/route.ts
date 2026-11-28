@@ -4,7 +4,8 @@ import { NextResponse } from "next/server";
 import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { requireApiUser } from "@/lib/server/auth";
-import { getRoomEntities, requireRoomMember } from "@/lib/server/room";
+import { getRoomEntities, invalidateRoomCache, requireRoomMember } from "@/lib/server/room";
+import { isMissingRpc } from "@/lib/server/rpc";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { validateTrade } from "@/lib/domain/trade";
 import type { TradeRequest } from "@/lib/domain/types";
@@ -49,7 +50,8 @@ export async function POST(
       }
     }
 
-    const { teams, squads } = await getRoomEntities(room.id);
+    // Never validate money against the cache.
+    const { teams, squads } = await getRoomEntities(room.id, true);
 
     const input: TradeRequest = {
       teamAId,
@@ -62,6 +64,29 @@ export async function POST(
 
     const validation = validateTrade({ trade: input, teams, squad: squads });
 
+    const finish = async () => {
+      await invalidateRoomCache(room.id, room.code);
+      revalidatePath(`/auction/${room.code}`);
+      revalidatePath(`/results/${room.code}`);
+      return NextResponse.json({ executed: true });
+    };
+
+    // One transaction (migration 015). Deltas, not absolute purses, so a sale
+    // that lands between the read above and this write is not overwritten.
+    const { error: rpcError } = await admin.rpc("execute_trade", {
+      p_room_id: room.id,
+      p_trade_id: tradeId,
+      p_approved_by: authUser.id,
+      p_purse_delta_a: validation.nextTeamAPurse - validation.teamA.purseRemaining,
+      p_purse_delta_b: validation.nextTeamBPurse - validation.teamB.purseRemaining,
+    });
+
+    if (!rpcError) return finish();
+    if (!isMissingRpc(rpcError)) {
+      throw new AppError(rpcError.message, 409, "VERSION_CONFLICT");
+    }
+
+    // ── Fallback until migration 015 is applied (not atomic) ──
     // Execute player moves
     if (input.playersFromA.length > 0) {
       await admin.from("squad").update({ team_id: teamBId }).in("player_id", input.playersFromA).eq("room_id", room.id).eq("team_id", teamAId);
@@ -82,10 +107,7 @@ export async function POST(
       .update({ status: "EXECUTED", approved_by: authUser.id, executed_at: new Date().toISOString() })
       .eq("id", tradeId);
 
-    revalidatePath(`/auction/${room.code}`);
-    revalidatePath(`/results/${room.code}`);
-
-    return NextResponse.json({ executed: true });
+    return finish();
   } catch (error) {
     return handleRouteError(error);
   }

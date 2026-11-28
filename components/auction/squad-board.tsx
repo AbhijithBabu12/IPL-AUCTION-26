@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import type { AuctionPhase, Player, SquadEntry, Team } from "@/lib/domain/types";
@@ -308,7 +308,7 @@ function TeamSection({
   );
 }
 
-export function SquadBoard({
+function SquadBoardView({
   teams,
   squads,
   players,
@@ -359,3 +359,6 @@ export function SquadBoard({
     </div>
   );
 }
+
+// memo: the auction screen re-renders on every timer tick.
+export const SquadBoard = memo(SquadBoardView);

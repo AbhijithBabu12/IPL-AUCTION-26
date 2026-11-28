@@ -1,7 +1,8 @@
 import type { User } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 
-import { hasBrowserSupabaseEnv, hasServiceRoleEnv } from "@/lib/config";
+import { hasBrowserSupabaseEnv, hasSecretKeyEnv } from "@/lib/config";
 import { AppError } from "@/lib/domain/errors";
 import type { UserProfile } from "@/lib/domain/types";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -22,7 +23,7 @@ function mapAuthUser(user: User): UserProfile {
 }
 
 export async function syncUserProfileFromAuthUser(user: User) {
-  if (!hasServiceRoleEnv) {
+  if (!hasSecretKeyEnv) {
     return mapAuthUser(user);
   }
 
@@ -56,7 +57,10 @@ export async function syncUserProfileFromAuthUser(user: User) {
   } satisfies UserProfile;
 }
 
-export async function getSessionUser() {
+// cache(): the layout and the page both ask within one render; do the work once.
+export const getSessionUser = cache(loadSessionUser);
+
+async function loadSessionUser() {
   if (!hasBrowserSupabaseEnv) {
     return null;
   }
@@ -70,7 +74,7 @@ export async function getSessionUser() {
     return null;
   }
 
-  if (!hasServiceRoleEnv) {
+  if (!hasSecretKeyEnv) {
     return mapAuthUser(user);
   }
 
@@ -126,6 +130,28 @@ export async function requireApiUser() {
   }
 
   return user;
+}
+
+/**
+ * For the high-frequency auction routes. getClaims() verifies the JWT locally on
+ * projects with asymmetric signing keys (and falls back to a getUser() network
+ * call otherwise). It does not notice a sign-out until the token expires, so
+ * keep requireApiUser() for everything else.
+ */
+export async function requireApiUserId() {
+  if (!hasBrowserSupabaseEnv) {
+    throw new AppError("Supabase auth is not configured.", 500, "MISSING_SUPABASE_ENV");
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims?.sub;
+
+  if (!userId) {
+    throw new AppError("Authentication required.", 401, "UNAUTHORIZED");
+  }
+
+  return userId;
 }
 
 export async function requireSuperAdmin() {

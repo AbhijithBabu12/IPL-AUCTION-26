@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { requireSessionUser } from "@/lib/server/auth";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { hasServiceRoleEnv } from "@/lib/config";
+import { hasSecretKeyEnv } from "@/lib/config";
 
 export async function updateDisplayNameAction(formData: FormData) {
   const user = await requireSessionUser();
@@ -23,7 +23,7 @@ export async function updateDisplayNameAction(formData: FormData) {
     redirect("/profile?error=name_too_long");
   }
 
-  if (hasServiceRoleEnv) {
+  if (hasSecretKeyEnv) {
     const admin = getSupabaseAdminClient();
     await admin
       .from("users")

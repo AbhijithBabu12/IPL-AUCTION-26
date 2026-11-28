@@ -3,11 +3,11 @@ import { NextResponse } from "next/server";
 import { AppError } from "@/lib/domain/errors";
 import { roundInterestSchema } from "@/lib/domain/schemas";
 import { readJson, handleRouteError } from "@/lib/server/api";
-import { clearAuctionLiveSnapshot } from "@/lib/server/auction-live";
 import { requireApiUser } from "@/lib/server/auth";
 import {
   getAuctionStateOnly,
   getRoomEntities,
+  invalidateRoomCache,
   requireRoomMember,
 } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -75,7 +75,7 @@ export async function POST(
       }
     }
 
-    await clearAuctionLiveSnapshot(room.id);
+    await invalidateRoomCache(room.id);
 
     return NextResponse.json({ ok: true, count: filteredIds.length });
   } catch (error) {

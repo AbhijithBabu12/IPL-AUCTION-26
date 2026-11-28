@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 
 import { formatCurrencyShort } from "@/lib/utils";
 
@@ -13,7 +13,7 @@ export type SoldShowcaseItem = {
   role?: string | null;
 };
 
-export function SoldPlayerShowcase({
+function SoldPlayerShowcaseView({
   items,
   title,
   variant,
@@ -31,11 +31,7 @@ export function SoldPlayerShowcase({
   const [selectedId, setSelectedId] = useState<string | null>(orderedItems[0]?.id ?? null);
   const [isPaused, setIsPaused] = useState(false);
   const resumeTimerRef = useRef<number | null>(null);
-  const frameRef = useRef<number | null>(null);
-  const lastFrameRef = useRef<number | null>(null);
-  const offsetRef = useRef(0);
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const pausedRef = useRef(false);
 
   const selectedItem =
     orderedItems.find((item) => item.id === selectedId) ?? orderedItems[0] ?? null;
@@ -51,50 +47,20 @@ export function SoldPlayerShowcase({
   }, [orderedItems, variant]);
   const renderedItems = useMemo(() => [...loopItems, ...loopItems], [loopItems]);
 
-  useEffect(() => {
-    pausedRef.current = isPaused;
-  }, [isPaused]);
-
+  // Constant pixel speed: derive the CSS animation duration from the width.
   useEffect(() => {
     const track = trackRef.current;
     if (!track || orderedItems.length === 0) return;
-
     const pixelsPerSecond = variant === "ticker" ? 30 : 24;
-    const segmentWidth = track.scrollWidth / 2;
-    offsetRef.current = 0;
-    track.style.transform = `translateX(-${offsetRef.current}px)`;
-
-    const step = (time: number) => {
-      if (lastFrameRef.current === null) {
-        lastFrameRef.current = time;
-      }
-
-      const deltaMs = time - lastFrameRef.current;
-      lastFrameRef.current = time;
-
-      if (!pausedRef.current && segmentWidth > 0) {
-        offsetRef.current += (pixelsPerSecond * deltaMs) / 1000;
-        if (offsetRef.current >= segmentWidth) {
-          offsetRef.current -= segmentWidth;
-        }
-        track.style.transform = `translateX(-${offsetRef.current}px)`;
-      }
-
-      frameRef.current = window.requestAnimationFrame(step);
-    };
-
-    frameRef.current = window.requestAnimationFrame(step);
-
-    return () => {
-      if (resumeTimerRef.current !== null) {
-        window.clearTimeout(resumeTimerRef.current);
-      }
-      if (frameRef.current !== null) {
-        window.cancelAnimationFrame(frameRef.current);
-      }
-      lastFrameRef.current = null;
-    };
+    track.style.animationDuration = `${track.scrollWidth / 2 / pixelsPerSecond}s`;
   }, [orderedItems.length, renderedItems.length, variant]);
+
+  useEffect(
+    () => () => {
+      if (resumeTimerRef.current !== null) window.clearTimeout(resumeTimerRef.current);
+    },
+    [],
+  );
 
   function pauseAutoScroll() {
     setIsPaused(true);
@@ -167,3 +133,6 @@ export function SoldPlayerShowcase({
     </div>
   );
 }
+
+// memo: the auction screen re-renders on every timer tick.
+export const SoldPlayerShowcase = memo(SoldPlayerShowcaseView);

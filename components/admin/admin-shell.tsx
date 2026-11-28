@@ -1557,7 +1557,7 @@ function SettingsTab() {
               User Score Updates
             </div>
             <div className="subtle" style={{ fontSize: "0.82rem" }}>
-              When ON — all room members see "Update Scores" on the results page.
+              When ON — all room members see &ldquo;Update Scores&rdquo; on the results page.
               <br />
               When OFF — hidden for regular members. Room admins always see it regardless.
             </div>

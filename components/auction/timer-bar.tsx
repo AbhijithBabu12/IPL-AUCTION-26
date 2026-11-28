@@ -29,6 +29,15 @@ export function TimerBar({
   return (
     <div>
       <div className="timer-track">
+        {/* Slide, do not resize: a width transition re-runs layout every frame. */}
+        <div
+          style={{
+            height: "100%",
+            borderRadius: "inherit",
+            transform: `translateX(${percentage - 100}%)`,
+            transition: isPaused ? "none" : "transform 1000ms linear",
+          }}
+        >
         <motion.div
           className="timer-fill"
           animate={
@@ -46,9 +55,7 @@ export function TimerBar({
               : {}
           }
           style={{
-            width: `${percentage}%`,
             background: fillColor,
-            transition: isPaused ? "none" : "width 1000ms linear",
             originY: "center",
             boxShadow:
               urgency === "critical" ? "0 0 14px rgba(244,63,94,0.6)"
@@ -56,6 +63,7 @@ export function TimerBar({
               : undefined,
           }}
         />
+        </div>
       </div>
       <div className="timer-meta">
         <span>{isPaused ? "Paused" : "Live timer"}</span>

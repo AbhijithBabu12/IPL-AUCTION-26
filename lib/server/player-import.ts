@@ -2,6 +2,7 @@ import { AppError } from "@/lib/domain/errors";
 import type { PlayerUploadRowInput } from "@/lib/domain/schemas";
 import type { Room } from "@/lib/domain/types";
 import { normalizePlayerRows } from "@/lib/domain/upload";
+import { invalidateRoomCache } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 interface InsertPlayersIntoRoomOptions {
@@ -167,6 +168,8 @@ export async function insertPlayersIntoRoom(
       throw new AppError(insertSquadError.message, 500, "SQUAD_INSERT_FAILED");
     }
   }
+
+  await invalidateRoomCache(room.id, room.code);
 
   return {
     imported: rows.length,

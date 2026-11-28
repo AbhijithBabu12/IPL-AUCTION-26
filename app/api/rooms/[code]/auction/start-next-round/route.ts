@@ -6,10 +6,10 @@ import { AppError } from "@/lib/domain/errors";
 import { startNextRoundSchema } from "@/lib/domain/schemas";
 import { readJson, handleRouteError } from "@/lib/server/api";
 import { isMissingColumnError, omitOptionalColumns } from "@/lib/server/auction-state";
-import { clearAuctionLiveSnapshot } from "@/lib/server/auction-live";
 import { requireApiUser } from "@/lib/server/auth";
 import { reorderPlayersSafely } from "@/lib/server/player-order";
 import { getAuctionStateOnly, invalidateRoomCache, requireRoomAdmin } from "@/lib/server/room";
+import { isMissingRpc } from "@/lib/server/rpc";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(
@@ -102,6 +102,42 @@ export async function POST(
 
     const shuffledSelectedPlayers = shuffleItems(selectedPlayers ?? []);
     const selectedPlayerIds = shuffledSelectedPlayers.map((player) => String(player.id));
+    const expiresAt = new Date(Date.now() + room.timerSeconds * 1000).toISOString();
+
+    const finish = async (version: number) => {
+      await invalidateRoomCache(room.id, room.code);
+      revalidatePath(`/room/${room.code}`);
+      revalidatePath(`/auction/${room.code}`);
+      return NextResponse.json({
+        round: nextRound,
+        expiresAt,
+        playerId: selectedPlayerIds[0],
+        selectedPlayerIds,
+        version,
+      });
+    };
+
+    // One transaction (migration 015): reorder, reactivate, start.
+    const { data: rpcRows, error: rpcError } = await admin.rpc("start_next_round", {
+      p_room_id: room.id,
+      p_expected_version: auctionState.version,
+      p_player_ids: selectedPlayerIds,
+      p_expires_at: expiresAt,
+    });
+
+    if (!rpcError) {
+      const row = (rpcRows as Array<{ version: number }> | null)?.[0];
+      if (!row) {
+        throw new AppError("Auction state changed. Refresh and retry.", 409, "VERSION_CONFLICT");
+      }
+      return finish(Number(row.version));
+    }
+
+    if (!isMissingRpc(rpcError)) {
+      throw new AppError(rpcError.message, 500, "STATE_UPDATE_FAILED");
+    }
+
+    // ── Fallback until migration 015 is applied (not atomic) ──
     await reorderPlayersSafely(
       room.id,
       shuffledSelectedPlayers.map((player) => ({
@@ -126,8 +162,6 @@ export async function POST(
     if (!firstPlayer) {
       throw new AppError("No players found for next round.", 400, "NO_PLAYERS");
     }
-
-    const expiresAt = new Date(Date.now() + room.timerSeconds * 1000).toISOString();
 
     const updateValues = {
       phase: "LIVE",
@@ -169,17 +203,7 @@ export async function POST(
       throw new AppError("Auction state changed. Refresh and retry.", 409, "VERSION_CONFLICT");
     }
 
-    await invalidateRoomCache(room.id, room.code);
-    await clearAuctionLiveSnapshot(room.id);
-    revalidatePath(`/room/${room.code}`);
-    revalidatePath(`/auction/${room.code}`);
-
-    return NextResponse.json({
-      round: nextRound,
-      expiresAt,
-      playerId: String(firstPlayer.id),
-      selectedPlayerIds,
-    });
+    return finish(auctionState.version + 1);
   } catch (error) {
     return handleRouteError(error);
   }

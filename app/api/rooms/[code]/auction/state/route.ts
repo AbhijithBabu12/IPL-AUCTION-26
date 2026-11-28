@@ -1,19 +1,36 @@
 import { NextResponse } from "next/server";
 
 import { handleRouteError } from "@/lib/server/api";
-import { requireApiUser } from "@/lib/server/auth";
+import { requireApiUserId } from "@/lib/server/auth";
 import { getAuctionLiveSnapshot } from "@/lib/server/auction-live";
-import { requireRoomMember } from "@/lib/server/room";
+import { getAuctionStateOnly, requireRoomMemberCached } from "@/lib/server/room";
 
+export const dynamic = "force-dynamic";
+
+/**
+ * `?v=<version>`: the version of the last full snapshot the client applied.
+ * When nothing changed, answer from one small query instead of the snapshot.
+ * Without `v` the client wants a full snapshot (teams/players/squad can change
+ * without a version bump).
+ */
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ code: string }> },
 ) {
   try {
     const { code } = await context.params;
-    const authUser = await requireApiUser();
-    const { room } = await requireRoomMember(code, authUser.id);
-    const snapshot = await getAuctionLiveSnapshot(room.id, room.timerSeconds);
+    const userId = await requireApiUserId();
+    const { room } = await requireRoomMemberCached(code, userId);
+    const knownVersion = Number(new URL(request.url).searchParams.get("v") ?? NaN);
+    const auctionState = await getAuctionStateOnly(room.id);
+
+    if (!auctionState || auctionState.version === knownVersion) {
+      return NextResponse.json({ unchanged: true, serverTime: Date.now() });
+    }
+
+    const snapshot = await getAuctionLiveSnapshot(room.id, room.timerSeconds, {
+      minVersion: auctionState.version,
+    });
 
     return NextResponse.json(snapshot ?? { serverTime: Date.now() });
   } catch (error) {

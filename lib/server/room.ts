@@ -18,10 +18,15 @@ export const roomEntitiesKey = (roomId: string) =>
   `room:entities:${roomId}`;
 export const roomMembersKey = (roomId: string) =>
   `room:members:${roomId}`;
+export const auctionLiveKey = (roomId: string) =>
+  `room:auction-live:${roomId}`;
 
-/** Invalidate all room-level caches after a write (advance, start, player changes). */
+/**
+ * Invalidate every room-level cache. Call after ANY write to teams, players,
+ * squad, auction_state, room_members or round_interests.
+ */
 export async function invalidateRoomCache(roomId: string, code?: string) {
-  const keys = [roomEntitiesKey(roomId), roomMembersKey(roomId)];
+  const keys = [roomEntitiesKey(roomId), roomMembersKey(roomId), auctionLiveKey(roomId)];
   if (code) keys.push(roomCodeKey(code));
   await cacheDel(...keys);
 }
@@ -207,6 +212,16 @@ export async function requireRoomMember(code: string, userId: string) {
     room: mapRoom(room),
     member,
   };
+}
+
+/**
+ * Membership check for the high-frequency auction state poll only. A removed
+ * member can still READ for up to 30s, so never use this on a write path.
+ */
+export async function requireRoomMemberCached(code: string, userId: string) {
+  return withCache(`member:${code.toUpperCase()}:${userId}`, 30, () =>
+    requireRoomMember(code, userId),
+  );
 }
 
 export async function requireRoomAdmin(code: string, userId: string) {

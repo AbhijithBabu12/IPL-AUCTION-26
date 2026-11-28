@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import type { Player, SquadEntry, Team, Trade } from "@/lib/domain/types";
@@ -51,7 +51,7 @@ function TradeOfferCard({
       if (!res.ok) throw new Error(payload.error ?? `Failed to ${action} trade.`);
       try {
         const supabase = getSupabaseBrowserClient();
-        await supabase.channel(getRoomChannelName(roomCode)).send({ type: "broadcast", event: "REFRESH_ROOM" });
+        await supabase.channel(getRoomChannelName(roomCode)).send({ type: "broadcast", event: "TRADES_CHANGED" });
       } catch (e) { /* ignore */ }
       router.refresh();
     } catch (err) {
@@ -242,7 +242,7 @@ function ProposeForm({
       setCashFromB(0);
       try {
         const supabase = getSupabaseBrowserClient();
-        await supabase.channel(getRoomChannelName(roomCode)).send({ type: "broadcast", event: "REFRESH_ROOM" });
+        await supabase.channel(getRoomChannelName(roomCode)).send({ type: "broadcast", event: "TRADES_CHANGED" });
       } catch (e) { /* ignore */ }
       router.refresh();
     } catch (err) {
@@ -391,7 +391,7 @@ function ProposeForm({
 
 // ── Main export ───────────────────────────────────────────────────────────────
 
-export function TradePanel({
+function TradePanelView({
   roomCode,
   teams,
   players,
@@ -495,7 +495,7 @@ export function TradePanel({
       {tab === "propose" && (
         <>
           {!myTeamId && !isAdmin ? (
-            <div className="empty-state">You don't own a team in this room.</div>
+            <div className="empty-state">You don&apos;t own a team in this room.</div>
           ) : teams.length < 2 ? (
             <div className="empty-state">Need at least 2 teams to propose a trade.</div>
           ) : (
@@ -512,3 +512,6 @@ export function TradePanel({
     </div>
   );
 }
+
+// memo: the auction screen re-renders on every timer tick.
+export const TradePanel = memo(TradePanelView);

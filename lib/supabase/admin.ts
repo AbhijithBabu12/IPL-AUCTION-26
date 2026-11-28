@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 
-import { appConfig, assertServiceRoleEnv } from "@/lib/config";
+import { appConfig, assertSecretKeyEnv } from "@/lib/config";
 import dns from "node:dns";
 
 dns.setDefaultResultOrder("ipv4first");
@@ -10,13 +10,13 @@ type AnySupabaseClient = ReturnType<typeof createClient<any>>;
 let adminClient: AnySupabaseClient | null = null;
 
 export function getSupabaseAdminClient() {
-  assertServiceRoleEnv();
+  assertSecretKeyEnv();
 
   if (!adminClient) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     adminClient = createClient<any>(
       appConfig.supabaseUrl,
-      appConfig.supabaseServiceRoleKey,
+      appConfig.supabaseSecretKey,
       {
         auth: {
           autoRefreshToken: false,

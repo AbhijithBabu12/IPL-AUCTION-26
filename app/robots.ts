@@ -17,7 +17,6 @@ export default function robots(): MetadataRoute.Robots {
           "/results/",
           "/api/",
           "/auth/",
-          "/todos",
           "/signup",
         ],
       },
