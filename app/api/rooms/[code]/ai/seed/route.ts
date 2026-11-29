@@ -7,7 +7,7 @@ import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { requireApiUser } from "@/lib/server/auth";
 import { requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
-import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+import { replaceRoomRoster } from "@/lib/server/room-roster";
 
 export async function POST(
   request: Request,
@@ -17,7 +17,6 @@ export async function POST(
     const { code } = await context.params;
     const authUser = await requireApiUser();
     const { room } = await requireRoomAdmin(code, authUser.id);
-    const admin = getSupabaseAdminClient();
 
     // 1. Create standard 10 teams
     const defaultTeams = [
@@ -34,17 +33,11 @@ export async function POST(
     ];
 
     const teamRows = defaultTeams.map((t) => ({
-      room_id: room.id,
       name: t.name,
       short_code: t.shortCode,
       purse_remaining: room.purse,
       squad_limit: room.squadSize,
     }));
-
-    // Delete existing teams then insert fresh (avoids needing a UNIQUE constraint)
-    await admin.from("teams").delete().eq("room_id", room.id);
-    const { error: teamError } = await admin.from("teams").insert(teamRows);
-    if (teamError) throw new AppError(teamError.message, 500);
 
     // 2. Read players from file
     const filePath = path.join(process.cwd(), "data", "default-player-pool.json");
@@ -55,26 +48,19 @@ export async function POST(
     const rawData = fs.readFileSync(filePath, "utf-8");
     const parsedPlayers = JSON.parse(rawData) as any[];
 
-    // 3. Delete existing players then insert fresh
-    await admin.from("players").delete().eq("room_id", room.id);
-
+    // 3. Replace teams and players in one transaction
     const playerRows = parsedPlayers.map((p, i) => ({
-      room_id: room.id,
       name: p.name,
       role: p.role ?? "All-Rounder",
       base_price: p.basePrice ?? 10,
-      status: "AVAILABLE",
+      status: "AVAILABLE" as const,
       order_index: i + 1,
       stats: { iplTeam: p.iplTeam ?? null },
+      team_name: null,
+      sold_price: null,
     }));
 
-    // Chunk inserts to avoid huge payloads
-    const CHUNK_SIZE = 100;
-    for (let i = 0; i < playerRows.length; i += CHUNK_SIZE) {
-      const chunk = playerRows.slice(i, i + CHUNK_SIZE);
-      const { error: playerError } = await admin.from("players").insert(chunk);
-      if (playerError) throw new AppError(playerError.message, 500);
-    }
+    await replaceRoomRoster(room.id, teamRows, playerRows);
 
     await invalidateRoomCache(room.id, room.code);
     revalidatePath(`/room/${room.code}`);

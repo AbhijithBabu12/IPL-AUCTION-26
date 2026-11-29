@@ -78,7 +78,7 @@ export async function exportToExcelMultiSheet(
       ...sheet.rows.map((row) => sheet.columns.map((c) => row[c.key] ?? "")),
     ];
     const ws = XLSX.utils.aoa_to_sheet(wsData);
-    XLSX.utils.book_append_sheet(wb, ws, sheet.name.slice(0, 31)); // Excel sheet name limit
+    XLSX.utils.book_append_sheet(wb, ws, sheet.name); // names come from excelSheetNames
   }
 
   XLSX.writeFile(wb, `${filename}.xlsx`);

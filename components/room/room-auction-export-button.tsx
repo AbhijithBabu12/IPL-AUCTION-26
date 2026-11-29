@@ -1,6 +1,7 @@
 "use client";
 
 import { exportToExcelMultiSheet } from "@/lib/utils/export";
+import { excelSheetNames } from "@/lib/utils/sheet-names";
 import { scorePlayer } from "@/lib/domain/scoring";
 import type { Player, Room, SquadEntry, Team } from "@/lib/domain/types";
 import type { ExportColumn } from "@/lib/utils/export";
@@ -28,10 +29,6 @@ function formatWorkbookPrice(amount: number): string {
   return `Rs.${amount}`;
 }
 
-function sanitizeSheetName(name: string): string {
-  return name.replace(/[\\/*?:[\]]/g, "").slice(0, 31) || "Sheet";
-}
-
 interface RoomAuctionExportButtonProps {
   room: Room;
   teams: Team[];
@@ -53,7 +50,10 @@ export function RoomAuctionExportButton({
       columns: ExportColumn[];
     }> = [];
 
-    for (const team of teams) {
+    const UNSOLD_SHEET = "Unsold Players";
+    const sheetNames = excelSheetNames(teams.map((team) => team.name), [UNSOLD_SHEET]);
+
+    for (const [teamIndex, team] of teams.entries()) {
       const teamSquads = squads
         .filter((entry) => entry.teamId === team.id)
         .map((entry, index) => {
@@ -83,10 +83,12 @@ export function RoomAuctionExportButton({
           "Price (Rs.L)": toLakhs(team.purseRemaining),
           Points: "",
         },
+        // The sheet name may be shortened or cleaned; the import reads this one.
+        { "#": "", Player: "TEAM NAME", Role: team.name, "IPL Team": "", Price: "", "Price (Rs.L)": "", Points: "" },
       ];
 
       sheets.push({
-        name: sanitizeSheetName(team.name),
+        name: sheetNames[teamIndex]!,
         rows,
         columns: [
           { key: "#", header: "#" },
@@ -111,7 +113,7 @@ export function RoomAuctionExportButton({
       }));
 
     sheets.push({
-      name: "Unsold Players",
+      name: UNSOLD_SHEET,
       rows: unsoldPlayers,
       columns: [
         { key: "#", header: "#" },

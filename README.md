@@ -282,6 +282,7 @@ Path: [`IPL-AUCTION-26/supabase/migrations/`](IPL-AUCTION-26/supabase/migrations
 | `014_round_interests.sql` | Round-interest ballots between auction rounds |
 | `015_atomic_transitions.sql` | Atomic sell / round / trade functions, faster RLS, `players.cricsheet_uuid` |
 | `016_bid_what_you_saw.sql` | **Critical:** `place_auction_bid` refuses a bid if the player or price on screen changed |
+| `017_replace_room_roster.sql` | Results import and AI seed replace teams and players in one transaction; both refuse without it |
 
 ### Standalone SQL (if not already applied via migrations)
 

@@ -63,6 +63,8 @@ function toClientMessage(status: number, code: string, originalMessage: string):
     "TEAMS_ALREADY_EXIST",
     "TIMER_RUNNING",
     "VALIDATION_ERROR",
+    "DB_UPDATE_NEEDED",
+    "ROSTER_NOT_REPLACED",
   ]);
 
   if (safePassthrough.has(code)) {

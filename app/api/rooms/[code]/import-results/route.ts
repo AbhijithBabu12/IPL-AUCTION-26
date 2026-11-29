@@ -6,7 +6,7 @@ import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { requireApiUser } from "@/lib/server/auth";
 import { requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
-import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+import { replaceRoomRoster, type RosterPlayer } from "@/lib/server/room-roster";
 import { uniqueShortCode } from "@/lib/utils";
 
 // ── Price parsing ────────────────────────────────────────────────────────────
@@ -50,16 +50,22 @@ interface ParsedTeam {
  *   Row 0 (header): #, Player, Role, IPL Team, Price, Price (₹L), Points
  *   Data rows: number, name, role, iplTeam, priceStr, priceLakhs, points
  *   Summary rows: "", "REMAINING PURSE", ..., "", priceLakhs, ...
+ *                 "", "TEAM NAME", full name (a sheet name cannot hold every name)
  */
 function parseTeamSheet(ws: XLSX.WorkSheet, sheetName: string): ParsedTeam {
   const rows = XLSX.utils.sheet_to_json<unknown[]>(ws, { header: 1, defval: "" });
   const players: ParsedTeam["players"] = [];
   let purseRemaining = 0;
+  let teamName = sheetName;
 
   for (const row of rows.slice(1)) {
     const [num, player, role, iplTeam, , priceLakhs] = row as unknown[];
     if (typeof player === "string" && player === "REMAINING PURSE") {
       purseRemaining = lakhsToRupees(priceLakhs);
+      continue;
+    }
+    if (player === "TEAM NAME") {
+      teamName = String(role ?? "").trim() || sheetName;
       continue;
     }
     if (typeof num !== "number" || !player) continue;
@@ -71,7 +77,7 @@ function parseTeamSheet(ws: XLSX.WorkSheet, sheetName: string): ParsedTeam {
     });
   }
 
-  return { name: sheetName, shortCode: getShortCode(sheetName), purseRemaining, players };
+  return { name: teamName, shortCode: getShortCode(teamName), purseRemaining, players };
 }
 
 /**
@@ -101,10 +107,18 @@ export const dynamic = "force-dynamic";
 
 const UNSOLD_SHEET_NAMES = ["Unsold Players", "Excel", "Excel", "Unsold"] as const;
 
-function findUnsoldSheetName(sheetNames: string[]) {
+function isTeamSheet(ws: XLSX.WorkSheet) {
+  return XLSX.utils
+    .sheet_to_json<unknown[]>(ws, { header: 1, defval: "" })
+    .some((row) => row[1] === "REMAINING PURSE");
+}
+
+function findUnsoldSheetName(wb: XLSX.WorkBook) {
   return (
-    sheetNames.find((name) =>
-      UNSOLD_SHEET_NAMES.some((candidate) => candidate.toLowerCase() === name.toLowerCase()),
+    wb.SheetNames.find(
+      (name) =>
+        UNSOLD_SHEET_NAMES.some((candidate) => candidate.toLowerCase() === name.toLowerCase()) &&
+        !isTeamSheet(wb.Sheets[name]!),
     ) ?? null
   );
 }
@@ -117,7 +131,6 @@ export async function POST(
     const { code } = await context.params;
     const authUser = await requireApiUser();
     const { room } = await requireRoomAdmin(code, authUser.id);
-    const admin = getSupabaseAdminClient();
 
     // Parse file from multipart form
     const form = await request.formData();
@@ -127,7 +140,7 @@ export async function POST(
     const buffer = await file.arrayBuffer();
     const wb = XLSX.read(new Uint8Array(buffer), { type: "array" });
 
-    const unsoldSheetName = findUnsoldSheetName(wb.SheetNames);
+    const unsoldSheetName = findUnsoldSheetName(wb);
     const teamSheetNames = wb.SheetNames.filter((n) => n !== unsoldSheetName);
 
     if (teamSheetNames.length === 0) {
@@ -149,136 +162,48 @@ export async function POST(
       ? parseUnsoldSheet(wb.Sheets[unsoldSheetName]!)
       : [];
 
-    // ── Clear existing room data ─────────────────────────────────────────────
-    await admin.from("squad").delete().eq("room_id", room.id);
-    await admin.from("bids").delete().eq("room_id", room.id);
-    await admin.from("players").delete().eq("room_id", room.id);
-    await admin.from("teams").delete().eq("room_id", room.id);
-
-    // ── Insert teams ─────────────────────────────────────────────────────────
-    const { data: insertedTeams, error: teamErr } = await admin
-      .from("teams")
-      .insert(
-        teams.map((t) => ({
-          room_id: room.id,
-          name: t.name,
-          short_code: t.shortCode,
-          purse_remaining: t.purseRemaining,
-          squad_limit: 25,
-          owner_user_id: null,
-        })),
-      )
-      .select("id, name");
-
-    if (teamErr || !insertedTeams) {
-      throw new AppError(teamErr?.message ?? "Team insert failed.", 500, "TEAM_INSERT_FAILED");
-    }
-
-    const teamIdByName = new Map(insertedTeams.map((t) => [t.name, t.id]));
-
-    // ── Insert players ───────────────────────────────────────────────────────
     const DEFAULT_BASE = 2_500_000; // ₹25L fallback base price
     let orderIndex = 0;
 
-    const soldRows = teams.flatMap((team) =>
+    const soldRows: RosterPlayer[] = teams.flatMap((team) =>
       team.players.map((p) => ({
-        room_id: room.id,
         name: p.name,
         role: p.role,
-        nationality: null as null,
         base_price: DEFAULT_BASE,
-        status: "SOLD",
+        status: "SOLD" as const,
         stats: p.iplTeam ? { ipl_team: p.iplTeam } : null,
         order_index: ++orderIndex,
-        current_team_id: teamIdByName.get(team.name) ?? null,
+        team_name: team.name,
         sold_price: p.soldPrice,
       })),
     );
 
-    const unsoldRows = unsoldPlayers.map((p) => ({
-      room_id: room.id,
+    const unsoldRows: RosterPlayer[] = unsoldPlayers.map((p) => ({
       name: p.name,
       role: p.role,
-      nationality: null as null,
       base_price: p.basePrice || DEFAULT_BASE,
-      status: "AVAILABLE",
+      status: "AVAILABLE" as const,
       stats: p.iplTeam ? { ipl_team: p.iplTeam } : null,
       order_index: ++orderIndex,
-      current_team_id: null as null,
-      sold_price: null as null,
+      team_name: null,
+      sold_price: null,
     }));
 
-    const { data: insertedPlayers, error: playerErr } = await admin
-      .from("players")
-      .insert([...soldRows, ...unsoldRows])
-      .select("id, status, current_team_id, sold_price");
-
-    if (playerErr || !insertedPlayers) {
-      throw new AppError(playerErr?.message ?? "Player insert failed.", 500, "PLAYER_INSERT_FAILED");
-    }
-
-    // ── Insert squad entries for sold players ────────────────────────────────
-    const squadRows = insertedPlayers
-      .filter((p) => p.status === "SOLD" && p.current_team_id)
-      .map((p) => ({
-        room_id: room.id,
-        team_id: p.current_team_id!,
-        player_id: p.id,
-        purchase_price: p.sold_price ?? DEFAULT_BASE,
-        acquired_in_round: 1,
-      }));
-
-    if (squadRows.length > 0) {
-      const { error: squadErr } = await admin.from("squad").insert(squadRows);
-      if (squadErr) {
-        throw new AppError(squadErr.message, 500, "SQUAD_INSERT_FAILED");
-      }
-    }
-
-    // ── Set auction state → COMPLETED ────────────────────────────────────────
+    // Old data is removed and the new data added in one transaction.
     const hasRemainingAuctionPool = unsoldRows.length > 0;
-    const nextPhase = hasRemainingAuctionPool ? "WAITING" : "COMPLETED";
-    const nextEvent = hasRemainingAuctionPool
-      ? "RESULTS_IMPORTED_WAITING"
-      : "RESULTS_IMPORTED";
-
-    const { data: existing } = await admin
-      .from("auction_state")
-      .select("version")
-      .eq("room_id", room.id)
-      .maybeSingle();
-
-    if (existing) {
-      await admin
-        .from("auction_state")
-        .update({
-          phase: nextPhase,
-          current_round: 1,
-          current_player_id: null,
-          current_bid: null,
-          current_team_id: null,
-          expires_at: null,
-          paused_remaining_ms: null,
-          skip_vote_team_ids: [],
-          last_event: nextEvent,
-          version: existing.version + 1,
-        })
-        .eq("room_id", room.id);
-    } else {
-      await admin.from("auction_state").insert({
-        room_id: room.id,
-        phase: nextPhase,
-        current_round: 1,
-        current_player_id: null,
-        current_bid: null,
-        current_team_id: null,
-        expires_at: null,
-        paused_remaining_ms: null,
-        skip_vote_team_ids: [],
-        last_event: nextEvent,
-        version: 1,
-      });
-    }
+    const saved = await replaceRoomRoster(
+      room.id,
+      teams.map((t) => ({
+        name: t.name,
+        short_code: t.shortCode,
+        purse_remaining: t.purseRemaining,
+        squad_limit: 25,
+      })),
+      [...soldRows, ...unsoldRows],
+      hasRemainingAuctionPool
+        ? { phase: "WAITING", event: "RESULTS_IMPORTED_WAITING" }
+        : { phase: "COMPLETED", event: "RESULTS_IMPORTED" },
+    );
 
     await invalidateRoomCache(room.id, room.code);
     revalidatePath(`/room/${room.code}`);
@@ -287,8 +212,8 @@ export async function POST(
 
     return NextResponse.json({
       ok: true,
-      teams: insertedTeams.length,
-      soldPlayers: squadRows.length,
+      teams: saved.teams,
+      soldPlayers: saved.squad,
       unsoldPlayers: unsoldRows.length,
       readyToContinue: hasRemainingAuctionPool,
     });
