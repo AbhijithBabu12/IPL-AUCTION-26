@@ -11,6 +11,7 @@ import { PointsSyncPanel } from "@/components/room/points-sync-panel";
 import { hasSecretKeyEnv } from "@/lib/config";
 import { requireSessionUser } from "@/lib/server/auth";
 import { getResultsSnapshot } from "@/lib/server/queries";
+import { showRoomNotFound } from "@/lib/server/room-page";
 import { getFeatureFlags } from "@/lib/server/settings";
 
 export default async function ResultsPage({
@@ -38,7 +39,7 @@ export default async function ResultsPage({
   }
 
   const [snapshot, flags] = await Promise.all([
-    getResultsSnapshot(code, user),
+    getResultsSnapshot(code, user).catch(showRoomNotFound),
     getFeatureFlags(),
   ]);
 

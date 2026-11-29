@@ -8,6 +8,7 @@ import { readJson, handleRouteError } from "@/lib/server/api";
 import { requireApiUser, syncUserProfileFromAuthUser } from "@/lib/server/auth";
 import { getRoomEntities, requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+import { uniqueShortCode } from "@/lib/utils";
 
 export async function POST(
   request: Request,
@@ -47,20 +48,11 @@ export async function POST(
         baseShortCode = name.replace(/[^A-Za-z0-9]/g, "").slice(0, 4).toUpperCase();
       }
 
-      let finalShortCode = baseShortCode;
-      let counter = 1;
-
       // If existing team keeps its short code, it's already in the set, but allowed
-      const isKeepingExisting = existing && finalShortCode === existing.shortCode;
-
-      if (!isKeepingExisting) {
-        while (seenShortCodes.has(finalShortCode)) {
-          const suffix = String(counter);
-          finalShortCode = baseShortCode.slice(0, 6 - suffix.length) + suffix;
-          counter++;
-        }
-        seenShortCodes.add(finalShortCode);
-      }
+      const isKeepingExisting = existing && baseShortCode === existing.shortCode;
+      const finalShortCode = isKeepingExisting
+        ? baseShortCode
+        : uniqueShortCode(baseShortCode, seenShortCodes);
 
       return {
         room_id: room.id,

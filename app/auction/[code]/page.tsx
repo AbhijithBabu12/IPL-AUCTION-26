@@ -6,6 +6,7 @@ import { AuctionRoomClient } from "@/components/auction/auction-room-client";
 import { hasSecretKeyEnv } from "@/lib/config";
 import { requireSessionUser } from "@/lib/server/auth";
 import { getAuctionSnapshot } from "@/lib/server/queries";
+import { showRoomNotFound } from "@/lib/server/room-page";
 
 export default async function AuctionPage({
   params,
@@ -31,7 +32,7 @@ export default async function AuctionPage({
     );
   }
 
-  const snapshot = await getAuctionSnapshot(code, user);
+  const snapshot = await getAuctionSnapshot(code, user).catch(showRoomNotFound);
 
   if (!snapshot) {
     return (

@@ -12,6 +12,16 @@ export function formatCurrency(value: number) {
   }).format(value);
 }
 
+/** A short code (max 6 characters) not yet in `taken`. Adds the result to it. */
+export function uniqueShortCode(base: string, taken: Set<string>): string {
+  let code = base;
+  for (let counter = 1; taken.has(code); counter += 1) {
+    code = base.slice(0, 6 - String(counter).length) + counter;
+  }
+  taken.add(code);
+  return code;
+}
+
 export function generateRoomCode() {
   return Math.random().toString(36).slice(2, 8).toUpperCase();
 }

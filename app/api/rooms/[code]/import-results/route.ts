@@ -7,6 +7,7 @@ import { handleRouteError } from "@/lib/server/api";
 import { requireApiUser } from "@/lib/server/auth";
 import { requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+import { uniqueShortCode } from "@/lib/utils";
 
 // ── Price parsing ────────────────────────────────────────────────────────────
 
@@ -137,9 +138,12 @@ export async function POST(
       );
     }
 
-    const teams = teamSheetNames.map((name) =>
-      parseTeamSheet(wb.Sheets[name]!, name),
-    );
+    // Initials collide ("Malabar Magic" / "Mumbai Mavericks"), and the database
+    // refuses a repeated code. Make them unique before anything is deleted.
+    const takenCodes = new Set<string>();
+    const teams = teamSheetNames
+      .map((name) => parseTeamSheet(wb.Sheets[name]!, name))
+      .map((team) => ({ ...team, shortCode: uniqueShortCode(team.shortCode, takenCodes) }));
 
     const unsoldPlayers = unsoldSheetName && wb.Sheets[unsoldSheetName]
       ? parseUnsoldSheet(wb.Sheets[unsoldSheetName]!)

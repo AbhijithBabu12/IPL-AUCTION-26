@@ -35,7 +35,7 @@ export async function PATCH(
     // Block rename during live auction
     if (auctionState && auctionState.phase === "LIVE") {
       throw new AppError(
-        "Team names cannot be changed while the auction is live. Pause first.",
+        "Team names and purses cannot be changed while the auction is live. Pause first.",
         400,
         "AUCTION_LIVE",
       );

@@ -2,11 +2,12 @@
  * POST /api/admin/dedupe-accepted
  *
  * Global admin only. One-time cleanup + ongoing guard:
- *   1. Scans every room for match_results rows where >1 source is
- *      accepted for the same physical match (detected by match_date).
+ *   1. Scans every room for match_results rows where >1 row is accepted for
+ *      the same physical match: same date AND same ID or mostly the same
+ *      players (a date can hold two matches).
  *   2. Keeps the source with the highest priority (rapidapi > cricsheet).
  *      Tie-break: latest accepted_at within same priority.
- *   3. Marks all other accepted rows for that date as accepted=false.
+ *   3. Marks the other accepted rows of that match as accepted=false.
  *   4. Recalculates player stats for every affected room.
  *   5. Returns a detailed simulation report.
  *
@@ -17,6 +18,7 @@
 
 import { NextResponse } from "next/server";
 
+import { groupByMatch } from "@/lib/domain/match-identity";
 import { handleRouteError } from "@/lib/server/api";
 import { requireSuperAdmin } from "@/lib/server/auth";
 import { recalculateRoomStats } from "@/lib/server/score-push";
@@ -32,7 +34,7 @@ function sourcePriority(source: string): number {
   return idx === -1 ? SOURCE_PRIORITY_ORDER.length : idx; // lower = higher priority
 }
 
-function pickWinner(rows: Array<{ match_id: string; source: string; accepted_at: string | null }>): string {
+function pickWinner<T extends { source: string; accepted_at: string | null }>(rows: T[]): T {
   // Primary: source priority (rapidapi > cricsheet)
   // Tie-break within same priority: latest accepted_at
   const sorted = [...rows].sort((a, b) => {
@@ -43,7 +45,7 @@ function pickWinner(rows: Array<{ match_id: string; source: string; accepted_at:
     const tB = b.accepted_at ? new Date(b.accepted_at).getTime() : 0;
     return tB - tA;
   });
-  return sorted[0]!.source;
+  return sorted[0]!;
 }
 
 export async function POST(request: Request) {
@@ -85,7 +87,7 @@ export async function POST(request: Request) {
       // Fetch all accepted match_results for this room
       const { data: accepted } = await admin
         .from("match_results")
-        .select("match_id, source, match_date, accepted_at, calculated_points")
+        .select("match_id, source, match_date, accepted_at, calculated_points, player_stats")
         .eq("room_id", room.id)
         .eq("accepted", true)
         .order("match_date", { ascending: true });
@@ -114,7 +116,7 @@ export async function POST(request: Request) {
       }
 
       // Group accepted rows by match_date to find duplicates
-      const byDate = new Map<string, Array<{ match_id: string; source: string; accepted_at: string | null }>>();
+      const byDate = new Map<string, Array<{ match_id: string; source: string; accepted_at: string | null; calculated_points: unknown; player_stats: unknown }>>();
       for (const row of accepted) {
         const date = String(row.match_date ?? "unknown");
         if (!byDate.has(date)) byDate.set(date, []);
@@ -122,25 +124,30 @@ export async function POST(request: Request) {
           match_id: String(row.match_id),
           source: String(row.source),
           accepted_at: row.accepted_at ? String(row.accepted_at) : null,
+          calculated_points: row.calculated_points,
+          player_stats: row.player_stats,
         });
       }
 
       const duplicateDetails: (typeof report)[number]["duplicateDetails"] = [];
-      const toRevoke: string[] = []; // match_ids to set accepted=false
+      // Match ID alone is not enough: two sources may share it, and one of them stays.
+      const toRevoke: Array<{ match_id: string; source: string }> = [];
 
-      for (const [date, rows] of byDate.entries()) {
-        if (rows.length <= 1) continue; // no conflict on this date
+      for (const [date, dayRows] of byDate.entries()) {
+        for (const rows of groupByMatch(dayRows)) {
+          if (rows.length <= 1) continue; // only one row for this match
 
-        const winner = pickWinner(rows);
-        const revoked = rows.filter((r) => r.source !== winner).map((r) => r.match_id);
-        toRevoke.push(...revoked);
+          const winner = pickWinner(rows);
+          const losers = rows.filter((r) => r !== winner);
+          toRevoke.push(...losers.map(({ match_id, source }) => ({ match_id, source })));
 
-        duplicateDetails.push({
-          matchDate: date,
-          acceptedSources: rows,
-          winner,
-          revoked,
-        });
+          duplicateDetails.push({
+            matchDate: date,
+            acceptedSources: rows.map(({ match_id, source, accepted_at }) => ({ match_id, source, accepted_at })),
+            winner: winner.source,
+            revoked: losers.map((r) => r.match_id),
+          });
+        }
       }
 
       let pointsAfter: number | null = null;
@@ -148,11 +155,15 @@ export async function POST(request: Request) {
 
       if (!dryRun && toRevoke.length > 0) {
         // Revoke the losers
-        await admin
-          .from("match_results")
-          .update({ accepted: false, accepted_at: null })
-          .eq("room_id", room.id)
-          .in("match_id", toRevoke);
+        for (const { match_id, source } of toRevoke) {
+          const { error: revokeError } = await admin
+            .from("match_results")
+            .update({ accepted: false, accepted_at: null })
+            .eq("room_id", room.id)
+            .eq("match_id", match_id)
+            .eq("source", source);
+          if (revokeError) throw new Error(revokeError.message);
+        }
 
         // Recalculate stats for this room
         const { playersUpdated } = await recalculateRoomStats(room.id, room.code);

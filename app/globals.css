@@ -1599,7 +1599,7 @@ code, kbd, samp, pre {
 }
 
 .drawer-tab-stack-left {
-  left: 0;
+  left: var(--sidebar-offset, 0px);
 }
 
 .drawer-tab-stack-right {
@@ -1670,10 +1670,11 @@ code, kbd, samp, pre {
 .drawer-panel.open { transform: translateX(0); }
 
 .drawer-panel-left {
-  left: 0;
+  left: var(--sidebar-offset, 0px);
   border-right: 1px solid rgba(99, 102, 241, 0.18);
   box-shadow: 16px 0 48px rgba(0,0,0,0.6);
-  transform: translateX(-100%);
+  /* closed: fully off screen, including the offset */
+  transform: translateX(calc(-100% - var(--sidebar-offset, 0px)));
 }
 
 .drawer-panel-right {
@@ -3330,6 +3331,12 @@ body[data-sidebar="collapsed"] .auction-full {
   left: var(--sidebar-w-collapsed);
 }
 
+/* The left drawer and its tab are fixed to the viewport, so they must start
+   where the sidebar ends. At left: 0 the sidebar (z-index 90) covers them and
+   the chat cannot be opened. */
+body[data-sidebar="on"] { --sidebar-offset: var(--sidebar-w); }
+body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
+
 .app-sidebar {
   position: fixed;
   top: 0;
@@ -3957,6 +3964,12 @@ body[data-sidebar="collapsed"] .auction-full {
   body[data-sidebar="on"] .auction-full,
   body[data-sidebar="collapsed"] .auction-full {
     left: 0;
+  }
+
+  /* The sidebar is an overlay here, so the left drawer starts at the edge. */
+  body[data-sidebar="on"],
+  body[data-sidebar="collapsed"] {
+    --sidebar-offset: 0px;
   }
 
   /* Auth cards go edge-to-edge on very small screens */

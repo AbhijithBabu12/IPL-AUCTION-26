@@ -17,6 +17,7 @@ import { hasSecretKeyEnv } from "@/lib/config";
 import { auctionPhaseLabel } from "@/lib/domain/types";
 import { requireSessionUser } from "@/lib/server/auth";
 import { getRoomSnapshot } from "@/lib/server/queries";
+import { showRoomNotFound } from "@/lib/server/room-page";
 import { deriveRoleLabel, formatCurrency, formatCurrencyShort } from "@/lib/utils";
 
 export default async function RoomPage({
@@ -43,7 +44,7 @@ export default async function RoomPage({
     );
   }
 
-  const snapshot = await getRoomSnapshot(code, user);
+  const snapshot = await getRoomSnapshot(code, user).catch(showRoomNotFound);
 
   if (!snapshot.currentMember) {
     return (
