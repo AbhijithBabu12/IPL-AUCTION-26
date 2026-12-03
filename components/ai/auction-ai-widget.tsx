@@ -304,7 +304,7 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
         const seedRes = await fetch(`/api/rooms/${currentRoom}/ai/seed`, { method: "POST" });
         const seedData = (await seedRes.json()) as { ok?: boolean; playersImported?: number; teamsImported?: number; error?: string };
         if (!seedRes.ok || seedData.error) {
-          pushBotMessage(`Failed to seed: ${seedData.error ?? "Unknown error"}. Make sure you are the room admin.`);
+          pushBotMessage(`Failed to seed: ${seedData.error ?? "Unknown error."}`);
         } else {
           pushBotMessage(`✅ Done! Imported ${seedData.teamsImported ?? 10} teams and ${seedData.playersImported ?? 0} players into the room. 🎉\n\nThe 10 IPL teams are all set up too! You can now head to your room and start the auction. Say "start auction" when you're ready!`);
         }

@@ -5,6 +5,8 @@ export const appConfig = {
   supabasePublishableKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "",
   /** Server only (sb_secret_...). Bypasses Row Level Security. */
   supabaseSecretKey: process.env.SUPABASE_SECRET_KEY ?? "",
+  /** Live auction over a WebSocket. Needs a host that supports it (Vercel). */
+  liveSocket: process.env.NEXT_PUBLIC_AUCTION_LIVE_SOCKET === "1",
 };
 
 // A secret key in a NEXT_PUBLIC_ variable is shipped to every browser. Throwing

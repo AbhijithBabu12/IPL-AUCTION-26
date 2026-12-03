@@ -21,7 +21,7 @@ export function buildDefaultPlayerPoolRows(basePrice: number): PlayerUploadRowIn
     stats: {
       importedFrom: "default-player-pool",
       sourceIndex: player.sourceIndex,
-      iplTeam: player.iplTeam,
+      ipl_team: player.iplTeam,
     },
   }));
 }

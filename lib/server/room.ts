@@ -9,6 +9,7 @@ import type {
   Trade,
 } from "@/lib/domain/types";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+import { emitLiveEvent } from "@/lib/server/live-bus";
 import { TTL, withCache, cacheDel } from "@/lib/server/redis";
 
 // ── Cache key helpers (exported for mutation-side invalidation) ───────────────
@@ -24,11 +25,20 @@ export const auctionLiveKey = (roomId: string) =>
 /**
  * Invalidate every room-level cache. Call after ANY write to teams, players,
  * squad, auction_state, room_members or round_interests.
+ *
+ * It also tells the live auction screens to reload. `quiet` is for a caller that
+ * sends its own, more exact event for the change.
  */
-export async function invalidateRoomCache(roomId: string, code?: string) {
+export async function invalidateRoomCache(
+  roomId: string,
+  code?: string,
+  { quiet = false }: { quiet?: boolean } = {},
+) {
   const keys = [roomEntitiesKey(roomId), roomMembersKey(roomId), auctionLiveKey(roomId)];
   if (code) keys.push(roomCodeKey(code));
   await cacheDel(...keys);
+  // After the clear: a screen that reloads now must not get the old snapshot.
+  if (!quiet) await emitLiveEvent(roomId, { type: "changed" });
 }
 
 function unwrapJoinedUser(row: Record<string, unknown>) {

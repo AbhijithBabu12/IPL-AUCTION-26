@@ -7,7 +7,10 @@ import { AppError } from "@/lib/domain/errors";
 import type { UserProfile } from "@/lib/domain/types";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isMissingSupabaseTableError } from "@/lib/supabase/schema";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  createSupabaseReadOnlyAuthClient,
+  createSupabaseServerClient,
+} from "@/lib/supabase/server";
 
 function mapAuthUser(user: User): UserProfile {
   return {
@@ -144,6 +147,19 @@ export async function requireApiUserId() {
   }
 
   const supabase = await createSupabaseServerClient();
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims?.sub;
+
+  if (!userId) {
+    throw new AppError("Authentication required.", 401, "UNAUTHORIZED");
+  }
+
+  return userId;
+}
+
+/** requireApiUserId() for the live socket: verifies the token, never refreshes it. */
+export async function requireSocketUserId() {
+  const supabase = await createSupabaseReadOnlyAuthClient();
   const { data } = await supabase.auth.getClaims();
   const userId = data?.claims?.sub;
 

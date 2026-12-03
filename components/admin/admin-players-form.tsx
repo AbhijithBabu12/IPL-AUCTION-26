@@ -55,7 +55,7 @@ function parsePlayers(rows: Record<string, unknown>[]) {
           ([k]) => !["#", "name", "player", "role", "nationality", "baseprice", "iplteam"].includes(k),
         ),
       );
-      if (r.iplteam) stats.iplTeam = String(r.iplteam).trim();
+      if (r.iplteam) stats.ipl_team = String(r.iplteam).trim();
       const idx = r["#"];
       if (idx !== undefined && idx !== null && idx !== "") {
         const n = Number(idx);

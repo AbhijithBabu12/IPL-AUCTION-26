@@ -6,7 +6,7 @@ import * as path from "path";
 import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { requireApiUser } from "@/lib/server/auth";
-import { requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
+import { getRoomEntities, requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
 import { replaceRoomRoster } from "@/lib/server/room-roster";
 
 export async function POST(
@@ -17,6 +17,17 @@ export async function POST(
     const { code } = await context.params;
     const authUser = await requireApiUser();
     const { room } = await requireRoomAdmin(code, authUser.id);
+
+    // Seeding replaces every team and player, so it only fills an empty room.
+    // The default pool and default team loaders follow the same rule.
+    const existing = await getRoomEntities(room.id, true);
+    if (existing.teams.length > 0 || existing.players.length > 0) {
+      throw new AppError(
+        "This room already has teams or players. The seed only fills an empty room.",
+        400,
+        "ROOM_NOT_EMPTY",
+      );
+    }
 
     // 1. Create standard 10 teams
     const defaultTeams = [
@@ -55,7 +66,7 @@ export async function POST(
       base_price: p.basePrice ?? 10,
       status: "AVAILABLE" as const,
       order_index: i + 1,
-      stats: { iplTeam: p.iplTeam ?? null },
+      stats: { ipl_team: p.iplTeam ?? null },
       team_name: null,
       sold_price: null,
     }));

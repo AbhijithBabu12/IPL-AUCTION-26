@@ -65,6 +65,8 @@ function toClientMessage(status: number, code: string, originalMessage: string):
     "VALIDATION_ERROR",
     "DB_UPDATE_NEEDED",
     "ROSTER_NOT_REPLACED",
+    "ROOM_NOT_EMPTY",
+    "RATE_LIMITED",
   ]);
 
   if (safePassthrough.has(code)) {
@@ -96,21 +98,25 @@ function toClientMessage(status: number, code: string, originalMessage: string):
   return "Something went wrong. Please try again.";
 }
 
-export function handleRouteError(error: unknown) {
+/** Status and body of a failed action, for HTTP responses and socket replies. */
+export function describeError(error: unknown) {
   const appError = asAppError(error);
 
   const clientMessage = toClientMessage(appError.status, appError.code, appError.message);
 
-  return NextResponse.json(
-    {
+  return {
+    status: appError.status,
+    body: {
       // Friendly message shown in the UI
       error: clientMessage,
       // Technical details — visible in Network → Preview but not rendered in the UI
       detail: appError.message !== clientMessage ? appError.message : undefined,
       code: appError.code,
     },
-    {
-      status: appError.status,
-    },
-  );
+  };
+}
+
+export function handleRouteError(error: unknown) {
+  const { status, body } = describeError(error);
+  return NextResponse.json(body, { status });
 }

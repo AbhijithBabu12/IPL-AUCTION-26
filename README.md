@@ -198,7 +198,7 @@ Match ingest (Cricsheet or RapidAPI)
 | Validation | Zod |
 | Imports | PapaParse (CSV), SheetJS / `xlsx` (Excel), `adm-zip` (Cricsheet ZIP) |
 | Animation | Framer Motion (select UI); page transitions use CSS |
-| Runtime | Node.js 20.x |
+| Runtime | Node.js 24.x |
 
 ---
 
@@ -206,7 +206,7 @@ Match ingest (Cricsheet or RapidAPI)
 
 ### Prerequisites
 
-- Node.js 20.x
+- Node.js 24.x
 - A Supabase project with email auth enabled
 - Optional: Redis instance for caching
 - Optional: RapidAPI key(s) for live score sync
@@ -245,6 +245,7 @@ Copy [`IPL-AUCTION-26/.env.example`](IPL-AUCTION-26/.env.example) to `IPL-AUCTIO
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Publishable key (`sb_publishable_...`), safe in the browser |
 | `SUPABASE_SECRET_KEY` | Yes | Secret key (`sb_secret_...`), server only |
 | `REDIS_URL` | No | Redis connection string; enables API and room caching |
+| `NEXT_PUBLIC_AUCTION_LIVE_SOCKET` | No | `1` runs bids, sales and the clock over a WebSocket (Vercel). Set it at build time. |
 | `RAPIDAPI_KEY` | No* | Primary RapidAPI key for Cricbuzz live scores |
 | `RAPIDAPI_KEY_2` | No | Fallback key when primary returns 429/402 |
 | `RAPIDAPI_CRICBUZZ_HOST` | No | Override API host if your plan uses a different endpoint |
@@ -384,7 +385,18 @@ Player matching pipeline (Cricsheet): registry UUID → `final_mapping.json` →
 
 ### Server routes (reference)
 
-Under `app/api/rooms/[code]/auction/`: `start`, `bid`, `pause`, `resume`, `advance`, `end-round`, `start-next-round`, `round-interest`, `skip-vote`, `state`.
+Under `app/api/rooms/[code]/auction/`: `start`, `bid`, `pause`, `resume`, `advance`, `end-round`, `start-next-round`, `round-interest`, `skip-vote`, `state`. The action logic lives in `lib/server/auction-commands.ts`, which the live socket also calls.
+
+### Live socket (optional)
+
+With `NEXT_PUBLIC_AUCTION_LIVE_SOCKET=1`, the auction screen opens a WebSocket (`/api/rooms/[code]/live`, `lib/server/live-hub.ts`):
+
+- Bids, skip votes, sales, pause, resume and rounds go over the socket. Results reach every screen at once.
+- The server runs the clock while at least one screen is connected, and sells at expiry.
+- Screens on other server instances receive events through Redis pub/sub (`auction:{roomId}`).
+- If the socket is down, the screen uses the HTTP routes and Supabase Realtime, as without the flag.
+
+It needs Vercel's WebSocket support (`upgradeWebSocket` from `@vercel/functions`). `next dev` and `next start` cannot upgrade connections, so locally the screen falls back to HTTP.
 
 ---
 
@@ -456,6 +468,7 @@ Run from `IPL-AUCTION-26/`:
 
 - **Build:** `npm run build` produces a Next.js standalone bundle via `scripts/copy-standalone.mjs`.
 - **Host:** Compatible with Vercel or any Node host that supports Next.js 15.
+- **Vercel:** `vercel.json` places functions in Mumbai (`bom1`), near the database. Set the environment variables in the project settings, including `NEXT_PUBLIC_APP_URL` (the deployed URL) and, for the live socket, `NEXT_PUBLIC_AUCTION_LIVE_SOCKET=1` and `REDIS_URL`. Open sockets count against function time and memory; a hidden tab closes its socket after a minute.
 - **Environment:** Set all required variables in the hosting dashboard. Do not expose `SUPABASE_SECRET_KEY` to the client.
 - **Redis:** Strongly recommended in production to protect RapidAPI quotas and reduce Supabase read load.
 - **Migrations:** Apply all numbered migrations plus standalone SQL before go-live; verify the functions exist in the Supabase dashboard.

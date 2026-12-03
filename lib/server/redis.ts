@@ -147,3 +147,69 @@ export async function cacheDel(...keys: string[]): Promise<void> {
   keys.forEach((key) => pendingDeletes.add(key));
   await usableRedis(); // sends everything pending
 }
+
+// ── live auction signals ─────────────────────────────────────────────────────
+// Publishing and the clock lock use their own connection and ignore the cache's
+// circuit breaker: a large snapshot write that times out must not stop events,
+// and commands queued behind it would wait as long as it does.
+
+declare global {
+  // eslint-disable-next-line no-var
+  var __redisSignal: Redis | undefined;
+}
+
+/** The signal connection, or null without Redis or while it is known to be down. */
+function signalRedis(): Redis | null {
+  const redis = getRedis();
+  if (!redis) return null;
+  if (!global.__redisSignal) {
+    global.__redisSignal = redis.duplicate();
+    global.__redisSignal.on("error", (error) => console.warn("[redis] signal:", error.message));
+  }
+  // Once it is reconnecting, a command would only wait out its timeout.
+  const { status } = global.__redisSignal;
+  return status === "reconnecting" || status === "close" || status === "end"
+    ? null
+    : global.__redisSignal;
+}
+
+/** Pub/sub send for the live auction sockets. A failure is logged, not thrown. */
+export async function publish(channel: string, message: string): Promise<void> {
+  try {
+    await signalRedis()?.publish(channel, message);
+  } catch (error) {
+    console.warn("[redis] publish failed:", error instanceof Error ? error.message : error);
+  }
+}
+
+/** True for the first caller to take the key. Without Redis, everyone is first. */
+export async function claimOnce(key: string, ttlMs: number): Promise<boolean> {
+  const redis = signalRedis();
+  if (!redis) return true;
+  try {
+    return (await redis.set(key, "1", "PX", ttlMs, "NX")) === "OK";
+  } catch (error) {
+    console.warn("[redis] claim failed:", error instanceof Error ? error.message : error);
+    return true;
+  }
+}
+
+/**
+ * A second connection: a subscribed connection cannot run other commands. No
+ * command timeout, so a subscribe waits for the connection instead of failing.
+ *
+ * No ready check: SUBSCRIBE can be written before the check's INFO, which a
+ * subscribed connection refuses. ioredis then drops the connection, and messages
+ * are lost.
+ */
+export function createSubscriber(): Redis | null {
+  const redis = getRedis();
+  if (!redis) return null;
+  const subscriber = redis.duplicate({
+    commandTimeout: undefined,
+    maxRetriesPerRequest: null,
+    enableReadyCheck: false,
+  });
+  subscriber.on("error", (error) => console.warn("[redis] subscriber:", error.message));
+  return subscriber;
+}

@@ -73,3 +73,6 @@ supabase/setup-test-db.sql
 PERFORMANCE-AUDIT.md
 PERFORMANCE-FIXES.md
 INDEPENDENT-AUCTION-PERFORMANCE-REVIEW.md
+
+# Test cases stay on this machine.
+/test-cases/

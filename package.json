@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": "20.x"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=\"--dns-result-order=ipv4first\" next dev -p 10000",
@@ -16,6 +16,7 @@
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.99.3",
     "@types/adm-zip": "^0.5.8",
+    "@vercel/functions": "3.11.3",
     "adm-zip": "^0.5.16",
     "framer-motion": "^12.38.0",
     "ioredis": "^5.10.1",
@@ -23,6 +24,7 @@
     "papaparse": "^5.5.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "ws": "8.20.0",
     "xlsx": "^0.18.5",
     "zod": "^3.24.1"
   },
