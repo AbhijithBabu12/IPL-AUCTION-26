@@ -13,7 +13,7 @@ export default function AiLauncher() {
   if (Widget) return <Widget defaultOpen />;
 
   return (
-    <div style={{ position: "fixed", bottom: "24px", right: "24px", zIndex: 50 }}>
+    <div className="ai-launcher-fab">
       <button
         aria-label="Open Rocky, the SFL assistant"
         className="sfl-chatbot-pulse"

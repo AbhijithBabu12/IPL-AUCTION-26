@@ -371,7 +371,7 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
 
   return (
     <>
-      <div style={{ position: "fixed", bottom: "24px", right: "24px", zIndex: 50 }}>
+      <div className="ai-launcher-fab">
         <motion.button
           className="sfl-chatbot-pulse"
           whileHover={{ scale: 1.06 }}

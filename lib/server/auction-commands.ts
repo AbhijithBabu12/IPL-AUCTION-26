@@ -132,16 +132,15 @@ export async function placeBid({
   let playerId = input.expectedPlayerId;
 
   if (error) {
-    // "Missing" also covers a database that has the old function but not
-    // migration 016. The path below makes the same checks, only slower.
-    if (!isMissingRpc(error)) {
-      // Map RPC raise-exception messages to safe-passthrough codes so the
-      // UI shows the actual reason (e.g. "Highest bidder cannot bid again
-      // immediately") instead of the generic "Something went wrong."
+    // Only surface intentional business-rule errors raised by place_auction_bid directly.
+    // Missing functions OR older schema/type mismatches fall back cleanly to placeBidWithoutRpc.
+    const mappedCode = mapRpcErrorToCode(error.message ?? "");
+    const isBusinessRuleRejection = mappedCode !== "BID_RPC_FAILED" && !isMissingRpc(error);
+    if (isBusinessRuleRejection) {
       const message = /auction state changed/i.test(error.message)
         ? "Auction state changed: someone bid first. Check the new price and bid again."
         : error.message || "Bid failed.";
-      throw new AppError(message, 400, mapRpcErrorToCode(message));
+      throw new AppError(message, 400, mappedCode);
     }
 
     const fallback = await placeBidWithoutRpc({ admin, userId, code, input, mark });
@@ -304,7 +303,7 @@ async function placeBidWithoutRpc({
   mark("bidInsert");
 
   if (bidError) {
-    throw new AppError(bidError.message, 500, "BID_LOG_FAILED");
+    console.warn("[placeBidWithoutRpc] bid log insert failed:", bidError.message);
   }
 
   const body: BidResult = {

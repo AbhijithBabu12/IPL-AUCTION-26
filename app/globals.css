@@ -2402,13 +2402,59 @@ code, kbd, samp, pre {
 .auction-bottom-bar {
   flex-shrink: 0;
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  flex-direction: column;
+  gap: 0.45rem;
   padding: 0.65rem 1.25rem;
   background: var(--surface-topbar);
   border-top: 1px solid var(--border);
-  z-index: 10;
+  z-index: 40;
   box-shadow: var(--sh-sm);
+}
+
+.auction-bottom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.auction-bid-error {
+  width: 100%;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--r-md);
+  background: var(--danger-soft);
+  border: 1px solid rgba(201, 107, 99, 0.35);
+  color: var(--danger-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.auction-team-select {
+  width: auto;
+  min-width: 105px;
+  min-height: 52px;
+}
+
+.auction-skip-btn {
+  min-height: 52px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+/* Move AI launcher FAB clear of the bottom bid bar on auction pages */
+.ai-launcher-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+  transition: bottom 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+body[data-auction="on"] .ai-launcher-fab {
+  bottom: 92px;
+  right: 18px;
 }
 
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -2879,6 +2925,11 @@ html {
   transform: translateY(-2px);
   background: var(--primary-strong);
   box-shadow: 0 8px 20px rgba(212, 115, 72, 0.28);
+}
+
+.bid-button-lg:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+  filter: brightness(0.92);
 }
 
 .bid-button-lg:disabled {
@@ -4890,6 +4941,61 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
   body[data-sidebar="on"] .auction-full,
   body[data-sidebar="collapsed"] .auction-full {
     left: 0;
+  }
+
+  /* Full-screen natural scroll on mobile auction page instead of trapping content in a middle box */
+  .auction-full {
+    position: relative;
+    inset: auto;
+    left: 0;
+    min-height: 100dvh;
+    height: auto;
+    overflow: visible;
+  }
+
+  .auction-topbar {
+    position: relative;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .auction-body {
+    flex: none;
+    overflow: visible;
+    padding: 0.75rem 0.75rem 1.5rem;
+  }
+
+  .auction-body.has-bottom-bar {
+    padding-bottom: 1.5rem;
+  }
+
+  .auction-bottom-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 40;
+    padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--surface-topbar);
+    backdrop-filter: blur(12px);
+  }
+
+  .auction-team-select {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+
+  .auction-skip-btn {
+    min-height: 44px;
+  }
+
+  body[data-auction="on"] .ai-launcher-fab {
+    bottom: 138px;
+    right: 12px;
+    transform: scale(0.86);
+    transform-origin: bottom right;
+  }
+
+  .sidebar-hamburger.is-auction {
+    bottom: 140px;
+    left: 14px;
   }
 
   /* The sidebar is a floating overlay on mobile, so side drawers start at edge */

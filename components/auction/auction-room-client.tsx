@@ -70,19 +70,12 @@ declare global {
   }
 }
 
-function ensureServerDrift() {
+function ensureServerDrift(initialServerTime?: number) {
   if (typeof window === "undefined") return 0;
-  if (window.__SFL_SERVER_DRIFT__ === undefined) {
-    const meta = document.querySelector('meta[name="sfl-server-time"]');
-    if (meta) {
-       const serverTime = Number(meta.getAttribute('content'));
-       window.__SFL_SERVER_DRIFT__ = Date.now() - serverTime; 
-    } else {
-       window.__SFL_SERVER_DRIFT__ = 0;
-    }
+  if (initialServerTime !== undefined && window.__SFL_SERVER_DRIFT__ === undefined) {
+    window.__SFL_SERVER_DRIFT__ = Date.now() - initialServerTime;
   }
-
-  return window.__SFL_SERVER_DRIFT__;
+  return window.__SFL_SERVER_DRIFT__ ?? 0;
 }
 
 function getCorrectedNowMs() {
@@ -105,7 +98,16 @@ function getInitials(name: string) {
     .slice(0, 2);
 }
 
-export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
+export function AuctionRoomClient({
+  snapshot,
+  serverTime,
+}: {
+  snapshot: AuctionSnapshot;
+  serverTime?: number;
+}) {
+  if (typeof window !== "undefined" && serverTime !== undefined) {
+    window.__SFL_SERVER_DRIFT__ = Date.now() - serverTime;
+  }
   const router = useRouter();
   const channelRef = useRef<any>(null);
   const autoAdvanceKey = useRef<string | null>(null);
@@ -249,6 +251,13 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
   const roleClass = currentPlayer
     ? `role-${currentPlayer.role.toUpperCase().replace(/[\s/]+/g, "-")}`
     : "";
+
+  useEffect(() => {
+    document.body.dataset.auction = "on";
+    return () => {
+      delete document.body.dataset.auction;
+    };
+  }, []);
 
   useEffect(() => {
     setLocalTimerSeconds(snapshot.room.timerSeconds);
@@ -1228,8 +1237,16 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
 
   async function handleBid(increment?: number, teamIdOverride?: string): Promise<string | null> {
     const teamId = teamIdOverride ?? bidTeamId;
-    if (!teamId) return "No team selected.";
-    if (!isBiddingOpen) return "Bidding time has ended for this player.";
+    if (!teamId) {
+      const msg = "No team selected.";
+      setBidError(msg);
+      return msg;
+    }
+    if (!isBiddingOpen) {
+      const msg = "Bidding time has ended for this player.";
+      setBidError(msg);
+      return msg;
+    }
     setBidPending(true);
     setBidError(null);
     try {
@@ -2230,111 +2247,110 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
           </div>
         </div>
 
-        {/* BOTTOM BID BAR â€” non-admin players */}
+        {/* BOTTOM BID BAR — non-admin players */}
         {showPlayerBidBar && (
           <footer className="auction-bottom-bar">
-            {bidBarTeams.length > 1 && (
-              <select
-                className="select"
-                style={{ width: "auto", minWidth: "100px", minHeight: "52px" }}
-                value={bidTeamId}
-                onChange={(e) => setBidTeamId(e.target.value)}
-              >
-                {bidBarTeams.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.shortCode} ({formatCurrencyShort(t.purseRemaining)})
-                  </option>
-                ))}
-              </select>
-            )}
-
             {bidError && (
-              <span
-                style={{
-                  fontSize: "0.75rem",
-                  color: "var(--danger)",
-                  flexShrink: 0,
-                  maxWidth: "140px",
-                }}
-              >
+              <div className="auction-bid-error" role="alert">
                 {bidError}
-              </span>
+              </div>
             )}
 
-            {myOwnedTeam && isLive && currentPlayer && (
-              <button
-                className="button ghost"
-                style={{ minHeight: "52px", padding: "0.35rem 0.75rem", fontSize: "0.78rem", flexShrink: 0 }}
-                disabled={
-                  skipVotePending ||
-                  localAuctionState.skipVoteTeamIds.includes(myOwnedTeam.id)
-                }
-                onClick={() => void handleSkipVote()}
-                title="Vote to skip this player"
-                type="button"
-              >
-                {localAuctionState.skipVoteTeamIds.includes(myOwnedTeam.id)
-                  ? `Skip voted (${localAuctionState.skipVoteTeamIds.length}/${localTeams.length})`
-                  : skipVotePending
-                  ? "Voting..."
-                  : `Skip (${localAuctionState.skipVoteTeamIds.length}/${localTeams.length})`}
-              </button>
-            )}
+            <div className="auction-bottom-controls">
+              {bidBarTeams.length > 1 && (
+                <select
+                  className="select auction-team-select"
+                  value={bidTeamId}
+                  onChange={(e) => setBidTeamId(e.target.value)}
+                >
+                  {bidBarTeams.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.shortCode} ({formatCurrencyShort(t.purseRemaining)})
+                    </option>
+                  ))}
+                </select>
+              )}
 
-            {isFirstBid ? (
-              <button
-                className="bid-button-lg"
-                style={
-                  aiHighlightOpenBid
-                    ? {
-                        boxShadow: "0 0 0 2px rgba(212, 115, 72, 0.78), 0 0 20px rgba(212, 115, 72, 0.28)",
+              {myOwnedTeam && isLive && currentPlayer && (
+                <button
+                  className="button ghost auction-skip-btn"
+                  disabled={
+                    skipVotePending ||
+                    localAuctionState.skipVoteTeamIds.includes(myOwnedTeam.id)
+                  }
+                  onClick={() => void handleSkipVote()}
+                  title="Vote to skip this player"
+                  type="button"
+                >
+                  {localAuctionState.skipVoteTeamIds.includes(myOwnedTeam.id)
+                    ? `Skip voted (${localAuctionState.skipVoteTeamIds.length}/${localTeams.length})`
+                    : skipVotePending
+                    ? "Voting..."
+                    : `Skip (${localAuctionState.skipVoteTeamIds.length}/${localTeams.length})`}
+                </button>
+              )}
+
+              {isFirstBid ? (
+                <button
+                  className="bid-button-lg"
+                  style={
+                    aiHighlightOpenBid
+                      ? {
+                          boxShadow: "0 0 0 2px rgba(212, 115, 72, 0.78), 0 0 20px rgba(212, 115, 72, 0.28)",
+                        }
+                      : undefined
+                  }
+                  disabled={
+                    !isBiddingOpen ||
+                    !currentPlayer ||
+                    !selectedTeam ||
+                    selectedTeam.purseRemaining < (currentPlayer?.basePrice ?? 0) ||
+                    bidPending
+                  }
+                  onClick={() => void handleBid(undefined)}
+                  type="button"
+                >
+                  {bidPending ? (
+                    <span aria-hidden="true" className="btn-spinner" />
+                  ) : (
+                    `Open ${currentPlayer ? formatCurrencyShort(currentPlayer.basePrice) : ""}`
+                  )}
+                </button>
+              ) : (
+                allowedIncrements.map((inc) => {
+                  const nextAmount = (currentBid ?? 0) + inc;
+                  const canAfford = selectedTeam
+                    ? selectedTeam.purseRemaining >= nextAmount
+                    : false;
+                  return (
+                    <button
+                      key={inc}
+                      className={`bid-button-lg${isLeading ? " leading" : ""}`}
+                      style={
+                        aiHighlightedIncrement === inc
+                          ? {
+                              boxShadow:
+                                "0 0 0 2px rgba(212, 115, 72, 0.78), 0 0 20px rgba(212, 115, 72, 0.28)",
+                            }
+                          : undefined
                       }
-                    : undefined
-                }
-                disabled={
-                  !isLive ||
-                  !currentPlayer ||
-                  !selectedTeam ||
-                  selectedTeam.purseRemaining < (currentPlayer?.basePrice ?? 0) ||
-                  bidPending
-                }
-                onClick={() => void handleBid(undefined)}
-                type="button"
-              >
-                {bidPending
-                  ? "..."
-                  : `Open ${currentPlayer ? formatCurrencyShort(currentPlayer.basePrice) : ""}`}
-              </button>
-            ) : (
-              allowedIncrements.map((inc) => {
-                const nextAmount = (currentBid ?? 0) + inc;
-                const canAfford = selectedTeam
-                  ? selectedTeam.purseRemaining >= nextAmount
-                  : false;
-                return (
-                  <button
-                    key={inc}
-                    className={`bid-button-lg${isLeading ? " leading" : ""}`}
-                    style={
-                      aiHighlightedIncrement === inc
-                        ? {
-                            boxShadow:
-                              "0 0 0 2px rgba(212, 115, 72, 0.78), 0 0 20px rgba(212, 115, 72, 0.28)",
-                          }
-                        : undefined
-                    }
-                    disabled={
-                      !isBiddingOpen || !currentPlayer || isLeading || !canAfford || bidPending
-                    }
-                    onClick={() => void handleBid(inc)}
-                    title={`Bid ${formatCurrencyShort(nextAmount)}`}
-                    type="button"
-                  >
-                    {bidPending ? "..." : `+${formatIncrement(inc)}`}
-                  </button>
-                );
-              })
-            )}
+                      disabled={
+                        !isBiddingOpen || !currentPlayer || isLeading || !canAfford || bidPending
+                      }
+                      onClick={() => void handleBid(inc)}
+                      title={`Bid ${formatCurrencyShort(nextAmount)}`}
+                      type="button"
+                    >
+                      {bidPending ? (
+                        <span aria-hidden="true" className="btn-spinner" />
+                      ) : (
+                        `+${formatIncrement(inc)}`
+                      )}
+                    </button>
+                  );
+                })
+              )}
+            </div>
           </footer>
         )}
       </div>

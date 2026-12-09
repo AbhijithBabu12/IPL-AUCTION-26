@@ -19,7 +19,7 @@ async function placeBid(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ teamId, increment }),
   });
-  const payload = (await response.json()) as { error?: string };
+  const payload = (await response.json().catch(() => ({}))) as { error?: string };
   if (!response.ok) return payload.error ?? "Bid failed.";
   return null;
 }
