@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireApiUser } from "@/lib/server/auth";
+import { requireApiUserId } from "@/lib/server/auth";
 import { getRoomEntities, requireRoomMember } from "@/lib/server/room";
 import { buildTeamLeaderboard } from "@/lib/domain/scoring";
 
@@ -127,21 +127,31 @@ export async function POST(req: NextRequest) {
     }
 
     // Everything past here costs money and may read room data.
-    const user = await requireApiUser().catch(() => null);
-    if (!user) {
+    const userId = await requireApiUserId().catch(() => null);
+    if (!userId) {
       return info("Sign in and I can answer that.", 401);
     }
-    if (isRateLimited(user.id)) {
+    if (isRateLimited(userId)) {
       return info("Too many questions at once. Try again in a minute.", 429);
     }
+
+    const groqKey = process.env.GROQ_API_KEY?.trim();
+    if (!groqKey) {
+      return info("The AI assistant is not configured on this server yet.", 503);
+    }
+
+    const isCasualGreeting =
+      /^(?:hi|hello|hey|yo|sup|good\s+(?:morning|afternoon|evening)|how\s+are\s+you|who\s+are\s+you|thanks|thank\s+you)[!?. ]*$/i.test(
+        trimmed,
+      );
 
     let roomContext = "";
     let dataRule = "";
 
-    if (roomCode) {
+    if (roomCode && !isCasualGreeting) {
       try {
         // Members only: the room data includes every team's purse and squad.
-        const { room } = await requireRoomMember(roomCode, user.id);
+        const { room } = await requireRoomMember(roomCode, userId);
         const { players, teams, squads } = await getRoomEntities(room.id);
         const leaderboard = buildTeamLeaderboard(teams, squads, players);
 
@@ -152,14 +162,14 @@ export async function POST(req: NextRequest) {
           return `${p.name} (${p.role}): Base ${p.basePrice}L. ${squad ? `Sold to ${team?.name} for ${squad.purchasePrice}L in Round ${squad.acquiredInRound}` : p.status}`;
         }).join("\n");
 
-        if (playerStrs.length > 10000) {
+        if (playerStrs.length > 4000) {
            const queryWords = trimmed.toLowerCase().split(/\s+/).filter(w => w.length > 2);
            const matchedPlayers = players.filter(p => queryWords.some(w => p.name.toLowerCase().includes(w)));
            const soldPlayers = players.filter(p => p.status === "SOLD");
            
            const combined = Array.from(new Set([...matchedPlayers, ...soldPlayers, ...players]));
            
-           playerStrs = combined.slice(0, 100).map(p => {
+           playerStrs = combined.slice(0, 50).map(p => {
              const squad = squads.find(s => s.playerId === p.id);
              const team = squad ? teams.find(t => t.id === squad.teamId) : null;
              return `${p.name} (${p.role}): Base ${p.basePrice}L. ${squad ? `Sold to ${team?.name} for ${squad.purchasePrice}L` : p.status}`;
@@ -214,12 +224,8 @@ If the user says "upload players" or "seed players" or "upload default players" 
 { "type": "action", "action": "seed_default_players" }
 
 If the user says "create teams" or "make teams" or "add teams" or "setup teams":
-{ "type": "navigation", "route": "/room/{{roomCode}}", "message": "Head to the room setup page and use the Team upload section to add your teams! You can add team names there easily." }
+${roomCode ? `{ "type": "navigation", "route": "/room/${roomCode}", "message": "Head to the room setup page and use the Team upload section to add your teams! You can add team names there easily." }` : `{ "type": "navigation", "route": "/lobby", "message": "Join or create a room first, then add your teams from the room setup page." }`}
 `;
-
-    if (!process.env.GROQ_API_KEY) {
-      return info("The AI assistant is not configured on this server yet.", 503);
-    }
 
     const finalSystemPrompt = `${identityPrompt}\n${roomContext}\n${formatConstraints}`;
 
@@ -227,7 +233,7 @@ If the user says "create teams" or "make teams" or "add teams" or "setup teams":
       method: "POST",
       signal: AbortSignal.timeout(8_000),
       headers: {
-        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+        Authorization: `Bearer ${groqKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -236,14 +242,32 @@ If the user says "create teams" or "make teams" or "add teams" or "setup teams":
           { role: "system", content: finalSystemPrompt },
           { role: "user", content: trimmed },
         ],
+        response_format: { type: "json_object" },
         temperature: 0.2,
         max_tokens: 300,
       }),
     });
 
-    const data = (await response.json()) as {
+    const data = (await response.json().catch(() => ({}))) as {
       choices?: Array<{ message?: { content?: string } }>;
+      error?: { message?: string; code?: string };
     };
+
+    if (!response.ok) {
+      console.error("[ai] Groq request failed", {
+        status: response.status,
+        code: data.error?.code,
+        message: data.error?.message,
+      });
+      if (response.status === 401 || response.status === 403) {
+        return info("My AI API key was rejected. Please check GROQ_API_KEY and redeploy.", 502);
+      }
+      if (response.status === 413 || response.status === 429) {
+        return info("I'm getting too many requests or too much room data right now. Try a shorter question in a moment.", 429);
+      }
+      return info("The AI service returned an error. Please try again in a moment.", 502);
+    }
+
     const rawContent = data.choices?.[0]?.message?.content ?? "";
     const cleanContent = rawContent.replace(/```json/i, "").replace(/```/g, "").trim();
 
