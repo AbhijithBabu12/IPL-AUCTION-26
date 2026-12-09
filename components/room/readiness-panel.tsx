@@ -220,7 +220,7 @@ export function ReadinessPanel({
           alignItems: "flex-start",
           fontSize: "0.85rem",
           padding: "0.3rem 0",
-          borderBottom: "1px solid rgba(255,255,255,0.05)",
+          borderBottom: "1px solid var(--border)",
         }}
       >
         <div style={{ minWidth: 0, flex: 1 }}>
@@ -386,7 +386,7 @@ export function ReadinessPanel({
               <div
                 key={team.id}
                 style={{
-                  borderBottom: "1px solid rgba(255,255,255,0.05)",
+                  borderBottom: "1px solid var(--border)",
                   paddingBottom: "0.5rem",
                   display: "grid",
                   gap: "0.45rem",
@@ -446,7 +446,7 @@ export function ReadinessPanel({
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  borderBottom: "1px solid rgba(255,255,255,0.05)",
+                  borderBottom: "1px solid var(--border)",
                   paddingBottom: "0.2rem",
                   gap: "0.5rem",
                 }}

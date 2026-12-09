@@ -223,8 +223,47 @@ export function StoneAccentDots() {
 export function SumiLandscapeWatermark({
   variant = "pine",
 }: {
-  variant?: "pine" | "vessel" | "bamboo";
+  variant?: "pine" | "vessel" | "bamboo" | "mountains";
 }) {
+  if (variant === "mountains") {
+    return (
+      <svg
+        aria-hidden="true"
+        className="wabi-watermark wabi-watermark-mountains"
+        fill="none"
+        viewBox="0 0 420 180"
+      >
+        <circle
+          cx="340"
+          cy="48"
+          r="24"
+          stroke="#cf5e32"
+          strokeDasharray="116 26"
+          strokeLinecap="round"
+          strokeOpacity="0.22"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M0 156 Q68 112 138 134 T286 98 T420 128 L420 180 L0 180 Z"
+          fill="currentColor"
+          fillOpacity="0.038"
+        />
+        <path
+          d="M0 166 Q94 128 182 146 T348 116 L420 140 L420 180 L0 180 Z"
+          fill="currentColor"
+          fillOpacity="0.048"
+        />
+        <path
+          d="M20 144 C78 128 124 134 186 120 C236 108 292 106 382 118"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeOpacity="0.11"
+          strokeWidth="1.15"
+        />
+      </svg>
+    );
+  }
+
   if (variant === "vessel") {
     return (
       <svg

@@ -19,6 +19,14 @@ import { SquadBoard } from "@/components/auction/squad-board";
 import { TimerBar } from "@/components/auction/timer-bar";
 import { SoldPlayerShowcase } from "@/components/sold-player-showcase";
 import { TradePanel } from "@/components/trades/trade-panel";
+import {
+  BrushDivider,
+  HankoSeal,
+  KintsugiCorner,
+  SeigaihaCorner,
+  StoneAccentDots,
+  SumiLandscapeWatermark,
+} from "@/components/wabi-sabi-ornaments";
 import { connectLiveSocket, type LiveSocket } from "@/lib/client/live-socket";
 import { appConfig, hasBrowserSupabaseEnv } from "@/lib/config";
 import { getAllowedIncrements, getNextBidAmount, MAX_AUCTION_ROUNDS } from "@/lib/domain/auction";
@@ -1857,13 +1865,18 @@ export function AuctionRoomClient({
         <div className={`auction-body${showPlayerBidBar ? " has-bottom-bar" : ""}`}>
           <div className="auction-content">
             {/* Player spotlight */}
-            <div className="panel">
+            <div className="panel wabi-surface-warm">
+              <KintsugiCorner position="top-right" />
+              <SeigaihaCorner position="bottom-left" />
+              <SumiLandscapeWatermark variant="mountains" />
               <div
                 style={{
                   display: "flex",
                   gap: "1.25rem",
                   alignItems: "flex-start",
                   flexWrap: "wrap",
+                  position: "relative",
+                  zIndex: 1,
                 }}
               >
                 <div className="player-avatar">
@@ -1880,7 +1893,9 @@ export function AuctionRoomClient({
                       flexWrap: "wrap",
                     }}
                   >
+                    <HankoSeal variant="vessel" size={20} />
                     <span className="eyebrow">On the block</span>
+                    <StoneAccentDots />
                     {currentPlayer && (
                       <span className={`role-badge ${roleClass}`}>
                         {currentPlayer.role}
@@ -1945,7 +1960,7 @@ export function AuctionRoomClient({
             </div>
 
             {/* Timer */}
-            <div className="panel">
+            <div className="panel wabi-surface-warm">
               <TimerBar
                 isPaused={isPaused}
                 remainingSeconds={remainingSeconds}
@@ -2241,8 +2256,27 @@ export function AuctionRoomClient({
             )}
 
             {/* Recent bids & purchases */}
-            <div className="panel">
-              <h3>Auction feed</h3>
+            <div className="panel wabi-surface-warm">
+              <SeigaihaCorner position="bottom-right" />
+              <div style={{ position: "relative", zIndex: 1 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "0.5rem",
+                    marginBottom: "0.4rem",
+                  }}
+                >
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+                    <HankoSeal variant="leaf" size={18} />
+                    <h3 style={{ margin: 0 }}>Auction feed</h3>
+                  </div>
+                  <StoneAccentDots />
+                </div>
+                <div style={{ marginBottom: "0.65rem" }}>
+                  <BrushDivider />
+                </div>
               <div className="bid-log" style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
                 {feedItems.length === 0 ? (
                   <div className="empty-state">No events recorded yet.</div>
@@ -2253,7 +2287,7 @@ export function AuctionRoomClient({
                     
                     if (item.type === "SOLD") {
                       return (
-                        <div className="bid-row" key={item.id} style={{ background: "rgba(16, 185, 129, 0.1)", borderLeft: "3px solid var(--success)", paddingLeft: "0.5rem" }}>
+                        <div className="bid-row" key={item.id} style={{ background: "rgba(34, 152, 92, 0.1)", borderLeft: "3px solid var(--success)", paddingLeft: "0.5rem" }}>
                           Sold: <strong>{player?.name ?? "Unknown player"}</strong>
                           {" bought by "}
                           <strong style={{ color: "var(--success)" }}>{team?.shortCode ?? "?"}</strong>
@@ -2274,6 +2308,7 @@ export function AuctionRoomClient({
                     );
                   })
                 )}
+              </div>
               </div>
             </div>
 

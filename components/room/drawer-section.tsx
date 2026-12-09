@@ -48,7 +48,7 @@ export function DrawerSection({
           padding: "0.9rem 1.2rem",
           background: open
             ? `color-mix(in srgb, ${accentColor} 60%, transparent)`
-            : "rgba(255,255,255,0.01)",
+            : "transparent",
           border: "none",
           borderBottom: open ? `1px solid ${accentColor}` : "none",
           cursor: "pointer",

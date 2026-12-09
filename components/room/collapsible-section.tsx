@@ -43,7 +43,7 @@ export function CollapsibleSection({
           alignItems: "center",
           gap: "0.6rem",
           padding: "0.9rem 1.2rem",
-          background: open ? `color-mix(in srgb, ${accentColor} 60%, transparent)` : "rgba(255,255,255,0.01)",
+          background: open ? `color-mix(in srgb, ${accentColor} 60%, transparent)` : "transparent",
           border: "none",
           borderBottom: open ? `1px solid ${accentColor}` : "none",
           cursor: "pointer",

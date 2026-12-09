@@ -33,14 +33,14 @@ export function LiveScoreSyncDrawer({ roomCode, initialProviders = [] }: LiveSco
             alignItems: "center",
             gap: "0.6rem",
             padding: "0.9rem 1.2rem",
-            background: "rgba(255,255,255,0.01)",
+            background: "transparent",
             border: "none",
             cursor: "pointer",
             textAlign: "left",
           }}
         >
           <span className="eyebrow" style={{ fontSize: "0.72rem" }}>Fetch &amp; accept match scores</span>
-          <span style={{ fontWeight: 600, fontSize: "1rem", flex: 1, color: "var(--foreground, #fff)" }}>
+          <span style={{ fontWeight: 600, fontSize: "1rem", flex: 1, color: "var(--fg1)" }}>
             Live Score Sync
           </span>
           {/* Right-arrow icon — signals "opens drawer", not expand-in-place */}

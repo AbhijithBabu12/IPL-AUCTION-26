@@ -1,5 +1,6 @@
 import { ActionLink } from "@/components/ui/action-link";
 import { SiteLogo } from "@/components/site-logo";
+import { KintsugiSeam } from "@/components/wabi-sabi-ornaments";
 
 import { ResultsBoard } from "@/components/results/results-board";
 import { ResultsExportBar } from "@/components/results/results-export-bar";
@@ -85,6 +86,9 @@ export default async function ResultsPage({
           ) : null}
         </div>
       </div>
+      <div style={{ margin: "0.25rem 0 0.65rem" }}>
+        <KintsugiSeam />
+      </div>
       <div style={{ display: "flex", justifyContent: "flex-end", padding: "0 0 0.5rem" }}>
         <ResultsExportBar snapshot={snapshot} />
       </div>
@@ -95,7 +99,7 @@ export default async function ResultsPage({
           <CollapsibleSection
             title="Score Sync"
             eyebrow="Points management"
-            accentColor="rgba(235, 226, 212, 0.14)"
+            accentColor="var(--panel-border)"
           >
             <p className="subtle" style={{ marginBottom: "1rem", fontSize: "0.88rem" }}>
               Reset clears all player points. Update Scores rebuilds from stored match data.

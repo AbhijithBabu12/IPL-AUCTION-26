@@ -371,8 +371,8 @@ export function WebscrapeSyncPanel({ roomCode, initialProviders = [] }: Webscrap
                 fontSize: "0.78rem",
                 opacity: p.configured ? 1 : 0.5,
                 cursor: p.configured ? "pointer" : "not-allowed",
-                background: selectedProvider === p.id ? undefined : "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(116, 104, 255, 0.28)",
+                background: selectedProvider === p.id ? undefined : "var(--surface-inset)",
+                border: "1px solid var(--border-strong)",
               }}
               title={p.configured ? "API key configured" : "API key missing"}
               type="button"
@@ -483,9 +483,9 @@ export function WebscrapeSyncPanel({ roomCode, initialProviders = [] }: Webscrap
                     key={srcKey}
                     style={{
                       background: isAccepted
-                        ? "rgba(99, 220, 120, 0.07)"
-                        : "rgba(255,255,255,0.03)",
-                      border: `1px solid ${isAccepted ? "rgba(99,220,120,0.3)" : "rgba(255,255,255,0.08)"}`,
+                        ? "rgba(34, 152, 92, 0.1)"
+                        : "var(--surface-inset)",
+                      border: `1px solid ${isAccepted ? "rgba(34, 152, 92, 0.36)" : "var(--border)"}`,
                       borderRadius: "8px",
                       padding: "0.75rem",
                     }}
@@ -513,7 +513,7 @@ export function WebscrapeSyncPanel({ roomCode, initialProviders = [] }: Webscrap
                             display: "flex",
                             justifyContent: "space-between",
                             padding: "0.18rem 0",
-                            borderBottom: "1px solid rgba(255,255,255,0.05)",
+                            borderBottom: "1px solid var(--border)",
                           }}
                         >
                           <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "70%" }}>

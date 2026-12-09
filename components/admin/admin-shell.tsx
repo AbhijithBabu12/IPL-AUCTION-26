@@ -7,6 +7,7 @@ import { auctionPhaseLabel } from "@/lib/domain/types";
 import { AdminPlayersForm } from "@/components/admin/admin-players-form";
 import { UploadTeamsForm } from "@/components/room/upload-teams-form";
 import { DrawerSection } from "@/components/room/drawer-section";
+import { HankoSeal, KintsugiCorner, KintsugiSeam, SumiLandscapeWatermark } from "@/components/wabi-sabi-ornaments";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -379,8 +380,8 @@ function ScoreSyncTab() {
                       <div
                         key={srcKey}
                         style={{
-                          background: sd.accepted ? "rgba(99,220,120,0.07)" : "rgba(255,255,255,0.03)",
-                          border: `1px solid ${sd.accepted ? "rgba(99,220,120,0.3)" : "rgba(255,255,255,0.08)"}`,
+                          background: sd.accepted ? "rgba(34, 152, 92, 0.1)" : "var(--surface-inset)",
+                          border: `1px solid ${sd.accepted ? "rgba(34, 152, 92, 0.36)" : "var(--border)"}`,
                           borderRadius: "8px",
                           padding: "0.75rem",
                         }}
@@ -391,7 +392,7 @@ function ScoreSyncTab() {
                         </div>
                         <div style={{ fontSize: "0.8rem", marginBottom: "0.65rem" }}>
                           {top.map(([name, pts]) => (
-                            <div key={name} style={{ display: "flex", justifyContent: "space-between", padding: "0.18rem 0", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+                            <div key={name} style={{ display: "flex", justifyContent: "space-between", padding: "0.18rem 0", borderBottom: "1px solid var(--border)" }}>
                               <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "70%" }}>{name}</span>
                               <strong>{pts}</strong>
                             </div>
@@ -1548,8 +1549,8 @@ function SettingsTab() {
             justifyContent: "space-between",
             padding: "1rem",
             borderRadius: "8px",
-            border: "1px solid rgba(255,255,255,0.08)",
-            background: "rgba(255,255,255,0.02)",
+            border: "1px solid var(--border)",
+            background: "var(--surface-inset)",
           }}
         >
           <div>
@@ -1611,20 +1612,30 @@ export function AdminShell({ adminName }: { adminName: string }) {
   return (
     <main className="shell" style={{ paddingTop: "2rem" }}>
       {/* Header */}
-      <div className="panel" style={{ marginBottom: "1.5rem" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
-          <div>
-            <span className="eyebrow">Internal</span>
-            <h1 className="page-title" style={{ fontSize: "clamp(1.4rem, 4vw, 2rem)", marginTop: "0.3rem", marginBottom: 0 }}>
-              IPL Auction — Admin Panel
-            </h1>
+      <div className="panel wabi-surface-warm" style={{ marginBottom: "1.5rem" }}>
+        <KintsugiCorner position="top-right" />
+        <SumiLandscapeWatermark variant="mountains" />
+        <div style={{ position: "relative", zIndex: 1 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
+            <div>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
+                <HankoSeal variant="crest" size={20} />
+                <span className="eyebrow">Internal</span>
+              </div>
+              <h1 className="page-title" style={{ fontSize: "clamp(1.4rem, 4vw, 2rem)", marginTop: "0.3rem", marginBottom: 0 }}>
+                IPL Auction — Admin Panel
+              </h1>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+              <Link className="button ghost" href="/lobby" style={{ fontSize: "0.85rem" }}>
+                ← Back to lobby
+              </Link>
+              <span className="pill highlight" style={{ fontSize: "0.78rem" }}>Superadmin</span>
+              <span className="subtle" style={{ fontSize: "0.85rem" }}>{adminName}</span>
+            </div>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <Link className="button ghost" href="/lobby" style={{ fontSize: "0.85rem" }}>
-              ← Back to lobby
-            </Link>
-            <span className="pill highlight" style={{ fontSize: "0.78rem" }}>Superadmin</span>
-            <span className="subtle" style={{ fontSize: "0.85rem" }}>{adminName}</span>
+          <div style={{ marginTop: "0.75rem" }}>
+            <KintsugiSeam />
           </div>
         </div>
       </div>
@@ -1634,7 +1645,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Score Sync"
           eyebrow="Cricsheet & Live data"
-          accentColor="rgba(235,226,212,0.14)"
+          accentColor="var(--panel-border)"
         >
           <ScoreSyncTab />
         </DrawerSection>
@@ -1642,7 +1653,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Rooms"
           eyebrow="Room overview"
-          accentColor="rgba(235,226,212,0.14)"
+          accentColor="var(--panel-border)"
         >
           <RoomsTab />
         </DrawerSection>
@@ -1650,7 +1661,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Players & Teams"
           eyebrow="Global player pool"
-          accentColor="rgba(235,226,212,0.14)"
+          accentColor="var(--panel-border)"
         >
           <PlayersTeamsTab />
         </DrawerSection>
@@ -1658,7 +1669,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Players & Points"
           eyebrow="Per-room stats"
-          accentColor="rgba(235,226,212,0.14)"
+          accentColor="var(--panel-border)"
         >
           <PlayersPointsTab />
         </DrawerSection>
@@ -1666,7 +1677,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Score Correction"
           eyebrow="Manual stat overrides"
-          accentColor="rgba(235,226,212,0.14)"
+          accentColor="var(--panel-border)"
         >
           <ScoreCorrectionTab />
         </DrawerSection>
@@ -1674,7 +1685,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Superadmins"
           eyebrow="Access control"
-          accentColor="rgba(235,226,212,0.14)"
+          accentColor="var(--panel-border)"
         >
           <SuperadminTab />
         </DrawerSection>

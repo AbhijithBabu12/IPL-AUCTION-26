@@ -163,7 +163,7 @@ export function RoomCardList({ rooms }: { rooms: RoomSummary[] }) {
                     <span
                       className="pill"
                       style={{
-                        color: "#e28b63",
+                        color: "var(--primary-strong)",
                         borderColor: "rgba(212,115,72,0.34)",
                         background: "rgba(212,115,72,0.1)",
                       }}

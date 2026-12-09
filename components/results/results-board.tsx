@@ -227,7 +227,7 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
             <span className="pill">{snapshot.squads.length} players sold</span>
           </div>
         }
-        accentColor="rgba(235, 226, 212, 0.14)"
+        accentColor="var(--panel-border)"
         width="min(1100px, 100vw)"
       >
         <div className="results-team-board-grid">
@@ -235,12 +235,14 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
             <motion.article
               className="results-team-card"
               key={teamScore.teamId}
+              style={{ position: "relative", overflow: "hidden" }}
               initial={reduced ? undefined : { opacity: 0, y: 12 }}
               animate={reduced ? undefined : { opacity: 1, y: 0 }}
               whileHover={reduced ? undefined : { y: -3, boxShadow: "0 14px 36px rgba(212,115,72,0.12)" }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="results-team-card-head">
+              <SeigaihaCorner position="bottom-right" />
+              <div className="results-team-card-head" style={{ position: "relative", zIndex: 1 }}>
                 <div>
                   <div className="results-team-chip">{teamScore.shortCode}</div>
                   <h3 style={{ margin: "0.55rem 0 0.15rem" }}>{teamScore.teamName}</h3>
@@ -292,7 +294,7 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
               <span className="pill">{snapshot.squads.length} players</span>
             </div>
           }
-          accentColor="rgba(255,255,255,0.08)"
+          accentColor="var(--panel-border)"
           width="min(680px, 100vw)"
         >
           <div className="card-list">
@@ -324,7 +326,7 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
               <span className="pill">{snapshot.trades.length} trade{snapshot.trades.length !== 1 ? "s" : ""}</span>
             </div>
           }
-          accentColor="rgba(255,255,255,0.08)"
+          accentColor="var(--panel-border)"
           width="min(560px, 100vw)"
         >
           {snapshot.trades.length === 0 ? (

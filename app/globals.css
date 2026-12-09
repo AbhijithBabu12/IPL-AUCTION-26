@@ -510,6 +510,29 @@ code, kbd, samp, pre {
   opacity: 0.72;
 }
 
+.wabi-watermark-mountains {
+  right: 0;
+  bottom: 0;
+  width: min(360px, 68%);
+  height: auto;
+  opacity: 0.78;
+}
+
+@media (max-width: 640px) {
+  .wabi-watermark-mountains {
+    width: min(260px, 78%);
+    opacity: 0.62;
+  }
+  .wabi-kintsugi-corner {
+    width: 64px;
+    height: 64px;
+  }
+  .wabi-seigaiha-corner {
+    width: 88px;
+    height: 62px;
+  }
+}
+
 .wabi-brush-divider {
   display: block;
   width: 100%;
