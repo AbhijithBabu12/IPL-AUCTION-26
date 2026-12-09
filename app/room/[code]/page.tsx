@@ -175,7 +175,7 @@ export default async function RoomPage({
           {snapshot.currentMember.isAdmin ? (
             <>
               {/* Admin My Team — same panel as member view */}
-              <div className="panel" style={{ borderColor: "rgba(251,191,36,0.18)", background: "linear-gradient(145deg, rgba(251,191,36,0.05), rgba(10,8,30,0.5))" }}>
+              <div className="panel" style={{ borderColor: "rgba(255, 90, 0, 0.38)", background: "#0d0d0d" }}>
                 <h2 style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <span>My Team</span>
                   <span className="eyebrow" style={{ fontSize: "0.65rem" }}>Admin</span>
@@ -309,7 +309,7 @@ export default async function RoomPage({
                 Upload a completed auction sheet to fill teams, players, and squads in one step.
               </span>
             }
-            accentColor="rgba(183,121,31,0.3)"
+            accentColor="rgba(255, 90, 0, 0.35)"
             width="min(600px, 100vw)"
           >
             <ImportResultsForm roomCode={snapshot.room.code} />
@@ -321,7 +321,7 @@ export default async function RoomPage({
 
       {snapshot.currentMember.isAdmin && snapshot.teams.length > 0 ? (
         <div style={{ marginTop: "1rem" }}>
-          <CollapsibleSection title="Team ownership" accentColor="rgba(255,255,255,0.1)">
+          <CollapsibleSection title="Team ownership" accentColor="rgba(255, 255, 255, 0.14)">
             <p className="subtle" style={{ marginBottom: "1rem", fontSize: "0.88rem" }}>
               Assign joined room members to teams. Each member can only own one team at a time.
             </p>
@@ -346,7 +346,7 @@ export default async function RoomPage({
                 <span className="pill">{snapshot.trades.filter((t) => t.status === "PENDING").length} pending</span>
               </div>
             }
-            accentColor="rgba(183,121,31,0.25)"
+            accentColor="rgba(255, 90, 0, 0.3)"
             width="min(820px, 100vw)"
           >
             <TradePanel

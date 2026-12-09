@@ -41,7 +41,7 @@ export function RoomCardList({ rooms }: { rooms: RoomSummary[] }) {
           initial={reduced ? undefined : { opacity: 0, y: 10 }}
           animate={reduced ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1], delay: i * 0.04 }}
-          whileHover={reduced ? undefined : { y: -2, boxShadow: "0 16px 40px rgba(99,102,241,0.16)" }}
+          whileHover={reduced ? undefined : { y: -2, boxShadow: "0 12px 32px rgba(255, 90, 0, 0.14)" }}
         >
           <Link className="room-card" href={`/room/${summary.room.code}`} style={{ display: "block" }}>
             <div className="header-row">
@@ -54,7 +54,7 @@ export function RoomCardList({ rooms }: { rooms: RoomSummary[] }) {
                   {deriveRoleLabel({ isAdmin: summary.isAdmin, isPlayer: summary.isPlayer })}
                 </span>
                 {summary.auctionPhase === "COMPLETED" ? (
-                  <span className="pill" style={{ color: "#fcd34d", borderColor: "rgba(245,158,11,0.28)", background: "rgba(245,158,11,0.08)" }}>
+                  <span className="pill" style={{ color: "#ff7a2f", borderColor: "rgba(255,90,0,0.4)", background: "rgba(255,90,0,0.1)" }}>
                     Auction complete
                   </span>
                 ) : null}

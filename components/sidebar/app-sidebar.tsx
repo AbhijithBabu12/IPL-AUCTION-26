@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 
 import { signOutAction } from "@/app/login/actions";
+import { SiteLogo } from "@/components/site-logo";
 import type { UserProfile } from "@/lib/domain/types";
 
 /* ─────────────────────────────────────────────
@@ -54,12 +55,12 @@ function getInitials(displayName: string | null, email: string | null): string {
 }
 
 const AVATAR_GRADIENTS = [
-  "linear-gradient(135deg, #6366f1, #2a3b7a)",
-  "linear-gradient(135deg, #10b981, #047857)",
-  "linear-gradient(135deg, #f472b6, #be185d)",
-  "linear-gradient(135deg, #fbbf24, #c9182b)",
-  "linear-gradient(135deg, #60a5fa, #1e40af)",
-  "linear-gradient(135deg, #a78bfa, #5b21b6)",
+  "linear-gradient(135deg, #ff5a00, #c2410c)",
+  "linear-gradient(135deg, #ea580c, #171717)",
+  "linear-gradient(135deg, #ff7a2f, #9a3412)",
+  "linear-gradient(135deg, #262626, #ff5a00)",
+  "linear-gradient(135deg, #f97316, #7c2d12)",
+  "linear-gradient(135deg, #333333, #171717)",
 ];
 function avatarColor(id: string) {
   return AVATAR_GRADIENTS[id.charCodeAt(0) % AVATAR_GRADIENTS.length];
@@ -199,14 +200,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
         {/* ── Brand + collapse toggle ── */}
         <div className="sidebar-brand">
           <Link href="/lobby" className="sidebar-logo-link" title="SFL Home">
-            <Image
-              alt="SFL"
-              src="/images/sfl.png"
-              width={28}
-              height={28}
-              style={{ objectFit: "contain", flexShrink: 0 }}
-            />
-            {!collapsed && <span className="sidebar-brand-text">SFL</span>}
+            <SiteLogo compact={collapsed} size={22} />
           </Link>
 
           {/* Desktop collapse toggle */}

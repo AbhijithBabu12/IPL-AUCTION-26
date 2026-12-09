@@ -378,16 +378,17 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
           whileTap={{ scale: 0.9 }}
           onClick={() => setOpen((value) => !value)}
           style={{
-            width: "64px",
-            height: "64px",
-            borderRadius: "50%",
-            background: "linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%)",
-            border: "2px solid rgba(165, 180, 252, 0.4)",
+            width: "60px",
+            height: "60px",
+            borderRadius: "4px",
+            background: "#0b0b0b",
+            border: "1px solid #2e2e2e",
+            borderBottom: "3px solid #ff5a00",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             cursor: "pointer",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.6), inset 0 2px 10px rgba(255,255,255,0.2)",
+            boxShadow: "0 12px 32px rgba(0,0,0,0.7)",
             overflow: "hidden"
           }}
           type="button"
@@ -412,21 +413,21 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
               maxWidth: "calc(100vw - 48px)",
               height: "500px",
               maxHeight: "calc(100dvh - 140px)",
-              background: "rgba(15, 23, 42, 0.75)",
-              backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.15)",
-              borderRadius: "16px",
+              background: "#0d0d0d",
+              border: "1px solid #2c2c2c",
+              borderTop: "3px solid #ff5a00",
+              borderRadius: "4px",
               display: "flex",
               flexDirection: "column",
               overflow: "hidden",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.5)",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.8)",
               zIndex: 50,
             }}
           >
             {/* Header */}
-            <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", display: "flex", alignItems: "center", gap: "10px", background: "linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%)" }}>
-              <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#10b981', boxShadow: '0 0 12px #10b981' }} />
-              <span style={{ color: '#fff', fontSize: '15px', fontWeight: 600, fontFamily: 'var(--font-display, inherit)', letterSpacing: '0.5px' }}>Rocky (SFL Bot)</span>
+            <div style={{ padding: "14px 18px", borderBottom: "1px solid #242424", display: "flex", alignItems: "center", gap: "10px", background: "#121212" }}>
+              <div style={{ width: 8, height: 8, borderRadius: "1px", background: "#ff5a00", boxShadow: "0 0 10px rgba(255,90,0,0.7)" }} />
+              <span style={{ color: "#f5f3ee", fontSize: "14px", fontWeight: 700, fontFamily: "var(--font-display, inherit)", letterSpacing: "0.02em" }}>Rocky (SFL Bot)</span>
               
               <button 
                 onClick={() => setOpen(false)}
@@ -462,10 +463,11 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
                     <div
                       style={{
                         padding: "10px 14px",
-                        borderRadius: chatMessage.role === "user" ? "14px 14px 2px 14px" : "14px 14px 14px 2px",
-                        background: chatMessage.role === "user" ? "linear-gradient(135deg, #6366f1, #4f46e5)" : "rgba(255,255,255,0.08)",
-                        border: chatMessage.role === "user" ? "none" : "1px solid rgba(255,255,255,0.1)",
-                        color: "white",
+                        borderRadius: "3px",
+                        background: chatMessage.role === "user" ? "#ff5a00" : "#171717",
+                        border: chatMessage.role === "user" ? "1px solid #ff7a2f" : "1px solid #2a2a2a",
+                        color: chatMessage.role === "user" ? "#070707" : "#f5f3ee",
+                        fontWeight: chatMessage.role === "user" ? 600 : 400,
                         fontSize: "14px",
                         lineHeight: 1.5,
                         whiteSpace: "pre-wrap",
@@ -545,25 +547,24 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
                   placeholder="Ask Rocky..."
                   style={{
                     width: "100%",
-                    padding: "14px 44px 14px 18px",
-                    borderRadius: "999px",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    background: "rgba(15,23,42,0.5)",
-                    color: "white",
+                    padding: "12px 44px 12px 14px",
+                    borderRadius: "3px",
+                    border: "1px solid #2e2e2e",
+                    background: "#141414",
+                    color: "#f5f3ee",
                     fontSize: "14px",
                     outline: "none",
-                    boxShadow: "inset 0 2px 5px rgba(0,0,0,0.2)",
-                    transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
+                    transition: "all 0.2s ease"
                   }}
                   onFocus={(e) => {
-                     e.target.style.borderColor = "rgba(99,102,241,0.6)";
-                     e.target.style.background = "rgba(15,23,42,0.8)";
-                     e.target.style.boxShadow = "inset 0 2px 5px rgba(0,0,0,0.2), 0 0 0 3px rgba(99,102,241,0.15)";
+                     e.target.style.borderColor = "#ff5a00";
+                     e.target.style.background = "#181818";
+                     e.target.style.boxShadow = "0 0 0 2px rgba(255,90,0,0.2)";
                   }}
                   onBlur={(e) => {
-                     e.target.style.borderColor = "rgba(255,255,255,0.1)";
-                     e.target.style.background = "rgba(15,23,42,0.5)";
-                     e.target.style.boxShadow = "inset 0 2px 5px rgba(0,0,0,0.2)";
+                     e.target.style.borderColor = "#2e2e2e";
+                     e.target.style.background = "#141414";
+                     e.target.style.boxShadow = "none";
                   }}
                 />
                 <motion.button
@@ -573,15 +574,15 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
                   style={{
                     position: "absolute",
                     right: "6px",
-                    width: "32px",
-                    height: "32px",
-                    borderRadius: "50%",
-                    background: message.trim() ? "#6366f1" : "transparent",
+                    width: "30px",
+                    height: "30px",
+                    borderRadius: "2px",
+                    background: message.trim() ? "#ff5a00" : "transparent",
                     border: "none",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: message.trim() ? "white" : "rgba(255,255,255,0.3)",
+                    color: message.trim() ? "#070707" : "rgba(255,255,255,0.3)",
                     cursor: message.trim() ? "pointer" : "default",
                     transition: "all 0.2s"
                   }}
@@ -597,9 +598,9 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
 
       <style jsx>{`
         @keyframes premium-pulse {
-          0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.6), 0 10px 30px rgba(0,0,0,0.6); }
-          70% { box-shadow: 0 0 0 22px rgba(99, 102, 241, 0), 0 10px 30px rgba(0,0,0,0.6); }
-          100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0), 0 10px 30px rgba(0,0,0,0.6); }
+          0% { box-shadow: 0 0 0 0 rgba(255, 90, 0, 0.45), 0 12px 32px rgba(0,0,0,0.7); }
+          70% { box-shadow: 0 0 0 16px rgba(255, 90, 0, 0), 0 12px 32px rgba(0,0,0,0.7); }
+          100% { box-shadow: 0 0 0 0 rgba(255, 90, 0, 0), 0 12px 32px rgba(0,0,0,0.7); }
         }
         .sfl-chatbot-pulse {
           animation: premium-pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -613,11 +614,11 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
           background: transparent;
         }
         .sfl-chat-scroll::-webkit-scrollbar-thumb {
-          background-color: rgba(99, 102, 241, 0.4);
-          border-radius: 10px;
+          background-color: rgba(255, 90, 0, 0.4);
+          border-radius: 2px;
         }
         .sfl-chat-scroll::-webkit-scrollbar-thumb:hover {
-          background-color: rgba(99, 102, 241, 0.8);
+          background-color: rgba(255, 90, 0, 0.8);
         }
       `}</style>
     </>

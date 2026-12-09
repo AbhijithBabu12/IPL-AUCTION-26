@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+import { SiteLogo } from "@/components/site-logo";
 
 import {
   AuctionChatPanel,
@@ -1678,17 +1679,10 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
             }}
           >
             <span
-              style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }}
+              style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexShrink: 0 }}
             >
-              <Image
-                alt="SFL"
-                height={22}
-                src="/images/sfl.png"
-                style={{ objectFit: "contain" }}
-                width={22}
-              />
-              <span className="brand" style={{ fontSize: "0.95rem", letterSpacing: "-0.03em" }}>
-                SFL
+              <span className="brand" style={{ fontSize: "1rem", display: "inline-flex" }}>
+                <SiteLogo size={20} />
               </span>
               <span style={{ opacity: 0.35, fontSize: "0.85rem" }}>•</span>
               <span style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "0.9rem" }}>
@@ -1974,7 +1968,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
                 );
               }
               return (
-                <div className="panel" style={{ borderColor: "rgba(183,121,31,0.3)", background: "rgba(183,121,31,0.04)" }}>
+                <div className="panel" style={{ borderColor: "rgba(255,90,0,0.4)", background: "rgba(255,90,0,0.05)" }}>
                   <h3 style={{ margin: "0 0 0.25rem" }}>Round {localAuctionState.currentRound} complete</h3>
                   <p className="subtle" style={{ margin: "0 0 0.75rem", fontSize: "0.875rem" }}>
                     Pick the unsold players you want in Round {localAuctionState.currentRound + 1}.
@@ -2053,7 +2047,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
               const atCap = localAuctionState.currentRound >= MAX_AUCTION_ROUNDS;
 
               return (
-                <div className="panel" style={{ borderColor: "rgba(183,121,31,0.3)", background: "rgba(183,121,31,0.04)" }}>
+                <div className="panel" style={{ borderColor: "rgba(255,90,0,0.4)", background: "rgba(255,90,0,0.05)" }}>
                   <h3 style={{ margin: "0 0 0.25rem" }}>Round {localAuctionState.currentRound} complete</h3>
                   {atCap ? (
                     <p className="subtle" style={{ margin: "0 0 0.75rem", fontSize: "0.875rem" }}>
@@ -2293,7 +2287,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
                 style={
                   aiHighlightOpenBid
                     ? {
-                        boxShadow: "0 0 0 2px rgba(129, 140, 248, 0.95), 0 0 24px rgba(99, 102, 241, 0.35)",
+                        boxShadow: "0 0 0 2px rgba(255, 90, 0, 0.95), 0 0 20px rgba(255, 90, 0, 0.35)",
                       }
                     : undefined
                 }
@@ -2325,7 +2319,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
                       aiHighlightedIncrement === inc
                         ? {
                             boxShadow:
-                              "0 0 0 2px rgba(129, 140, 248, 0.95), 0 0 24px rgba(99, 102, 241, 0.35)",
+                              "0 0 0 2px rgba(255, 90, 0, 0.95), 0 0 20px rgba(255, 90, 0, 0.35)",
                           }
                         : undefined
                     }

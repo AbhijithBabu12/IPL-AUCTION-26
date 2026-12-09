@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Live fantasy IPL auction game. Build your IPL squad through real-time player auctions, manage your purse, and track results.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0a0a0f",
-    theme_color: "#0a0a0f",
+    background_color: "#070707",
+    theme_color: "#ff5a00",
     icons: [
       {
         src: "/favicon.ico",

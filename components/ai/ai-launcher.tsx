@@ -23,16 +23,17 @@ export default function AiLauncher() {
           );
         }}
         style={{
-          width: "64px",
-          height: "64px",
-          borderRadius: "50%",
-          background: "linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%)",
-          border: "2px solid rgba(165, 180, 252, 0.4)",
+          width: "60px",
+          height: "60px",
+          borderRadius: "4px",
+          background: "#0b0b0b",
+          border: "1px solid #2e2e2e",
+          borderBottom: "3px solid #ff5a00",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           cursor: "pointer",
-          boxShadow: "0 10px 30px rgba(0,0,0,0.6), inset 0 2px 10px rgba(255,255,255,0.2)",
+          boxShadow: "0 12px 32px rgba(0, 0, 0, 0.7)",
           overflow: "hidden",
         }}
         type="button"

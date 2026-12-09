@@ -67,7 +67,7 @@ export default async function LobbyPage() {
     <main className="shell">
       <div className="nav">
         <div>
-          <div className="brand">Lobby</div>
+          <div className="brand"><SiteLogo suffix="Lobby" /></div>
           <div className="subtle">
             {user.displayName ?? user.email ?? "Signed-in user"}
           </div>
@@ -121,7 +121,7 @@ export default async function LobbyPage() {
               <span className="pill">{snapshot.rooms.length} room{snapshot.rooms.length !== 1 ? "s" : ""}</span>
             ) : null
           }
-          accentColor="rgba(99,102,241,0.2)"
+          accentColor="rgba(255, 90, 0, 0.35)"
         >
           <RoomCardList rooms={snapshot.rooms} />
         </DrawerSection>

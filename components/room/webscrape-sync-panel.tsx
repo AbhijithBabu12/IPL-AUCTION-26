@@ -450,9 +450,9 @@ export function WebscrapeSyncPanel({ roomCode, initialProviders = [] }: Webscrap
             {sourceKeys.length > 1 && (
               <div
                 style={{
-                  background: "rgba(99,102,241,0.08)",
-                  border: "1px solid rgba(99,102,241,0.2)",
-                  borderRadius: "6px",
+                  background: "rgba(255,90,0,0.08)",
+                  border: "1px solid rgba(255,90,0,0.32)",
+                  borderRadius: "3px",
                   padding: "0.45rem 0.75rem",
                   fontSize: "0.81rem",
                 }}

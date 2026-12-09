@@ -2,13 +2,13 @@
   display: inline-block;
   background: linear-gradient(
     90deg,
-    rgba(99, 102, 241, 0.06) 25%,
-    rgba(99, 102, 241, 0.16) 50%,
-    rgba(99, 102, 241, 0.06) 75%
+    #141414 25%,
+    rgba(255, 90, 0, 0.14) 50%,
+    #141414 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.6s ease-in-out infinite;
-  border-radius: 6px;
+  border-radius: 2px;
   min-height: 1em;
 }
 

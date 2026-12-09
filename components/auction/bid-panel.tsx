@@ -48,8 +48,8 @@ function BidButton({
       style={{
         ...(highlighted
           ? {
-              boxShadow: "0 0 0 2px rgba(129, 140, 248, 0.95), 0 0 24px rgba(99, 102, 241, 0.35)",
-              borderColor: "rgba(129, 140, 248, 0.95)",
+              boxShadow: "0 0 0 2px rgba(255, 90, 0, 0.9), 0 0 20px rgba(255, 90, 0, 0.3)",
+              borderColor: "rgba(255, 90, 0, 0.95)",
             }
           : {}),
         ...style,

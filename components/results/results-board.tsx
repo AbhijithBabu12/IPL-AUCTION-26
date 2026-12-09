@@ -119,7 +119,7 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
                 key={teamScore.teamId}
                 variants={reduced ? undefined : slideRight}
                 transition={spring.smooth}
-                whileHover={reduced ? undefined : { x: 4, backgroundColor: "rgba(99,102,241,0.06)" }}
+                whileHover={reduced ? undefined : { x: 4, backgroundColor: "rgba(255,90,0,0.08)" }}
               >
                 <motion.div
                   className={`results-rank-chip rank-${teamScore.rank <= 3 ? teamScore.rank : "rest"}`}
@@ -200,7 +200,7 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
             <span className="pill">{snapshot.squads.length} players sold</span>
           </div>
         }
-        accentColor="rgba(99,102,241,0.2)"
+        accentColor="rgba(255,90,0,0.3)"
         width="min(1100px, 100vw)"
       >
         <div className="results-team-board-grid">
@@ -210,7 +210,7 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
               key={teamScore.teamId}
               initial={reduced ? undefined : { opacity: 0, y: 12 }}
               animate={reduced ? undefined : { opacity: 1, y: 0 }}
-              whileHover={reduced ? undefined : { y: -3, boxShadow: "0 16px 40px rgba(99,102,241,0.14)" }}
+              whileHover={reduced ? undefined : { y: -3, boxShadow: "0 14px 36px rgba(255,90,0,0.14)" }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="results-team-card-head">

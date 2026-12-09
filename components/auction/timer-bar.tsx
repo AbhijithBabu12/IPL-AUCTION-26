@@ -22,9 +22,9 @@ export function TimerBar({
     : "normal";
 
   const fillColor =
-    urgency === "critical" ? "linear-gradient(90deg, #f43f5e, #fb7185)"
-    : urgency === "warning"  ? "linear-gradient(90deg, #f59e0b, #fbbf24)"
-    : "linear-gradient(90deg, var(--primary), var(--primary-strong))";
+    urgency === "critical" ? "linear-gradient(90deg, #ef4444, #f87171)"
+    : urgency === "warning"  ? "linear-gradient(90deg, #ff5a00, #ff8c1a)"
+    : "linear-gradient(90deg, #ff5a00, #ff7a2f)";
 
   return (
     <div>

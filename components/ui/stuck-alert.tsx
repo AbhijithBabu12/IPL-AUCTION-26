@@ -21,11 +21,12 @@ export function StuckAlert({ delayMs = 7000 }: { delayMs?: number }) {
       style={{
         marginTop: "1.5rem",
         padding: "0.65rem 1rem",
-        borderRadius: "8px",
-        border: "1px solid rgba(251,191,36,0.25)",
-        background: "rgba(251,191,36,0.06)",
+        borderRadius: "3px",
+        border: "1px solid rgba(255, 90, 0, 0.35)",
+        borderLeft: "3px solid #ff5a00",
+        background: "rgba(255, 90, 0, 0.08)",
         fontSize: "0.82rem",
-        color: "rgba(251,191,36,0.85)",
+        color: "#ffb385",
         textAlign: "center",
         animation: "fadeIn 0.4s ease",
       }}

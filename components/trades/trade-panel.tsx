@@ -273,7 +273,7 @@ function ProposeForm({
       </div>
 
       <div className="grid two" style={{ gap: "1rem", marginTop: "1rem", marginBottom: "1rem" }}>
-        <div className="panel" style={{ background: "linear-gradient(145deg, rgba(59, 130, 246, 0.08), rgba(0, 0, 0, 0.2))", borderColor: "rgba(59, 130, 246, 0.3)" }}>
+        <div className="panel" style={{ background: "#0d0d0d", borderColor: "rgba(255, 90, 0, 0.35)" }}>
           <strong style={{ fontSize: "1rem", display: "block", marginBottom: "0.2rem", color: "var(--primary-strong)" }}>
             {myTeam?.shortCode ?? "Select Team"} offers
           </strong>
@@ -322,7 +322,7 @@ function ProposeForm({
           </div>
         </div>
 
-        <div className="panel" style={{ background: "linear-gradient(145deg, rgba(139, 92, 246, 0.08), rgba(0, 0, 0, 0.2))", borderColor: "rgba(139, 92, 246, 0.3)" }}>
+        <div className="panel" style={{ background: "#0d0d0d", borderColor: "#2e2e2e" }}>
           <strong style={{ fontSize: "1rem", display: "block", marginBottom: "0.2rem", color: "var(--secondary)" }}>
             {theirTeam?.shortCode ?? "Select Target"} offers
           </strong>

@@ -697,7 +697,7 @@ function PlayersTeamsTab() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
       {/* Global player pool — pushes to all rooms */}
-      <div className="panel" style={{ borderColor: "rgba(99,102,241,0.2)", background: "rgba(99,102,241,0.03)" }}>
+      <div className="panel" style={{ borderColor: "rgba(255,90,0,0.3)", background: "#0d0d0d" }}>
         <span className="eyebrow">Global — affects every room</span>
         <h2 style={{ marginTop: "0.4rem", marginBottom: "0.5rem" }}>Player Pool</h2>
         <p className="subtle" style={{ marginBottom: "1rem", fontSize: "0.88rem" }}>
@@ -708,7 +708,7 @@ function PlayersTeamsTab() {
       </div>
 
       {/* Per-room team upload */}
-      <div className="panel" style={{ borderColor: "rgba(99,102,241,0.2)", background: "rgba(99,102,241,0.03)" }}>
+      <div className="panel" style={{ borderColor: "rgba(255,90,0,0.3)", background: "#0d0d0d" }}>
         <span className="eyebrow">Per-room</span>
         <h2 style={{ marginTop: "0.4rem", marginBottom: "1rem" }}>Team Upload</h2>
         <div className="field" style={{ marginBottom: "1rem" }}>
@@ -810,14 +810,14 @@ function PlayersPointsTab() {
   });
 
   const statusColor: Record<string, string> = {
-    SOLD: "rgba(99,220,120,0.18)",
-    UNSOLD: "rgba(244,63,94,0.14)",
-    AVAILABLE: "rgba(99,102,241,0.14)",
+    SOLD: "rgba(34,197,94,0.16)",
+    UNSOLD: "rgba(239,68,68,0.14)",
+    AVAILABLE: "rgba(255,90,0,0.14)",
   };
   const statusText: Record<string, string> = {
-    SOLD: "#4ade80",
-    UNSOLD: "#f87171",
-    AVAILABLE: "#a5b4fc",
+    SOLD: "#86efac",
+    UNSOLD: "#fca5a5",
+    AVAILABLE: "#ff7a2f",
   };
 
   function SortTh({ label, col }: { label: string; col: SortKey }) {
@@ -827,7 +827,7 @@ function PlayersPointsTab() {
         style={{
           padding: "0.65rem 0.9rem",
           textAlign: col === "totalPoints" ? "right" : "left",
-          color: active ? "var(--accent, #7468ff)" : "var(--subtle, #888)",
+          color: active ? "#ff5a00" : "var(--subtle, #888)",
           fontWeight: 600,
           fontSize: "0.75rem",
           letterSpacing: "0.05em",
@@ -923,9 +923,9 @@ function PlayersPointsTab() {
                           className="pill"
                           style={{
                             fontSize: "0.75rem",
-                            background: "rgba(99,102,241,0.12)",
-                            color: "var(--accent, #a5b4fc)",
-                            border: "1px solid rgba(99,102,241,0.22)",
+                            background: "rgba(255,90,0,0.12)",
+                            color: "#ff7a2f",
+                            border: "1px solid rgba(255,90,0,0.32)",
                           }}
                         >
                           {player.iplTeam}
@@ -1281,7 +1281,7 @@ function SuperadminTab() {
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginTop: "0.5rem" }}>
             {superadmins.map((sa) => (
-              <div key={sa.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.6rem 0.85rem", borderRadius: "10px", background: "rgba(99,102,241,0.07)", border: "1px solid rgba(99,102,241,0.14)" }}>
+              <div key={sa.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.6rem 0.85rem", borderRadius: "3px", background: "rgba(255,90,0,0.08)", border: "1px solid rgba(255,90,0,0.24)" }}>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>{sa.display_name ?? "—"}</div>
                   <div className="subtle" style={{ fontSize: "0.8rem" }}>{sa.email ?? "—"}</div>
@@ -1530,7 +1530,7 @@ function SettingsTab() {
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
       <div
         className="panel"
-        style={{ borderColor: "rgba(99,102,241,0.2)", background: "rgba(99,102,241,0.03)" }}
+        style={{ borderColor: "rgba(255,90,0,0.3)", background: "#0d0d0d" }}
       >
         <span className="eyebrow">Feature Flags</span>
         <h2 style={{ marginTop: "0.4rem", marginBottom: "0.5rem" }}>User Permissions</h2>
@@ -1576,7 +1576,7 @@ function SettingsTab() {
               borderRadius: "14px",
               border: "none",
               cursor: saving ? "not-allowed" : "pointer",
-              background: flags?.user_score_fetch ? "var(--accent, #7468ff)" : "rgba(255,255,255,0.12)",
+              background: flags?.user_score_fetch ? "#ff5a00" : "rgba(255,255,255,0.14)",
               position: "relative",
               transition: "background 0.2s",
               opacity: saving ? 0.6 : 1,
@@ -1634,7 +1634,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Score Sync"
           eyebrow="Cricsheet & Live data"
-          accentColor="rgba(56,189,248,0.22)"
+          accentColor="rgba(255,90,0,0.3)"
         >
           <ScoreSyncTab />
         </DrawerSection>
@@ -1642,7 +1642,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Rooms"
           eyebrow="Room overview"
-          accentColor="rgba(99,102,241,0.2)"
+          accentColor="rgba(255,90,0,0.28)"
         >
           <RoomsTab />
         </DrawerSection>
@@ -1650,7 +1650,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Players & Teams"
           eyebrow="Global player pool"
-          accentColor="rgba(99,102,241,0.2)"
+          accentColor="rgba(255,90,0,0.28)"
         >
           <PlayersTeamsTab />
         </DrawerSection>
@@ -1658,7 +1658,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Players & Points"
           eyebrow="Per-room stats"
-          accentColor="rgba(251,191,36,0.2)"
+          accentColor="rgba(255,90,0,0.28)"
         >
           <PlayersPointsTab />
         </DrawerSection>
@@ -1666,7 +1666,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Score Correction"
           eyebrow="Manual stat overrides"
-          accentColor="rgba(183,121,31,0.25)"
+          accentColor="rgba(255,90,0,0.28)"
         >
           <ScoreCorrectionTab />
         </DrawerSection>
@@ -1674,7 +1674,7 @@ export function AdminShell({ adminName }: { adminName: string }) {
         <DrawerSection
           title="Superadmins"
           eyebrow="Access control"
-          accentColor="rgba(99,102,241,0.2)"
+          accentColor="rgba(255,90,0,0.28)"
         >
           <SuperadminTab />
         </DrawerSection>

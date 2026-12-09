@@ -74,7 +74,7 @@ export function MyTeamPanel({
             ? {
                 marginTop: "0.5rem",
                 cursor: "pointer",
-                borderColor: "rgba(251,191,36,0.15)",
+                borderColor: "rgba(255,90,0,0.35)",
               }
             : { marginTop: "0.5rem", cursor: "pointer" }
         }
@@ -121,9 +121,9 @@ export function MyTeamPanel({
                     gap: "0.75rem",
                     alignItems: "center",
                     padding: "0.7rem 0.85rem",
-                    borderRadius: "16px",
-                    background: "rgba(255,255,255,0.03)",
-                    border: "1px solid rgba(255,255,255,0.06)",
+                    borderRadius: "3px",
+                    background: "#141414",
+                    border: "1px solid #262626",
                   }}
                 >
                   <div style={{ minWidth: 0 }}>

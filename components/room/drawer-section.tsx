@@ -18,7 +18,7 @@ export function DrawerSection({
   eyebrow,
   badge,
   summary,
-  accentColor = "rgba(99,102,241,0.18)",
+  accentColor = "rgba(255,90,0,0.28)",
   defaultOpen = false,
   children,
 }: DrawerSectionProps) {
@@ -29,8 +29,9 @@ export function DrawerSection({
     <div
       style={{
         border: `1px solid ${accentColor}`,
-        borderRadius: "12px",
+        borderRadius: "4px",
         overflow: "hidden",
+        background: "#0d0d0d",
       }}
     >
       {/* Trigger header — always visible */}
