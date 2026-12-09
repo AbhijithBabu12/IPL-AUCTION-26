@@ -105,7 +105,13 @@ export function AuctionRoomClient({
   snapshot: AuctionSnapshot;
   serverTime?: number;
 }) {
-  if (typeof window !== "undefined" && serverTime !== undefined) {
+  const driftInitRef = useRef<number | undefined>(undefined);
+  if (
+    typeof window !== "undefined" &&
+    serverTime !== undefined &&
+    driftInitRef.current !== serverTime
+  ) {
+    driftInitRef.current = serverTime;
     window.__SFL_SERVER_DRIFT__ = Date.now() - serverTime;
   }
   const router = useRouter();
@@ -1273,22 +1279,40 @@ export function AuctionRoomClient({
         requestFullSync(); // a refused bid usually means our view is behind
         return message;
       } else {
-        const nextAmount = payload.amount ?? currentBid ?? currentPlayer?.basePrice ?? 0;
+        const nextAmount =
+          typeof payload.amount === "number" &&
+          Number.isFinite(payload.amount) &&
+          payload.amount > 0
+            ? payload.amount
+            : currentPlayer
+              ? getNextBidAmount(currentPlayer, localAuctionState, increment)
+              : (currentBid ?? 0);
         const nextTimerSeconds = payload.timerSeconds ?? localTimerSeconds;
         const nextExpiresAt =
           payload.expiresAt ??
           new Date(getCorrectedNowMs() + nextTimerSeconds * 1000).toISOString();
+        const nextVersion =
+          typeof payload.version === "number" && Number.isFinite(payload.version)
+            ? payload.version
+            : localAuctionStateRef.current.version + 1;
         setLocalTimerSeconds(nextTimerSeconds);
-        // Rejected if someone has already outbid us (higher version).
-        setLocalAuctionState((curr) =>
-          mergeAuctionState(curr, {
-            currentBid: nextAmount,
-            currentTeamId: teamId,
-            expiresAt: nextExpiresAt,
-            version: payload.version,
-            lastEvent: "NEW_BID",
-          }),
-        );
+        const patch = {
+          currentBid: nextAmount,
+          currentTeamId: teamId,
+          expiresAt: nextExpiresAt,
+          version: nextVersion,
+          lastEvent: "NEW_BID",
+        };
+        localAuctionStateRef.current = mergeAuctionState(localAuctionStateRef.current, patch);
+        setLocalAuctionState((curr) => mergeAuctionState(curr, patch));
+        if (
+          typeof payload.amount !== "number" ||
+          !Number.isFinite(payload.amount) ||
+          typeof payload.version !== "number" ||
+          !Number.isFinite(payload.version)
+        ) {
+          requestFullSync();
+        }
         setLocalBids((curr) => [
           {
             id: `optimistic-bid-${Date.now()}`,
@@ -1313,7 +1337,7 @@ export function AuctionRoomClient({
             amount: nextAmount,
             expiresAt: nextExpiresAt,
             timerSeconds: nextTimerSeconds,
-            version: payload.version ?? localAuctionState.version,
+            version: nextVersion,
           } satisfies LiveBid,
         });
         return null;

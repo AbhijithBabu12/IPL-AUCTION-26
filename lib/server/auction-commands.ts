@@ -148,19 +148,37 @@ export async function placeBid({
     roomId = fallback.roomId;
     playerId = fallback.playerId;
   } else {
-    const result = Array.isArray(data) ? data[0] : data;
-    if (!result) {
-      throw new AppError("Bid failed.", 500, "BID_RPC_EMPTY");
+    const raw = Array.isArray(data) ? data[0] : data;
+    const result = (raw ?? null) as Record<string, unknown> | null;
+    const rpcAmount = Number(
+      result?.amount ?? result?.current_bid ?? result?.new_amount ?? result?.bid_amount,
+    );
+    const rpcVersion = Number(result?.version ?? result?.new_version);
+    const rpcExpiresAt = result?.expires_at ? String(result.expires_at) : null;
+
+    if (
+      result &&
+      Number.isFinite(rpcAmount) &&
+      rpcAmount > 0 &&
+      Number.isFinite(rpcVersion) &&
+      rpcExpiresAt
+    ) {
+      const room = await roomPromise;
+      mark("roomForCache");
+      roomId = room?.id;
+      body = {
+        amount: rpcAmount,
+        expiresAt: rpcExpiresAt,
+        timerSeconds: room?.timerSeconds,
+        version: rpcVersion,
+      };
+    } else {
+      console.warn("[placeBid] RPC returned incomplete bid payload, running fallback:", result);
+      const fallback = await placeBidWithoutRpc({ admin, userId, code, input, mark });
+      body = fallback.body;
+      roomId = fallback.roomId;
+      playerId = fallback.playerId;
     }
-    const room = await roomPromise;
-    mark("roomForCache");
-    roomId = room?.id;
-    body = {
-      amount: Number(result.amount),
-      expiresAt: result.expires_at ? String(result.expires_at) : null,
-      timerSeconds: room?.timerSeconds,
-      version: Number(result.version),
-    };
   }
 
   if (!roomId) return done(body);
