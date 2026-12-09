@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { requireSessionUser } from "@/lib/server/auth";
 import { updateDisplayNameAction } from "@/app/profile/actions";
+import { ProfileAvatarViewer } from "@/components/profile/profile-avatar-viewer";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { ActionLink } from "@/components/ui/action-link";
 import { SiteLogo } from "@/components/site-logo";
@@ -80,21 +81,12 @@ export default async function ProfilePage({
         {/* ── Avatar card ── */}
         <section className="panel profile-avatar-card wabi-surface-warm">
           <KintsugiCorner position="top-right" />
-          <div
-            className="profile-avatar-xl"
-            style={{ background: bg }}
-          >
-            {user.avatarUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={user.avatarUrl}
-                alt={displayName}
-                className="profile-avatar-img"
-              />
-            ) : (
-              <span className="profile-avatar-initials">{initials}</span>
-            )}
-          </div>
+          <ProfileAvatarViewer
+            avatarBg={bg}
+            avatarUrl={user.avatarUrl}
+            displayName={displayName}
+            initials={initials}
+          />
 
           <div className="profile-identity">
             <div className="profile-display-name">
