@@ -7,6 +7,12 @@ import type { ResultsSnapshot } from "@/lib/domain/types";
 import { fadeUp, staggerContainer, spring, slideRight } from "@/lib/animations";
 import { AnimatedNumber } from "@/components/ui/animated-number";
 import { DrawerSection } from "@/components/room/drawer-section";
+import {
+  HankoSeal,
+  KintsugiCorner,
+  KintsugiSeam,
+  SumiLandscapeWatermark,
+} from "@/components/wabi-sabi-ornaments";
 import { formatCurrency, formatCurrencyShort } from "@/lib/utils";
 
 export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
@@ -60,27 +66,37 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
     <div className="grid" style={{ marginTop: "1rem" }}>
       {/* Hero stats */}
       <motion.section
-        className="panel"
+        className="panel wabi-surface-warm"
         variants={reduced ? undefined : staggerContainer(0.1)}
         initial={reduced ? undefined : "hidden"}
         animate={reduced ? undefined : "visible"}
       >
-        <motion.span className="eyebrow" variants={reduced ? undefined : fadeUp}>
-          Results centre
-        </motion.span>
-        <motion.h1
-          className="page-title"
-          style={{ fontSize: "clamp(1.6rem, 6vw, 3rem)", marginTop: "0.5rem" }}
-          variants={reduced ? undefined : fadeUp}
-        >
-          {snapshot.room.name}
-        </motion.h1>
-        <motion.p className="subtle results-hero-copy" variants={reduced ? undefined : fadeUp}>
-          Follow the overall standings, top fantasy scorers, and each squad in a team-style leaderboard view.
-        </motion.p>
+        <KintsugiCorner position="top-right" />
+        <SumiLandscapeWatermark variant="pine" />
+        <div style={{ position: "relative", zIndex: 1 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+            <HankoSeal variant="compass" size={24} />
+            <motion.span className="eyebrow" variants={reduced ? undefined : fadeUp}>
+              Results centre
+            </motion.span>
+          </div>
+          <motion.h1
+            className="page-title"
+            style={{ fontSize: "clamp(1.6rem, 6vw, 3rem)", marginTop: "0.5rem" }}
+            variants={reduced ? undefined : fadeUp}
+          >
+            {snapshot.room.name}
+          </motion.h1>
+          <motion.p className="subtle results-hero-copy" variants={reduced ? undefined : fadeUp}>
+            Follow the overall standings, top fantasy scorers, and each squad in a team-style leaderboard view.
+          </motion.p>
+          <div style={{ marginTop: "0.75rem" }}>
+            <KintsugiSeam />
+          </div>
+        </div>
         <motion.div
           className="stats-strip"
-          style={{ marginTop: "1rem" }}
+          style={{ marginTop: "0.85rem", position: "relative", zIndex: 1 }}
           variants={reduced ? undefined : staggerContainer(0.08, 0.3)}
         >
           {[

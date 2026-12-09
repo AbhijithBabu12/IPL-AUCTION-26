@@ -34,9 +34,9 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
           justifyContent: "center",
           padding: framePadding,
           borderRadius: "10px",
-          background: "linear-gradient(145deg, #211e1a 0%, #161411 100%)",
-          border: "1px solid rgba(235, 226, 212, 0.15)",
-          boxShadow: "inset 0 1px 0 rgba(237, 230, 219, 0.08), 0 4px 12px rgba(0, 0, 0, 0.35)",
+          background: "linear-gradient(145deg, #2b2119 0%, #1a1410 100%)",
+          border: "1px solid rgba(218, 194, 162, 0.22)",
+          boxShadow: "inset 0 1px 0 rgba(243, 237, 226, 0.08), 0 4px 12px rgba(0, 0, 0, 0.35)",
           flexShrink: 0,
         }}
       >
@@ -59,7 +59,7 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
         >
           <span
             style={{
-              color: "#ede6db",
+              color: "#f3ede2",
               fontWeight: 700,
               letterSpacing: "-0.025em",
             }}
@@ -69,10 +69,11 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
           <span
             aria-hidden
             style={{
-              width: "5px",
-              height: "5px",
+              width: "6px",
+              height: "6px",
               borderRadius: "999px",
-              background: "#d47348",
+              background: "#cf5e32",
+              boxShadow: "0 0 0 1px rgba(199, 166, 99, 0.45)",
               display: "inline-block",
               flexShrink: 0,
             }}
@@ -81,14 +82,14 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
             <span
               style={{
                 fontFamily: "var(--font-body), sans-serif",
-                fontSize: "0.48em",
-                fontWeight: 600,
+                fontSize: "0.46em",
+                fontWeight: 700,
                 letterSpacing: "0.1em",
                 textTransform: "uppercase",
-                color: "#e29570",
-                padding: "0.28em 0.65em",
-                border: "1px solid rgba(212, 115, 72, 0.32)",
-                background: "rgba(212, 115, 72, 0.1)",
+                color: "#2b2017",
+                padding: "0.28em 0.68em",
+                border: "1px solid rgba(199, 166, 99, 0.48)",
+                background: "#efe7d9",
                 borderRadius: "999px",
                 whiteSpace: "nowrap",
               }}

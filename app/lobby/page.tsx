@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteLogo } from "@/components/site-logo";
+import { HankoSeal, KintsugiCorner, KintsugiSeam, SumiLandscapeWatermark } from "@/components/wabi-sabi-ornaments";
 
 import { signOutAction } from "@/app/login/actions";
 import { CreateRoomForm } from "@/components/lobby/create-room-form";
@@ -94,22 +95,42 @@ export default async function LobbyPage() {
       ) : null}
 
       <section className="grid two" style={{ marginTop: "1rem" }}>
-        <div className="panel">
-          <h2>Create a room</h2>
-          <p className="subtle">
-            Start a private SFL room with its own purse, squad size, timer, and auction settings.
-          </p>
-          <CreateRoomForm />
+        <div className="panel wabi-surface-warm">
+          <KintsugiCorner position="top-right" />
+          <SumiLandscapeWatermark variant="vessel" />
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", marginBottom: "0.45rem" }}>
+              <HankoSeal variant="vessel" size={22} />
+              <span className="eyebrow">Private House</span>
+            </div>
+            <h2>Create a room</h2>
+            <p className="subtle">
+              Start a private SFL room with its own purse, squad size, timer, and auction settings.
+            </p>
+            <CreateRoomForm />
+          </div>
         </div>
 
-        <div className="panel">
-          <h2>Join by code</h2>
-          <p className="subtle">
-            Enter a room code and join the auction with your group.
-          </p>
-          <JoinRoomForm />
+        <div className="panel wabi-surface-warm">
+          <KintsugiCorner position="top-right" />
+          <SumiLandscapeWatermark variant="pine" />
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", marginBottom: "0.45rem" }}>
+              <HankoSeal variant="leaf" size={22} />
+              <span className="eyebrow">Invite Access</span>
+            </div>
+            <h2>Join by code</h2>
+            <p className="subtle">
+              Enter a room code and join the auction with your group.
+            </p>
+            <JoinRoomForm />
+          </div>
         </div>
       </section>
+
+      <div style={{ margin: "1rem 0 0.25rem" }}>
+        <KintsugiSeam />
+      </div>
 
       <div style={{ marginTop: "1rem" }}>
         <DrawerSection

@@ -4,6 +4,13 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { SiteLogo } from "@/components/site-logo";
+import {
+  HankoSeal,
+  KintsugiCorner,
+  KintsugiSeam,
+  StoneAccentDots,
+  SumiLandscapeWatermark,
+} from "@/components/wabi-sabi-ornaments";
 import { fadeUp, staggerContainer, spring } from "@/lib/animations";
 
 const statTiles = [
@@ -43,27 +50,40 @@ export function HomeHero() {
         initial={reduced ? undefined : "hidden"}
         animate={reduced ? undefined : "visible"}
       >
+        <KintsugiCorner position="top-right" />
+        <SumiLandscapeWatermark variant="pine" />
         <motion.div
           variants={reduced ? undefined : fadeUp}
-          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem" }}
+          style={{ position: "relative", zIndex: 1, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem" }}
         >
-          <span className="eyebrow">Fantasy IPL Auction Game</span>
-          <span className="subtle" style={{ fontSize: "0.8rem", letterSpacing: "0.06em" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem" }}>
+            <HankoSeal variant="crest" size={26} />
+            <span className="eyebrow">Fantasy IPL Auction Game</span>
+          </div>
+          <span className="wabi-parchment-chip">
             Season 2026 · Real-time auction house
           </span>
         </motion.div>
-        <motion.h1 variants={reduced ? undefined : fadeUp}>
-          Build your fantasy IPL team through live player auctions.
-        </motion.h1>
-        <motion.p className="subtle" style={{ maxWidth: "68ch" }} variants={reduced ? undefined : fadeUp}>
-          SFL — St. Thomas Fantasy League — is a live fantasy IPL auction
-          platform. Create a private room, invite your group, bid on real IPL
-          players, manage your purse, and shape the squad you want. Points are
-          scored based on real match performance after the IPL season begins.
-        </motion.p>
+        <div style={{ position: "relative", zIndex: 1, display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gap: "1.25rem", flex: 1 }}>
+            <motion.h1 variants={reduced ? undefined : fadeUp}>
+              Build your fantasy IPL team through live player auctions.
+            </motion.h1>
+            <motion.p className="subtle" style={{ maxWidth: "68ch" }} variants={reduced ? undefined : fadeUp}>
+              SFL — St. Thomas Fantasy League — is a live fantasy IPL auction
+              platform. Create a private room, invite your group, bid on real IPL
+              players, manage your purse, and shape the squad you want. Points are
+              scored based on real match performance after the IPL season begins.
+            </motion.p>
+          </div>
+          <StoneAccentDots />
+        </div>
+
+        <KintsugiSeam />
 
         <motion.div
           className="stats-strip"
+          style={{ position: "relative", zIndex: 1 }}
           variants={reduced ? undefined : staggerContainer(0.1, 0.3)}
         >
           {statTiles.map(({ index, title, desc }) => (

@@ -41,7 +41,6 @@ const NAV = [
   },
 ];
 
-const HIDDEN_PATHS = ["/", "/login", "/signup"];
 const LS_KEY = "sfl-sidebar-collapsed";
 
 /* ─── Avatar helpers ─── */
@@ -84,7 +83,11 @@ export function AppSidebar({ user }: AppSidebarProps) {
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
 
-  const hidden = HIDDEN_PATHS.includes(pathname);
+  const hidden =
+    pathname === "/" ||
+    pathname.startsWith("/login") ||
+    pathname.startsWith("/signup");
+  const isAuction = pathname.startsWith("/auction");
 
   /* ── Restore collapsed state from localStorage ── */
   useEffect(() => {
@@ -175,11 +178,12 @@ export function AppSidebar({ user }: AppSidebarProps) {
         />
       )}
 
-      {/* Mobile hamburger — only shows on mobile, outside sidebar */}
+      {/* Floating mobile navigation button — sits symmetrically bottom-left; opens drawer, closes back to button */}
       <button
-        className={`sidebar-hamburger${mobileOpen ? " is-open" : ""}`}
+        className={`sidebar-hamburger${mobileOpen ? " is-open" : ""}${isAuction ? " is-auction" : ""}`}
         onClick={() => setMobileOpen((v) => !v)}
         aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+        aria-expanded={mobileOpen}
         type="button"
       >
         <span />
@@ -202,6 +206,15 @@ export function AppSidebar({ user }: AppSidebarProps) {
           <Link href="/lobby" className="sidebar-logo-link" title="SFL Home">
             <SiteLogo compact={collapsed} size={22} />
           </Link>
+
+          <button
+            type="button"
+            className="sidebar-mobile-close"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
 
           {/* Desktop collapse toggle */}
           <button

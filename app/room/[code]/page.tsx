@@ -1,5 +1,12 @@
 ﻿import Link from "next/link";
 import { SiteLogo } from "@/components/site-logo";
+import {
+  HankoSeal,
+  KintsugiCorner,
+  KintsugiSeam,
+  StoneAccentDots,
+  SumiLandscapeWatermark,
+} from "@/components/wabi-sabi-ornaments";
 
 import { ImportResultsForm } from "@/components/room/import-results-form";
 import { MyTeamPanel } from "@/components/room/my-team-panel";
@@ -110,23 +117,35 @@ export default async function RoomPage({
         </div>
       </div>
 
-      <section className="panel">
-        <div className="header-row">
+      <section className="panel wabi-surface-warm">
+        <KintsugiCorner position="top-right" />
+        <SumiLandscapeWatermark variant="vessel" />
+        <div className="header-row" style={{ position: "relative", zIndex: 1 }}>
           <div>
-            <span className="eyebrow">Room setup</span>
-            <h1 className="page-title" style={{ fontSize: "clamp(1.6rem, 6vw, 3.2rem)", marginTop: "0.4rem" }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+              <HankoSeal variant="vessel" size={24} />
+              <span className="eyebrow">Room setup</span>
+            </div>
+            <h1 className="page-title" style={{ fontSize: "clamp(1.6rem, 6vw, 3.2rem)", marginTop: "0.45rem" }}>
               Get the room ready
             </h1>
           </div>
-          <div className="pill-row">
-            <span className="pill">{deriveRoleLabel(snapshot.currentMember)}</span>
-            <span className="pill highlight">
-              {auctionPhaseLabel(snapshot.auctionState?.phase)}
-            </span>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.9rem" }}>
+            <div className="pill-row">
+              <span className="pill">{deriveRoleLabel(snapshot.currentMember)}</span>
+              <span className="pill highlight">
+                {auctionPhaseLabel(snapshot.auctionState?.phase)}
+              </span>
+            </div>
+            <StoneAccentDots />
           </div>
         </div>
 
-        <div className="stats-strip" style={{ marginTop: "1rem" }}>
+        <div style={{ position: "relative", zIndex: 1, marginTop: "0.75rem" }}>
+          <KintsugiSeam />
+        </div>
+
+        <div className="stats-strip" style={{ marginTop: "0.75rem", position: "relative", zIndex: 1 }}>
           <div className="stat-tile">
             <strong>{formatCurrency(snapshot.room.purse)}</strong>
             Starting purse
