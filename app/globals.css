@@ -4671,7 +4671,10 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
   width: 100vw;
   height: 100dvh;
   z-index: 99999;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   overflow: hidden;
   opacity: 0;
   transition: opacity 420ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -4682,6 +4685,7 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
   animation: none;
   opacity: 0;
   pointer-events: none;
+  cursor: default;
   z-index: -1;
   clip-path: inset(50%);
 }
@@ -4696,7 +4700,13 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
 
 .wabi-video-overlay.is-exiting {
   animation: none;
+  pointer-events: none;
+  cursor: default;
   opacity: 0 !important;
+}
+
+.wabi-video-overlay.is-exiting.is-skipping {
+  transition: opacity 180ms ease-out;
 }
 
 .wabi-transition-video {

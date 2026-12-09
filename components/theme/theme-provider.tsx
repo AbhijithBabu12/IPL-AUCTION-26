@@ -17,6 +17,7 @@ const VIDEO_PLAYBACK_RATE = 1.55;
 const VIDEO_CROSSOVER_TIME_S = 3.2;
 const VIDEO_INITIAL_VOLUME = 0.9;
 const EXIT_FADE_MS = 420;
+const SKIP_FADE_MS = 180;
 const FALLBACK_SWAP_MS = 2350;
 const HARD_FINISH_MS = 7600;
 
@@ -41,6 +42,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [transitionTarget, setTransitionTarget] = useState<ThemeMode | null>(null);
   const [isReady, setIsReady] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
+  const [isSkipping, setIsSkipping] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const activeTargetRef = useRef<ThemeMode | null>(null);
@@ -92,35 +94,49 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setTransitionTarget(null);
     setIsReady(false);
     setIsExiting(false);
+    setIsSkipping(false);
   }, [clearTimers]);
 
-  const beginExit = useCallback(() => {
-    if (exitingRef.current || !activeTargetRef.current) return;
-    exitingRef.current = true;
-    triggerSwap();
-    setIsExiting(true);
+  const beginExit = useCallback(
+    (immediateSkip = false) => {
+      if (exitingRef.current || !activeTargetRef.current) return;
+      exitingRef.current = true;
+      clearTimers();
+      triggerSwap();
+      if (immediateSkip) {
+        setIsSkipping(true);
+      }
+      setIsExiting(true);
 
-    const video = videoRef.current;
-    if (video && !video.muted && video.volume > 0) {
-      const startVol = video.volume;
-      const steps = 10;
-      let step = 0;
-      audioFadeRef.current = window.setInterval(() => {
-        step += 1;
-        const ratio = Math.max(0, 1 - step / steps);
-        if (videoRef.current) {
-          videoRef.current.volume = Number((startVol * ratio).toFixed(3));
-        }
-        if (step >= steps && audioFadeRef.current !== null) {
-          window.clearInterval(audioFadeRef.current);
-          audioFadeRef.current = null;
-        }
-      }, Math.floor((EXIT_FADE_MS - 40) / steps));
-    }
+      const fadeMs = immediateSkip ? SKIP_FADE_MS : EXIT_FADE_MS;
+      const video = videoRef.current;
+      if (video && !video.muted && video.volume > 0) {
+        const startVol = video.volume;
+        const steps = immediateSkip ? 6 : 10;
+        let step = 0;
+        audioFadeRef.current = window.setInterval(() => {
+          step += 1;
+          const ratio = Math.max(0, 1 - step / steps);
+          if (videoRef.current) {
+            videoRef.current.volume = Number((startVol * ratio).toFixed(3));
+          }
+          if (step >= steps && audioFadeRef.current !== null) {
+            window.clearInterval(audioFadeRef.current);
+            audioFadeRef.current = null;
+          }
+        }, Math.max(16, Math.floor((fadeMs - 24) / steps)));
+      }
 
-    const doneId = window.setTimeout(cleanupVideo, EXIT_FADE_MS);
-    timersRef.current.push(doneId);
-  }, [cleanupVideo, triggerSwap]);
+      const doneId = window.setTimeout(cleanupVideo, fadeMs);
+      timersRef.current.push(doneId);
+    },
+    [cleanupVideo, clearTimers, triggerSwap]
+  );
+
+  const skipTransition = useCallback(() => {
+    if (!activeTargetRef.current || exitingRef.current) return;
+    beginExit(true);
+  }, [beginExit]);
 
   useEffect(() => {
     try {
@@ -135,6 +151,17 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       clearTimers();
     };
   }, [clearTimers]);
+
+  useEffect(() => {
+    if (!transitionTarget) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        skipTransition();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [skipTransition, transitionTarget]);
 
   const toggleTheme = useCallback(() => {
     if (activeTargetRef.current) return;
@@ -155,6 +182,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     exitingRef.current = false;
     setIsReady(false);
     setIsExiting(false);
+    setIsSkipping(false);
     setTransitionTarget(next);
 
     // Start unmuted playback synchronously inside the click handler so desktop and
@@ -176,7 +204,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
           videoRef.current.muted = true;
           videoRef.current.play().catch(() => {
             triggerSwap();
-            const fallbackExit = window.setTimeout(beginExit, 320);
+            const fallbackExit = window.setTimeout(() => beginExit(true), 240);
             timersRef.current.push(fallbackExit);
           });
         });
@@ -184,7 +212,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
 
     const fallbackSwap = window.setTimeout(triggerSwap, FALLBACK_SWAP_MS);
-    const hardFinish = window.setTimeout(beginExit, HARD_FINISH_MS);
+    const hardFinish = window.setTimeout(() => beginExit(false), HARD_FINISH_MS);
     timersRef.current.push(fallbackSwap, hardFinish);
   }, [beginExit, clearTimers, commitTheme, theme, triggerSwap]);
 
@@ -204,22 +232,26 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const handleTimeUpdate = () => {
     const video = videoRef.current;
-    if (!video || !activeTargetRef.current) return;
+    if (!video || !activeTargetRef.current || exitingRef.current) return;
     if (!swappedRef.current && video.currentTime >= VIDEO_CROSSOVER_TIME_S) {
       triggerSwap();
     }
     if (
-      !exitingRef.current &&
       Number.isFinite(video.duration) &&
       video.duration > 1 &&
       video.currentTime >= video.duration - 0.7
     ) {
-      beginExit();
+      beginExit(false);
     }
   };
 
+  const handleMediaEndOrError = () => {
+    if (!activeTargetRef.current) return;
+    beginExit(false);
+  };
+
   const overlayClass = transitionTarget
-    ? `wabi-video-overlay ${transitionTarget === "light" ? "to-light" : "to-dark"}${isReady ? " is-ready" : ""}${isExiting ? " is-exiting" : ""}`
+    ? `wabi-video-overlay ${transitionTarget === "light" ? "to-light" : "to-dark"}${isReady ? " is-ready" : ""}${isExiting ? " is-exiting" : ""}${isSkipping ? " is-skipping" : ""}`
     : "wabi-video-overlay is-idle";
 
   return (
@@ -231,7 +263,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
-      <div aria-hidden="true" className={overlayClass}>
+      <div
+        aria-hidden="true"
+        className={overlayClass}
+        onClick={skipTransition}
+      >
         <video
           ref={videoRef}
           className="wabi-transition-video"
@@ -239,8 +275,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
           playsInline
           preload="none"
           onCanPlay={handleCanPlay}
-          onEnded={beginExit}
-          onError={beginExit}
+          onEnded={handleMediaEndOrError}
+          onError={handleMediaEndOrError}
           onLoadedMetadata={handleLoadedMetadata}
           onPlaying={() => setIsReady(true)}
           onTimeUpdate={handleTimeUpdate}
