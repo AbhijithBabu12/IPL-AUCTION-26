@@ -26,19 +26,41 @@ export async function PATCH(
     const input = roomSettingsSchema.parse(rawBody);
     const updatesAuctionRule =
       input.squadSize !== undefined || input.timerSeconds !== undefined;
+    const auctionState = updatesAuctionRule ? await getAuctionStateOnly(room.id) : null;
 
-    if (updatesAuctionRule) {
-      const auctionState = await getAuctionStateOnly(room.id);
-      if (auctionState && (auctionState.phase === "LIVE" || auctionState.phase === "PAUSED")) {
+    if (updatesAuctionRule && auctionState?.phase === "LIVE") {
+      throw new AppError(
+        "Pause the auction before changing squad size or bid timer.",
+        400,
+        "AUCTION_LIVE",
+      );
+    }
+
+    const admin = getSupabaseAdminClient();
+
+    if (input.squadSize !== undefined) {
+      const { data: squadRows, error: squadCountError } = await admin
+        .from("squad")
+        .select("team_id")
+        .eq("room_id", room.id);
+      if (squadCountError) {
+        throw new AppError(squadCountError.message, 500, "SQUAD_FETCH_FAILED");
+      }
+      const counts = new Map<string, number>();
+      for (const row of squadRows ?? []) {
+        const tid = String(row.team_id);
+        counts.set(tid, (counts.get(tid) ?? 0) + 1);
+      }
+      const maxExisting = Math.max(0, ...counts.values());
+      if (input.squadSize < maxExisting) {
         throw new AppError(
-          "Pause-ending changes are blocked while the auction is live. Finish or end the live window first.",
+          `A team already has ${maxExisting} players. Drop players first or set a limit of at least ${maxExisting}.`,
           400,
-          "AUCTION_LIVE",
+          "SQUAD_LIMIT_EXCEEDED",
         );
       }
     }
 
-    const admin = getSupabaseAdminClient();
     const roomUpdates: Record<string, string | number> = {};
     if (input.name !== undefined) {
       roomUpdates.name = input.name;
@@ -68,6 +90,13 @@ export async function PATCH(
       if (teamError) {
         throw new AppError(teamError.message, 500, "TEAM_UPDATE_FAILED");
       }
+    }
+
+    if (updatesAuctionRule && auctionState) {
+      await admin
+        .from("auction_state")
+        .update({ version: auctionState.version + 1 })
+        .eq("room_id", room.id);
     }
 
     await invalidateRoomCache(room.id, room.code);

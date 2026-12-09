@@ -20,6 +20,7 @@ import { CollapsibleSection } from "@/components/room/collapsible-section";
 import { DrawerSection } from "@/components/room/drawer-section";
 import { SelfCreateTeamForm } from "@/components/room/self-create-team-form";
 import { TradePanel } from "@/components/trades/trade-panel";
+import { SquadBoard } from "@/components/auction/squad-board";
 import { SoldPlayerShowcase } from "@/components/sold-player-showcase";
 import { hasSecretKeyEnv } from "@/lib/config";
 import { auctionPhaseLabel } from "@/lib/domain/types";
@@ -338,6 +339,34 @@ export default async function RoomPage({
       )}
 
 
+
+      {snapshot.currentMember.isAdmin && snapshot.teams.length > 0 ? (
+        <div style={{ marginTop: "1rem" }}>
+          <DrawerSection
+            title="Team squads & player drops"
+            eyebrow="Admin rosters"
+            summary={
+              <span className="subtle" style={{ fontSize: "0.82rem" }}>
+                Inspect every team roster ({snapshot.squads.length} signed player
+                {snapshot.squads.length !== 1 ? "s" : ""}) and drop players back to the pool.
+              </span>
+            }
+            accentColor="rgba(235, 226, 212, 0.14)"
+            width="min(760px, 100vw)"
+          >
+            <SquadBoard
+              currentUserId={snapshot.currentMember.userId}
+              isAdmin
+              phase={snapshot.auctionState?.phase ?? "WAITING"}
+              players={snapshot.players}
+              roomCode={snapshot.room.code}
+              scrollable={false}
+              squads={snapshot.squads}
+              teams={snapshot.teams}
+            />
+          </DrawerSection>
+        </div>
+      ) : null}
 
       {snapshot.currentMember.isAdmin && snapshot.teams.length > 0 ? (
         <div style={{ marginTop: "1rem" }}>

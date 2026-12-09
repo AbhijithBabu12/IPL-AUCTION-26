@@ -1680,6 +1680,25 @@ export function AuctionRoomClient({
           roomCode={snapshot.room.code}
           squads={localSquads}
           teams={localTeams}
+          onPlayerDropped={(info) => {
+            setLocalSquads((curr) => curr.filter((entry) => entry.id !== info.entryId));
+            setLocalTeams((curr) =>
+              curr.map((team) =>
+                team.id === info.teamId
+                  ? { ...team, purseRemaining: team.purseRemaining + info.refund }
+                  : team,
+              ),
+            );
+            setLocalPlayers((curr) =>
+              curr.map((player) =>
+                player.id === info.playerId
+                  ? { ...player, status: "AVAILABLE", currentTeamId: null, soldPrice: null }
+                  : player,
+              ),
+            );
+            channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
+            requestFullSync();
+          }}
         />
       </div>
 

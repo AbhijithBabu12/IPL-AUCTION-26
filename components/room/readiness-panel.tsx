@@ -307,7 +307,7 @@ export function ReadinessPanel({
                 >
                   <input
                     className="input"
-                    disabled={pendingSquadSize || phase === "LIVE" || phase === "PAUSED"}
+                    disabled={pendingSquadSize || phase === "LIVE"}
                     min={1}
                     max={40}
                     onChange={(event) => setSquadSizeDraft(event.target.value)}
@@ -316,7 +316,7 @@ export function ReadinessPanel({
                   />
                   <button
                     className="button ghost"
-                    disabled={pendingSquadSize || phase === "LIVE" || phase === "PAUSED"}
+                    disabled={pendingSquadSize || phase === "LIVE"}
                     onClick={() => void updateSquadSize()}
                     type="button"
                   >
@@ -339,7 +339,7 @@ export function ReadinessPanel({
                 >
                   <input
                     className="input"
-                    disabled={pendingTimerSeconds || phase === "LIVE" || phase === "PAUSED"}
+                    disabled={pendingTimerSeconds || phase === "LIVE"}
                     min={5}
                     max={180}
                     onChange={(event) => setTimerSecondsDraft(event.target.value)}
@@ -348,7 +348,7 @@ export function ReadinessPanel({
                   />
                   <button
                     className="button ghost"
-                    disabled={pendingTimerSeconds || phase === "LIVE" || phase === "PAUSED"}
+                    disabled={pendingTimerSeconds || phase === "LIVE"}
                     onClick={() => void updateTimerSeconds()}
                     type="button"
                   >
