@@ -4,9 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "@/components/theme/theme-provider";
 
 const NUM_POINTS = 72;
-const SPRING_K = 0.032;
-const DAMPING = 0.021;
-const SPREAD = 0.31;
+const SPRING_K = 0.028;
+const DAMPING = 0.03;
+const SPREAD = 0.25;
+const CRACK_TAP_THRESHOLD = 4;
 
 type OrbPhase = "intact" | "shattered" | "reforming";
 
@@ -171,6 +172,7 @@ export function HomeLiquidSphere() {
   const targetDayFillRef = useRef<number>(0.5);
   const displayedFillRef = useRef<number>(0.5);
   const stressRef = useRef<number>(0);
+  const tapCountRef = useRef<number>(0);
   const lastTapTimeRef = useRef<number>(0);
   const holdingRef = useRef<{ down: boolean; since: number; x: number; y: number }>({
     down: false,
@@ -200,33 +202,33 @@ export function HomeLiquidSphere() {
       spawnSpray = false
     ) => {
       const idx = Math.max(1, Math.min(NUM_POINTS - 2, Math.round(normX * (NUM_POINTS - 1))));
-      const clamped = Math.max(-28, Math.min(28, impulse));
+      const clamped = Math.max(-18, Math.min(18, impulse));
       const velocities = velocitiesRef.current;
       velocities[idx] += clamped;
-      if (idx > 1) velocities[idx - 1] += clamped * 0.72;
-      if (idx < NUM_POINTS - 2) velocities[idx + 1] += clamped * 0.72;
-      if (idx > 2) velocities[idx - 2] += clamped * 0.35;
-      if (idx < NUM_POINTS - 3) velocities[idx + 2] += clamped * 0.35;
+      if (idx > 1) velocities[idx - 1] += clamped * 0.58;
+      if (idx < NUM_POINTS - 2) velocities[idx + 1] += clamped * 0.58;
+      if (idx > 2) velocities[idx - 2] += clamped * 0.22;
+      if (idx < NUM_POINTS - 3) velocities[idx + 2] += clamped * 0.22;
 
-      if (addRipple && ripplesRef.current.length < 14) {
+      if (addRipple && ripplesRef.current.length < 12) {
         ripplesRef.current.push({
           x: normX,
           y: normY,
           r: 4,
-          alpha: 0.86,
+          alpha: 0.78,
         });
       }
 
-      if (spawnSpray && sprayRef.current.length < 28) {
-        const count = Math.min(6, Math.max(2, Math.round(Math.abs(clamped) / 4)));
+      if (spawnSpray && Math.abs(clamped) >= 13 && sprayRef.current.length < 18) {
+        const count = Math.min(3, Math.max(1, Math.round(Math.abs(clamped) / 6)));
         for (let i = 0; i < count; i++) {
           sprayRef.current.push({
-            x: normX * 280 + (Math.random() - 0.5) * 24,
-            y: normY * 280 + (Math.random() - 0.5) * 14,
-            vx: (Math.random() - 0.5) * 3.4,
-            vy: -1.6 - Math.random() * 3.4,
-            r: 1.4 + Math.random() * 2.2,
-            alpha: 0.9,
+            x: normX * 280 + (Math.random() - 0.5) * 20,
+            y: normY * 280 + (Math.random() - 0.5) * 10,
+            vx: (Math.random() - 0.5) * 2.4,
+            vy: -1.2 - Math.random() * 2.2,
+            r: 1.3 + Math.random() * 1.8,
+            alpha: 0.84,
           });
         }
       }
@@ -282,10 +284,11 @@ export function HomeLiquidSphere() {
   const beginReform = useCallback(() => {
     phaseRef.current = { state: "reforming", enteredAt: performance.now() };
     stressRef.current = 0;
+    tapCountRef.current = 0;
     cracksRef.current = [];
     setOrbPhase("reforming");
     setCrackStage(0);
-    injectSplash(0.5, 0.65, -14, false, false);
+    injectSplash(0.5, 0.65, -11, false, false);
   }, [injectSplash]);
 
   // Sync live local clock & daily liquid fill target
@@ -340,23 +343,30 @@ export function HomeLiquidSphere() {
       const heights = heightsRef.current;
       const velocities = velocitiesRef.current;
 
-      // Update press-and-hold fracture stress
+      // Update press-and-hold fracture stress (only once initial tap threshold is passed)
       if (phaseRef.current.state === "intact") {
-        if (holdingRef.current.down && now - holdingRef.current.since > 220) {
-          stressRef.current = Math.min(100, stressRef.current + 28 * dtSec);
-          shakeRef.current = Math.max(shakeRef.current, 1.5 + (stressRef.current / 100) * 4.5);
-          if (Math.random() < 0.16 && cracksRef.current.length < 36) {
-            const hx = holdingRef.current.x * size + (Math.random() - 0.5) * 40;
-            const hy = holdingRef.current.y * size + (Math.random() - 0.5) * 40;
+        if (
+          tapCountRef.current > CRACK_TAP_THRESHOLD &&
+          holdingRef.current.down &&
+          now - holdingRef.current.since > 260
+        ) {
+          stressRef.current = Math.min(100, stressRef.current + 24 * dtSec);
+          shakeRef.current = Math.max(shakeRef.current, 1.2 + (stressRef.current / 100) * 3.6);
+          if (Math.random() < 0.14 && cracksRef.current.length < 36) {
+            const hx = holdingRef.current.x * size + (Math.random() - 0.5) * 38;
+            const hy = holdingRef.current.y * size + (Math.random() - 0.5) * 38;
             cracksRef.current.push(...createCrackTree(hx, hy, size, stressRef.current));
           }
           if (stressRef.current >= 100) {
             triggerShatter(holdingRef.current.x, holdingRef.current.y);
           }
-        } else if (now - lastTapTimeRef.current > 3600 && stressRef.current > 0) {
-          stressRef.current = Math.max(0, stressRef.current - 3.2 * dtSec);
-          if (stressRef.current <= 1) {
-            cracksRef.current = [];
+        } else if (now - lastTapTimeRef.current > 4000) {
+          tapCountRef.current = 0;
+          if (stressRef.current > 0) {
+            stressRef.current = Math.max(0, stressRef.current - 3.2 * dtSec);
+            if (stressRef.current <= 1) {
+              cracksRef.current = [];
+            }
           }
         }
 
@@ -414,12 +424,12 @@ export function HomeLiquidSphere() {
         shellRef.current.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0) perspective(720px) rotateX(${curTilt.rx.toFixed(2)}deg) rotateY(${curTilt.ry.toFixed(2)}deg) scale(${scale})`;
       }
 
-      // 1D wave spring simulation (more sensitive & responsive)
+      // 1D wave spring simulation (smooth, balanced sensitivity)
       if (!reducedMotion) {
-        phase += 0.042;
-        const sloshBias = curTilt.ry * 0.025;
-        heights[1] += Math.sin(phase) * 0.14 - sloshBias;
-        heights[NUM_POINTS - 2] += Math.cos(phase * 0.9) * 0.14 + sloshBias;
+        phase += 0.034;
+        const sloshBias = curTilt.ry * 0.012;
+        heights[1] += Math.sin(phase) * 0.09 - sloshBias;
+        heights[NUM_POINTS - 2] += Math.cos(phase * 0.9) * 0.09 + sloshBias;
 
         for (let i = 0; i < NUM_POINTS; i++) {
           const force = -SPRING_K * heights[i] - DAMPING * velocities[i];
@@ -427,7 +437,7 @@ export function HomeLiquidSphere() {
           heights[i] += velocities[i];
         }
 
-        for (let pass = 0; pass < 3; pass++) {
+        for (let pass = 0; pass < 2; pass++) {
           for (let i = 0; i < NUM_POINTS; i++) {
             if (i > 0) {
               const delta = SPREAD * (heights[i] - heights[i - 1]);
@@ -484,7 +494,7 @@ export function HomeLiquidSphere() {
         for (let i = 0; i < NUM_POINTS; i++) {
           const x = (i / (NUM_POINTS - 1)) * size;
           const mirrorIdx = NUM_POINTS - 1 - i;
-          const tiltSlope = (i / (NUM_POINTS - 1) - 0.5) * curTilt.ry * 1.4;
+          const tiltSlope = (i / (NUM_POINTS - 1) - 0.5) * curTilt.ry * 0.8;
           const y =
             waterLevel +
             4 +
@@ -512,7 +522,7 @@ export function HomeLiquidSphere() {
         ctx.moveTo(0, size);
         for (let i = 0; i < NUM_POINTS; i++) {
           const x = (i / (NUM_POINTS - 1)) * size;
-          const tiltSlope = (i / (NUM_POINTS - 1) - 0.5) * curTilt.ry * 1.8;
+          const tiltSlope = (i / (NUM_POINTS - 1) - 0.5) * curTilt.ry * 1.05;
           const y =
             waterLevel +
             tiltSlope +
@@ -542,7 +552,7 @@ export function HomeLiquidSphere() {
         ctx.beginPath();
         for (let i = 0; i < NUM_POINTS; i++) {
           const x = (i / (NUM_POINTS - 1)) * size;
-          const tiltSlope = (i / (NUM_POINTS - 1) - 0.5) * curTilt.ry * 1.8;
+          const tiltSlope = (i / (NUM_POINTS - 1) - 0.5) * curTilt.ry * 1.05;
           const y =
             waterLevel +
             tiltSlope +
@@ -797,27 +807,27 @@ export function HomeLiquidSphere() {
     const now = performance.now();
 
     targetTiltRef.current = {
-      rx: (0.5 - normY) * 14,
-      ry: (normX - 0.5) * 14,
-      glx: 0.42 + normX * 0.48,
-      gly: 0.28 + normY * 0.36,
+      rx: (0.5 - normY) * 7,
+      ry: (normX - 0.5) * 7,
+      glx: 0.54 + normX * 0.28,
+      gly: 0.36 + normY * 0.2,
     };
 
     if (isEnter) {
-      injectSplash(normX, normY, 12, true, false);
+      injectSplash(normX, normY, 7.5, true, false);
       lastPointerRef.current = { x: normX, y: normY, time: now };
       return;
     }
 
     const prev = lastPointerRef.current;
     if (prev) {
-      const dt = Math.max(6, now - prev.time);
+      const dt = Math.max(8, now - prev.time);
       const speed = Math.hypot(normX - prev.x, normY - prev.y) / dt;
-      const impulse = Math.max(4, Math.min(22, speed * 1450));
+      const impulse = Math.max(2.4, Math.min(12.5, speed * 920));
       const dir = normY >= prev.y ? 1 : -1;
-      injectSplash(normX, normY, dir * impulse, speed > 0.0025, speed > 0.008);
+      injectSplash(normX, normY, dir * impulse, speed > 0.004, false);
     } else {
-      injectSplash(normX, normY, 9, true, false);
+      injectSplash(normX, normY, 6, true, false);
     }
     lastPointerRef.current = { x: normX, y: normY, time: now };
   };
@@ -838,10 +848,10 @@ export function HomeLiquidSphere() {
     lastPointerRef.current = { x: normX, y: normY, time: now };
 
     targetTiltRef.current = {
-      rx: (0.5 - normY) * 18,
-      ry: (normX - 0.5) * 18,
-      glx: 0.4 + normX * 0.5,
-      gly: 0.28 + normY * 0.36,
+      rx: (0.5 - normY) * 9,
+      ry: (normX - 0.5) * 9,
+      glx: 0.52 + normX * 0.32,
+      gly: 0.34 + normY * 0.22,
     };
 
     // If tapped while shattered & leaking, re-seal early
@@ -853,11 +863,19 @@ export function HomeLiquidSphere() {
     if (phaseRef.current.state !== "intact") return;
 
     lastTapTimeRef.current = now;
-    const nextStress = Math.min(100, stressRef.current + 17);
-    stressRef.current = nextStress;
-    shakeRef.current = 3.5 + (nextStress / 100) * 6.5;
+    tapCountRef.current += 1;
+    injectSplash(normX, normY, 14.5, true, tapCountRef.current > CRACK_TAP_THRESHOLD);
 
-    injectSplash(normX, normY, 21, true, true);
+    // First 4 taps only stir the water without cracking the glass
+    if (tapCountRef.current <= CRACK_TAP_THRESHOLD) {
+      shakeRef.current = 1.6;
+      return;
+    }
+
+    const nextStress = Math.min(100, stressRef.current + 22);
+    stressRef.current = nextStress;
+    shakeRef.current = 3 + (nextStress / 100) * 5.5;
+
     cracksRef.current.push(
       ...createCrackTree(normX * 280, normY * 280, 280, nextStress)
     );
