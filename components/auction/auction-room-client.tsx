@@ -1968,7 +1968,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
                 );
               }
               return (
-                <div className="panel" style={{ borderColor: "rgba(255,90,0,0.4)", background: "rgba(255,90,0,0.05)" }}>
+                <div className="panel" style={{ borderColor: "rgba(212,115,72,0.34)", background: "rgba(212,115,72,0.06)" }}>
                   <h3 style={{ margin: "0 0 0.25rem" }}>Round {localAuctionState.currentRound} complete</h3>
                   <p className="subtle" style={{ margin: "0 0 0.75rem", fontSize: "0.875rem" }}>
                     Pick the unsold players you want in Round {localAuctionState.currentRound + 1}.
@@ -2047,7 +2047,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
               const atCap = localAuctionState.currentRound >= MAX_AUCTION_ROUNDS;
 
               return (
-                <div className="panel" style={{ borderColor: "rgba(255,90,0,0.4)", background: "rgba(255,90,0,0.05)" }}>
+                <div className="panel" style={{ borderColor: "rgba(212,115,72,0.34)", background: "rgba(212,115,72,0.06)" }}>
                   <h3 style={{ margin: "0 0 0.25rem" }}>Round {localAuctionState.currentRound} complete</h3>
                   {atCap ? (
                     <p className="subtle" style={{ margin: "0 0 0.75rem", fontSize: "0.875rem" }}>
@@ -2287,7 +2287,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
                 style={
                   aiHighlightOpenBid
                     ? {
-                        boxShadow: "0 0 0 2px rgba(255, 90, 0, 0.95), 0 0 20px rgba(255, 90, 0, 0.35)",
+                        boxShadow: "0 0 0 2px rgba(212, 115, 72, 0.78), 0 0 20px rgba(212, 115, 72, 0.28)",
                       }
                     : undefined
                 }
@@ -2319,7 +2319,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
                       aiHighlightedIncrement === inc
                         ? {
                             boxShadow:
-                              "0 0 0 2px rgba(255, 90, 0, 0.95), 0 0 20px rgba(255, 90, 0, 0.35)",
+                              "0 0 0 2px rgba(212, 115, 72, 0.78), 0 0 20px rgba(212, 115, 72, 0.28)",
                           }
                         : undefined
                     }

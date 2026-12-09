@@ -25,15 +25,14 @@ export default function AiLauncher() {
         style={{
           width: "60px",
           height: "60px",
-          borderRadius: "4px",
-          background: "#0b0b0b",
-          border: "1px solid #2e2e2e",
-          borderBottom: "3px solid #ff5a00",
+          borderRadius: "20px",
+          background: "linear-gradient(145deg, #211e1a 0%, #151310 100%)",
+          border: "1px solid rgba(212, 115, 72, 0.38)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           cursor: "pointer",
-          boxShadow: "0 12px 32px rgba(0, 0, 0, 0.7)",
+          boxShadow: "0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(237, 230, 219, 0.08)",
           overflow: "hidden",
         }}
         type="button"

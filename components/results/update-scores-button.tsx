@@ -126,10 +126,9 @@ export function UpdateScoresButton({ roomCode }: UpdateScoresButtonProps) {
             top: "calc(100% + 0.5rem)",
             right: 0,
             zIndex: 50,
-            background: "#111111",
-            border: "1px solid #2e2e2e",
-            borderTop: "2px solid #ff5a00",
-            borderRadius: "4px",
+            background: "#191714",
+            border: "1px solid rgba(235, 226, 212, 0.14)",
+            borderRadius: "16px",
             padding: "1rem",
             minWidth: "260px",
             boxShadow: "0 12px 32px rgba(0,0,0,0.6)",
@@ -157,10 +156,10 @@ export function UpdateScoresButton({ roomCode }: UpdateScoresButtonProps) {
                   gap: "0.5rem",
                   fontSize: "0.875rem",
                   cursor: "pointer",
-                  padding: "0.35rem 0.5rem",
-                  borderRadius: "2px",
-                  background: selectedProvider === "auto" ? "rgba(255,90,0,0.14)" : "transparent",
-                  border: selectedProvider === "auto" ? "1px solid rgba(255,90,0,0.45)" : "1px solid transparent",
+                  padding: "0.4rem 0.65rem",
+                  borderRadius: "10px",
+                  background: selectedProvider === "auto" ? "rgba(212,115,72,0.14)" : "transparent",
+                  border: selectedProvider === "auto" ? "1px solid rgba(212,115,72,0.38)" : "1px solid transparent",
                 }}
               >
                 <input
@@ -169,7 +168,7 @@ export function UpdateScoresButton({ roomCode }: UpdateScoresButtonProps) {
                   value="auto"
                   checked={selectedProvider === "auto"}
                   onChange={() => setSelectedProvider("auto")}
-                  style={{ accentColor: "#ff5a00" }}
+                  style={{ accentColor: "#d47348" }}
                 />
                 Auto (best available)
               </label>
@@ -182,10 +181,10 @@ export function UpdateScoresButton({ roomCode }: UpdateScoresButtonProps) {
                     gap: "0.5rem",
                     fontSize: "0.875rem",
                     cursor: "pointer",
-                    padding: "0.35rem 0.5rem",
-                    borderRadius: "2px",
-                    background: selectedProvider === p.id ? "rgba(255,90,0,0.14)" : "transparent",
-                    border: selectedProvider === p.id ? "1px solid rgba(255,90,0,0.45)" : "1px solid transparent",
+                    padding: "0.4rem 0.65rem",
+                    borderRadius: "10px",
+                    background: selectedProvider === p.id ? "rgba(212,115,72,0.14)" : "transparent",
+                    border: selectedProvider === p.id ? "1px solid rgba(212,115,72,0.38)" : "1px solid transparent",
                   }}
                 >
                   <input
@@ -194,7 +193,7 @@ export function UpdateScoresButton({ roomCode }: UpdateScoresButtonProps) {
                     value={p.id}
                     checked={selectedProvider === p.id}
                     onChange={() => setSelectedProvider(p.id)}
-                    style={{ accentColor: "#ff5a00" }}
+                    style={{ accentColor: "#d47348" }}
                   />
                   {p.label}
                 </label>

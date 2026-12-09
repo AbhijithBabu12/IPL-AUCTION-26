@@ -33,7 +33,7 @@ function ScrollList({ children }: { children: ReactNode }) {
         display: "grid",
         gap: "0.4rem",
         scrollbarWidth: "thin",
-        scrollbarColor: "rgba(255,90,0,0.35) transparent",
+        scrollbarColor: "rgba(212,115,72,0.32) transparent",
       }}
     >
       {children}
@@ -281,8 +281,8 @@ export function ReadinessPanel({
           style={{
             marginBottom: "1rem",
             padding: "0.9rem",
-            background: "#0d0d0d",
-            borderColor: "rgba(255,90,0,0.3)",
+            background: "#161411",
+            borderColor: "rgba(212,115,72,0.28)",
           }}
         >
           <div style={{ display: "grid", gap: "0.9rem" }}>
@@ -483,11 +483,11 @@ export function ReadinessPanel({
                 maxHeight: "300px",
                 overflowY: "auto",
                 padding: "1rem",
-                background: "#101010",
-                border: "1px solid rgba(255,90,0,0.35)",
-                boxShadow: "0 24px 48px rgba(0,0,0,0.7)",
+                background: "#191714",
+                border: "1px solid rgba(212,115,72,0.28)",
+                boxShadow: "0 24px 48px rgba(0,0,0,0.55)",
                 scrollbarWidth: "thin",
-                scrollbarColor: "rgba(255,90,0,0.35) transparent",
+                scrollbarColor: "rgba(212,115,72,0.32) transparent",
               }}
             >
               {openPlayers.map((player) => renderPlayerRow(player, openList === "sold"))}

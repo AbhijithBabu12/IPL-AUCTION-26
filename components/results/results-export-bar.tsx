@@ -79,12 +79,12 @@ export function ResultsExportBar({ snapshot }: { snapshot: ResultsSnapshot }) {
         const badgeWidth = vertical ? 120 : 150;
         const badgeTextX = badgeX + badgeWidth / 2;
         return `
-          <rect x="36" y="${y}" width="${width - 72}" height="58" rx="4" fill="#101010" stroke="#2a2a2a" />
-          <rect x="56" y="${y + 11}" width="36" height="36" rx="2" fill="rgba(255,90,0,0.16)" stroke="rgba(255,90,0,0.45)" />
-          <text x="74" y="${y + 36}" text-anchor="middle" font-size="19" font-weight="800" fill="#ff7a2f">${index + 1}</text>
-          <text x="110" y="${y + 35}" font-size="${vertical ? 22 : 25}" font-weight="700" fill="#f5f3ee">${team.teamName}</text>
-          <rect x="${badgeX}" y="${y + 11}" width="${badgeWidth}" height="36" rx="2" fill="#ff5a00" />
-          <text x="${badgeTextX}" y="${y + 35}" text-anchor="middle" font-size="${vertical ? 18 : 22}" font-weight="800" fill="#070707">${team.totalPoints} pts</text>
+          <rect x="36" y="${y}" width="${width - 72}" height="58" rx="12" fill="#191714" stroke="rgba(235,226,212,0.12)" />
+          <rect x="56" y="${y + 11}" width="36" height="36" rx="8" fill="rgba(212,115,72,0.16)" stroke="rgba(212,115,72,0.4)" />
+          <text x="74" y="${y + 36}" text-anchor="middle" font-size="19" font-weight="700" fill="#e28b63">${index + 1}</text>
+          <text x="110" y="${y + 35}" font-size="${vertical ? 22 : 25}" font-weight="700" fill="#ede6db">${team.teamName}</text>
+          <rect x="${badgeX}" y="${y + 11}" width="${badgeWidth}" height="36" rx="10" fill="#d47348" />
+          <text x="${badgeTextX}" y="${y + 35}" text-anchor="middle" font-size="${vertical ? 18 : 22}" font-weight="700" fill="#16120f">${team.totalPoints} pts</text>
         `;
       })
       .join("");
@@ -94,10 +94,10 @@ export function ResultsExportBar({ snapshot }: { snapshot: ResultsSnapshot }) {
       height,
       svg: `
         <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-          <rect width="100%" height="100%" fill="#070707" />
-          <rect x="0" y="0" width="${width}" height="4" fill="#ff5a00" />
-          <text x="36" y="56" font-size="18" font-weight="700" letter-spacing="3" fill="#ff5a00">SFL // RESULTS</text>
-          <text x="36" y="${vertical ? 100 : 92}" font-size="${vertical ? 34 : 40}" font-weight="800" fill="#f5f3ee">Team Rankings</text>
+          <rect width="100%" height="100%" fill="#12110f" />
+          <rect x="0" y="0" width="${width}" height="4" fill="#d47348" />
+          <text x="36" y="56" font-size="18" font-weight="600" letter-spacing="2" fill="#d47348">SFL · RESULTS</text>
+          <text x="36" y="${vertical ? 100 : 92}" font-size="${vertical ? 34 : 40}" font-weight="700" fill="#ede6db">Team Rankings</text>
           ${rowMarkup}
         </svg>
       `,

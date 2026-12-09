@@ -175,7 +175,7 @@ export default async function RoomPage({
           {snapshot.currentMember.isAdmin ? (
             <>
               {/* Admin My Team — same panel as member view */}
-              <div className="panel" style={{ borderColor: "rgba(255, 90, 0, 0.38)", background: "#0d0d0d" }}>
+              <div className="panel" style={{ borderColor: "rgba(212, 115, 72, 0.28)", background: "#161411" }}>
                 <h2 style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <span>My Team</span>
                   <span className="eyebrow" style={{ fontSize: "0.65rem" }}>Admin</span>
@@ -309,7 +309,7 @@ export default async function RoomPage({
                 Upload a completed auction sheet to fill teams, players, and squads in one step.
               </span>
             }
-            accentColor="rgba(255, 90, 0, 0.35)"
+            accentColor="rgba(235, 226, 212, 0.14)"
             width="min(600px, 100vw)"
           >
             <ImportResultsForm roomCode={snapshot.room.code} />
@@ -346,7 +346,7 @@ export default async function RoomPage({
                 <span className="pill">{snapshot.trades.filter((t) => t.status === "PENDING").length} pending</span>
               </div>
             }
-            accentColor="rgba(255, 90, 0, 0.3)"
+            accentColor="rgba(235, 226, 212, 0.14)"
             width="min(820px, 100vw)"
           >
             <TradePanel

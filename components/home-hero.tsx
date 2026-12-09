@@ -47,9 +47,9 @@ export function HomeHero() {
           variants={reduced ? undefined : fadeUp}
           style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem" }}
         >
-          <span className="eyebrow">00 // Fantasy IPL Auction Game</span>
-          <span className="mono subtle" style={{ fontSize: "0.75rem", letterSpacing: "0.14em", textTransform: "uppercase" }}>
-            Season 2026 • Real-time engine
+          <span className="eyebrow">Fantasy IPL Auction Game</span>
+          <span className="subtle" style={{ fontSize: "0.8rem", letterSpacing: "0.06em" }}>
+            Season 2026 · Real-time auction house
           </span>
         </motion.div>
         <motion.h1 variants={reduced ? undefined : fadeUp}>
@@ -72,8 +72,8 @@ export function HomeHero() {
               className="stat-tile"
               variants={reduced ? undefined : fadeUp}
             >
-              <span className="mono" style={{ fontSize: "0.72rem", color: "var(--primary)", letterSpacing: "0.14em", marginBottom: "0.45rem", fontWeight: 700 }}>
-                {index} —
+              <span style={{ fontSize: "0.72rem", color: "var(--primary)", letterSpacing: "0.1em", marginBottom: "0.45rem", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
+                {index}
               </span>
               <strong>{title}</strong>
               {desc}

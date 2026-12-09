@@ -121,7 +121,7 @@ export default async function LobbyPage() {
               <span className="pill">{snapshot.rooms.length} room{snapshot.rooms.length !== 1 ? "s" : ""}</span>
             ) : null
           }
-          accentColor="rgba(255, 90, 0, 0.35)"
+          accentColor="rgba(235, 226, 212, 0.14)"
         >
           <RoomCardList rooms={snapshot.rooms} />
         </DrawerSection>

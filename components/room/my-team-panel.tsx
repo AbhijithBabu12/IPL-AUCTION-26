@@ -74,7 +74,7 @@ export function MyTeamPanel({
             ? {
                 marginTop: "0.5rem",
                 cursor: "pointer",
-                borderColor: "rgba(255,90,0,0.35)",
+                borderColor: "rgba(212,115,72,0.34)",
               }
             : { marginTop: "0.5rem", cursor: "pointer" }
         }

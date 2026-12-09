@@ -374,26 +374,25 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
       <div style={{ position: "fixed", bottom: "24px", right: "24px", zIndex: 50 }}>
         <motion.button
           className="sfl-chatbot-pulse"
-          whileHover={{ scale: 1.1, rotate: 5 }}
-          whileTap={{ scale: 0.9 }}
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.94 }}
           onClick={() => setOpen((value) => !value)}
           style={{
             width: "60px",
             height: "60px",
-            borderRadius: "4px",
-            background: "#0b0b0b",
-            border: "1px solid #2e2e2e",
-            borderBottom: "3px solid #ff5a00",
+            borderRadius: "20px",
+            background: "linear-gradient(145deg, #211e1a 0%, #151310 100%)",
+            border: "1px solid rgba(212, 115, 72, 0.38)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             cursor: "pointer",
-            boxShadow: "0 12px 32px rgba(0,0,0,0.7)",
+            boxShadow: "0 14px 32px rgba(0,0,0,0.55), inset 0 1px 0 rgba(237,230,219,0.08)",
             overflow: "hidden"
           }}
           type="button"
         >
-          <Image src="/images/sfl.png" alt="Rocky AI" width={42} height={42} style={{ objectFit: 'contain', filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.5))" }} />
+          <Image src="/images/sfl.png" alt="Rocky AI" width={40} height={40} style={{ objectFit: 'contain', borderRadius: "10px", filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.4))" }} />
         </motion.button>
       </div>
 
@@ -413,25 +412,24 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
               maxWidth: "calc(100vw - 48px)",
               height: "500px",
               maxHeight: "calc(100dvh - 140px)",
-              background: "#0d0d0d",
-              border: "1px solid #2c2c2c",
-              borderTop: "3px solid #ff5a00",
-              borderRadius: "4px",
+              background: "#171512",
+              border: "1px solid rgba(235, 226, 212, 0.14)",
+              borderRadius: "20px",
               display: "flex",
               flexDirection: "column",
               overflow: "hidden",
-              boxShadow: "0 24px 60px rgba(0,0,0,0.8)",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.68)",
               zIndex: 50,
             }}
           >
             {/* Header */}
-            <div style={{ padding: "14px 18px", borderBottom: "1px solid #242424", display: "flex", alignItems: "center", gap: "10px", background: "#121212" }}>
-              <div style={{ width: 8, height: 8, borderRadius: "1px", background: "#ff5a00", boxShadow: "0 0 10px rgba(255,90,0,0.7)" }} />
-              <span style={{ color: "#f5f3ee", fontSize: "14px", fontWeight: 700, fontFamily: "var(--font-display, inherit)", letterSpacing: "0.02em" }}>Rocky (SFL Bot)</span>
+            <div style={{ padding: "14px 18px", borderBottom: "1px solid rgba(235, 226, 212, 0.09)", display: "flex", alignItems: "center", gap: "10px", background: "#1d1a16" }}>
+              <div style={{ width: 8, height: 8, borderRadius: "999px", background: "#84a57d", boxShadow: "0 0 8px rgba(132,165,125,0.55)" }} />
+              <span style={{ color: "#ede6db", fontSize: "14px", fontWeight: 600, fontFamily: "var(--font-display, inherit)" }}>Rocky (SFL Bot)</span>
               
               <button 
                 onClick={() => setOpen(false)}
-                style={{ marginLeft: "auto", background: "none", border: "none", color: "rgba(255,255,255,0.5)", cursor: "pointer", display: "flex" }}
+                style={{ marginLeft: "auto", background: "none", border: "none", color: "rgba(237,230,219,0.55)", cursor: "pointer", display: "flex" }}
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
               </button>
@@ -443,9 +441,9 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
               style={{ flex: 1, padding: "16px", overflowY: "auto", display: 'flex', flexDirection: 'column', gap: '12px' }}
             >
               {messages.length === 0 && (
-                <div style={{ margin: 'auto', textAlign: 'center', opacity: 0.5 }}>
-                  <Image src="/images/sfl.png" alt="Logo" width={48} height={48} style={{ opacity: 0.5, marginBottom: '12px' }} />
-                  <p style={{ color: '#fff', fontSize: '13px' }}>How can I help with tracking the auction?</p>
+                <div style={{ margin: 'auto', textAlign: 'center', opacity: 0.6 }}>
+                  <Image src="/images/sfl.png" alt="Logo" width={48} height={48} style={{ opacity: 0.55, marginBottom: '12px', borderRadius: "10px" }} />
+                  <p style={{ color: '#ede6db', fontSize: '13px' }}>How can I help with tracking the auction?</p>
                 </div>
               )}
               <AnimatePresence>
@@ -463,15 +461,15 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
                     <div
                       style={{
                         padding: "10px 14px",
-                        borderRadius: "3px",
-                        background: chatMessage.role === "user" ? "#ff5a00" : "#171717",
-                        border: chatMessage.role === "user" ? "1px solid #ff7a2f" : "1px solid #2a2a2a",
-                        color: chatMessage.role === "user" ? "#070707" : "#f5f3ee",
+                        borderRadius: chatMessage.role === "user" ? "16px 16px 4px 16px" : "16px 16px 16px 4px",
+                        background: chatMessage.role === "user" ? "#d47348" : "#211e1a",
+                        border: chatMessage.role === "user" ? "1px solid rgba(235, 226, 212, 0.14)" : "1px solid rgba(235, 226, 212, 0.1)",
+                        color: chatMessage.role === "user" ? "#16120f" : "#ede6db",
                         fontWeight: chatMessage.role === "user" ? 600 : 400,
                         fontSize: "14px",
                         lineHeight: 1.5,
                         whiteSpace: "pre-wrap",
-                        boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                        boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
                       }}
                     >
                       {chatMessage.text}
@@ -484,10 +482,10 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
                   <div
                     style={{
                       padding: "10px 14px",
-                      borderRadius: "14px 14px 14px 2px",
-                      background: "rgba(255,255,255,0.08)",
-                      border: "1px solid rgba(255,255,255,0.1)",
-                      color: "rgba(255,255,255,0.7)",
+                      borderRadius: "16px 16px 16px 4px",
+                      background: "rgba(235,226,212,0.06)",
+                      border: "1px solid rgba(235,226,212,0.1)",
+                      color: "rgba(237,230,219,0.7)",
                       fontSize: "14px",
                       display: "flex",
                       gap: "6px",
@@ -517,9 +515,9 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
                     width: "28px",
                     height: "28px",
                     borderRadius: "50%",
-                    border: "1px solid rgba(255,255,255,0.2)",
-                    background: "rgba(15,23,42,0.9)",
-                    color: "#fff",
+                    border: "1px solid rgba(235,226,212,0.18)",
+                    background: "rgba(25,23,20,0.92)",
+                    color: "#ede6db",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -534,7 +532,7 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
               )}
             </AnimatePresence>
 
-            <div style={{ padding: "14px", borderTop: "1px solid rgba(255,255,255,0.1)", background: "rgba(0,0,0,0.2)" }}>
+            <div style={{ padding: "14px", borderTop: "1px solid rgba(235,226,212,0.09)", background: "#1a1814" }}>
               <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
                 <input
                   value={message}
@@ -547,23 +545,23 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
                   placeholder="Ask Rocky..."
                   style={{
                     width: "100%",
-                    padding: "12px 44px 12px 14px",
-                    borderRadius: "3px",
-                    border: "1px solid #2e2e2e",
-                    background: "#141414",
-                    color: "#f5f3ee",
+                    padding: "11px 44px 11px 16px",
+                    borderRadius: "999px",
+                    border: "1px solid rgba(235, 226, 212, 0.14)",
+                    background: "#13120f",
+                    color: "#ede6db",
                     fontSize: "14px",
                     outline: "none",
                     transition: "all 0.2s ease"
                   }}
                   onFocus={(e) => {
-                     e.target.style.borderColor = "#ff5a00";
-                     e.target.style.background = "#181818";
-                     e.target.style.boxShadow = "0 0 0 2px rgba(255,90,0,0.2)";
+                     e.target.style.borderColor = "#d47348";
+                     e.target.style.background = "#181613";
+                     e.target.style.boxShadow = "0 0 0 3px rgba(212,115,72,0.16)";
                   }}
                   onBlur={(e) => {
-                     e.target.style.borderColor = "#2e2e2e";
-                     e.target.style.background = "#141414";
+                     e.target.style.borderColor = "rgba(235, 226, 212, 0.14)";
+                     e.target.style.background = "#13120f";
                      e.target.style.boxShadow = "none";
                   }}
                 />
@@ -574,15 +572,15 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
                   style={{
                     position: "absolute",
                     right: "6px",
-                    width: "30px",
-                    height: "30px",
-                    borderRadius: "2px",
-                    background: message.trim() ? "#ff5a00" : "transparent",
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "999px",
+                    background: message.trim() ? "#d47348" : "transparent",
                     border: "none",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: message.trim() ? "#070707" : "rgba(255,255,255,0.3)",
+                    color: message.trim() ? "#16120f" : "rgba(237,230,219,0.3)",
                     cursor: message.trim() ? "pointer" : "default",
                     transition: "all 0.2s"
                   }}
@@ -598,12 +596,12 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
 
       <style jsx>{`
         @keyframes premium-pulse {
-          0% { box-shadow: 0 0 0 0 rgba(255, 90, 0, 0.45), 0 12px 32px rgba(0,0,0,0.7); }
-          70% { box-shadow: 0 0 0 16px rgba(255, 90, 0, 0), 0 12px 32px rgba(0,0,0,0.7); }
-          100% { box-shadow: 0 0 0 0 rgba(255, 90, 0, 0), 0 12px 32px rgba(0,0,0,0.7); }
+          0% { box-shadow: 0 0 0 0 rgba(212, 115, 72, 0.35), 0 12px 32px rgba(0,0,0,0.55); }
+          70% { box-shadow: 0 0 0 14px rgba(212, 115, 72, 0), 0 12px 32px rgba(0,0,0,0.55); }
+          100% { box-shadow: 0 0 0 0 rgba(212, 115, 72, 0), 0 12px 32px rgba(0,0,0,0.55); }
         }
         .sfl-chatbot-pulse {
-          animation: premium-pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+          animation: premium-pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
           transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
@@ -614,11 +612,11 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
           background: transparent;
         }
         .sfl-chat-scroll::-webkit-scrollbar-thumb {
-          background-color: rgba(255, 90, 0, 0.4);
-          border-radius: 2px;
+          background-color: rgba(212, 115, 72, 0.35);
+          border-radius: 999px;
         }
         .sfl-chat-scroll::-webkit-scrollbar-thumb:hover {
-          background-color: rgba(255, 90, 0, 0.8);
+          background-color: rgba(212, 115, 72, 0.65);
         }
       `}</style>
     </>

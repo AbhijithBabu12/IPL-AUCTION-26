@@ -95,7 +95,7 @@ export default async function ResultsPage({
           <CollapsibleSection
             title="Score Sync"
             eyebrow="Points management"
-            accentColor="rgba(255, 90, 0, 0.35)"
+            accentColor="rgba(235, 226, 212, 0.14)"
           >
             <p className="subtle" style={{ marginBottom: "1rem", fontSize: "0.88rem" }}>
               Reset clears all player points. Update Scores rebuilds from stored match data.

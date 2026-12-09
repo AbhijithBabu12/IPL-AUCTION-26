@@ -20,7 +20,7 @@ const NOTICES: Record<string, string> = {
 
 /* Deterministic avatar background from user id */
 const COLORS = [
-  "#ff5a00","#cc4400","#262626","#ff7a2f","#1f1f1f","#9a3412",
+  "#d47348","#84a57d","#c7a96b","#9e6a52","#6d7f74","#b85b33",
 ];
 function avatarBg(id: string) {
   return COLORS[id.charCodeAt(0) % COLORS.length];

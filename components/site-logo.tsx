@@ -12,10 +12,10 @@ interface SiteLogoProps {
 }
 
 /**
- * SFL Swiss brand mark — framed emblem + "SFL" wordmark + optional tracked index tag.
+ * SFL Wabi-Sabi brand mark — warm stoneware emblem + crisp "SFL" wordmark + terracotta seal + soft pill badge.
  */
 export function SiteLogo({ suffix, size = 28, compact = false, className }: SiteLogoProps) {
-  const framePadding = Math.max(3, Math.round(size * 0.14));
+  const framePadding = Math.max(4, Math.round(size * 0.16));
 
   return (
     <span
@@ -23,7 +23,7 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: "0.6rem",
+        gap: "0.65rem",
       }}
     >
       <span
@@ -33,11 +33,10 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
           alignItems: "center",
           justifyContent: "center",
           padding: framePadding,
-          borderRadius: "3px",
-          background: "#0b0b0b",
-          border: "1px solid #2c2c2c",
-          borderLeft: "3px solid #ff5a00",
-          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04)",
+          borderRadius: "10px",
+          background: "linear-gradient(145deg, #211e1a 0%, #161411 100%)",
+          border: "1px solid rgba(235, 226, 212, 0.15)",
+          boxShadow: "inset 0 1px 0 rgba(237, 230, 219, 0.08), 0 4px 12px rgba(0, 0, 0, 0.35)",
           flexShrink: 0,
         }}
       >
@@ -45,7 +44,7 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
           alt="SFL logo"
           height={size}
           src="/images/sfl.png"
-          style={{ objectFit: "contain", display: "block" }}
+          style={{ objectFit: "contain", display: "block", borderRadius: "6px" }}
           width={size}
         />
       </span>
@@ -60,9 +59,9 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
         >
           <span
             style={{
-              color: "#f5f3ee",
-              fontWeight: 800,
-              letterSpacing: "-0.05em",
+              color: "#ede6db",
+              fontWeight: 700,
+              letterSpacing: "-0.025em",
             }}
           >
             SFL
@@ -72,7 +71,8 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
             style={{
               width: "5px",
               height: "5px",
-              background: "#ff5a00",
+              borderRadius: "999px",
+              background: "#d47348",
               display: "inline-block",
               flexShrink: 0,
             }}
@@ -80,16 +80,16 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
           {suffix ? (
             <span
               style={{
-                fontFamily: "var(--font-mono), monospace",
+                fontFamily: "var(--font-body), sans-serif",
                 fontSize: "0.48em",
                 fontWeight: 600,
-                letterSpacing: "0.14em",
+                letterSpacing: "0.1em",
                 textTransform: "uppercase",
-                color: "#ff7a2f",
-                padding: "0.24em 0.5em",
-                border: "1px solid rgba(255, 90, 0, 0.36)",
-                background: "rgba(255, 90, 0, 0.08)",
-                borderRadius: "2px",
+                color: "#e29570",
+                padding: "0.28em 0.65em",
+                border: "1px solid rgba(212, 115, 72, 0.32)",
+                background: "rgba(212, 115, 72, 0.1)",
+                borderRadius: "999px",
                 whiteSpace: "nowrap",
               }}
             >
