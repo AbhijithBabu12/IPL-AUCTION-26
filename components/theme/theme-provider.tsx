@@ -199,7 +199,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // If unmuted autoplay is blocked, retry muted so the transition still runs.
           if (!videoRef.current) return;
           videoRef.current.muted = true;
           videoRef.current.play().catch(() => {
