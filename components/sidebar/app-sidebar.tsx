@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 
 import { signOutAction } from "@/app/login/actions";
+import { AuthSubmitButton } from "@/components/auth/auth-submit-button";
 import { SiteLogo } from "@/components/site-logo";
 import { useTheme } from "@/components/theme/theme-provider";
 import type { UserProfile } from "@/lib/domain/types";
@@ -382,12 +382,13 @@ export function AppSidebar({ user }: AppSidebarProps) {
               aria-hidden="true"
             >
               {user?.avatarUrl ? (
-                <Image
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
                   src={user.avatarUrl}
                   alt={displayName}
                   width={30}
                   height={30}
-                  style={{ borderRadius: "50%", objectFit: "cover" }}
+                  style={{ width: 30, height: 30, borderRadius: "50%", objectFit: "cover" }}
                 />
               ) : (
                 <span className="sidebar-avatar-initials">{initials}</span>
@@ -435,12 +436,13 @@ export function AppSidebar({ user }: AppSidebarProps) {
                   style={{ background: bgColor }}
                 >
                   {user?.avatarUrl ? (
-                    <Image
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
                       src={user.avatarUrl}
                       alt={displayName}
                       width={42}
                       height={42}
-                      style={{ borderRadius: "50%", objectFit: "cover" }}
+                      style={{ width: 42, height: 42, borderRadius: "50%", objectFit: "cover" }}
                     />
                   ) : (
                     <span className="sidebar-avatar-initials">{initials}</span>
@@ -474,19 +476,20 @@ export function AppSidebar({ user }: AppSidebarProps) {
               <div className="sidebar-popover-divider" />
 
               <form action={signOutAction}>
-                <button
-                  type="submit"
+                <AuthSubmitButton
                   className="sidebar-popover-item sidebar-popover-signout"
-                >
-                  <span className="sidebar-popover-icon" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                      <polyline points="16 17 21 12 16 7"/>
-                      <line x1="21" y1="12" x2="9" y2="12"/>
-                    </svg>
-                  </span>
-                  Sign out
-                </button>
+                  icon={
+                    <span className="sidebar-popover-icon" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                      </svg>
+                    </span>
+                  }
+                  label="Sign out"
+                  pendingLabel="Signing out…"
+                />
               </form>
             </div>
           )}

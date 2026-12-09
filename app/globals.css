@@ -599,7 +599,7 @@ code, kbd, samp, pre {
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  border: 2px solid rgba(22, 18, 15, 0.28);
+  border: 2px solid color-mix(in srgb, currentColor 28%, transparent);
   border-top-color: currentColor;
   display: inline-block;
   animation: btn-spin 0.68s linear infinite;
@@ -992,7 +992,26 @@ code, kbd, samp, pre {
   box-shadow: 0 8px 22px rgba(207, 94, 50, 0.24);
 }
 
-.button:active:not(:disabled) { transform: translateY(0); }
+.button:active:not(:disabled),
+.button.ghost:active:not(:disabled),
+.button.secondary:active:not(:disabled),
+.button.danger:active:not(:disabled),
+.sidebar-league-link:active,
+.sidebar-theme-toggle:active,
+.sidebar-profile-btn:active,
+.sidebar-popover-item:active {
+  transform: translateY(1px) scale(0.97);
+  filter: brightness(0.92);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.button.is-pending,
+.button.ghost.is-pending,
+.button.secondary.is-pending {
+  cursor: progress;
+  opacity: 0.8;
+  pointer-events: none;
+}
 
 .button:disabled {
   cursor: not-allowed;
@@ -1905,6 +1924,35 @@ code, kbd, samp, pre {
   color: #fff;
   letter-spacing: -0.02em;
   line-height: 1;
+}
+
+.profile-avatar-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--r-md);
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+}
+
+.profile-avatar-preview {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(212, 115, 72, 0.45);
+}
+
+.profile-avatar-controls {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
 }
 
 .profile-display-name {

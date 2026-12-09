@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ActionLink } from "@/components/ui/action-link";
 import { SiteLogo } from "@/components/site-logo";
 
 import { ResultsBoard } from "@/components/results/results-board";
@@ -30,9 +30,9 @@ export default async function ResultsPage({
           <p className="subtle">
             Add the Supabase secret key before opening the results view.
           </p>
-          <Link className="button" href="/lobby">
+          <ActionLink className="button" href="/lobby" pendingLabel="Opening…">
             Back to lobby
-          </Link>
+          </ActionLink>
         </div>
       </main>
     );
@@ -52,9 +52,9 @@ export default async function ResultsPage({
             Join the room first or complete some auction activity before opening
             results.
           </p>
-          <Link className="button" href={`/room/${code}`}>
+          <ActionLink className="button" href={`/room/${code}`} pendingLabel="Opening…">
             Back to room
-          </Link>
+          </ActionLink>
         </div>
       </main>
     );
@@ -69,12 +69,12 @@ export default async function ResultsPage({
           <div className="subtle mono">{snapshot.room.code}</div>
         </div>
         <div className="link-row">
-          <Link className="button ghost" href={`/room/${snapshot.room.code}`}>
+          <ActionLink className="button ghost" href={`/room/${snapshot.room.code}`} pendingLabel="Opening…">
             Room
-          </Link>
-          <Link className="button secondary" href={`/auction/${snapshot.room.code}`}>
+          </ActionLink>
+          <ActionLink className="button secondary" href={`/auction/${snapshot.room.code}`} pendingLabel="Opening…">
             Auction
-          </Link>
+          </ActionLink>
           {/* Visible to all members when superadmin has the flag enabled,
               or always to admins (they can use Reset Points for a full rebuild) */}
           {(flags.user_score_fetch || snapshot.currentMember?.isAdmin) ? (

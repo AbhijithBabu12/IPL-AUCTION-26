@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import { ActionLink } from "@/components/ui/action-link";
 import { SiteLogo } from "@/components/site-logo";
 import {
   HankoSeal,
@@ -43,9 +44,9 @@ export default async function RoomPage({
           <p className="subtle">
             Finish the remaining setup before opening room controls.
           </p>
-          <Link className="button" href="/lobby">
+          <ActionLink className="button" href="/lobby" pendingLabel="Opening…">
             Back to lobby
-          </Link>
+          </ActionLink>
         </div>
       </main>
     );
@@ -61,9 +62,9 @@ export default async function RoomPage({
           <p className="subtle">
             Enter this room from the lobby first so your access is ready.
           </p>
-          <Link className="button" href="/lobby">
+          <ActionLink className="button" href="/lobby" pendingLabel="Opening…">
             Back to lobby
-          </Link>
+          </ActionLink>
         </div>
       </main>
     );
@@ -100,19 +101,19 @@ export default async function RoomPage({
               teams={snapshot.teams}
             />
           ) : null}
-          <Link className="button ghost" href="/lobby">
+          <ActionLink className="button ghost" href="/lobby" pendingLabel="Opening…">
             Lobby
-          </Link>
-          <Link className="button ghost" href="/profile">
+          </ActionLink>
+          <ActionLink className="button ghost" href="/profile" pendingLabel="Opening…">
             Profile
-          </Link>
-          <Link className="button secondary" href={`/results/${snapshot.room.code}`}>
+          </ActionLink>
+          <ActionLink className="button secondary" href={`/results/${snapshot.room.code}`} pendingLabel="Opening…">
             Results
-          </Link>
+          </ActionLink>
           {snapshot.auctionState?.phase !== "WAITING" ? (
-            <Link className="button" href={`/auction/${snapshot.room.code}`}>
+            <ActionLink className="button" href={`/auction/${snapshot.room.code}`} pendingLabel="Opening…">
               Open auction
-            </Link>
+            </ActionLink>
           ) : null}
         </div>
       </div>

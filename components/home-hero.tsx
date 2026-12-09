@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
+import { ActionLink } from "@/components/ui/action-link";
 import { SiteLogo } from "@/components/site-logo";
 import { HomeLiquidSphere } from "@/components/home-liquid-sphere";
 import {
@@ -37,13 +37,19 @@ export function HomeHero() {
         </div>
         <div className="button-row home-nav-actions">
           <motion.div whileHover={reduced ? undefined : { scale: 1.02 }} whileTap={reduced ? undefined : { scale: 0.98 }} transition={spring.snappy}>
-            <Link className="button ghost" href="/login">Sign in</Link>
+            <ActionLink className="button ghost" href="/login" pendingLabel="Opening…">
+              Sign in
+            </ActionLink>
           </motion.div>
           <motion.div whileHover={reduced ? undefined : { scale: 1.02 }} whileTap={reduced ? undefined : { scale: 0.98 }} transition={spring.snappy}>
-            <Link className="button ghost" href="/signup">Create account</Link>
+            <ActionLink className="button ghost" href="/signup" pendingLabel="Opening…">
+              Create account
+            </ActionLink>
           </motion.div>
           <motion.div whileHover={reduced ? undefined : { scale: 1.02, y: -1 }} whileTap={reduced ? undefined : { scale: 0.98 }} transition={spring.snappy}>
-            <Link className="button" href="/lobby">Open lobby</Link>
+            <ActionLink className="button" href="/lobby" pendingLabel="Opening…">
+              Open lobby
+            </ActionLink>
           </motion.div>
         </div>
       </motion.div>

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
+import { ActionLink } from "@/components/ui/action-link";
 import { deriveRoleLabel, formatCurrency } from "@/lib/utils";
 
 export type RoomSummary = {
@@ -268,12 +269,13 @@ export function RoomCardList({ rooms }: { rooms: RoomSummary[] }) {
                 </div>
               ) : (
                 <>
-                  <Link
+                  <ActionLink
                     className="button ghost room-action-btn"
                     href={`/room/${summary.room.code}`}
+                    pendingLabel="Opening…"
                   >
                     Open room
-                  </Link>
+                  </ActionLink>
                   <div className="room-action-buttons">
                     {summary.isAdmin ? (
                       <button

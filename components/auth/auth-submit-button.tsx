@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 
 interface AuthSubmitButtonProps {
@@ -8,24 +8,26 @@ interface AuthSubmitButtonProps {
   pendingLabel: string;
   className?: string;
   style?: CSSProperties;
+  icon?: ReactNode;
 }
 
 /**
  * Form submit button bound to React `useFormStatus` so Next.js Server Action
- * auth forms immediately disable and display a loading indicator on click.
+ * forms immediately disable and display a loading indicator on click.
  */
 export function AuthSubmitButton({
   label,
   pendingLabel,
   className = "button",
   style,
+  icon,
 }: AuthSubmitButtonProps) {
   const { pending } = useFormStatus();
 
   return (
     <button
       aria-busy={pending}
-      className={className}
+      className={`${className}${pending ? " is-pending" : ""}`}
       disabled={pending}
       style={style}
       type="submit"
@@ -36,7 +38,10 @@ export function AuthSubmitButton({
           <span>{pendingLabel}</span>
         </>
       ) : (
-        label
+        <>
+          {icon}
+          {label}
+        </>
       )}
     </button>
   );

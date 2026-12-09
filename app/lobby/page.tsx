@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { AuthSubmitButton } from "@/components/auth/auth-submit-button";
+import { ActionLink } from "@/components/ui/action-link";
 import { SiteLogo } from "@/components/site-logo";
 import {
   BrushDivider,
@@ -81,16 +82,18 @@ export default async function LobbyPage() {
           </div>
         </div>
         <div className="button-row">
-          <Link className="button ghost" href="/">
+          <ActionLink className="button ghost" href="/" pendingLabel="Opening…">
             Home
-          </Link>
-          <Link className="button ghost" href="/profile">
+          </ActionLink>
+          <ActionLink className="button ghost" href="/profile" pendingLabel="Opening…">
             Profile
-          </Link>
+          </ActionLink>
           <form action={signOutAction}>
-            <button className="button ghost" type="submit">
-              Sign out
-            </button>
+            <AuthSubmitButton
+              className="button ghost"
+              label="Sign out"
+              pendingLabel="Signing out…"
+            />
           </form>
         </div>
       </div>
