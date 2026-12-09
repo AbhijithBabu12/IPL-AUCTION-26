@@ -281,7 +281,7 @@ export function ReadinessPanel({
           style={{
             marginBottom: "1rem",
             padding: "0.9rem",
-            background: "#161411",
+            background: "var(--surface-inset)",
             borderColor: "rgba(212,115,72,0.28)",
           }}
         >
@@ -483,7 +483,7 @@ export function ReadinessPanel({
                 maxHeight: "300px",
                 overflowY: "auto",
                 padding: "1rem",
-                background: "#191714",
+                background: "var(--surface-popover)",
                 border: "1px solid rgba(212,115,72,0.28)",
                 boxShadow: "0 24px 48px rgba(0,0,0,0.55)",
                 scrollbarWidth: "thin",

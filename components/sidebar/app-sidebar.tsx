@@ -7,6 +7,7 @@ import { useState, useEffect, useRef } from "react";
 
 import { signOutAction } from "@/app/login/actions";
 import { SiteLogo } from "@/components/site-logo";
+import { useTheme } from "@/components/theme/theme-provider";
 import type { UserProfile } from "@/lib/domain/types";
 
 /* ─────────────────────────────────────────────
@@ -74,6 +75,7 @@ interface AppSidebarProps {
 
 export function AppSidebar({ user }: AppSidebarProps) {
   const pathname = usePathname();
+  const { theme, isTransitioning, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [sportsOpen, setSportsOpen] = useState<Record<string, boolean>>({
@@ -313,6 +315,55 @@ export function AppSidebar({ user }: AppSidebarProps) {
             );
           })}
         </nav>
+
+        {/* ═════════════ Single Sun / Half-Moon Theme Toggle ═════════════ */}
+        <div className="sidebar-theme-row">
+          <button
+            type="button"
+            className={`sidebar-theme-toggle${theme === "light" ? " is-light" : " is-dark"}`}
+            disabled={isTransitioning}
+            onClick={() => {
+              setMobileOpen(false);
+              toggleTheme();
+            }}
+            aria-label={
+              theme === "light"
+                ? "Switch to dark mode"
+                : "Switch to light mode"
+            }
+            title={
+              theme === "light"
+                ? "Switch to dark mode"
+                : "Switch to light mode"
+            }
+          >
+            <span className="sidebar-theme-icon" aria-hidden="true">
+              {theme === "light" ? (
+                /* Sun icon in light mode — clicking transforms to half-moon & dark mode */
+                <svg fill="none" height="18" viewBox="0 0 24 24" width="18">
+                  <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+                  <path
+                    d="M12 2.5V5M12 19V21.5M4.9 4.9L6.7 6.7M17.3 17.3L19.1 19.1M2.5 12H5M19 12H21.5M4.9 19.1L6.7 17.3M17.3 6.7L19.1 4.9"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeWidth="2"
+                  />
+                </svg>
+              ) : (
+                /* Half-moon icon in dark mode — clicking transforms to sun & light mode */
+                <svg fill="none" height="18" viewBox="0 0 24 24" width="18">
+                  <circle cx="12" cy="12" r="8.2" stroke="currentColor" strokeWidth="1.9" />
+                  <path d="M12 3.8A8.2 8.2 0 0 0 12 20.2Z" fill="currentColor" />
+                </svg>
+              )}
+            </span>
+            {!collapsed && (
+              <span className="sidebar-theme-label">
+                {theme === "light" ? "Light mode" : "Dark mode"}
+              </span>
+            )}
+          </button>
+        </div>
 
         {/* ═════════════ Profile footer ═════════════ */}
         <div className="sidebar-footer" ref={profileRef}>

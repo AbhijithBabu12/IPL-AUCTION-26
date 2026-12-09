@@ -26,7 +26,7 @@ export default function AiLauncher() {
           width: "60px",
           height: "60px",
           borderRadius: "20px",
-          background: "linear-gradient(145deg, #211e1a 0%, #151310 100%)",
+          background: "var(--surface-float)",
           border: "1px solid rgba(212, 115, 72, 0.38)",
           display: "flex",
           alignItems: "center",

@@ -697,7 +697,7 @@ function PlayersTeamsTab() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
       {/* Global player pool — pushes to all rooms */}
-      <div className="panel" style={{ borderColor: "rgba(212,115,72,0.28)", background: "#161411" }}>
+      <div className="panel" style={{ borderColor: "rgba(212,115,72,0.28)", background: "var(--surface-card)" }}>
         <span className="eyebrow">Global — affects every room</span>
         <h2 style={{ marginTop: "0.4rem", marginBottom: "0.5rem" }}>Player Pool</h2>
         <p className="subtle" style={{ marginBottom: "1rem", fontSize: "0.88rem" }}>
@@ -708,7 +708,7 @@ function PlayersTeamsTab() {
       </div>
 
       {/* Per-room team upload */}
-      <div className="panel" style={{ borderColor: "rgba(212,115,72,0.28)", background: "#161411" }}>
+      <div className="panel" style={{ borderColor: "rgba(212,115,72,0.28)", background: "var(--surface-card)" }}>
         <span className="eyebrow">Per-room</span>
         <h2 style={{ marginTop: "0.4rem", marginBottom: "1rem" }}>Team Upload</h2>
         <div className="field" style={{ marginBottom: "1rem" }}>
@@ -1530,7 +1530,7 @@ function SettingsTab() {
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
       <div
         className="panel"
-        style={{ borderColor: "rgba(212,115,72,0.28)", background: "#161411" }}
+        style={{ borderColor: "rgba(212,115,72,0.28)", background: "var(--surface-card)" }}
       >
         <span className="eyebrow">Feature Flags</span>
         <h2 style={{ marginTop: "0.4rem", marginBottom: "0.5rem" }}>User Permissions</h2>

@@ -4,6 +4,7 @@ import { Plus_Jakarta_Sans, Inter, Roboto_Mono } from "next/font/google";
 import IntroSplashWrapper from "@/components/intro-splash-wrapper";
 import AiLauncher from "@/components/ai/ai-launcher";
 import { AppSidebar } from "@/components/sidebar/app-sidebar";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import { getSessionUser } from "@/lib/server/auth";
 
 import "./globals.css";
@@ -207,18 +208,26 @@ export default async function RootLayout({
       <head>
         <meta name="sfl-server-time" content={Date.now().toString()} />
         <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var t=localStorage.getItem("sfl-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}',
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}>
-        <a href="#main-content" className="skip-to-main">Skip to main content</a>
-        <IntroSplashWrapper />
-        <AppSidebar user={user} />
+        <ThemeProvider>
+          <a href="#main-content" className="skip-to-main">Skip to main content</a>
+          <IntroSplashWrapper />
+          <AppSidebar user={user} />
 
-        {children}
+          {children}
 
-        <AiLauncher />
+          <AiLauncher />
+        </ThemeProvider>
       </body>
     </html>
   );

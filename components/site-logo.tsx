@@ -34,9 +34,9 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
           justifyContent: "center",
           padding: framePadding,
           borderRadius: "10px",
-          background: "linear-gradient(145deg, #2b2119 0%, #1a1410 100%)",
-          border: "1px solid rgba(218, 194, 162, 0.22)",
-          boxShadow: "inset 0 1px 0 rgba(243, 237, 226, 0.08), 0 4px 12px rgba(0, 0, 0, 0.35)",
+          background: "var(--surface-logo-frame)",
+          border: "1px solid var(--border)",
+          boxShadow: "inset 0 1px 0 rgba(243, 237, 226, 0.08), 0 4px 12px rgba(0, 0, 0, 0.25)",
           flexShrink: 0,
         }}
       >
@@ -59,7 +59,7 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
         >
           <span
             style={{
-              color: "#f3ede2",
+              color: "var(--fg1)",
               fontWeight: 700,
               letterSpacing: "-0.025em",
             }}
@@ -72,7 +72,7 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
               width: "6px",
               height: "6px",
               borderRadius: "999px",
-              background: "#cf5e32",
+              background: "var(--primary)",
               boxShadow: "0 0 0 1px rgba(199, 166, 99, 0.45)",
               display: "inline-block",
               flexShrink: 0,
@@ -86,10 +86,10 @@ export function SiteLogo({ suffix, size = 28, compact = false, className }: Site
                 fontWeight: 700,
                 letterSpacing: "0.1em",
                 textTransform: "uppercase",
-                color: "#2b2017",
+                color: "var(--parchment-ink)",
                 padding: "0.28em 0.68em",
                 border: "1px solid rgba(199, 166, 99, 0.48)",
-                background: "#efe7d9",
+                background: "var(--surface-parchment)",
                 borderRadius: "999px",
                 whiteSpace: "nowrap",
               }}

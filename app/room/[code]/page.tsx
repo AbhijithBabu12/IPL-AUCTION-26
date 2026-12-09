@@ -194,7 +194,7 @@ export default async function RoomPage({
           {snapshot.currentMember.isAdmin ? (
             <>
               {/* Admin My Team — same panel as member view */}
-              <div className="panel" style={{ borderColor: "rgba(212, 115, 72, 0.28)", background: "#161411" }}>
+              <div className="panel" style={{ borderColor: "rgba(212, 115, 72, 0.28)", background: "var(--surface-card)" }}>
                 <h2 style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <span>My Team</span>
                   <span className="eyebrow" style={{ fontSize: "0.65rem" }}>Admin</span>

@@ -16,7 +16,7 @@ export function CollapsibleSection({
   eyebrow,
   badge,
   defaultOpen = false,
-  accentColor = "rgba(235, 226, 212, 0.14)",
+  accentColor = "var(--border)",
   children,
 }: CollapsibleSectionProps) {
   const bodyId = useId();
@@ -28,7 +28,7 @@ export function CollapsibleSection({
         border: `1px solid ${accentColor}`,
         borderRadius: "16px",
         overflow: "hidden",
-        background: "#161411",
+        background: "var(--surface-card)",
       }}
     >
       {/* Drawer header — always visible */}
@@ -56,7 +56,7 @@ export function CollapsibleSection({
             {eyebrow}
           </span>
         )}
-        <span style={{ fontWeight: 600, fontSize: "1rem", flex: 1, color: "var(--foreground, #fff)" }}>
+        <span style={{ fontWeight: 600, fontSize: "1rem", flex: 1, color: "var(--fg1)" }}>
           {title}
         </span>
         {badge && (
