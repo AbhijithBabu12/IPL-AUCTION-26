@@ -5,9 +5,11 @@ import { motion, useReducedMotion } from "framer-motion";
 
 import { SiteLogo } from "@/components/site-logo";
 import {
+  EnsoWatermark,
   HankoSeal,
   KintsugiCorner,
   KintsugiSeam,
+  SeigaihaCorner,
   StoneAccentDots,
   SumiLandscapeWatermark,
 } from "@/components/wabi-sabi-ornaments";
@@ -51,6 +53,7 @@ export function HomeHero() {
         animate={reduced ? undefined : "visible"}
       >
         <KintsugiCorner position="top-right" />
+        <SeigaihaCorner position="bottom-left" />
         <SumiLandscapeWatermark variant="pine" />
         <motion.div
           variants={reduced ? undefined : fadeUp}
@@ -76,7 +79,10 @@ export function HomeHero() {
               scored based on real match performance after the IPL season begins.
             </motion.p>
           </div>
-          <StoneAccentDots />
+          <div style={{ display: "grid", justifyItems: "end", gap: "0.75rem" }}>
+            <StoneAccentDots />
+            <EnsoWatermark size={78} />
+          </div>
         </div>
 
         <KintsugiSeam />

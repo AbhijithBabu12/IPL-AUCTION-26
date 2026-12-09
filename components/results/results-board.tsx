@@ -8,9 +8,12 @@ import { fadeUp, staggerContainer, spring, slideRight } from "@/lib/animations";
 import { AnimatedNumber } from "@/components/ui/animated-number";
 import { DrawerSection } from "@/components/room/drawer-section";
 import {
+  BrushDivider,
+  EnsoWatermark,
   HankoSeal,
   KintsugiCorner,
   KintsugiSeam,
+  SeigaihaCorner,
   SumiLandscapeWatermark,
 } from "@/components/wabi-sabi-ornaments";
 import { formatCurrency, formatCurrencyShort } from "@/lib/utils";
@@ -115,13 +118,17 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
 
       {/* Leaderboard + Top scorers */}
       <section className="grid two results-top-grid">
-        <div className="panel results-panel-accent">
-          <div className="results-panel-head">
+        <div className="panel results-panel-accent" style={{ position: "relative", overflow: "hidden" }}>
+          <SeigaihaCorner position="bottom-right" />
+          <div className="results-panel-head" style={{ position: "relative", zIndex: 1 }}>
             <div>
               <span className="eyebrow">General leaderboard</span>
               <h2 style={{ marginBottom: "0.15rem" }}>Overall rankings</h2>
             </div>
             {topTeam ? <span className="pill highlight">Leader: {topTeam.teamName}</span> : null}
+          </div>
+          <div style={{ position: "relative", zIndex: 1, marginBottom: "0.75rem" }}>
+            <BrushDivider />
           </div>
           <motion.div
             className="leaderboard results-leaderboard"
@@ -164,12 +171,16 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
           </motion.div>
         </div>
 
-        <div className="panel results-panel-accent">
-          <div className="results-panel-head">
+        <div className="panel results-panel-accent" style={{ position: "relative", overflow: "hidden" }}>
+          <EnsoWatermark size={76} />
+          <div className="results-panel-head" style={{ position: "relative", zIndex: 1 }}>
             <div>
               <span className="eyebrow">Top scorers</span>
               <h2 style={{ marginBottom: "0.15rem" }}>Best players across teams</h2>
             </div>
+          </div>
+          <div style={{ position: "relative", zIndex: 1, marginBottom: "0.75rem" }}>
+            <BrushDivider />
           </div>
           <motion.div
             className="results-top-scorers"

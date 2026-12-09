@@ -1,7 +1,7 @@
 /**
  * Traditional Wabi-Sabi organic visual motifs.
  * Pure minimalist vector geometry (carved clay seal, kintsugi gold seams & corners,
- * ink-wash horizon/pine/vessel silhouettes, and stone rhythm dots) — no foreign script.
+ * ink-wash pine/vessel/bamboo silhouettes, enso ring, seigaiha ripple arcs, and brush dividers).
  */
 
 export function HankoSeal({
@@ -110,6 +110,33 @@ export function KintsugiSeam({ className = "" }: { className?: string }) {
   );
 }
 
+export function BrushDivider({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={`wabi-brush-divider ${className}`.trim()}
+      fill="none"
+      preserveAspectRatio="none"
+      viewBox="0 0 320 10"
+    >
+      <path
+        d="M2 5.5 C46 3.5 96 6.8 158 4.8 C216 3.2 268 6.4 318 4.8"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeOpacity="0.18"
+        strokeWidth="2.1"
+      />
+      <path
+        d="M118 4.9 C144 4.2 174 5.4 202 4.6"
+        stroke="#cf5e32"
+        strokeLinecap="round"
+        strokeOpacity="0.45"
+        strokeWidth="1.6"
+      />
+    </svg>
+  );
+}
+
 export function KintsugiCorner({ position = "top-right" }: { position?: "top-right" | "bottom-left" }) {
   const isBottomLeft = position === "bottom-left";
   return (
@@ -124,15 +151,60 @@ export function KintsugiCorner({ position = "top-right" }: { position?: "top-rig
         stroke="#c7a663"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeOpacity="0.28"
-        strokeWidth="1.1"
+        strokeOpacity="0.32"
+        strokeWidth="1.15"
       />
       <path
         d="M56 14 L60 2 M38 30 L42 46"
         stroke="#dfc180"
         strokeLinecap="round"
-        strokeOpacity="0.18"
+        strokeOpacity="0.22"
         strokeWidth="0.9"
+      />
+    </svg>
+  );
+}
+
+export function SeigaihaCorner({ position = "bottom-right" }: { position?: "bottom-right" | "bottom-left" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={`wabi-seigaiha-corner ${position === "bottom-left" ? "is-bl" : "is-br"}`}
+      fill="none"
+      viewBox="0 0 120 84"
+    >
+      <circle cx="96" cy="76" r="18" stroke="currentColor" strokeOpacity="0.1" strokeWidth="1" />
+      <circle cx="96" cy="76" r="30" stroke="currentColor" strokeOpacity="0.08" strokeWidth="1" />
+      <circle cx="96" cy="76" r="42" stroke="currentColor" strokeOpacity="0.06" strokeWidth="1" />
+      <circle cx="48" cy="76" r="16" stroke="currentColor" strokeOpacity="0.09" strokeWidth="1" />
+      <circle cx="48" cy="76" r="28" stroke="currentColor" strokeOpacity="0.06" strokeWidth="1" />
+    </svg>
+  );
+}
+
+export function EnsoWatermark({ size = 84 }: { size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="wabi-enso-mark"
+      fill="none"
+      height={size}
+      viewBox="0 0 100 100"
+      width={size}
+    >
+      <path
+        d="M78 24 C63 10 38 11 23 26 C8 41 10 68 27 82 C44 95 70 92 84 74 C92 64 93 48 88 37"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeOpacity="0.14"
+        strokeWidth="5.5"
+      />
+      <path
+        d="M76 23 C62 12 40 13 26 27"
+        stroke="#cf5e32"
+        strokeLinecap="round"
+        strokeOpacity="0.24"
+        strokeWidth="2.5"
       />
     </svg>
   );
@@ -151,7 +223,7 @@ export function StoneAccentDots() {
 export function SumiLandscapeWatermark({
   variant = "pine",
 }: {
-  variant?: "pine" | "vessel";
+  variant?: "pine" | "vessel" | "bamboo";
 }) {
   if (variant === "vessel") {
     return (
@@ -194,6 +266,39 @@ export function SumiLandscapeWatermark({
           strokeLinejoin="round"
           strokeOpacity="0.24"
           strokeWidth="0.9"
+        />
+      </svg>
+    );
+  }
+
+  if (variant === "bamboo") {
+    return (
+      <svg
+        aria-hidden="true"
+        className="wabi-watermark wabi-watermark-bamboo"
+        fill="none"
+        viewBox="0 0 180 240"
+      >
+        {/* Main slanted bamboo stalk with nodes */}
+        <path
+          d="M128 236 L136 180 M136 175 L142 118 M142 113 L148 56 M148 51 L154 8"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeOpacity="0.14"
+          strokeWidth="4"
+        />
+        <path
+          d="M132 178 L140 177 M138 116 L146 115 M144 54 L152 53"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeOpacity="0.2"
+          strokeWidth="2"
+        />
+        {/* Bamboo leaves */}
+        <path
+          d="M138 118 C114 106 94 110 78 124 C96 122 118 122 138 118 Z M144 74 C118 58 92 60 72 72 C94 74 118 76 144 74 Z M148 56 C126 36 104 34 86 44 C106 48 126 52 148 56 Z"
+          fill="currentColor"
+          fillOpacity="0.075"
         />
       </svg>
     );

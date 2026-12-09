@@ -288,6 +288,17 @@ body::before {
     radial-gradient(760px 440px at 78% 92%, rgba(199, 166, 99, 0.055) 0%, transparent 65%);
 }
 
+/* Tactile handmade washi paper grain overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='washi'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23washi)'/%3E%3C/svg%3E");
+}
+
 @keyframes sfl-glow-drift {
   from { transform: translate3d(-5%, 0, 0); }
   to { transform: translate3d(5%, 3%, 0); }
@@ -491,14 +502,39 @@ code, kbd, samp, pre {
   opacity: 0.65;
 }
 
-.wabi-vertical-kanji {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  font-size: 0.74rem;
-  letter-spacing: 0.28em;
-  color: rgba(218, 194, 162, 0.42);
-  user-select: none;
-  line-height: 1.4;
+.wabi-watermark-bamboo {
+  right: 8px;
+  bottom: 0;
+  width: 145px;
+  height: auto;
+  opacity: 0.72;
+}
+
+.wabi-brush-divider {
+  display: block;
+  width: 100%;
+  height: 10px;
+  color: var(--watermark-ink);
+  pointer-events: none;
+}
+
+.wabi-seigaiha-corner {
+  position: absolute;
+  width: 118px;
+  height: 82px;
+  pointer-events: none;
+  color: var(--watermark-ink);
+  z-index: 0;
+}
+.wabi-seigaiha-corner.is-br { right: 0; bottom: 0; }
+.wabi-seigaiha-corner.is-bl { left: 0; bottom: 0; transform: scaleX(-1); }
+
+.wabi-enso-mark {
+  position: relative;
+  color: var(--watermark-ink);
+  opacity: 0.85;
+  pointer-events: none;
+  flex-shrink: 0;
 }
 
 .wabi-surface-warm {
@@ -4452,7 +4488,7 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
     transparent 95%
   );
   opacity: 0;
-  animation: wabi-cloud-veil-sweep 1200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: wabi-cloud-veil-sweep 1560ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 .wabi-cloud-bank {
@@ -4465,12 +4501,12 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
 }
 
 .wabi-cloud-bank-1 {
-  animation: wabi-cloud-bank-sweep 1180ms cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+  animation: wabi-cloud-bank-sweep 1540ms cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
 }
 
 .wabi-cloud-bank-2 {
   filter: blur(26px);
-  animation: wabi-cloud-bank-sweep 1220ms cubic-bezier(0.36, 0.06, 0.22, 1) 50ms forwards;
+  animation: wabi-cloud-bank-sweep 1580ms cubic-bezier(0.36, 0.06, 0.22, 1) 60ms forwards;
 }
 
 .wabi-dragon-flight {
@@ -4478,15 +4514,64 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
   top: 0;
   left: 0;
   width: clamp(460px, 68vw, 940px);
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.42));
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.45));
   will-change: transform, opacity;
-  animation: wabi-dragon-fly 1160ms cubic-bezier(0.22, 0.72, 0.34, 1) forwards;
+  animation: wabi-dragon-fly 1540ms cubic-bezier(0.22, 0.72, 0.34, 1) forwards;
 }
 
-.wabi-dragon-svg {
-  display: block;
+.wabi-dragon-rig {
+  position: relative;
   width: 100%;
-  height: auto;
+  aspect-ratio: 960 / 319;
+}
+
+.wabi-dragon-seg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  will-change: transform;
+  animation: wabi-dragon-slither 520ms ease-in-out infinite;
+}
+
+.wabi-dragon-seg.seg-1 {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 22%, transparent 29%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 22%, transparent 29%);
+  animation-delay: 0ms;
+}
+
+.wabi-dragon-seg.seg-2 {
+  -webkit-mask-image: linear-gradient(90deg, transparent 21%, #000 28%, #000 42%, transparent 49%);
+  mask-image: linear-gradient(90deg, transparent 21%, #000 28%, #000 42%, transparent 49%);
+  animation-delay: -110ms;
+}
+
+.wabi-dragon-seg.seg-3 {
+  -webkit-mask-image: linear-gradient(90deg, transparent 41%, #000 48%, #000 62%, transparent 69%);
+  mask-image: linear-gradient(90deg, transparent 41%, #000 48%, #000 62%, transparent 69%);
+  animation-delay: -220ms;
+}
+
+.wabi-dragon-seg.seg-4 {
+  -webkit-mask-image: linear-gradient(90deg, transparent 61%, #000 68%, #000 79%, transparent 86%);
+  mask-image: linear-gradient(90deg, transparent 61%, #000 68%, #000 79%, transparent 86%);
+  animation-delay: -330ms;
+}
+
+.wabi-dragon-seg.seg-5 {
+  -webkit-mask-image: linear-gradient(90deg, transparent 78%, #000 85%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 78%, #000 85%, #000 100%);
+  animation-delay: -440ms;
+}
+
+@keyframes wabi-dragon-slither {
+  0%, 100% {
+    transform: translate3d(0, -14px, 0) rotate(-1.6deg);
+  }
+  50% {
+    transform: translate3d(0, 14px, 0) rotate(1.6deg);
+  }
 }
 
 @keyframes wabi-cloud-veil-sweep {

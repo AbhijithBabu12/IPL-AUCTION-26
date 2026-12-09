@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { SiteLogo } from "@/components/site-logo";
-import { HankoSeal, KintsugiCorner, KintsugiSeam, SumiLandscapeWatermark } from "@/components/wabi-sabi-ornaments";
+import {
+  BrushDivider,
+  HankoSeal,
+  KintsugiCorner,
+  KintsugiSeam,
+  SeigaihaCorner,
+  SumiLandscapeWatermark,
+} from "@/components/wabi-sabi-ornaments";
 
 import { signOutAction } from "@/app/login/actions";
 import { CreateRoomForm } from "@/components/lobby/create-room-form";
@@ -97,6 +104,7 @@ export default async function LobbyPage() {
       <section className="grid two" style={{ marginTop: "1rem" }}>
         <div className="panel wabi-surface-warm">
           <KintsugiCorner position="top-right" />
+          <SeigaihaCorner position="bottom-right" />
           <SumiLandscapeWatermark variant="vessel" />
           <div style={{ position: "relative", zIndex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", marginBottom: "0.45rem" }}>
@@ -107,13 +115,17 @@ export default async function LobbyPage() {
             <p className="subtle">
               Start a private SFL room with its own purse, squad size, timer, and auction settings.
             </p>
+            <div style={{ margin: "0.65rem 0" }}>
+              <BrushDivider />
+            </div>
             <CreateRoomForm />
           </div>
         </div>
 
         <div className="panel wabi-surface-warm">
           <KintsugiCorner position="top-right" />
-          <SumiLandscapeWatermark variant="pine" />
+          <SeigaihaCorner position="bottom-right" />
+          <SumiLandscapeWatermark variant="bamboo" />
           <div style={{ position: "relative", zIndex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", marginBottom: "0.45rem" }}>
               <HankoSeal variant="leaf" size={22} />
@@ -123,6 +135,9 @@ export default async function LobbyPage() {
             <p className="subtle">
               Enter a room code and join the auction with your group.
             </p>
+            <div style={{ margin: "0.65rem 0" }}>
+              <BrushDivider />
+            </div>
             <JoinRoomForm />
           </div>
         </div>

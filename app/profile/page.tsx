@@ -3,6 +3,13 @@ import Link from "next/link";
 import { requireSessionUser } from "@/lib/server/auth";
 import { updateDisplayNameAction } from "@/app/profile/actions";
 import { SiteLogo } from "@/components/site-logo";
+import {
+  HankoSeal,
+  KintsugiCorner,
+  KintsugiSeam,
+  SeigaihaCorner,
+  SumiLandscapeWatermark,
+} from "@/components/wabi-sabi-ornaments";
 
 export const metadata: Metadata = {
   title: "Profile",
@@ -65,7 +72,8 @@ export default async function ProfilePage({
 
       <div className="profile-page-grid">
         {/* ── Avatar card ── */}
-        <section className="panel profile-avatar-card">
+        <section className="panel profile-avatar-card wabi-surface-warm">
+          <KintsugiCorner position="top-right" />
           <div
             className="profile-avatar-xl"
             style={{ background: bg }}
@@ -97,8 +105,15 @@ export default async function ProfilePage({
         </section>
 
         {/* ── Edit panel ── */}
-        <section className="panel">
-          <h2 style={{ marginTop: 0 }}>Edit profile</h2>
+        <section className="panel wabi-surface-warm">
+          <SumiLandscapeWatermark variant="bamboo" />
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem" }}>
+              <HankoSeal variant="leaf" size={22} />
+              <span className="eyebrow">Identity</span>
+            </div>
+            <h2 style={{ marginTop: 0 }}>Edit profile</h2>
+            <KintsugiSeam />
 
           {errorKey && ERRORS[errorKey] && (
             <div role="alert" className="notice warning" style={{ marginBottom: "1rem" }}>
@@ -135,11 +150,14 @@ export default async function ProfilePage({
               Save changes
             </button>
           </form>
+          </div>
         </section>
 
         {/* ── Account info ── */}
-        <section className="panel">
-          <h2 style={{ marginTop: 0 }}>Account details</h2>
+        <section className="panel wabi-surface-warm">
+          <SeigaihaCorner position="bottom-right" />
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <h2 style={{ marginTop: 0 }}>Account details</h2>
           <dl className="profile-details-list">
             <dt>Email</dt>
             <dd>{user.email ?? "—"}</dd>
@@ -148,6 +166,7 @@ export default async function ProfilePage({
               {user.id.slice(0, 8)}…{user.id.slice(-4)}
             </dd>
           </dl>
+          </div>
         </section>
       </div>
     </main>
