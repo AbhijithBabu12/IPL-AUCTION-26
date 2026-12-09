@@ -24,7 +24,6 @@ const monoFont = JetBrains_Mono({
   subsets: ["latin"],
   preload: false, // only a few codes and numbers use it
   variable: "--font-mono",
-  weight: ["400", "500", "600", "700"],
 });
 
 const base =

@@ -217,6 +217,10 @@ If the user says "create teams" or "make teams" or "add teams" or "setup teams":
 { "type": "navigation", "route": "/room/{{roomCode}}", "message": "Head to the room setup page and use the Team upload section to add your teams! You can add team names there easily." }
 `;
 
+    if (!process.env.GROQ_API_KEY) {
+      return info("The AI assistant is not configured on this server yet.", 503);
+    }
+
     const finalSystemPrompt = `${identityPrompt}\n${roomContext}\n${formatConstraints}`;
 
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {

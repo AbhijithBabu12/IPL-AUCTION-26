@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
   AuctionChatPanel,
@@ -115,6 +115,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
   const [localTeams, setLocalTeams] = useState(snapshot.teams);
   const localTeamsRef = useRef(snapshot.teams);
   const [localSquads, setLocalSquads] = useState(snapshot.squads);
+  const [localTrades, setLocalTrades] = useState(snapshot.trades);
   const [localBids, setLocalBids] = useState(snapshot.bids);
   const [localTimerSeconds, setLocalTimerSeconds] = useState(snapshot.room.timerSeconds);
 
@@ -185,9 +186,15 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
         ) ?? null
       : null;
   const myOwnedTeam = localTeams.find((team) => team.ownerUserId === snapshot.user?.id) ?? null;
-  const teamsWithOwners = localTeams.filter((team) => team.ownerUserId);
+  const teamsWithOwners = useMemo(
+    () => localTeams.filter((team) => team.ownerUserId),
+    [localTeams],
+  );
   const hasAssignedTeams = teamsWithOwners.length > 0;
-  const ballotTeamIds = new Set(teamsWithOwners.map((team) => team.id));
+  const ballotTeamIds = useMemo(
+    () => new Set(teamsWithOwners.map((team) => team.id)),
+    [teamsWithOwners],
+  );
   const showPlayerBidBar = !isAdmin || Boolean(myOwnedTeam);
   const bidBarTeams = myOwnedTeam ? [myOwnedTeam] : localTeams;
 
@@ -258,6 +265,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
     setLocalTeams(snapshot.teams);
     localTeamsRef.current = snapshot.teams;
     setLocalSquads(snapshot.squads);
+    setLocalTrades(snapshot.trades);
   }, [snapshot]);
 
   useEffect(() => {
@@ -287,8 +295,6 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
   }, [optimisticPhase, localAuctionState.phase, localAuctionState.version]);
 
 
-  const routerRef = useRef(router);
-  routerRef.current = router;
   const tradeRefreshTimeoutRef = useRef<number | null>(null);
   const fullSyncTimeoutRef = useRef<number | null>(null);
   const overlayTimeoutRef = useRef<number | null>(null);
@@ -303,17 +309,24 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
   const liveOpenRef = useRef(false);
   const [hiddenAway, setHiddenAway] = useState(false);
 
-  // Only trades come from the server render; everything else uses syncNow, so
-  // one sale no longer makes every viewer re-render the page on the server.
   const refreshTrades = useCallback(() => {
     if (tradeRefreshTimeoutRef.current !== null) return;
-    tradeRefreshTimeoutRef.current = window.setTimeout(() => {
+    tradeRefreshTimeoutRef.current = window.setTimeout(async () => {
       tradeRefreshTimeoutRef.current = null;
-      startTransition(() => {
-        routerRef.current.refresh();
-      });
+      try {
+        const res = await fetch(`/api/rooms/${snapshot.room.code}/trades`, {
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as { trades?: AuctionSnapshot["trades"] };
+        if (Array.isArray(data.trades)) {
+          setLocalTrades(data.trades);
+        }
+      } catch {
+        // Ignore transient network errors; next trade event or reload updates.
+      }
     }, 250);
-  }, []);
+  }, [snapshot.room.code]);
 
   const showResult = useCallback((result: NonNullable<typeof resultOverlay>) => {
     if (overlayTimeoutRef.current !== null) window.clearTimeout(overlayTimeoutRef.current);
@@ -405,10 +418,10 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
       }
       if (stopped) return;
       const live = localAuctionStateRef.current.phase === "LIVE";
-      // With the live socket open, changes arrive by themselves; poll as a backstop.
+      // With the live socket or Supabase Realtime open, changes arrive by themselves; poll as a backstop.
       timer = window.setTimeout(
         tick,
-        liveOpen ? 15000 : !live ? 5000 : realtimeUpRef.current ? 2000 : 1000,
+        liveOpen ? 15000 : !live ? 8000 : realtimeUpRef.current ? 8000 : 1500,
       );
     };
 
@@ -783,12 +796,14 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
       realtimeUpRef.current = false;
       void supabase.removeChannel(channel);
     };
-  }, [applyRemoteBid, applyRemoteSale, refreshTrades, requestFullSync, snapshot.room.code, snapshot.room.id]);
+  }, [applyRemoteBid, applyRemoteSale, refreshTrades, requestFullSync, snapshot.room.code, snapshot.room.id, snapshot.user?.id]);
 
   // Auto-advance when the timer hits zero. Any browser can fire (admins first,
   // see autoAdvanceDelayMs); the route is idempotent. Keyed by (player,
   // version) so a browser fires once per state. A refused or failed attempt
   // clears the key and retries, so one bad answer cannot stall the auction.
+  const runAdvanceRef = useRef<(opts?: { auto?: boolean }) => Promise<void>>(async () => {});
+
   useEffect(() => {
     if (effectivePhase !== "LIVE") return;
     if (!localAuctionState.currentPlayerId || !localAuctionState.expiresAt) return;
@@ -801,7 +816,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
     const timer = window.setTimeout(() => {
       if (autoAdvanceKey.current === key) return;
       autoAdvanceKey.current = key;
-      void runAdvance({ auto: true });
+      void runAdvanceRef.current({ auto: true });
       // With the live socket open the server clock sells; this is the backup.
     }, autoAdvanceDelayMs(msUntilExpiry, isAdmin) + (liveOpen ? 3000 : 0));
 
@@ -809,6 +824,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
   }, [
     advanceRetry,
     effectivePhase,
+    isAdmin,
     liveOpen,
     localAuctionState.currentPlayerId,
     localAuctionState.expiresAt,
@@ -831,7 +847,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
         ),
       ),
     );
-  }, [effectivePhase, hasAssignedTeams, localAuctionState.currentRound, localRoundInterests, localTeams]);
+  }, [ballotTeamIds, effectivePhase, hasAssignedTeams, localAuctionState.currentRound, localRoundInterests]);
 
   useEffect(() => {
     if (effectivePhase !== "ROUND_END" || hasAssignedTeams) return;
@@ -899,10 +915,9 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
           }),
         );
       }
-      requestFullSync();
       try {
         channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
-      } catch (e) {}
+      } catch {}
     } catch (err) {
       setActionError(toErrorMessage(err));
     } finally {
@@ -1068,6 +1083,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
       setAdvancePending(false);
     }
   }
+  runAdvanceRef.current = runAdvance;
 
   async function handleEndRound() {
     setEndRoundPending(true);
@@ -1202,7 +1218,6 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
           version: payload.version,
         }),
       );
-      requestFullSync();
     } catch (err) {
       setBidError(toErrorMessage(err));
     } finally {
@@ -1293,6 +1308,9 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
       setBidPending(false);
     }
   }
+
+  const handleBidRef = useRef(handleBid);
+  handleBidRef.current = handleBid;
 
   useEffect(() => {
     const context: AuctionAssistantContext = {
@@ -1397,7 +1415,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
 
       setAiHighlightOpenBid(currentBid === null);
       setAiHighlightedIncrement(resolvedIncrement ?? null);
-      const error = await handleBid(resolvedIncrement);
+      const error = await handleBidRef.current(resolvedIncrement);
       respond({
         ok: !error,
         message:
@@ -2213,7 +2231,7 @@ export function AuctionRoomClient({ snapshot }: { snapshot: AuctionSnapshot }) {
               roomCode={snapshot.room.code}
               squads={localSquads}
               teams={localTeams}
-              trades={snapshot.trades}
+              trades={localTrades}
             />
           </div>
         </div>
