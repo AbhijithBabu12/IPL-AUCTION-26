@@ -4678,6 +4678,14 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
   animation: wabi-video-overlay-enter 280ms ease-out forwards;
 }
 
+.wabi-video-overlay.is-idle {
+  animation: none;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  clip-path: inset(50%);
+}
+
 .wabi-video-overlay.to-light {
   background: radial-gradient(circle at 50% 50%, rgba(20, 15, 11, 0.72), rgba(11, 8, 6, 0.88));
 }
