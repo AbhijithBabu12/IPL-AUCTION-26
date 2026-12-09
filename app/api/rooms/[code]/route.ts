@@ -5,6 +5,7 @@ import { AppError } from "@/lib/domain/errors";
 import { roomSettingsSchema } from "@/lib/domain/schemas";
 import { handleRouteError } from "@/lib/server/api";
 import { requireApiUser } from "@/lib/server/auth";
+import { cacheDel } from "@/lib/server/redis";
 import { getAuctionStateOnly, invalidateRoomCache, requireRoomMember } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -18,23 +19,30 @@ export async function PATCH(
     const { room, member } = await requireRoomMember(code, authUser.id);
 
     if (!member.isAdmin) {
-      throw new AppError("Only admins can change room squad size.", 403, "ROOM_ACCESS_DENIED");
-    }
-
-    const auctionState = await getAuctionStateOnly(room.id);
-    if (auctionState && (auctionState.phase === "LIVE" || auctionState.phase === "PAUSED")) {
-      throw new AppError(
-        "Pause-ending changes are blocked while the auction is live. Finish or end the live window first.",
-        400,
-        "AUCTION_LIVE",
-      );
+      throw new AppError("Only room admins can update room settings.", 403, "ROOM_ACCESS_DENIED");
     }
 
     const rawBody = await request.json();
     const input = roomSettingsSchema.parse(rawBody);
-    const admin = getSupabaseAdminClient();
+    const updatesAuctionRule =
+      input.squadSize !== undefined || input.timerSeconds !== undefined;
 
-    const roomUpdates: Record<string, number> = {};
+    if (updatesAuctionRule) {
+      const auctionState = await getAuctionStateOnly(room.id);
+      if (auctionState && (auctionState.phase === "LIVE" || auctionState.phase === "PAUSED")) {
+        throw new AppError(
+          "Pause-ending changes are blocked while the auction is live. Finish or end the live window first.",
+          400,
+          "AUCTION_LIVE",
+        );
+      }
+    }
+
+    const admin = getSupabaseAdminClient();
+    const roomUpdates: Record<string, string | number> = {};
+    if (input.name !== undefined) {
+      roomUpdates.name = input.name;
+    }
     if (input.squadSize !== undefined) {
       roomUpdates.squad_size = input.squadSize;
     }
@@ -63,13 +71,106 @@ export async function PATCH(
     }
 
     await invalidateRoomCache(room.id, room.code);
+    revalidatePath("/lobby");
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/auction/${room.code}`);
+    revalidatePath(`/results/${room.code}`);
 
     return NextResponse.json({
+      name: input.name ?? room.name,
       squadSize: input.squadSize ?? room.squadSize,
       timerSeconds: input.timerSeconds ?? room.timerSeconds,
     });
+  } catch (error) {
+    return handleRouteError(error);
+  }
+}
+
+export async function DELETE(
+  _request: Request,
+  context: { params: Promise<{ code: string }> },
+) {
+  try {
+    const { code } = await context.params;
+    const authUser = await requireApiUser();
+    const { room, member } = await requireRoomMember(code, authUser.id);
+    const admin = getSupabaseAdminClient();
+
+    if (!member.isAdmin) {
+      const { error: teamError } = await admin
+        .from("teams")
+        .update({ owner_user_id: null })
+        .eq("room_id", room.id)
+        .eq("owner_user_id", authUser.id);
+      if (teamError) {
+        throw new AppError(teamError.message, 500, "ROOM_LEAVE_FAILED");
+      }
+
+      const { error: leaveError } = await admin
+        .from("room_members")
+        .delete()
+        .eq("room_id", room.id)
+        .eq("user_id", authUser.id);
+      if (leaveError) {
+        throw new AppError(leaveError.message, 500, "ROOM_LEAVE_FAILED");
+      }
+
+      await Promise.all([
+        invalidateRoomCache(room.id, room.code),
+        cacheDel(`member:${room.code}:${authUser.id}`),
+      ]);
+      revalidatePath("/lobby");
+      revalidatePath(`/room/${room.code}`);
+
+      return NextResponse.json({ ok: true, mode: "left", code: room.code });
+    }
+
+    // Delete dependent child rows cleanly in reverse dependency order before deleting room.
+    const childDeletes = await Promise.all([
+      admin.from("auction_state").delete().eq("room_id", room.id),
+      admin.from("bids").delete().eq("room_id", room.id),
+      admin.from("round_interests").delete().eq("room_id", room.id),
+      admin.from("match_results").delete().eq("room_id", room.id),
+      admin.from("trades").delete().eq("room_id", room.id),
+      admin.from("squad").delete().eq("room_id", room.id),
+    ]);
+    for (const res of childDeletes) {
+      if (res.error) {
+        throw new AppError(res.error.message, 500, "ROOM_DELETE_FAILED");
+      }
+    }
+
+    const { error: playerError } = await admin.from("players").delete().eq("room_id", room.id);
+    if (playerError) {
+      throw new AppError(playerError.message, 500, "ROOM_DELETE_FAILED");
+    }
+
+    const { error: teamError } = await admin.from("teams").delete().eq("room_id", room.id);
+    if (teamError) {
+      throw new AppError(teamError.message, 500, "ROOM_DELETE_FAILED");
+    }
+
+    const { error: memberError } = await admin
+      .from("room_members")
+      .delete()
+      .eq("room_id", room.id);
+    if (memberError) {
+      throw new AppError(memberError.message, 500, "ROOM_DELETE_FAILED");
+    }
+
+    const { error: roomError } = await admin.from("rooms").delete().eq("id", room.id);
+    if (roomError) {
+      throw new AppError(roomError.message, 500, "ROOM_DELETE_FAILED");
+    }
+
+    await Promise.all([
+      invalidateRoomCache(room.id, room.code, { quiet: true }),
+      cacheDel(`member:${room.code}:${authUser.id}`),
+    ]);
+    revalidatePath("/lobby");
+    revalidatePath("/admin");
+
+    return NextResponse.json({ ok: true, mode: "deleted", code: room.code });
   } catch (error) {
     return handleRouteError(error);
   }
