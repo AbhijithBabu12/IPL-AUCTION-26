@@ -13,9 +13,11 @@ import {
 export type ThemeMode = "dark" | "light";
 
 const THEME_STORAGE_KEY = "sfl-theme";
-const SWITCH_AT_MS = 740;
-const FINISH_AT_MS = 1600;
-const DRAGON_SEGMENTS = ["seg-1", "seg-2", "seg-3", "seg-4", "seg-5"] as const;
+const VIDEO_PLAYBACK_RATE = 2.15;
+const VIDEO_CROSSOVER_TIME_S = 3.2;
+const EXIT_FADE_MS = 420;
+const FALLBACK_SWAP_MS = 1850;
+const HARD_FINISH_MS = 5800;
 
 interface ThemeContextValue {
   theme: ThemeMode;
@@ -33,60 +35,122 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
-function DragonCloudOverlay({ targetTheme }: { targetTheme: ThemeMode }) {
-  const toLight = targetTheme === "light";
+function ThemeTransitionVideoOverlay({
+  targetTheme,
+  onSwapTheme,
+  onComplete,
+}: {
+  targetTheme: ThemeMode;
+  onSwapTheme: () => void;
+  onComplete: () => void;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const swappedRef = useRef(false);
+  const exitingRef = useRef(false);
+  const exitTimersRef = useRef<number[]>([]);
+  const [isReady, setIsReady] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
+
+  const src =
+    targetTheme === "light"
+      ? "/videos/dark_to_light.mp4"
+      : "/videos/light_to_dark.mp4";
+
+  const triggerSwap = useCallback(() => {
+    if (swappedRef.current) return;
+    swappedRef.current = true;
+    onSwapTheme();
+  }, [onSwapTheme]);
+
+  const beginExit = useCallback(() => {
+    if (exitingRef.current) return;
+    exitingRef.current = true;
+    triggerSwap();
+    setIsExiting(true);
+    const id = window.setTimeout(onComplete, EXIT_FADE_MS);
+    exitTimersRef.current.push(id);
+  }, [onComplete, triggerSwap]);
+
+  useEffect(() => {
+    const fallbackSwap = window.setTimeout(triggerSwap, FALLBACK_SWAP_MS);
+    const hardFinish = window.setTimeout(beginExit, HARD_FINISH_MS);
+
+    const video = videoRef.current;
+    if (video) {
+      video.defaultPlaybackRate = VIDEO_PLAYBACK_RATE;
+      video.playbackRate = VIDEO_PLAYBACK_RATE;
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          triggerSwap();
+          const catchExit = window.setTimeout(beginExit, 320);
+          exitTimersRef.current.push(catchExit);
+        });
+      }
+    }
+
+    const trackedExitTimers = exitTimersRef.current;
+    return () => {
+      window.clearTimeout(fallbackSwap);
+      window.clearTimeout(hardFinish);
+      for (const id of trackedExitTimers) {
+        window.clearTimeout(id);
+      }
+    };
+  }, [beginExit, triggerSwap]);
+
+  const handleLoadedMetadata = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.playbackRate = VIDEO_PLAYBACK_RATE;
+  };
+
+  const handleCanPlay = () => {
+    const video = videoRef.current;
+    if (video) {
+      video.playbackRate = VIDEO_PLAYBACK_RATE;
+    }
+    setIsReady(true);
+  };
+
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!swappedRef.current && video.currentTime >= VIDEO_CROSSOVER_TIME_S) {
+      triggerSwap();
+    }
+    if (
+      !exitingRef.current &&
+      Number.isFinite(video.duration) &&
+      video.duration > 1 &&
+      video.currentTime >= video.duration - 0.85
+    ) {
+      beginExit();
+    }
+  };
 
   return (
     <div
       aria-hidden="true"
-      className={`wabi-dragon-overlay ${toLight ? "to-light" : "to-dark"}`}
+      className={`wabi-video-overlay ${targetTheme === "light" ? "to-light" : "to-dark"}${isReady ? " is-ready" : ""}${isExiting ? " is-exiting" : ""}`}
     >
-      {/* Rolling mist & cloud banks sweeping top-right -> bottom-left */}
-      <div className="wabi-cloud-veil" />
-      <svg
-        className="wabi-cloud-bank wabi-cloud-bank-1"
-        fill="none"
-        preserveAspectRatio="none"
-        viewBox="0 0 1200 700"
-      >
-        <path
-          d="M1260 -60 C1120 40 1010 110 880 120 C760 130 680 210 560 270 C440 330 330 350 210 440 C90 530 -40 610 -120 740 L1260 740 Z"
-          fill="currentColor"
-          fillOpacity="0.46"
-        />
-        <circle cx="960" cy="140" r="190" fill="currentColor" fillOpacity="0.34" />
-        <circle cx="720" cy="260" r="220" fill="currentColor" fillOpacity="0.38" />
-        <circle cx="460" cy="390" r="240" fill="currentColor" fillOpacity="0.4" />
-        <circle cx="200" cy="540" r="210" fill="currentColor" fillOpacity="0.36" />
-      </svg>
-      <svg
-        className="wabi-cloud-bank wabi-cloud-bank-2"
-        fill="none"
-        preserveAspectRatio="none"
-        viewBox="0 0 1200 700"
-      >
-        <circle cx="1050" cy="90" r="160" fill="currentColor" fillOpacity="0.42" />
-        <circle cx="840" cy="200" r="175" fill="currentColor" fillOpacity="0.44" />
-        <circle cx="590" cy="330" r="195" fill="currentColor" fillOpacity="0.46" />
-        <circle cx="330" cy="460" r="185" fill="currentColor" fillOpacity="0.44" />
-        <circle cx="90" cy="600" r="175" fill="currentColor" fillOpacity="0.4" />
-      </svg>
-
-      {/* Long golden Chinese dragon undulating head-to-tail as it flies top-right -> bottom-left */}
-      <div className="wabi-dragon-flight">
-        <div className="wabi-dragon-rig">
-          {DRAGON_SEGMENTS.map((seg) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={seg}
-              alt=""
-              className={`wabi-dragon-seg ${seg}`}
-              decoding="async"
-              src="/images/wabi-dragon.webp"
-            />
-          ))}
-        </div>
-      </div>
+      <video
+        ref={videoRef}
+        autoPlay
+        className="wabi-transition-video"
+        disablePictureInPicture
+        muted
+        playsInline
+        preload="auto"
+        src={src}
+        onCanPlay={handleCanPlay}
+        onEnded={beginExit}
+        onError={beginExit}
+        onLoadedMetadata={handleLoadedMetadata}
+        onPlaying={() => setIsReady(true)}
+        onTimeUpdate={handleTimeUpdate}
+      />
+      <div className="wabi-video-vignette" />
     </div>
   );
 }
@@ -94,7 +158,16 @@ function DragonCloudOverlay({ targetTheme }: { targetTheme: ThemeMode }) {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>("dark");
   const [transitionTarget, setTransitionTarget] = useState<ThemeMode | null>(null);
-  const timersRef = useRef<number[]>([]);
+
+  const commitTheme = useCallback((next: ThemeMode) => {
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   useEffect(() => {
     try {
@@ -105,11 +178,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } catch {
       document.documentElement.dataset.theme = "dark";
     }
-    const preload = new window.Image();
-    preload.src = "/images/wabi-dragon.webp";
-    return () => {
-      for (const id of timersRef.current) window.clearTimeout(id);
-    };
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -121,33 +189,21 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reducedMotion) {
-      setTheme(next);
-      document.documentElement.dataset.theme = next;
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, next);
-      } catch {
-        /* ignore */
-      }
+      commitTheme(next);
       return;
     }
 
     setTransitionTarget(next);
-    const swapTimer = window.setTimeout(() => {
-      setTheme(next);
-      document.documentElement.dataset.theme = next;
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, next);
-      } catch {
-        /* ignore */
-      }
-    }, SWITCH_AT_MS);
+  }, [commitTheme, theme, transitionTarget]);
 
-    const endTimer = window.setTimeout(() => {
-      setTransitionTarget(null);
-    }, FINISH_AT_MS);
+  const handleSwapTheme = useCallback(() => {
+    if (!transitionTarget) return;
+    commitTheme(transitionTarget);
+  }, [commitTheme, transitionTarget]);
 
-    timersRef.current = [swapTimer, endTimer];
-  }, [theme, transitionTarget]);
+  const handleComplete = useCallback(() => {
+    setTransitionTarget(null);
+  }, []);
 
   return (
     <ThemeContext.Provider
@@ -158,7 +214,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
-      {transitionTarget ? <DragonCloudOverlay targetTheme={transitionTarget} /> : null}
+      {transitionTarget ? (
+        <ThemeTransitionVideoOverlay
+          key={transitionTarget}
+          targetTheme={transitionTarget}
+          onComplete={handleComplete}
+          onSwapTheme={handleSwapTheme}
+        />
+      ) : null}
     </ThemeContext.Provider>
   );
 }
