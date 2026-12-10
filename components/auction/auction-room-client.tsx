@@ -1587,16 +1587,33 @@ export function AuctionRoomClient({
           role="status"
           title="Tap to dismiss"
         >
-          <div className="result-overlay-label">{resultOverlay.kind}</div>
-          <div className="result-overlay-sub">
-            {resultOverlay.playerName}
-            {resultOverlay.kind === "SOLD" && resultOverlay.teamName && resultOverlay.price && (
-              <span style={{ display: "block", marginTop: "0.35rem", fontSize: "0.82em", opacity: 0.9 }}>
-                to <strong>{resultOverlay.teamName}</strong> for <strong>{formatCurrencyShort(resultOverlay.price)}</strong>
-              </span>
-            )}
+          {/* Animated coiling dragons encapsulating the popup */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            alt=""
+            aria-hidden="true"
+            className="result-overlay-dragon result-overlay-dragon-back"
+            src="/videos/dragon.gif"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            alt=""
+            aria-hidden="true"
+            className="result-overlay-dragon result-overlay-dragon-front"
+            src="/videos/dragon.gif"
+          />
+          <div className="result-overlay-card">
+            <div className="result-overlay-label">{resultOverlay.kind}</div>
+            <div className="result-overlay-sub">
+              {resultOverlay.playerName}
+              {resultOverlay.kind === "SOLD" && resultOverlay.teamName && resultOverlay.price && (
+                <span style={{ display: "block", marginTop: "0.35rem", fontSize: "0.82em", opacity: 0.9 }}>
+                  to <strong>{resultOverlay.teamName}</strong> for <strong>{formatCurrencyShort(resultOverlay.price)}</strong>
+                </span>
+              )}
+            </div>
+            <span className="result-overlay-hint">Tap to dismiss</span>
           </div>
-          <span className="result-overlay-hint">Tap to dismiss</span>
         </div>
       )}
 
