@@ -1565,16 +1565,26 @@ export function AuctionRoomClient({
       {resultOverlay && (
         <div
           className={`result-overlay ${resultOverlay.kind === "SOLD" ? "sold" : "unsold"}`}
+          onClick={() => {
+            if (overlayTimeoutRef.current !== null) {
+              window.clearTimeout(overlayTimeoutRef.current);
+              overlayTimeoutRef.current = null;
+            }
+            setResultOverlay(null);
+          }}
+          role="status"
+          title="Tap to dismiss"
         >
           <div className="result-overlay-label">{resultOverlay.kind}</div>
           <div className="result-overlay-sub">
             {resultOverlay.playerName}
             {resultOverlay.kind === "SOLD" && resultOverlay.teamName && resultOverlay.price && (
-              <span style={{ display: "block", marginTop: "0.5rem", fontSize: "0.8em", opacity: 0.9 }}>
+              <span style={{ display: "block", marginTop: "0.35rem", fontSize: "0.82em", opacity: 0.9 }}>
                 to <strong>{resultOverlay.teamName}</strong> for <strong>{formatCurrencyShort(resultOverlay.price)}</strong>
               </span>
             )}
           </div>
+          <span className="result-overlay-hint">Tap to dismiss</span>
         </div>
       )}
 
@@ -1682,6 +1692,7 @@ export function AuctionRoomClient({
         </div>
         <SquadBoard
           currentUserId={snapshot.user?.id ?? null}
+          embedded
           isAdmin={isAdmin}
           phase={localAuctionState.phase}
           players={localPlayers}
@@ -1851,7 +1862,7 @@ export function AuctionRoomClient({
               </div>
             )}
 
-            <span className="pill" style={{ fontSize: "0.78rem" }}>
+            <span className="pill auction-user-pill" style={{ fontSize: "0.78rem" }}>
               {snapshot.user?.displayName ?? snapshot.user?.email ?? "Guest"}
             </span>
           </div>
