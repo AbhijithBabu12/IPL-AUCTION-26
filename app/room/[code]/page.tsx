@@ -14,6 +14,7 @@ import { MyTeamPanel } from "@/components/room/my-team-panel";
 import { ReadinessPanel } from "@/components/room/readiness-panel";
 import { RoomInvitePanel } from "@/components/room/room-invite-panel";
 import { RoomAuctionExportButton } from "@/components/room/room-auction-export-button";
+import { RoomLiveSync } from "@/components/room/room-live-sync";
 import { StartAuctionButton } from "@/components/room/start-auction-button";
 import { TeamOwnershipPanel } from "@/components/room/team-ownership-panel";
 import { CollapsibleSection } from "@/components/room/collapsible-section";
@@ -88,6 +89,7 @@ export default async function RoomPage({
 
   return (
     <main className="shell">
+      <RoomLiveSync roomId={snapshot.room.id} roomCode={snapshot.room.code} />
       <div className="nav">
         <div>
           <div className="brand"><SiteLogo suffix="Room" /></div>
@@ -209,6 +211,7 @@ export default async function RoomPage({
                       <MyTeamPanel
                         isAdmin
                         owner={snapshot.members.find((m) => m.userId === user.id) ?? null}
+                        phase={snapshot.auctionState?.phase ?? "WAITING"}
                         players={snapshot.players}
                         roomCode={snapshot.room.code}
                         squads={snapshot.squads}
@@ -239,6 +242,7 @@ export default async function RoomPage({
                     <MyTeamPanel
                       isAdmin={false}
                       owner={snapshot.members.find((m) => m.userId === user.id) ?? null}
+                      phase={snapshot.auctionState?.phase ?? "WAITING"}
                       players={snapshot.players}
                       roomCode={snapshot.room.code}
                       squads={snapshot.squads}
@@ -300,7 +304,8 @@ export default async function RoomPage({
               </div>
             ) : snapshot.auctionState?.phase !== "WAITING" ? (
               <div className="notice" style={{ marginTop: "1rem" }}>
-                Status: {auctionPhaseLabel(snapshot.auctionState?.phase)}.
+                Status: {auctionPhaseLabel(snapshot.auctionState?.phase)}.{" "}
+                <Link href={`/auction/${snapshot.room.code}`}>Open auction</Link>
               </div>
             ) : (
               <div className="notice" style={{ marginTop: "1rem" }}>

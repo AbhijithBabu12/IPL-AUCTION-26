@@ -8,6 +8,7 @@ import type {
   Team,
   Trade,
 } from "@/lib/domain/types";
+import { getRoomChannelName } from "@/lib/domain/realtime";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { emitLiveEvent } from "@/lib/server/live-bus";
 import { TTL, withCache, cacheDel } from "@/lib/server/redis";
@@ -29,6 +30,17 @@ export const auctionLiveKey = (roomId: string) =>
  * It also tells the live auction screens to reload. `quiet` is for a caller that
  * sends its own, more exact event for the change.
  */
+async function broadcastRoomRefresh(code: string) {
+  try {
+    const admin = getSupabaseAdminClient();
+    const channel = admin.channel(getRoomChannelName(code.toUpperCase()));
+    await channel.httpSend("ROOM_PAGE_REFRESH", { ts: Date.now() }, { timeout: 1200 });
+    void admin.removeChannel(channel);
+  } catch (error) {
+    console.warn("[realtime] room broadcast failed:", error instanceof Error ? error.message : error);
+  }
+}
+
 export async function invalidateRoomCache(
   roomId: string,
   code?: string,
@@ -39,9 +51,12 @@ export async function invalidateRoomCache(
       ? [auctionLiveKey(roomId)]
       : [roomEntitiesKey(roomId), roomMembersKey(roomId), auctionLiveKey(roomId)];
   if (code && scope === "all") keys.push(roomCodeKey(code));
-  await cacheDel(...keys);
-  // After the clear: a screen that reloads now must not get the old snapshot.
-  if (!quiet) await emitLiveEvent(roomId, { type: "changed" });
+  await Promise.all([
+    cacheDel(...keys),
+    // After the clear: a screen that reloads now must not get the old snapshot.
+    !quiet ? emitLiveEvent(roomId, { type: "changed" }) : Promise.resolve(),
+    code && scope === "all" ? broadcastRoomRefresh(code) : Promise.resolve(),
+  ]);
 }
 
 function unwrapJoinedUser(row: Record<string, unknown>) {
