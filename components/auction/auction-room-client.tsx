@@ -764,8 +764,7 @@ export function AuctionRoomClient({
           // useEffect derive remainingSeconds from (phase, expiresAt, pausedRemainingMs).
           setLocalAuctionState((curr) => {
             if (newDoc.version < curr.version) return curr; // protect optimistic local state
-            return {
-              ...curr,
+            const next = mergeAuctionState(curr, {
               skipVoteTeamIds: newDoc.skip_vote_team_ids ?? curr.skipVoteTeamIds,
               phase: newDoc.phase ?? curr.phase,
               expiresAt: newDoc.expires_at !== undefined ? newDoc.expires_at : curr.expiresAt,
@@ -776,7 +775,9 @@ export function AuctionRoomClient({
               currentPlayerId: newDoc.current_player_id !== undefined ? newDoc.current_player_id : curr.currentPlayerId,
               currentTeamId: newDoc.current_team_id !== undefined ? newDoc.current_team_id : curr.currentTeamId,
               pausedRemainingMs: newDoc.paused_remaining_ms !== undefined ? newDoc.paused_remaining_ms : curr.pausedRemainingMs,
-            };
+            });
+            localAuctionStateRef.current = next;
+            return next;
           });
         },
       )
@@ -840,6 +841,16 @@ export function AuctionRoomClient({
       .on("broadcast", { event: "AUCTION_ADVANCED" }, ({ payload }) =>
         applyRemoteSale(payload as LiveSale),
       )
+      .on("broadcast", { event: "AUCTION_STATE_PATCH" }, ({ payload }) => {
+        const patch = payload as Partial<AuctionSnapshot["auctionState"]> & { version?: number };
+        if (typeof patch?.version !== "number") return;
+        const next = mergeAuctionState(localAuctionStateRef.current, {
+          ...patch,
+          version: patch.version,
+        });
+        localAuctionStateRef.current = next;
+        setLocalAuctionState((curr) => mergeAuctionState(curr, { ...patch, version: patch.version }));
+      })
       .on("broadcast", { event: "REFRESH_ROOM" }, () => requestFullSync())
       .on("broadcast", { event: "TRADES_CHANGED" }, () => refreshTrades())
       .subscribe((status) => {
@@ -963,20 +974,34 @@ export function AuctionRoomClient({
         throw new Error(payload.error ?? "Auction action failed.");
       }
       if (payload.phase) {
-        setLocalAuctionState((curr) =>
-          mergeAuctionState(curr, {
-            phase: payload.phase as typeof curr.phase,
-            expiresAt: payload.expiresAt ?? null,
-            pausedRemainingMs: payload.pausedRemainingMs ?? null,
-            version: payload.version,
-            lastEvent: payload.lastEvent ?? curr.lastEvent,
-          }),
-        );
+        const patch = {
+          phase: payload.phase as typeof localAuctionState.phase,
+          expiresAt: payload.expiresAt ?? null,
+          pausedRemainingMs: payload.pausedRemainingMs ?? null,
+          version: payload.version,
+          lastEvent: payload.lastEvent ?? localAuctionStateRef.current.lastEvent,
+        };
+        localAuctionStateRef.current = mergeAuctionState(localAuctionStateRef.current, patch);
+        setLocalAuctionState((curr) => mergeAuctionState(curr, patch));
+        setOptimisticPhase(null);
+        try {
+          if (typeof payload.version === "number") {
+            channelRef.current?.send({
+              type: "broadcast",
+              event: "AUCTION_STATE_PATCH",
+              payload: patch,
+            });
+          } else {
+            channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
+          }
+        } catch {}
+      } else {
+        try {
+          channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
+        } catch {}
       }
-      try {
-        channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
-      } catch {}
     } catch (err) {
+      setOptimisticPhase(null);
       setActionError(toErrorMessage(err));
     } finally {
       setPending(false);

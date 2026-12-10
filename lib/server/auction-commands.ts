@@ -25,6 +25,7 @@ import {
   clearRedisAuctionKeys,
   flushRedisAuctionToDb,
   getRedisAuctionState,
+  pauseAuctionInRedis,
   placeBidInRedis,
   releaseAdvanceLockInRedis,
   voteSkipInRedis,
@@ -707,6 +708,88 @@ function timerFields(row: Record<string, unknown>) {
 }
 
 export async function pauseAuction({ room, source }: { room: Room; source?: unknown }) {
+  const redisPaused = await pauseAuctionInRedis(room.id, room.timerSeconds);
+  if (redisPaused) {
+    const { pausedState, bids } = redisPaused;
+    const admin = getSupabaseAdminClient();
+    const unpersistedBids = bids
+      .filter((bid) => !bid.persisted)
+      .reverse()
+      .map((bid) => ({
+        id: bid.id,
+        room_id: bid.roomId,
+        player_id: bid.playerId,
+        team_id: bid.teamId,
+        amount: bid.amount,
+        created_at: bid.createdAt,
+        created_by: bid.createdBy,
+      }));
+
+    let row: Record<string, unknown> | null = null;
+    try {
+      if (unpersistedBids.length > 0) {
+        await admin
+          .from("bids")
+          .upsert(unpersistedBids, { onConflict: "id", ignoreDuplicates: true });
+      }
+
+      const pauseValues = {
+        phase: "PAUSED",
+        current_bid: pausedState.currentBid,
+        current_team_id: pausedState.currentTeamId,
+        expires_at: null,
+        paused_remaining_ms: pausedState.pausedRemainingMs,
+        skip_vote_team_ids: pausedState.skipVoteTeamIds,
+        version: pausedState.version,
+        last_event: "AUCTION_PAUSED",
+      };
+
+      let { data, error } = await admin
+        .from("auction_state")
+        .update(pauseValues)
+        .eq("room_id", room.id)
+        .lt("version", pausedState.version)
+        .select("*")
+        .maybeSingle();
+
+      if (error && isMissingColumnError(error.message)) {
+        ({ data, error } = await admin
+          .from("auction_state")
+          .update(omitOptionalColumns(pauseValues))
+          .eq("room_id", room.id)
+          .lt("version", pausedState.version)
+          .select("*")
+          .maybeSingle());
+      }
+
+      if (error) {
+        throw new AppError(error.message, 500, "AUCTION_PAUSE_FAILED");
+      }
+      row = data as Record<string, unknown> | null;
+    } catch (error) {
+      await clearRedisAuctionKeys(room.id);
+      throw error;
+    }
+
+    await clearRedisAuctionKeys(room.id);
+    const committedState = row ? mapAuctionState(row as Record<string, unknown>) : pausedState;
+    return commit(
+      {
+        paused: true,
+        expiresAt: committedState.expiresAt,
+        lastEvent: committedState.lastEvent,
+        pausedRemainingMs: committedState.pausedRemainingMs,
+        phase: committedState.phase,
+        version: committedState.version,
+      },
+      room,
+      { type: "state", state: committedState },
+      source,
+      "all",
+      true,
+    );
+  }
+
   await flushRedisAuctionToDb(room.id);
   const auctionState = await requireAuctionState(room.id);
   const nextState = buildPausedAuctionState(auctionState, new Date());

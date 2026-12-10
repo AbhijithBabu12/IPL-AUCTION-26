@@ -284,6 +284,43 @@ return {
 }
 `;
 
+// Atomically freezes a live lot in Redis so no concurrent bid can race with pause.
+const PAUSE_SCRIPT = `
+if redis.call("EXISTS", KEYS[1]) == 0 then
+  return { -1 }
+end
+
+local nowMs = tonumber(ARGV[1])
+local ttl = tonumber(ARGV[2])
+
+local phase = redis.call("HGET", KEYS[1], "phase") or ""
+if phase ~= "LIVE" then
+  return { 0, 400, "INVALID_PHASE", "Auction can only be paused while live." }
+end
+
+local expiresAtMs = tonumber(redis.call("HGET", KEYS[1], "expiresAtMs") or "0") or 0
+if expiresAtMs <= 0 then
+  return { 0, 400, "NO_ACTIVE_TIMER", "No active timer to pause." }
+end
+
+local remainingMs = math.max(0, expiresAtMs - nowMs)
+local version = tonumber(redis.call("HGET", KEYS[1], "version") or "0") or 0
+local nextVersion = version + 1
+
+redis.call(
+  "HSET", KEYS[1],
+  "phase", "PAUSED",
+  "expiresAtMs", "0",
+  "pausedRemainingMs", tostring(remainingMs),
+  "version", tostring(nextVersion),
+  "lastEvent", "AUCTION_PAUSED",
+  "dirty", "1"
+)
+redis.call("EXPIRE", KEYS[1], ttl)
+
+return { 1, tostring(remainingMs), tostring(nextVersion) }
+`;
+
 // Atomically claims a lot resolution lock so late bids and advanceAuction never race.
 const CLAIM_ADVANCE_SCRIPT = `
 if redis.call("EXISTS", KEYS[1]) == 0 then
@@ -732,6 +769,53 @@ export async function claimAdvanceInRedis({
  * to Postgres so DB transactions (resolve_auction_player, end_auction_round,
  * pause, squad drops) always see the exact latest bids and version.
  */
+export async function pauseAuctionInRedis(
+  roomId: string,
+  timerSeconds: number,
+): Promise<{
+  pausedState: AuctionState;
+  bids: RedisBidEntry[];
+} | null> {
+  if (!isRedisLiveAuctionEnabled()) return null;
+  const redis = getLiveCommandRedis();
+  if (!redis) return null;
+
+  const execPause = async () =>
+    (await redis.eval(
+      PAUSE_SCRIPT,
+      1,
+      stateKey(roomId),
+      String(Date.now()),
+      String(REDIS_LIVE_TTL_SECONDS),
+    )) as Array<string | number>;
+
+  try {
+    let res = await execPause();
+    if (Number(res[0]) === -1) {
+      await ensureRedisAuctionReady(roomId, timerSeconds);
+      res = await execPause();
+    }
+
+    const flag = Number(res[0]);
+    if (flag === -1) return null;
+    if (flag === 0) {
+      throw new AppError(
+        String(res[3] ?? "Auction can only be paused while live."),
+        Number(res[1] ?? 400),
+        String(res[2] ?? "INVALID_PHASE"),
+      );
+    }
+
+    const snap = await getRedisAuctionSnapshot(roomId);
+    if (!snap) return null;
+    return { pausedState: snap.auctionState, bids: snap.bids };
+  } catch (error) {
+    if (error instanceof AppError) throw error;
+    console.warn("[redis-auction] pause failed, falling back:", error instanceof Error ? error.message : error);
+    return null;
+  }
+}
+
 export async function flushRedisAuctionToDb(roomId: string): Promise<AuctionState | null> {
   const snap = await getRedisAuctionSnapshot(roomId);
   if (!snap) return null;
