@@ -1,4 +1,5 @@
 import type { AuctionSnapshot } from "@/lib/domain/types";
+import { fetchSnapshotFromWorker, isLiveWorkerEnabled } from "@/lib/server/live-worker";
 import { cacheGet, cacheSet, TTL } from "@/lib/server/redis";
 import { getRedisAuctionSnapshot } from "@/lib/server/redis-auction";
 import { auctionLiveKey, getAuctionStateOnly, getRoomEntities } from "@/lib/server/room";
@@ -34,6 +35,13 @@ export async function getAuctionLiveSnapshot(
   roomTimerSeconds: number,
   options: { minVersion?: number } = {},
 ): Promise<AuctionLiveSnapshot | null> {
+  if (isLiveWorkerEnabled()) {
+    const workerSnap = await fetchSnapshotFromWorker(roomId);
+    if (workerSnap) {
+      return { ...workerSnap, roomTimerSeconds, serverTime: Date.now() };
+    }
+  }
+
   const cached = await cacheGet<AuctionLiveSnapshot>(auctionLiveKey(roomId));
   const minVersion = options.minVersion ?? 0;
   if (cached && cached.auctionState.version >= minVersion) {

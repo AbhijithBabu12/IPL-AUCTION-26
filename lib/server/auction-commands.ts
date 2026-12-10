@@ -18,6 +18,7 @@ import type { BidInput } from "@/lib/domain/schemas";
 import type { Room, RoomMember } from "@/lib/domain/types";
 import { isMissingColumnError, omitOptionalColumns } from "@/lib/server/auction-state";
 import { emitLiveEvent } from "@/lib/server/live-bus";
+import { forwardCommandToWorker, isLiveWorkerEnabled } from "@/lib/server/live-worker";
 import { reorderPlayersSafely } from "@/lib/server/player-order";
 import { isRedisLiveAuctionEnabled } from "@/lib/server/redis";
 import {
@@ -40,6 +41,7 @@ import {
   mapPlayer,
   mapTeam,
   requireRoomMember,
+  requireRoomMemberCached,
 } from "@/lib/server/room";
 import { isMissingRpc } from "@/lib/server/rpc";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -130,6 +132,17 @@ export async function placeBid({
   const roomPromise = knownRoom
     ? Promise.resolve(knownRoom)
     : findRoomByCode(code).catch(() => null);
+
+  if (isLiveWorkerEnabled()) {
+    const { room, member } = await requireRoomMemberCached(code, userId);
+    const body = await forwardCommandToWorker<BidResult>(room.id, {
+      command: "bid",
+      userId,
+      isAdmin: member.isAdmin,
+      body: input,
+    });
+    return done(body);
+  }
 
   if (isRedisLiveAuctionEnabled()) {
     const room = await roomPromise;
@@ -413,6 +426,19 @@ export async function advanceAuction({
   prepared?: RoomEntities;
   source?: unknown;
 }): Promise<Committed<AdvanceResult>> {
+  if (isLiveWorkerEnabled()) {
+    const body = await forwardCommandToWorker<AdvanceResult>(room.id, {
+      command: "advance",
+      userId: "http-caller",
+      isAdmin,
+      body: { expectedPlayerId, expectedVersion, auto },
+    });
+    return {
+      body,
+      settled: invalidateRoomCache(room.id, room.code, { quiet: true, scope: "all", keepWorkerSync: true }),
+    };
+  }
+
   const admin = getSupabaseAdminClient();
   let claimedInRedis = false;
   let auctionState = null as Awaited<ReturnType<typeof getAuctionStateOnly>>;
@@ -708,6 +734,18 @@ function timerFields(row: Record<string, unknown>) {
 }
 
 export async function pauseAuction({ room, source }: { room: Room; source?: unknown }) {
+  if (isLiveWorkerEnabled()) {
+    const body = await forwardCommandToWorker<{ paused: boolean } & Record<string, unknown>>(room.id, {
+      command: "pause",
+      userId: "admin",
+      isAdmin: true,
+    });
+    return {
+      body,
+      settled: invalidateRoomCache(room.id, room.code, { quiet: true, scope: "all", keepWorkerSync: true }),
+    };
+  }
+
   const redisPaused = await pauseAuctionInRedis(room.id, room.timerSeconds);
   if (redisPaused) {
     const { pausedState, bids } = redisPaused;
@@ -817,6 +855,18 @@ export async function pauseAuction({ room, source }: { room: Room; source?: unkn
 }
 
 export async function resumeAuction({ room, source }: { room: Room; source?: unknown }) {
+  if (isLiveWorkerEnabled()) {
+    const body = await forwardCommandToWorker<{ resumed: boolean } & Record<string, unknown>>(room.id, {
+      command: "resume",
+      userId: "admin",
+      isAdmin: true,
+    });
+    return {
+      body,
+      settled: invalidateRoomCache(room.id, room.code, { quiet: true, scope: "all", keepWorkerSync: true }),
+    };
+  }
+
   await flushRedisAuctionToDb(room.id);
   const auctionState = await requireAuctionState(room.id);
   const nextState = buildResumedAuctionState(room, auctionState, new Date());
@@ -858,6 +908,16 @@ export async function voteSkip({
   teamId: string;
   source?: unknown;
 }) {
+  if (isLiveWorkerEnabled()) {
+    const body = await forwardCommandToWorker<Record<string, unknown>>(room.id, {
+      command: "skip",
+      userId,
+      isAdmin: member.isAdmin,
+      body: { teamId },
+    });
+    return done(body);
+  }
+
   if (isRedisLiveAuctionEnabled()) {
     const skipped = await voteSkipInRedis({
       roomId: room.id,
@@ -966,6 +1026,18 @@ export async function voteSkip({
 // ── rounds ──────────────────────────────────────────────────────────────────
 
 export async function endRound({ room, source }: { room: Room; source?: unknown }) {
+  if (isLiveWorkerEnabled()) {
+    const body = await forwardCommandToWorker<Record<string, unknown>>(room.id, {
+      command: "endRound",
+      userId: "admin",
+      isAdmin: true,
+    });
+    return {
+      body,
+      settled: invalidateRoomCache(room.id, room.code, { quiet: true, scope: "all", keepWorkerSync: true }),
+    };
+  }
+
   const admin = getSupabaseAdminClient();
   await flushRedisAuctionToDb(room.id);
   const auctionState = await requireAuctionState(room.id);
@@ -1062,6 +1134,19 @@ export async function startNextRound({
   playerIds: string[];
   source?: unknown;
 }) {
+  if (isLiveWorkerEnabled()) {
+    const body = await forwardCommandToWorker<Record<string, unknown>>(room.id, {
+      command: "nextRound",
+      userId: "admin",
+      isAdmin: true,
+      body: { playerIds },
+    });
+    return {
+      body,
+      settled: invalidateRoomCache(room.id, room.code, { quiet: true, scope: "all", keepWorkerSync: true }),
+    };
+  }
+
   const admin = getSupabaseAdminClient();
   const auctionState = await requireAuctionState(room.id);
 

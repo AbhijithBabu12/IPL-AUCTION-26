@@ -704,9 +704,20 @@ export function AuctionRoomClient({
 
   useEffect(() => {
     if (!wantsSocket) return;
+    const usesExternalWorker = Boolean(appConfig.liveSocketUrl);
     const scheme = window.location.protocol === "https:" ? "wss" : "ws";
     const socket = connectLiveSocket({
-      url: `${scheme}://${window.location.host}/api/rooms/${snapshot.room.code}/live`,
+      url: usesExternalWorker
+        ? async () => {
+            const res = await fetch(`/api/rooms/${snapshot.room.code}/live-token`, {
+              cache: "no-store",
+            });
+            if (!res.ok) throw new Error("Failed to authorize live socket.");
+            const data = (await res.json()) as { wsUrl: string };
+            return data.wsUrl;
+          }
+        : `${scheme}://${window.location.host}/api/rooms/${snapshot.room.code}/live`,
+      rotateMs: usesExternalWorker ? 0 : undefined,
       // Refreshes an expiring sign-in cookie; the socket route cannot do it.
       beforeConnect: async () => {
         if (hasBrowserSupabaseEnv) await getSupabaseBrowserClient().auth.getSession();

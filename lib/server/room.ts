@@ -10,6 +10,11 @@ import type {
 } from "@/lib/domain/types";
 import { getRoomChannelName } from "@/lib/domain/realtime";
 import { emitLiveEvent } from "@/lib/server/live-bus";
+import {
+  fetchSnapshotFromWorker,
+  isLiveWorkerEnabled,
+  notifyWorkerRoomSync,
+} from "@/lib/server/live-worker";
 import { TTL, withCache, cacheDel } from "@/lib/server/redis";
 import { clearRedisAuctionKeys, getRedisAuctionState } from "@/lib/server/redis-auction";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -49,7 +54,13 @@ export async function invalidateRoomCache(
     quiet = false,
     scope = "all",
     keepRedisLive = false,
-  }: { quiet?: boolean; scope?: "live" | "all"; keepRedisLive?: boolean } = {},
+    keepWorkerSync = false,
+  }: {
+    quiet?: boolean;
+    scope?: "live" | "all";
+    keepRedisLive?: boolean;
+    keepWorkerSync?: boolean;
+  } = {},
 ) {
   const keys =
     scope === "live"
@@ -59,6 +70,7 @@ export async function invalidateRoomCache(
   await Promise.all([
     cacheDel(...keys),
     scope === "all" && !keepRedisLive ? clearRedisAuctionKeys(roomId) : Promise.resolve(),
+    scope === "all" && !keepWorkerSync ? notifyWorkerRoomSync(roomId) : Promise.resolve(),
     // After the clear: a screen that reloads now must not get the old snapshot.
     !quiet ? emitLiveEvent(roomId, { type: "changed" }) : Promise.resolve(),
     code && scope === "all" ? broadcastRoomRefresh(code) : Promise.resolve(),
@@ -272,6 +284,13 @@ export async function requireRoomAdmin(code: string, userId: string) {
 }
 
 export async function getAuctionStateOnly(roomId: string) {
+  if (isLiveWorkerEnabled()) {
+    const workerSnap = await fetchSnapshotFromWorker(roomId);
+    if (workerSnap?.auctionState) {
+      return workerSnap.auctionState;
+    }
+  }
+
   const redisState = await getRedisAuctionState(roomId);
   if (redisState) {
     return redisState;

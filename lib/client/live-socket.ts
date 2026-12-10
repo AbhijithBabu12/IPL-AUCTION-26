@@ -15,14 +15,14 @@ export interface LiveReply {
 }
 
 export interface LiveSocketOptions {
-  url: string;
+  url: string | (() => Promise<string> | string);
   /** Runs before every connect: refresh the sign-in cookie here. */
   beforeConnect?: () => Promise<unknown>;
   /** A socket is ready; `snapshot` is the room as the server sees it. */
   onReady: (snapshot: unknown, serverTime: number) => void;
   onEvent: (event: LiveEvent) => void;
   onOpenChange: (open: boolean) => void;
-  /** Vercel closes a socket after 300 s (Hobby); move to a new one before that. */
+  /** Vercel closes a socket after 300 s (Hobby); move to a new one before that. Pass 0 to disable. */
   rotateMs?: number;
 }
 
@@ -84,16 +84,20 @@ export function connectLiveSocket({
   async function open() {
     if (closed || opening || connecting) return;
     opening = true;
+    let targetUrl: string;
     try {
       await beforeConnect?.();
+      targetUrl = typeof url === "function" ? await url() : url;
     } catch {
-      // Connect anyway; the server refuses an expired sign-in.
+      opening = false;
+      if (!closed) retryLater();
+      return;
     }
     opening = false;
     if (closed) return;
 
     const connection: Connection = {
-      socket: new WebSocket(url),
+      socket: new WebSocket(targetUrl),
       pending: new Map(),
       lastHeard: Date.now(),
       retired: false,
@@ -114,7 +118,9 @@ export function connectLiveSocket({
         if (previous) retire(previous);
         else onOpenChange(true);
         clearTimeout(rotateTimer);
-        rotateTimer = setTimeout(() => void open(), rotateMs);
+        if (rotateMs > 0) {
+          rotateTimer = setTimeout(() => void open(), rotateMs);
+        }
       } else if (message.t === "ack") {
         connection.pending.get(message.seq)?.(message);
         if (connection.retired && connection.pending.size === 0) connection.socket.close(1000);
