@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ActionLink } from "@/components/ui/action-link";
+import { UserAvatar } from "@/components/profile/user-avatar";
 import { SiteLogo } from "@/components/site-logo";
 
 import {
@@ -60,7 +61,10 @@ type ChatMessagePayload = {
   kind: "text" | "emoji";
   userId: string | null;
   userName: string;
+  userAvatarUrl?: string | null;
   userTag?: string | null;
+  teamName?: string | null;
+  teamShortCode?: string | null;
   text: string;
   sentAt: string;
 };
@@ -207,6 +211,10 @@ export function AuctionRoomClient({
   const myOwnedTeamCount = myOwnedTeam
     ? localSquads.filter((entry) => entry.teamId === myOwnedTeam.id).length
     : 0;
+  const memberByUserId = useMemo(
+    () => new Map((snapshot.members ?? []).map((member) => [member.userId, member])),
+    [snapshot.members],
+  );
   const teamsWithOwners = useMemo(
     () => localTeams.filter((team) => team.ownerUserId),
     [localTeams],
@@ -794,6 +802,10 @@ export function AuctionRoomClient({
       )
       .on("broadcast", { event: ROOM_EVENTS.chatMessage }, ({ payload }) => {
         const message = payload as ChatMessagePayload;
+        const member = message.userId ? memberByUserId.get(message.userId) : undefined;
+        const senderTeam = message.userId
+          ? localTeamsRef.current.find((t) => t.ownerUserId === message.userId)
+          : undefined;
         setChatMessages((curr) => {
           if (curr.some((entry) => entry.id === message.id)) {
             return curr;
@@ -803,8 +815,12 @@ export function AuctionRoomClient({
             {
               id: message.id,
               kind: message.kind,
+              userId: message.userId,
               userName: message.userName,
+              userAvatarUrl: message.userAvatarUrl ?? member?.avatarUrl ?? null,
               userTag: message.userTag,
+              teamName: message.teamName ?? senderTeam?.name ?? null,
+              teamShortCode: message.teamShortCode ?? senderTeam?.shortCode ?? null,
               text: message.text,
               sentAt: message.sentAt,
               isOwn: message.userId !== null && message.userId === snapshot.user?.id,
@@ -832,7 +848,7 @@ export function AuctionRoomClient({
       realtimeUpRef.current = false;
       void supabase.removeChannel(channel);
     };
-  }, [applyRemoteBid, applyRemoteSale, refreshTrades, requestFullSync, snapshot.room.code, snapshot.room.id, snapshot.user?.id]);
+  }, [applyRemoteBid, applyRemoteSale, memberByUserId, refreshTrades, requestFullSync, snapshot.room.code, snapshot.room.id, snapshot.user?.id]);
 
   // Auto-advance when the timer hits zero. Any browser can fire (admins first,
   // see autoAdvanceDelayMs); the route is idempotent. Keyed by (player,
@@ -1511,7 +1527,10 @@ export function AuctionRoomClient({
       kind,
       userId: snapshot.user?.id ?? null,
       userName: snapshot.user?.displayName ?? snapshot.user?.email ?? "Member",
+      userAvatarUrl: snapshot.user?.avatarUrl ?? null,
       userTag: myOwnedTeam?.shortCode ?? (isAdmin ? "ADMIN" : null),
+      teamName: myOwnedTeam?.name ?? null,
+      teamShortCode: myOwnedTeam?.shortCode ?? null,
       text,
       sentAt: new Date().toISOString(),
     };
@@ -1522,8 +1541,12 @@ export function AuctionRoomClient({
         {
           id: payload.id,
           kind: payload.kind,
+          userId: payload.userId,
           userName: payload.userName,
+          userAvatarUrl: payload.userAvatarUrl,
           userTag: payload.userTag,
+          teamName: payload.teamName,
+          teamShortCode: payload.teamShortCode,
           text: payload.text,
           sentAt: payload.sentAt,
           isOwn: true,
@@ -1723,6 +1746,7 @@ export function AuctionRoomClient({
           currentUserId={snapshot.user?.id ?? null}
           embedded
           isAdmin={isAdmin}
+          members={snapshot.members}
           phase={localAuctionState.phase}
           players={localPlayers}
           roomCode={snapshot.room.code}
@@ -1804,8 +1828,17 @@ export function AuctionRoomClient({
             <span className="pill highlight">{auctionPhaseLabel(effectivePhase)}</span>
             {myOwnedTeam && (
               <span className="my-team-chip">
-                <span className="my-team-chip-avatar">
-                  {myOwnedTeam.shortCode?.slice(0, 2).toUpperCase() ?? "T"}
+                <UserAvatar
+                  avatarUrl={snapshot.user?.avatarUrl}
+                  name={snapshot.user?.displayName ?? snapshot.user?.email ?? myOwnedTeam.name}
+                  roleLabel={isAdmin ? "Admin + Owner" : "Owner"}
+                  size={24}
+                  teamName={myOwnedTeam.name}
+                  teamShortCode={myOwnedTeam.shortCode}
+                  userId={snapshot.user?.id}
+                />
+                <span className="user-profile-acronym" style={{ fontSize: "0.66rem", padding: "0.1rem 0.36rem" }}>
+                  {myOwnedTeam.shortCode}
                 </span>
                 <span className="my-team-chip-name">{myOwnedTeam.name}</span>
                 <span className="my-team-chip-count">
@@ -1901,8 +1934,22 @@ export function AuctionRoomClient({
               </div>
             )}
 
-            <span className="pill auction-user-pill" style={{ fontSize: "0.78rem" }}>
-              {snapshot.user?.displayName ?? snapshot.user?.email ?? "Guest"}
+            <span className="pill auction-user-pill" style={{ fontSize: "0.78rem", gap: "0.4rem" }}>
+              <UserAvatar
+                avatarUrl={snapshot.user?.avatarUrl}
+                name={snapshot.user?.displayName ?? snapshot.user?.email ?? "Guest"}
+                roleLabel={isAdmin ? "Admin" : "Member"}
+                size={20}
+                teamName={myOwnedTeam?.name}
+                teamShortCode={myOwnedTeam?.shortCode}
+                userId={snapshot.user?.id}
+              />
+              <span>{snapshot.user?.displayName ?? snapshot.user?.email ?? "Guest"}</span>
+              {myOwnedTeam ? (
+                <span className="user-profile-acronym" style={{ fontSize: "0.64rem", padding: "0.08rem 0.34rem" }}>
+                  {myOwnedTeam.shortCode}
+                </span>
+              ) : null}
             </span>
           </div>
         </header>
@@ -1989,15 +2036,30 @@ export function AuctionRoomClient({
                       ? formatCurrencyShort(currentPlayer.basePrice)
                       : "-"}
                   </div>
-                      {currentTeam ? (
-                    <div style={{ marginTop: "0.4rem" }}>
-                      <span className="pill highlight" style={{ fontSize: "0.73rem" }}>
-                        {isLeading
-                          ? "You're leading!"
-                          : `${currentTeam.shortCode} leading`}
-                      </span>
-                    </div>
-                  ) : currentPlayer ? (
+                      {currentTeam ? (() => {
+                    const leadingOwner = currentTeam.ownerUserId
+                      ? memberByUserId.get(currentTeam.ownerUserId) ?? null
+                      : null;
+                    return (
+                      <div style={{ marginTop: "0.45rem", display: "flex", justifyContent: "center" }}>
+                        <span className="pill highlight" style={{ fontSize: "0.73rem", gap: "0.4rem" }}>
+                          <UserAvatar
+                            avatarUrl={leadingOwner?.avatarUrl}
+                            name={leadingOwner?.displayName ?? leadingOwner?.email ?? currentTeam.name}
+                            size={18}
+                            teamName={currentTeam.name}
+                            teamShortCode={currentTeam.shortCode}
+                            userId={leadingOwner?.userId ?? currentTeam.id}
+                          />
+                          <span>
+                            {isLeading
+                              ? `You're leading! (${currentTeam.shortCode})`
+                              : `${currentTeam.shortCode} · ${currentTeam.name} leading`}
+                          </span>
+                        </span>
+                      </div>
+                    );
+                  })() : currentPlayer ? (
                     <div
                       className="subtle"
                       style={{ marginTop: "0.4rem", fontSize: "0.78rem" }}
@@ -2296,6 +2358,7 @@ export function AuctionRoomClient({
                 highlightIncrement={aiHighlightedIncrement}
                 highlightOpenBid={aiHighlightOpenBid}
                 isBiddingOpen={isBiddingOpen}
+                members={snapshot.members}
                 onBidAction={async (teamId, increment) => {
                   setBidTeamId(teamId);
                   return handleBid(increment, teamId);
@@ -2334,26 +2397,47 @@ export function AuctionRoomClient({
                   feedItems.map((item) => {
                     const team = localTeams.find((t) => t.id === item.teamId);
                     const player = localPlayers.find((p) => p.id === item.playerId);
+                    const teamOwner = team?.ownerUserId
+                      ? memberByUserId.get(team.ownerUserId) ?? null
+                      : null;
+                    const ownerAvatar = team ? (
+                      <UserAvatar
+                        avatarUrl={teamOwner?.avatarUrl}
+                        name={teamOwner?.displayName ?? teamOwner?.email ?? team.name}
+                        size={18}
+                        teamName={team.name}
+                        teamShortCode={team.shortCode}
+                        userId={teamOwner?.userId ?? team.id}
+                      />
+                    ) : null;
                     
                     if (item.type === "SOLD") {
                       return (
-                        <div className="bid-row" key={item.id} style={{ background: "rgba(34, 152, 92, 0.1)", borderLeft: "3px solid var(--success)", paddingLeft: "0.5rem" }}>
-                          Sold: <strong>{player?.name ?? "Unknown player"}</strong>
-                          {" bought by "}
-                          <strong style={{ color: "var(--success)" }}>{team?.shortCode ?? "?"}</strong>
-                          {" for "}
-                          <strong>{formatCurrencyShort(item.amount)}</strong>
+                        <div className="bid-row" key={item.id} style={{ background: "rgba(34, 152, 92, 0.1)", borderLeft: "3px solid var(--success)", paddingLeft: "0.5rem", display: "flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>
+                          {ownerAvatar}
+                          <span>
+                            Sold: <strong>{player?.name ?? "Unknown player"}</strong>
+                            {" bought by "}
+                            <strong style={{ color: "var(--success)" }} title={team?.name}>
+                              {team ? `${team.shortCode} · ${team.name}` : "?"}
+                            </strong>
+                            {" for "}
+                            <strong>{formatCurrencyShort(item.amount)}</strong>
+                          </span>
                         </div>
                       );
                     }
                     
                     return (
-                      <div className="bid-row" key={item.id}>
-                        <strong>{team?.shortCode ?? "?"}</strong>
-                        {" bid "}
-                        <strong>{formatCurrencyShort(item.amount)}</strong>
-                        {" for "}
-                        {player?.name ?? "Unknown player"}
+                      <div className="bid-row" key={item.id} style={{ display: "flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>
+                        {ownerAvatar}
+                        <span>
+                          <strong title={team?.name}>{team?.shortCode ?? "?"}</strong>
+                          {" bid "}
+                          <strong>{formatCurrencyShort(item.amount)}</strong>
+                          {" for "}
+                          {player?.name ?? "Unknown player"}
+                        </span>
                       </div>
                     );
                   })
@@ -2366,6 +2450,7 @@ export function AuctionRoomClient({
             <TradePanel
               currentUserId={snapshot.user?.id ?? null}
               isAdmin={isAdmin}
+              members={snapshot.members}
               players={localPlayers}
               roomCode={snapshot.room.code}
               squads={localSquads}

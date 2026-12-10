@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 
-import type { Player, SquadEntry, Team } from "@/lib/domain/types";
+import type { Player, RoomMember, SquadEntry, Team } from "@/lib/domain/types";
+import { UserAvatar } from "@/components/profile/user-avatar";
 import { formatCurrencyShort, toErrorMessage } from "@/lib/utils";
 
 async function releasePlayer(roomCode: string, entryId: string) {
@@ -20,12 +21,14 @@ async function releasePlayer(roomCode: string, entryId: string) {
 
 export function MyTeamPanel({
   isAdmin,
+  owner,
   players,
   roomCode,
   squads,
   team,
 }: {
   isAdmin: boolean;
+  owner?: RoomMember | null;
   players: Player[];
   roomCode: string;
   squads: SquadEntry[];
@@ -123,8 +126,24 @@ export function MyTeamPanel({
             cursor: "pointer",
           }}
         >
-          <strong>{team.name}</strong>
-          <div className="subtle mono">{team.shortCode}</div>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+            <UserAvatar
+              avatarUrl={owner?.avatarUrl}
+              name={owner?.displayName ?? owner?.email ?? team.name}
+              roleLabel={isAdmin ? "Admin + Owner" : "Owner"}
+              size={38}
+              teamName={team.name}
+              teamShortCode={team.shortCode}
+              userId={owner?.userId ?? team.ownerUserId}
+            />
+            <div style={{ minWidth: 0 }}>
+              <strong>{team.name}</strong>
+              <div className="subtle mono">
+                {team.shortCode}
+                {owner?.displayName ? ` · ${owner.displayName}` : ""}
+              </div>
+            </div>
+          </div>
           <div className="pill-row" style={{ marginTop: "0.5rem" }}>
             <span className="pill highlight">{formatCurrencyShort(displayPurse)}</span>
             <span className="pill">

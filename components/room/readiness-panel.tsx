@@ -1,10 +1,11 @@
-﻿"use client";
+"use client";
 
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 
 import type { Player, RoomMember, Team } from "@/lib/domain/types";
+import { UserAvatar } from "@/components/profile/user-avatar";
 import {
   deriveRoleLabel,
   formatAmountInput,
@@ -382,7 +383,11 @@ export function ReadinessPanel({
             </div>
           </summary>
           <ScrollList>
-            {teams.map((team) => (
+            {teams.map((team) => {
+              const owner = team.ownerUserId
+                ? members.find((m) => m.userId === team.ownerUserId) ?? null
+                : null;
+              return (
               <div
                 key={team.id}
                 style={{
@@ -392,11 +397,23 @@ export function ReadinessPanel({
                   gap: "0.45rem",
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem" }}>
-                  <span style={{ fontWeight: 600, color: "var(--text)", whiteSpace: "normal", wordBreak: "break-word" }}>
-                    {team.name}
-                  </span>
-                  <span style={{ color: "var(--secondary)", fontSize: "0.78rem", fontWeight: 700 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", minWidth: 0 }}>
+                    <UserAvatar
+                      avatarUrl={owner?.avatarUrl}
+                      name={owner?.displayName ?? owner?.email ?? team.name}
+                      roleLabel={owner ? deriveRoleLabel(owner) : undefined}
+                      size={24}
+                      teamName={team.name}
+                      teamShortCode={team.shortCode}
+                      userId={owner?.userId ?? team.id}
+                    />
+                    <span className="user-profile-acronym">{team.shortCode}</span>
+                    <span style={{ fontWeight: 600, color: "var(--text)", whiteSpace: "normal", wordBreak: "break-word" }}>
+                      {team.name}
+                    </span>
+                  </div>
+                  <span style={{ color: "var(--secondary)", fontSize: "0.78rem", fontWeight: 700, flexShrink: 0 }}>
                     {formatCurrencyShort(team.purseRemaining)} left
                   </span>
                 </div>
@@ -427,7 +444,8 @@ export function ReadinessPanel({
                   </div>
                 ) : null}
               </div>
-            ))}
+              );
+            })}
           </ScrollList>
         </details>
 
@@ -440,21 +458,45 @@ export function ReadinessPanel({
             </div>
           </summary>
           <ScrollList>
-            {members.map((member) => (
+            {members.map((member) => {
+              const ownedTeam = teams.find((t) => t.ownerUserId === member.userId) ?? null;
+              const memberName = member.displayName ?? member.email ?? "Unnamed";
+              const roleLabel = deriveRoleLabel(member);
+              return (
               <div
                 key={member.userId}
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
+                  alignItems: "center",
                   borderBottom: "1px solid var(--border)",
-                  paddingBottom: "0.2rem",
+                  paddingBottom: "0.35rem",
                   gap: "0.5rem",
                 }}
               >
-                <span>{member.displayName ?? member.email ?? "Unnamed"}</span>
-                <span className="subtle">{deriveRoleLabel(member)}</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", minWidth: 0 }}>
+                  <UserAvatar
+                    avatarUrl={member.avatarUrl}
+                    name={memberName}
+                    roleLabel={roleLabel}
+                    size={24}
+                    teamName={ownedTeam?.name}
+                    teamShortCode={ownedTeam?.shortCode}
+                    userId={member.userId}
+                  />
+                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {memberName}
+                  </span>
+                  {ownedTeam ? (
+                    <span className="user-profile-acronym" style={{ fontSize: "0.66rem", padding: "0.1rem 0.36rem" }}>
+                      {ownedTeam.shortCode}
+                    </span>
+                  ) : null}
+                </div>
+                <span className="subtle" style={{ flexShrink: 0 }}>{roleLabel}</span>
               </div>
-            ))}
+              );
+            })}
           </ScrollList>
         </details>
       </div>

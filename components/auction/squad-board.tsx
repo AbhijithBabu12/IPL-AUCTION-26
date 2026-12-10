@@ -4,7 +4,8 @@ import { memo, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 
-import type { AuctionPhase, Player, SquadEntry, Team } from "@/lib/domain/types";
+import type { AuctionPhase, Player, RoomMember, SquadEntry, Team } from "@/lib/domain/types";
+import { UserAvatar } from "@/components/profile/user-avatar";
 import { formatCurrencyShort } from "@/lib/utils";
 
 export interface DroppedPlayerInfo {
@@ -159,6 +160,7 @@ function PlayerRow({
 
 function TeamSection({
   team,
+  owner,
   entries,
   players,
   canRelease,
@@ -166,6 +168,7 @@ function TeamSection({
   onPlayerDropped,
 }: {
   team: Team;
+  owner: RoomMember | null;
   entries: SquadEntry[];
   players: Map<string, Player>;
   canRelease: boolean;
@@ -216,6 +219,15 @@ function TeamSection({
         type="button"
       >
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", minWidth: 0 }}>
+          <UserAvatar
+            avatarUrl={owner?.avatarUrl}
+            name={owner?.displayName ?? owner?.email ?? team.name}
+            roleLabel={owner ? (owner.isAdmin ? "Admin" : "Owner") : undefined}
+            size={26}
+            teamName={team.name}
+            teamShortCode={team.shortCode}
+            userId={owner?.userId ?? team.id}
+          />
           <span
             className="squad-shortcode"
             style={{
@@ -259,6 +271,25 @@ function TeamSection({
             borderTop: "1px solid var(--border)",
           }}
         >
+          <div
+            className="subtle"
+            style={{
+              fontSize: "0.78rem",
+              marginBottom: "0.55rem",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "0.5rem",
+              flexWrap: "wrap",
+            }}
+          >
+            <span>
+              <strong style={{ color: "var(--text)" }}>{team.name}</strong> ({team.shortCode})
+            </span>
+            {owner ? (
+              <span>Owner: {owner.displayName ?? owner.email}</span>
+            ) : null}
+          </div>
           {visibleEntries.length === 0 ? (
             <div className="squad-empty" style={{ fontSize: "0.85rem", opacity: 0.6, fontStyle: "italic" }}>
               No players purchased yet.
@@ -294,6 +325,7 @@ function TeamSection({
 
 function SquadBoardView({
   teams,
+  members = [],
   squads,
   players,
   roomCode,
@@ -304,6 +336,7 @@ function SquadBoardView({
   onPlayerDropped,
 }: {
   teams: Team[];
+  members?: RoomMember[];
   squads: SquadEntry[];
   players: Player[];
   roomCode: string;
@@ -315,6 +348,7 @@ function SquadBoardView({
   onPlayerDropped?: (info: DroppedPlayerInfo) => void;
 }) {
   const playerById = new Map(players.map((p) => [p.id, p]));
+  const memberByUserId = new Map(members.map((m) => [m.userId, m]));
 
   const list = (
     <div
@@ -325,12 +359,14 @@ function SquadBoardView({
         const entries = squads.filter((s) => s.teamId === team.id);
         const isOwner = currentUserId !== null && team.ownerUserId === currentUserId;
         const canRelease = isAdmin || isOwner;
+        const owner = team.ownerUserId ? memberByUserId.get(team.ownerUserId) ?? null : null;
 
         return (
           <TeamSection
             canRelease={canRelease}
             entries={entries}
             key={team.id}
+            owner={owner}
             players={playerById}
             roomCode={roomCode}
             team={team}

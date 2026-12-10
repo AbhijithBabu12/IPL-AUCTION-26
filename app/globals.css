@@ -5287,6 +5287,98 @@ body[data-sidebar="collapsed"] .auction-full {
 
 
 /* Forgot-password expandable section */
+/* ── Shared clickable User Avatar & Profile Card Modal ── */
+.user-avatar-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 999px;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.user-avatar-trigger:hover {
+  transform: scale(1.06);
+}
+.user-avatar-trigger:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.user-avatar-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid rgba(207, 94, 50, 0.42);
+  color: #fff;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.user-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.user-avatar-initials {
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.user-profile-acronym {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--ink-on-primary);
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.user-profile-empty-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 2rem 1rem;
+  border-radius: 14px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+}
+
+.user-profile-empty-avatar {
+  width: 108px;
+  height: 108px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-display), sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  border: 2px solid rgba(207, 94, 50, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+.member-card-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .forgot-password-details {
   margin-top: 1rem;
   border: 1px solid var(--border);
