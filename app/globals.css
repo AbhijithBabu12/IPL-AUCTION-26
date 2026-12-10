@@ -1344,6 +1344,17 @@ code, kbd, samp, pre {
   flex-shrink: 0;
 }
 
+.my-team-chip-count {
+  color: var(--muted);
+  font-family: var(--font-body), sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-left: 1px solid var(--border);
+  padding-left: 0.45rem;
+  white-space: nowrap;
+}
+
 .my-team-chip-purse {
   color: var(--primary-strong);
   font-family: var(--font-body), sans-serif;
@@ -1758,7 +1769,8 @@ code, kbd, samp, pre {
 .squad-board-panel { position: sticky; top: 1rem; }
 
 .squad-board {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.5rem;
   max-height: 72vh;
   overflow-y: auto;
@@ -1767,12 +1779,30 @@ code, kbd, samp, pre {
 }
 
 .squad-team {
+  flex-shrink: 0;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   overflow: hidden;
   background: var(--surface-inset);
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
+
+.squad-drop-btn {
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(201, 107, 99, 0.38);
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: filter 0.14s ease, transform 0.12s ease;
+}
+.squad-drop-btn:hover:not(:disabled) { filter: brightness(1.1); }
+.squad-drop-btn:active:not(:disabled) { transform: scale(0.95); }
+.squad-drop-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .squad-team:hover {
   border-color: var(--border-glow);
@@ -2172,6 +2202,9 @@ code, kbd, samp, pre {
 .auction-full {
   position: fixed;
   inset: 0;
+  left: 0;
+  width: 100%;
+  max-width: 100vw;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2188,13 +2221,24 @@ code, kbd, samp, pre {
   border-bottom: 1px solid var(--border);
   z-index: 10;
   min-height: 56px;
+  min-width: 0;
+  max-width: 100%;
   box-shadow: var(--sh-sm);
+}
+
+.auction-room-btn {
+  min-height: 34px;
+  padding: 0.32rem 0.75rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
 }
 
 .auction-body {
   flex: 1;
+  min-width: 0;
   overflow-y: auto;
-  padding: 1rem 1.25rem;
+  overflow-x: hidden;
+  padding: 1rem 1.75rem;
   scrollbar-width: thin;
   scrollbar-color: rgba(207, 94, 50, 0.32) transparent;
 }
@@ -2417,10 +2461,17 @@ code, kbd, samp, pre {
 .auction-body.has-bottom-bar { padding-bottom: 5rem; }
 
 .auction-content {
+  width: 100%;
   max-width: 860px;
+  min-width: 0;
   margin: 0 auto;
   display: grid;
   gap: 1rem;
+}
+
+.auction-content > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .auction-bottom-bar {
@@ -2428,7 +2479,7 @@ code, kbd, samp, pre {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  padding: 0.65rem 1.25rem;
+  padding: 0.6rem 74px calc(0.6rem + env(safe-area-inset-bottom)) 70px;
   background: var(--surface-topbar);
   border-top: 1px solid var(--border);
   z-index: 40;
@@ -2438,9 +2489,17 @@ code, kbd, samp, pre {
 .auction-bottom-controls {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   width: 100%;
   flex-wrap: wrap;
+}
+
+.auction-bid-btn-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+  gap: 0.5rem;
+  flex: 1 1 260px;
+  min-width: 0;
 }
 
 .auction-bid-error {
@@ -2477,8 +2536,10 @@ code, kbd, samp, pre {
 }
 
 body[data-auction="on"] .ai-launcher-fab {
-  bottom: 92px;
-  right: 18px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  right: 12px;
+  transform: scale(0.82);
+  transform-origin: bottom right;
 }
 
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -2549,7 +2610,20 @@ body[data-auction="on"] .ai-launcher-fab {
   z-index: 98;
   opacity: 0;
   pointer-events: none;
+  touch-action: none;
   transition: opacity 0.26s ease;
+}
+
+html:has(body.drawer-scroll-locked),
+body.drawer-scroll-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+body.drawer-scroll-locked .auction-full,
+body.drawer-scroll-locked .auction-body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
 }
 
 .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
@@ -2565,6 +2639,7 @@ body[data-auction="on"] .ai-launcher-fab {
   transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 105;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
 }
 
@@ -2594,9 +2669,10 @@ body[data-auction="on"] .ai-launcher-fab {
   min-height: 0;
   max-height: none;
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   padding-right: 0.25rem;
-  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
 }
 
 .drawer-panel-chat {
@@ -3019,12 +3095,17 @@ html {
    SMALL SCREENS  (â‰¤ 600 px)
 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 600px) {
-  /* Auction chrome */
-  .auction-topbar  { padding: 0.6rem 0.85rem; gap: 0.45rem; min-height: auto; flex-wrap: wrap; align-items: flex-start; }
-  .auction-body    { padding: 0.95rem 1.55rem 4.5rem; }
-  .auction-content { gap: 1.1rem; }
-  .auction-bottom-bar { padding: 0.55rem 58px calc(0.6rem + env(safe-area-inset-bottom)) 64px; gap: 0.35rem; flex-wrap: wrap; }
-  .bid-button-lg   { font-size: 0.85rem; min-height: 46px; }
+  /* Auction chrome — fit spotlight + timer + bid row on mobile screen */
+  .auction-topbar  { padding: 0.45rem 0.75rem; gap: 0.32rem; min-height: auto; flex-wrap: wrap; align-items: flex-start; }
+  .auction-room-btn { min-height: 30px; padding: 0.22rem 0.55rem; font-size: 0.74rem; }
+  .auction-body    { padding: 0.6rem 1.35rem 4rem; }
+  .auction-content { gap: 0.65rem; }
+  .auction-content .panel { padding: 0.8rem; }
+  .auction-content .player-avatar { width: 54px; height: 54px; font-size: 1.2rem; border-radius: 14px; }
+  .auction-content .bid-display { padding: 0.65rem 0.9rem; width: 100%; }
+  .auction-bottom-bar { padding: 0.45rem 58px calc(0.5rem + env(safe-area-inset-bottom)) 64px; gap: 0.35rem; flex-wrap: wrap; }
+  .auction-bid-btn-row { grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 0.35rem; flex: 1 1 100%; }
+  .auction-bid-btn-row .bid-button-lg { min-width: 0; font-size: 0.78rem; min-height: 40px; padding: 0.38rem 0.2rem; border-radius: 10px; white-space: nowrap; }
   .auction-user-pill { display: none; }
   .drawer-tab { padding: 0.68rem 0.34rem; font-size: 0.62rem; letter-spacing: 0.08em; }
   .my-team-chip {
@@ -3040,7 +3121,18 @@ html {
     height: 20px;
     font-size: 0.58rem;
   }
-  .my-team-chip-purse {
+  .my-team-chip-count {
+  color: var(--muted);
+  font-family: var(--font-body), sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-left: 1px solid var(--border);
+  padding-left: 0.45rem;
+  white-space: nowrap;
+}
+
+.my-team-chip-purse {
     padding-left: 0.45rem;
   }
 
@@ -3212,9 +3304,10 @@ html {
 
   .invite-code { letter-spacing: 0.1em; font-size: 1.1rem; }
 
-  /* Bottom bid bar â€” stack two buttons per row */
+  /* Bottom bid bar — keep increments on one crisp compact row */
   .auction-bottom-bar { flex-wrap: wrap; }
-  .bid-button-lg { min-width: calc(50% - 0.2rem); font-size: 0.8rem; min-height: 42px; }
+  .auction-bid-btn-row { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 0.3rem; }
+  .auction-bid-btn-row .bid-button-lg { min-width: 0; font-size: 0.74rem; min-height: 38px; padding: 0.3rem 0.15rem; }
 
   /* My-team player row: stack price + drop button below name on tiny screens */
   .my-team-player-row {
@@ -4252,57 +4345,50 @@ html {
   --sidebar-w-collapsed: 60px;
 }
 
-/* ── Content shifts based on sidebar state ── */
-/* Padding on body so margin:0 auto on .shell centers it in remaining space */
-body[data-sidebar="on"] {
-  padding-left: var(--sidebar-w);
-  transition: padding-left 0.22s var(--ease-out);
-}
-body[data-sidebar="collapsed"] {
-  padding-left: var(--sidebar-w-collapsed);
-  transition: padding-left 0.22s var(--ease-out);
+/* ── Content keeps full width (floating drawer sidebar) ── */
+body[data-sidebar="on"],
+body[data-sidebar="collapsed"],
+body[data-sidebar="off"] {
+  padding-left: 0 !important;
+  --sidebar-offset: 0px;
 }
 
-body[data-sidebar="on"] .shell {
-  width: min(1180px, calc(100vw - var(--sidebar-w) - 2rem));
-}
-
+body[data-sidebar="on"] .shell,
 body[data-sidebar="collapsed"] .shell {
-  width: min(1180px, calc(100vw - var(--sidebar-w-collapsed) - 2rem));
+  width: min(1180px, calc(100vw - 2rem));
 }
 
-body[data-sidebar="on"] .auction-full {
-  left: var(--sidebar-w);
-}
-
+body[data-sidebar="on"] .auction-full,
 body[data-sidebar="collapsed"] .auction-full {
-  left: var(--sidebar-w-collapsed);
+  left: 0;
 }
-
-/* The left drawer and its tab are fixed to the viewport, so they must start
-   where the sidebar ends. At left: 0 the sidebar (z-index 90) covers them and
-   the chat cannot be opened. */
-body[data-sidebar="on"] { --sidebar-offset: var(--sidebar-w); }
-body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
 
 .app-sidebar {
   position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: var(--sidebar-w);
-  z-index: 90;
+  top: 12px;
+  left: 12px;
+  bottom: 12px;
+  width: min(276px, calc(100vw - 24px)) !important;
+  z-index: 120;
   display: flex;
   flex-direction: column;
   background: var(--surface-sidebar);
-  border-right: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: 20px;
   overflow: visible; /* allow profile popover to overflow */
-  transition: width 0.22s var(--ease-out);
+  transform: translateX(calc(-100% - 24px));
+  transition: transform 0.26s var(--ease-out), opacity 0.22s ease;
+  box-shadow: none;
 }
 
-/* Collapsed state */
+.app-sidebar.sidebar-mobile-open {
+  transform: translateX(0);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+/* Collapsed state unused with floating drawer */
 .app-sidebar.sidebar-collapsed {
-  width: var(--sidebar-w-collapsed);
+  width: min(276px, calc(100vw - 24px)) !important;
   overflow: visible;
 }
 
@@ -4814,18 +4900,18 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
   opacity: 0.8;
 }
 
-/* ── Mobile floating sidebar toggle button ── */
+/* Desktop & mobile floating sidebar toggle button */
 .sidebar-hamburger {
-  display: none;
+  display: flex;
   position: fixed;
-  bottom: 24px;
-  left: 20px;
+  bottom: 20px;
+  left: 18px;
   z-index: 95;
-  width: 54px;
-  height: 54px;
+  width: 50px;
+  height: 50px;
   background: var(--surface-float);
   border: 1px solid rgba(218, 194, 162, 0.28);
-  border-radius: 18px;
+  border-radius: 16px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(243, 237, 226, 0.1);
   cursor: pointer;
   flex-direction: column;
@@ -4836,9 +4922,17 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
   transition: transform 0.2s var(--ease-out), border-color 0.2s ease, opacity 0.2s ease;
 }
 
+.sidebar-hamburger:hover {
+  border-color: rgba(207, 94, 50, 0.5);
+  transform: translateY(-1px);
+}
+
 .sidebar-hamburger.is-auction {
-  bottom: 84px;
-  left: 16px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
 }
 
 .sidebar-hamburger:active {
@@ -4851,8 +4945,10 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
   pointer-events: none;
 }
 
+.sidebar-collapse-btn { display: none; }
+
 .sidebar-mobile-close {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 30px;
@@ -4888,15 +4984,15 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ── Mobile overlay ── */
+/* ── Drawer overlay ── */
 .sidebar-overlay {
-  display: none;
+  display: block;
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.55);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
-  z-index: 88;
+  z-index: 115;
   animation: fade-in 0.18s ease;
 }
 
@@ -5023,29 +5119,30 @@ body[data-sidebar="collapsed"] { --sidebar-offset: var(--sidebar-w-collapsed); }
   .auction-body {
     flex: none;
     overflow: visible;
-    padding: 0.95rem 1.55rem 4.5rem;
+    padding: 0.65rem 1.35rem 4rem;
   }
 
   .auction-body.has-bottom-bar {
-    padding-bottom: 2rem;
+    padding-bottom: 1.25rem;
   }
 
   .auction-bottom-bar {
     position: sticky;
     bottom: 0;
     z-index: 40;
-    padding: 0.6rem 58px calc(0.6rem + env(safe-area-inset-bottom)) 64px;
+    padding: 0.45rem 58px calc(0.5rem + env(safe-area-inset-bottom)) 64px;
     background: var(--surface-topbar);
     backdrop-filter: blur(12px);
   }
 
   .auction-team-select {
-    flex: 1 1 100%;
-    min-height: 44px;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 38px;
   }
 
   .auction-skip-btn {
-    min-height: 44px;
+    min-height: 38px;
   }
 
   body[data-auction="on"] .ai-launcher-fab {

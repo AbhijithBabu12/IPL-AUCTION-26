@@ -87,13 +87,12 @@ function PlayerRow({
         <span className="squad-player-price">{formatCurrencyShort(entry.purchasePrice)}</span>
         {canRelease ? (
           <button
-            className="squad-edit-btn"
+            className="squad-drop-btn"
             disabled={pending}
             onClick={() => {
               setError(null);
               setConfirmOpen(true);
             }}
-            style={{ color: "var(--danger-ink)", opacity: 0.9 }}
             title="Drop player"
             type="button"
           >
@@ -239,15 +238,16 @@ function TeamSection({
             {formatCurrencyShort(team.purseRemaining + localRefund)}
           </span>
           <span
+            aria-hidden="true"
             style={{
-              fontSize: "0.8rem",
-              opacity: 0.5,
-              marginLeft: "0.2rem",
-              transform: expanded ? "rotate(180deg)" : "rotate(0deg)",
-              transition: "transform 0.2s",
+              fontSize: "0.9rem",
+              color: "var(--fg1)",
+              opacity: 0.78,
+              marginLeft: "0.1rem",
+              lineHeight: 1,
             }}
           >
-            ▾
+            {expanded ? "▾" : "▸"}
           </span>
         </div>
       </button>
