@@ -9,9 +9,10 @@ import type {
   Trade,
 } from "@/lib/domain/types";
 import { getRoomChannelName } from "@/lib/domain/realtime";
-import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { emitLiveEvent } from "@/lib/server/live-bus";
 import { TTL, withCache, cacheDel } from "@/lib/server/redis";
+import { clearRedisAuctionKeys, getRedisAuctionState } from "@/lib/server/redis-auction";
+import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 // ── Cache key helpers (exported for mutation-side invalidation) ───────────────
 export const roomCodeKey = (code: string) =>
@@ -44,7 +45,11 @@ async function broadcastRoomRefresh(code: string) {
 export async function invalidateRoomCache(
   roomId: string,
   code?: string,
-  { quiet = false, scope = "all" }: { quiet?: boolean; scope?: "live" | "all" } = {},
+  {
+    quiet = false,
+    scope = "all",
+    keepRedisLive = false,
+  }: { quiet?: boolean; scope?: "live" | "all"; keepRedisLive?: boolean } = {},
 ) {
   const keys =
     scope === "live"
@@ -53,6 +58,7 @@ export async function invalidateRoomCache(
   if (code && scope === "all") keys.push(roomCodeKey(code));
   await Promise.all([
     cacheDel(...keys),
+    scope === "all" && !keepRedisLive ? clearRedisAuctionKeys(roomId) : Promise.resolve(),
     // After the clear: a screen that reloads now must not get the old snapshot.
     !quiet ? emitLiveEvent(roomId, { type: "changed" }) : Promise.resolve(),
     code && scope === "all" ? broadcastRoomRefresh(code) : Promise.resolve(),
@@ -266,6 +272,11 @@ export async function requireRoomAdmin(code: string, userId: string) {
 }
 
 export async function getAuctionStateOnly(roomId: string) {
+  const redisState = await getRedisAuctionState(roomId);
+  if (redisState) {
+    return redisState;
+  }
+
   const admin = getSupabaseAdminClient();
   const { data, error } = await admin
     .from("auction_state")

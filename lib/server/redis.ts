@@ -202,6 +202,15 @@ export async function claimOnce(key: string, ttlMs: number): Promise<boolean> {
  * subscribed connection refuses. ioredis then drops the connection, and messages
  * are lost.
  */
+export function isRedisLiveAuctionEnabled(): boolean {
+  return Boolean(process.env.REDIS_URL) && process.env.REDIS_LIVE_AUCTION !== "0";
+}
+
+/** Command Redis connection for atomic live-bidding scripts, ignoring cache circuit-breaker. */
+export function getLiveCommandRedis(): Redis | null {
+  return getRedis();
+}
+
 export function createSubscriber(): Redis | null {
   const redis = getRedis();
   if (!redis) return null;
