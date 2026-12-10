@@ -27,9 +27,9 @@ export interface LiveSocketOptions {
 }
 
 const ROTATE_MS = 270_000;
-const REPLY_TIMEOUT_MS = 12_000;
+const REPLY_TIMEOUT_MS = 7_000;
 const READY_TIMEOUT_MS = 10_000;
-const PING_MS = 20_000;
+const PING_MS = 10_000;
 const MAX_RETRY_MS = 15_000;
 
 type Connection = {
@@ -140,7 +140,7 @@ export function connectLiveSocket({
   // A silent network drop does not close a socket by itself.
   pingTimer = setInterval(() => {
     if (!active || active.socket.readyState !== WebSocket.OPEN) return;
-    if (Date.now() - active.lastHeard > PING_MS * 2.5) active.socket.close();
+    if (Date.now() - active.lastHeard > PING_MS * 2.2) active.socket.close();
     else active.socket.send(JSON.stringify({ t: "ping" }));
   }, PING_MS);
 
@@ -154,14 +154,20 @@ export function connectLiveSocket({
       seq += 1;
       const id = seq;
       return new Promise((resolve) => {
-        const timer = setTimeout(
-          () =>
-            settle({
-              status: 0,
-              body: { error: "No answer from the server. Check the price before you try again." },
-            }),
-          REPLY_TIMEOUT_MS,
-        );
+        const timer = setTimeout(() => {
+          settle({
+            status: 0,
+            body: { error: "No answer from the server. Check the price before you try again." },
+          });
+          // Recycle a stalled/half-open mobile socket instead of leaving it wedged.
+          if (connection === active) {
+            try {
+              connection.socket.close();
+            } catch {
+              // ignore close errors
+            }
+          }
+        }, REPLY_TIMEOUT_MS);
         const settle = (reply: LiveReply) => {
           clearTimeout(timer);
           connection.pending.delete(id);

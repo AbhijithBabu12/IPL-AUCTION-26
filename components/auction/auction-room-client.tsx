@@ -572,12 +572,19 @@ export function AuctionRoomClient({
     (next: LiveSale) => {
       // The realtime row, a poll or the other transport may have delivered this
       // transition first. Patch lists only once, or the purse is deducted twice.
-      const isNews = next.version > localAuctionStateRef.current.version;
+      const prevVersion = localAuctionStateRef.current.version;
+      const isNews = next.version > prevVersion;
       // Recorded at once: a second copy can arrive before React renders.
       if (isNews) {
         localAuctionStateRef.current = { ...localAuctionStateRef.current, version: next.version };
       }
-      requestFullSync();
+      // On live-to-live contiguous transitions with an open WebSocket, the sale payload
+      // already has the new price/team/player — avoid a 10-client /auction/state stampede.
+      if (!liveOpenRef.current || next.phase !== "LIVE" || next.version > prevVersion + 2) {
+        requestFullSync();
+      } else if (isNews) {
+        syncedVersionRef.current = next.version;
+      }
       if (isNews && next.previousPlayerId) {
         setLocalPlayers((curr) =>
           curr.map((player) =>
@@ -726,9 +733,15 @@ export function AuctionRoomClient({
     const live = liveRef.current?.send(command, body);
     if (live) {
       const reply = await live;
-      // No reply: the action may or may not have happened. Read the truth.
-      if (reply.status === 0) requestFullSync();
-      return { ok: reply.status === 200, status: reply.status, payload: reply.body as unknown };
+      if (reply.status !== 0) {
+        return { ok: reply.status === 200, status: reply.status, payload: reply.body as unknown };
+      }
+      // No reply: the action may or may not have happened. Read the truth,
+      // and fall back to HTTP automatically for control/skip commands.
+      requestFullSync();
+      if (command !== "pause" && command !== "resume" && command !== "advance" && command !== "skip") {
+        return { ok: false, status: 0, payload: reply.body as unknown };
+      }
     }
     const response = await fetch(`/api/rooms/${snapshot.room.code}/auction/${COMMAND_PATHS[command]}`, {
       method: "POST",
@@ -1053,7 +1066,8 @@ export function AuctionRoomClient({
         return;
       }
       if (!response.ok) throw new Error(payload.error ?? "Auction action failed.");
-      const isNews = (payload.version ?? 0) > localAuctionStateRef.current.version;
+      const prevVersion = localAuctionStateRef.current.version;
+      const isNews = (payload.version ?? 0) > prevVersion;
       if (isNews && payload.version !== undefined) {
         localAuctionStateRef.current = { ...localAuctionStateRef.current, version: payload.version };
       }
@@ -1117,8 +1131,8 @@ export function AuctionRoomClient({
           );
         }
       }
-      setLocalAuctionState((curr) =>
-        mergeAuctionState(curr, {
+      setLocalAuctionState((curr) => {
+        const next = mergeAuctionState(curr, {
           phase: (payload.phase as typeof curr.phase | undefined) ?? curr.phase,
           currentRound: payload.round ?? curr.currentRound,
           currentPlayerId: payload.playerId ?? null,
@@ -1128,8 +1142,10 @@ export function AuctionRoomClient({
           pausedRemainingMs: null,
           skipVoteTeamIds: [],
           version: payload.version,
-        }),
-      );
+        });
+        localAuctionStateRef.current = next;
+        return next;
+      });
 
       // Fire the overlay directly for the admin (other users get it from the AUCTION_ADVANCED broadcast handler)
       if (previousPlayer) {
@@ -1156,7 +1172,13 @@ export function AuctionRoomClient({
           version: payload.version ?? localAuctionState.version,
         } satisfies LiveSale,
       });
-      requestFullSync();
+      const nextVersion = payload.version ?? localAuctionStateRef.current.version;
+      const nextPhase = payload.phase ?? localAuctionStateRef.current.phase;
+      if (!liveOpenRef.current || nextPhase !== "LIVE" || nextVersion > prevVersion + 2) {
+        requestFullSync();
+      } else {
+        syncedVersionRef.current = nextVersion;
+      }
     } catch (err) {
       // Members should not see errors from a request they did not make.
       if (!auto || isAdmin) setActionError(toErrorMessage(err));
