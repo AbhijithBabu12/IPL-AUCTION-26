@@ -448,9 +448,9 @@ export function AuctionRoomClient({
     const tick = async () => {
       if (!document.hidden) {
         ticks += 1;
-        // Occasionally take a full snapshot anyway, for changes that do not
+        // Occasionally take a full snapshot when not on the live socket, for changes that do not
         // bump the version (purse edits, renames) in case an event was missed.
-        await syncNow(ticks % (realtimeUpRef.current ? 15 : 8) === 0);
+        await syncNow(!liveOpenRef.current && ticks % (realtimeUpRef.current ? 15 : 8) === 0);
       }
       if (stopped) return;
       const live = localAuctionStateRef.current.phase === "LIVE";
@@ -783,17 +783,23 @@ export function AuctionRoomClient({
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "players", filter: `room_id=eq.${snapshot.room.id}` },
-        () => requestFullSync(),
+        () => {
+          if (!liveOpenRef.current) requestFullSync();
+        },
       )
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "teams", filter: `room_id=eq.${snapshot.room.id}` },
-        () => requestFullSync(),
+        () => {
+          if (!liveOpenRef.current) requestFullSync();
+        },
       )
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "squad", filter: `room_id=eq.${snapshot.room.id}` },
-        () => requestFullSync(),
+        () => {
+          if (!liveOpenRef.current) requestFullSync();
+        },
       )
       .on(
         "postgres_changes",

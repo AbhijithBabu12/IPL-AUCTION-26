@@ -27,7 +27,7 @@ export interface LiveSocketOptions {
 }
 
 const ROTATE_MS = 270_000;
-const REPLY_TIMEOUT_MS = 8_000;
+const REPLY_TIMEOUT_MS = 12_000;
 const READY_TIMEOUT_MS = 10_000;
 const PING_MS = 20_000;
 const MAX_RETRY_MS = 15_000;

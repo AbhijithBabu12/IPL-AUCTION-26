@@ -12,7 +12,7 @@ export const TTL = {
   MATCH_LIST: 30 * 60,           // 30 minutes — new matches added during season
   SERIES_ID: 60 * 60,            // 1 hour — series structure rarely changes
   ROOM: 30,                      // 30 seconds — live auction data
-  AUCTION_LIVE: 1,                // 1 second - live auction bridge
+  AUCTION_LIVE: 5,                // 5 seconds - live auction bridge (explicitly invalidated on mutations)
   LEADERBOARD: 60,               // 1 minute
 } as const;
 

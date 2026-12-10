@@ -1,6 +1,6 @@
 import type { AuctionSnapshot } from "@/lib/domain/types";
 import { cacheGet, cacheSet, TTL } from "@/lib/server/redis";
-import { auctionLiveKey, getRoomEntities } from "@/lib/server/room";
+import { auctionLiveKey, getAuctionStateOnly, getRoomEntities } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export type AuctionLiveSnapshot = Pick<
@@ -44,7 +44,9 @@ export async function getAuctionLiveSnapshot(
   const flightKey = `${roomId}:${minVersion}`;
   let pending = inFlight.get(flightKey);
   if (!pending) {
-    pending = loadSnapshot(roomId, roomTimerSeconds).finally(() => inFlight.delete(flightKey));
+    pending = loadSnapshot(roomId, roomTimerSeconds, minVersion).finally(() =>
+      inFlight.delete(flightKey),
+    );
     inFlight.set(flightKey, pending);
   }
   return pending;
@@ -53,10 +55,11 @@ export async function getAuctionLiveSnapshot(
 async function loadSnapshot(
   roomId: string,
   roomTimerSeconds: number,
+  minVersion = 0,
 ): Promise<AuctionLiveSnapshot | null> {
   const admin = getSupabaseAdminClient();
   const [entities, bidResult, interestResult] = await Promise.all([
-    getRoomEntities(roomId, true),
+    getRoomEntities(roomId, false),
     admin
       .from("bids")
       .select("*")
@@ -69,10 +72,15 @@ async function loadSnapshot(
       .eq("room_id", roomId),
   ]);
 
-  if (!entities.auctionState) return null;
+  let auctionState = entities.auctionState;
+  if (minVersion > 0 && (!auctionState || auctionState.version < minVersion)) {
+    auctionState = await getAuctionStateOnly(roomId);
+  }
+
+  if (!auctionState) return null;
 
   const snapshot: AuctionLiveSnapshot = {
-    auctionState: entities.auctionState,
+    auctionState,
     bids: (bidResult.data ?? []).map((row) => ({
       id: String(row.id),
       roomId: String(row.room_id),
