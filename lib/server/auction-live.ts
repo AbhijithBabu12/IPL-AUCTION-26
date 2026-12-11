@@ -13,7 +13,8 @@ export type AuctionLiveSnapshot = Pick<
 
 // The auction screen reads only these keys from players.stats. Season totals can
 // be large and would otherwise be re-sent to every client after every bid.
-const LIVE_STAT_KEYS = ["franchise", "team", "ipl_team"] as const;
+// photo_url: the "On the block" photo (about 80 bytes per player that has one).
+const LIVE_STAT_KEYS = ["franchise", "team", "ipl_team", "photo_url"] as const;
 
 function slimStats(stats: Record<string, unknown> | null) {
   if (!stats) return null;

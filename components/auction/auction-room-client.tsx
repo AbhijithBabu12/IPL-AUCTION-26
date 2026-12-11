@@ -262,6 +262,9 @@ export function AuctionRoomClient({
     (currentPlayer?.stats?.["ipl_team"] as string | undefined) ??
     null;
 
+  // Pool players carry a photo (Cricbuzz or an uploaded one) in stats.photo_url.
+  const photoUrl = typeof currentPlayer?.stats?.["photo_url"] === "string" ? currentPlayer.stats["photo_url"] : null;
+
   const roleClass = currentPlayer
     ? `role-${currentPlayer.role.toUpperCase().replace(/[\s/]+/g, "-")}`
     : "";
@@ -1881,6 +1884,15 @@ export function AuctionRoomClient({
               >
                 <div className="player-avatar">
                   {currentPlayer ? getInitials(currentPlayer.name) : "?"}
+                  {photoUrl && currentPlayer ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={currentPlayer.id}
+                      src={photoUrl}
+                      alt={currentPlayer.name}
+                      onError={(e) => { e.currentTarget.style.display = "none"; }}
+                    />
+                  ) : null}
                 </div>
 
                 <div style={{ flex: 1, minWidth: "160px" }}>

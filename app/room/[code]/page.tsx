@@ -102,6 +102,9 @@ export default async function RoomPage({
               teams={snapshot.teams}
             />
           ) : null}
+          <a className="button ghost" href={`/api/rooms/${snapshot.room.code}/auction-sheet`}>
+            Player list (Excel)
+          </a>
           <ActionLink className="button ghost" href="/lobby" pendingLabel="Opening…">
             Lobby
           </ActionLink>
@@ -323,11 +326,11 @@ export default async function RoomPage({
       {snapshot.currentMember.isAdmin && (
         <div style={{ marginTop: "1rem" }}>
           <DrawerSection
-            title="Import past results"
-            eyebrow="Bulk upload"
+            title="Upload offline auction"
+            eyebrow="Excel"
             summary={
               <span className="subtle" style={{ fontSize: "0.82rem" }}>
-                Upload a completed auction sheet to fill teams, players, and squads in one step.
+                Fill the player list with your offline auction&apos;s sales and upload it to set every team and squad.
               </span>
             }
             accentColor="rgba(235, 226, 212, 0.14)"

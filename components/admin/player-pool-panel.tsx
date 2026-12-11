@@ -2,13 +2,12 @@
 
 /**
  * Global player pool (superadmin). Every new room gets the active players here.
- * Sources: Cricbuzz squads (API), the built-in IPL 2026 list, a CSV/XLSX file,
- * or one player at a time with a photo.
+ * Sources: the IPL import (squads + auction list from the official IPL site,
+ * with Cricbuzz IDs and photos), or one player at a time with a photo.
  */
 
-import Papa from "papaparse";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import type { FormEvent } from "react";
 
 import { formatAmountInput, formatCurrencyShort, parseAmountInput, toErrorMessage } from "@/lib/utils";
 
@@ -24,6 +23,7 @@ interface PoolPlayer {
   basePrice: number | null;
   photoUrl: string | null;
   cricbuzzId: string | null;
+  iplId: string | null;
   isActive: boolean;
   source: string;
 }
@@ -109,48 +109,6 @@ const json = (method: string, body: unknown): RequestInit => ({
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(body),
 });
-
-// ── File import ──────────────────────────────────────────────────────────────
-
-async function readTabularRows(file: File): Promise<Record<string, unknown>[]> {
-  const ext = file.name.split(".").pop()?.toLowerCase();
-  if (ext === "csv") {
-    const text = await file.text();
-    return new Promise((resolve, reject) => {
-      Papa.parse<Record<string, unknown>>(text, {
-        header: true,
-        skipEmptyLines: true,
-        complete: (r) => resolve(r.data),
-        error: (e: Error) => reject(e),
-      });
-    });
-  }
-  if (ext === "xlsx" || ext === "xls") {
-    const XLSX = await import("xlsx");
-    const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
-    return XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets[wb.SheetNames[0]!]!, { defval: "" });
-  }
-  throw new Error("Only CSV and Excel files are supported.");
-}
-
-function rowsToPlayers(rows: Record<string, unknown>[]) {
-  const key = (k: string) => k.trim().toLowerCase().replace(/[\s_-]+/g, "");
-  return rows
-    .map((row) => {
-      const r = Object.fromEntries(Object.entries(row).map(([k, v]) => [key(k), String(v ?? "").trim()]));
-      const price = r.baseprice ?? "";
-      return {
-        name: r.name || r.player || "",
-        role: r.role || "",
-        iplTeam: r.iplteam || r.team || null,
-        nationality: r.nationality || r.country || null,
-        basePrice: price ? (/^\d+$/.test(price) ? Number(price) : parseAmountInput(price)) : null,
-        photoUrl: r.photourl || r.photo || null,
-        cricbuzzId: r.cricbuzzid || null,
-      };
-    })
-    .filter((p) => p.name && p.role);
-}
 
 // ── Player form ──────────────────────────────────────────────────────────────
 
@@ -283,21 +241,6 @@ export function PlayerPoolPanel() {
     });
   }
 
-  function onFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (!file) return;
-    void run("file", async () => {
-      const rows = rowsToPlayers(await readTabularRows(file));
-      if (rows.length === 0) throw new Error("No rows with a name and a role were found.");
-      const r = await call<{ added: number; updated: number; skipped: number }>(
-        "/api/admin/player-pool/import",
-        json("POST", { source: "file", players: rows }),
-      );
-      return `File: ${r.added} added, ${r.updated} updated, ${r.skipped} duplicate rows skipped.`;
-    });
-  }
-
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
       {/* Settings and status */}
@@ -350,33 +293,21 @@ export function PlayerPoolPanel() {
         <button
           className="button secondary"
           type="button"
-          disabled={!!busy || !data?.apiConfigured}
-          title="About 11 Cricbuzz API calls"
-          onClick={() => void run("cricbuzz", async () => {
-            const r = await call<{ added: number; updated: number; deactivated: number; series: string; squadPlayers: number }>(
-              "/api/admin/player-pool/import",
-              json("POST", { source: "cricbuzz", season: seasonDraft || settings?.season }),
-            );
-            return `${r.series}: ${r.squadPlayers} squad players. ${r.added} added, ${r.updated} updated, ${r.deactivated} no longer in a squad (taken out of the pool).`;
+          disabled={!!busy || !/^\d{4}$/.test(seasonDraft || settings?.season || "")}
+          title="Official IPL site (free) + about 25-75 Cricbuzz calls for IDs and photos"
+          onClick={() => void run("ipl", async () => {
+            const r = await call<{
+              season: string; squadPlayers: number; auctionPlayers: number; added: number; updated: number;
+              deactivated: number; withCricbuzzId: number; withPhoto: number; searches: number; cricbuzzError: string | null;
+            }>("/api/admin/player-pool/import", json("POST", { season: seasonDraft || settings?.season }));
+            return `IPL ${r.season}: ${r.squadPlayers} squad players + ${r.auctionPlayers} in the auction. ` +
+              `${r.added} added, ${r.updated} updated, ${r.deactivated} no longer listed (taken out of the pool). ` +
+              `${r.withCricbuzzId} with a Cricbuzz ID, ${r.withPhoto} with a photo (${r.searches} name searches).` +
+              (r.cricbuzzError ? ` Cricbuzz stopped early: ${r.cricbuzzError}` : "");
           })}
         >
-          {busy === "cricbuzz" ? "Importing…" : `Import IPL ${seasonDraft || settings?.season || ""} squads (Cricbuzz)`}
+          {busy === "ipl" ? "Importing…" : `Import IPL ${seasonDraft || settings?.season || ""} squads + auction list`}
         </button>
-        <button
-          className="button ghost"
-          type="button"
-          disabled={!!busy}
-          onClick={() => void run("default", async () => {
-            const r = await call<{ added: number; updated: number }>("/api/admin/player-pool/import", json("POST", { source: "default" }));
-            return `Built-in IPL 2026 list: ${r.added} added, ${r.updated} updated.`;
-          })}
-        >
-          Import built-in IPL 2026 list
-        </button>
-        <label className="button ghost" style={{ cursor: busy ? "not-allowed" : "pointer" }}>
-          {busy === "file" ? "Reading…" : "Upload CSV / XLSX"}
-          <input type="file" accept=".csv,.xlsx,.xls" hidden disabled={!!busy} onChange={onFile} />
-        </label>
         <button
           className="button"
           type="button"
@@ -394,8 +325,8 @@ export function PlayerPoolPanel() {
         </button>
       </div>
       <div className="subtle" style={{ fontSize: "0.78rem", marginTop: "-0.6rem" }}>
-        File columns: <code>name</code>, <code>role</code>, optional <code>ipl team</code>, <code>nationality</code>,{" "}
-        <code>base price</code> (50L, 2Cr or rupees), <code>photo url</code>, <code>cricbuzz id</code>. Imports add or update; they never delete.
+        The import adds or updates; it never deletes. Players it no longer finds stay, but leave the pool for new rooms.
+        Run it again after the IPL auction to move bought players to their teams.
       </div>
 
       <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
@@ -496,6 +427,7 @@ export function PlayerPoolPanel() {
                       <div className="subtle" style={{ fontSize: "0.78rem" }}>
                         {player.role} · {player.iplTeam ?? "no team"} · {player.nationality ?? "nationality —"} ·{" "}
                         {player.basePrice != null ? formatCurrencyShort(player.basePrice) : "room increment"} · {player.source}
+                        {player.iplId ? ` · IPL ${player.iplId}` : ""}{player.cricbuzzId ? ` · Cricbuzz ${player.cricbuzzId}` : ""}
                       </div>
                     </div>
                     <label className="button ghost" style={{ fontSize: "0.78rem", padding: "0.3rem 0.6rem", cursor: "pointer" }}>

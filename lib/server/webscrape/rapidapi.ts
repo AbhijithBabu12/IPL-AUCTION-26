@@ -213,6 +213,31 @@ export async function fetchSeriesSquadPlayers(seriesId: string): Promise<Cricbuz
   return players;
 }
 
+export interface CricbuzzSearchPlayer {
+  cricbuzzId: string;
+  name: string;
+  /** Country for international players, e.g. "England". */
+  teamName: string;
+  imageId: string | null;
+}
+
+/** Players with this name. One API call, kept for a week. */
+export async function searchCricbuzzPlayers(name: string): Promise<CricbuzzSearchPlayer[]> {
+  // Shape checked 2026-12-10: { player: [{ id, name, teamName, faceImageId, dob }] }
+  const data = await get<{ player?: Array<{ id?: string | number; name?: string; teamName?: string; faceImageId?: string | number }> }>(
+    `/stats/v1/player/search?plrN=${encodeURIComponent(name)}`,
+    TTL.SCORECARD,
+  );
+  return (data.player ?? [])
+    .filter((p) => p.id != null && p.name)
+    .map((p) => ({
+      cricbuzzId: String(p.id),
+      name: String(p.name).trim(),
+      teamName: String(p.teamName ?? "").trim(),
+      imageId: p.faceImageId != null ? String(p.faceImageId) : null,
+    }));
+}
+
 export interface CricbuzzMatch {
   matchInfo?: {
     matchId?: number;

@@ -10,7 +10,13 @@ import { z } from "zod";
 import { AppError } from "@/lib/domain/errors";
 import { invalidateRoomCache } from "@/lib/server/room";
 import { normalizeName } from "@/lib/server/score-push";
-import { fetchSeriesSquadPlayers, findIPLSeries } from "@/lib/server/webscrape/rapidapi";
+import { fetchIplSeasonPlayers, type IplFeedPlayer } from "@/lib/server/webscrape/ipl-feed";
+import {
+  fetchSeriesSquadPlayers,
+  findIPLSeries,
+  searchCricbuzzPlayers,
+  type IPLSeriesInfo,
+} from "@/lib/server/webscrape/rapidapi";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 // ── Settings ─────────────────────────────────────────────────────────────────
@@ -118,6 +124,9 @@ export interface CatalogPlayer {
   battingStyle: string | null;
   bowlingStyle: string | null;
   cricbuzzId: string | null;
+  cricbuzzImageId: string | null;
+  /** The player's ID on iplt20.com (migration 019). */
+  iplId: string | null;
   isActive: boolean;
   source: string;
   updatedAt: string;
@@ -137,6 +146,8 @@ export function mapCatalogRow(row: Record<string, unknown>): CatalogPlayer {
     battingStyle: text(row.batting_style),
     bowlingStyle: text(row.bowling_style),
     cricbuzzId: text(row.cricbuzz_id),
+    cricbuzzImageId: text(row.cricbuzz_image_id),
+    iplId: text(row.ipl_id),
     isActive: row.is_active !== false,
     source: String(row.source ?? "manual"),
     updatedAt: String(row.updated_at ?? ""),
@@ -234,111 +245,192 @@ export async function deleteCatalogPlayer(id: string) {
   if (!data?.length) throw new AppError("Player not found.", 404, "NOT_FOUND");
 }
 
+// ── IPL import job ───────────────────────────────────────────────────────────
+
+/** Cricbuzz's grey "no photo" image; many uncapped players only have this one. */
+const CRICBUZZ_SILHOUETTE = "182026";
+
+/** Cricbuzz's public image server: no API key and no API call. */
+export function cricbuzzPhotoUrl(imageId: string | null | undefined) {
+  return imageId && imageId !== CRICBUZZ_SILHOUETTE
+    ? `https://static.cricbuzz.com/a/img/v1/152x152/i1/c${imageId}/i.jpg`
+    : null;
+}
+
+/** Lowest IPL base price of the slab, checked on the 2027 list: capped ₹75 L, uncapped ₹30 L. */
+const RETAINED_BASE_PRICE = { capped: 7_500_000, uncapped: 3_000_000 };
+
+/** One candidate with the same name, or the same first initial and surname ("Phil" / "Philip Salt"). */
+export function pickByName<T extends { name: string }>(name: string, candidates: T[]): T | null {
+  const key = normalizeName(name);
+  const exact = candidates.filter((c) => normalizeName(c.name) === key);
+  if (exact.length > 0) return exact.length === 1 ? exact[0]! : null;
+  const short = (n: string) => {
+    const parts = normalizeName(n).split(" ");
+    return `${parts[0]?.[0] ?? ""} ${parts.at(-1) ?? ""}`;
+  };
+  const loose = candidates.filter((c) => short(c.name) === short(name));
+  return loose.length === 1 ? loose[0]! : null;
+}
+
+interface CricbuzzMatch {
+  cricbuzzId: string;
+  imageId: string | null;
+  battingStyle?: string | null;
+  bowlingStyle?: string | null;
+}
+
+// ponytail: one search call per capped auction player in no IPL squad (47 expected for 2027, 76
+// at most); uncapped ones are skipped because Cricbuzz mostly has no photo for them. Names that
+// stay unmatched are searched again next run (free for a week: Redis). Store "tried" if that bites.
+const MAX_SEARCHES = 80;
+
 /**
- * Add or update many players. A row matches an existing player by Cricbuzz ID,
- * then by name. Existing photos, prices and nationality are kept when the
- * import has none. Nobody is deleted.
+ * Cricbuzz IDs and photo IDs for the IPL players: this season's squads, last
+ * season's squads (players released into the auction), then a name search for
+ * capped players still missing. Calls are cached in Redis. Cricbuzz is extra:
+ * when it fails (no key, out of calls) the matches found so far are kept.
  */
-export async function upsertCatalogPlayers(inputs: CatalogPlayerInput[], source: string) {
-  const values = inputs.map((input) => catalogPlayerSchema.parse(input));
+async function matchOnCricbuzz(season: string, players: IplFeedPlayer[], known: Set<number>) {
+  // Keyed by position in `players`: an IPL ID can be empty (see fetchIplSeasonPlayers).
+  const found = new Map<number, CricbuzzMatch>();
+  let series: IPLSeriesInfo | null = null;
+  let searches = 0;
+  try {
+    series = await findIPLSeries(season);
+    const squads = await fetchSeriesSquadPlayers(series.id);
+    for (const [i, p] of players.entries()) {
+      if (!p.team || known.has(i)) continue;
+      const match = pickByName(p.name, squads.filter((c) => teamCode(c.teamName) === p.team));
+      if (match) found.set(i, match);
+    }
+
+    let missing = [...players.entries()].filter(([i, p]) => !p.team && !known.has(i));
+    if (missing.length > 0) {
+      const last = await fetchSeriesSquadPlayers((await findIPLSeries(String(Number(season) - 1))).id);
+      for (const [i, p] of missing) {
+        const match = pickByName(p.name, last);
+        if (match) found.set(i, match);
+      }
+    }
+
+    missing = missing.filter(([i, p]) => p.capped && !found.has(i)).slice(0, MAX_SEARCHES);
+    for (const [i, p] of missing) {
+      searches += 1;
+      const country = normalizeName(p.nationality ?? "");
+      const hits = (await searchCricbuzzPlayers(p.name)).filter((h) => !country || normalizeName(h.teamName) === country);
+      const match = pickByName(p.name, hits);
+      if (match) found.set(i, match);
+    }
+    return { found, series, searches, error: null };
+  } catch (err) {
+    return { found, series, searches, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+/**
+ * Season pool from the official IPL site: every squad player plus every player
+ * to be auctioned, with IPL ID, Cricbuzz ID and photo. Players with an IPL ID
+ * who are no longer listed leave the pool. Manual photos are kept.
+ */
+export async function importIplSeasonPool(season: string) {
+  // Before any outside call: without migration 019 the save would fail after spending Cricbuzz calls.
+  const probe = await getSupabaseAdminClient().from("player_catalog").select("ipl_id").limit(1);
+  if (probe.error) {
+    throw probe.error.code === "42703"
+      ? new AppError("The database needs an update (migration 019) before this can run. Nothing was changed.", 400, "DB_UPDATE_NEEDED")
+      : new AppError(probe.error.message, 500, "CATALOG_FETCH_FAILED");
+  }
+
+  const { squad, auction } = await fetchIplSeasonPlayers(season).catch((err: unknown) => {
+    throw new AppError(
+      `The IPL site's player data could not be read (${err instanceof Error ? err.message : String(err)}). Nothing was changed.`,
+      502,
+      "IPL_FEED_FAILED",
+    );
+  });
+  const players = [...squad, ...auction];
   const existing = await listCatalog();
-  const byCricbuzz = new Map(existing.filter((p) => p.cricbuzzId).map((p) => [p.cricbuzzId!, p]));
+  const byIpl = new Map(existing.filter((p) => p.iplId).map((p) => [p.iplId!, p]));
   const byName = new Map<string, CatalogPlayer[]>();
-  for (const player of existing) {
+  for (const player of existing.filter((p) => !p.iplId)) {
     const key = normalizeName(player.name);
     byName.set(key, [...(byName.get(key) ?? []), player]);
   }
+  const matchExisting = (p: IplFeedPlayer) => {
+    const sameName = byName.get(normalizeName(p.name)) ?? [];
+    return (p.iplId ? byIpl.get(p.iplId) : undefined) ?? (sameName.length === 1 ? sameName[0] : undefined);
+  };
 
-  const admin = getSupabaseAdminClient();
-  const inserts: ReturnType<typeof toRow>[] = [];
-  const seen = new Set<string>();
-  let updated = 0;
-  let skipped = 0;
+  const known = new Set(players.flatMap((p, i) => (matchExisting(p)?.cricbuzzId ? [i] : [])));
+  const cricbuzz = await matchOnCricbuzz(season, players, known);
 
-  for (const value of values) {
-    const key = normalizeName(value.name);
-    const dedupeKey = value.cricbuzzId ? `cb:${value.cricbuzzId}` : `name:${key}`;
-    if (seen.has(dedupeKey)) { skipped += 1; continue; }
-    seen.add(dedupeKey);
-
-    const sameName = byName.get(key) ?? [];
-    const match = (value.cricbuzzId ? byCricbuzz.get(value.cricbuzzId) : undefined)
-      ?? (sameName.length === 1 ? sameName[0] : undefined);
-
-    if (!match) {
-      inserts.push(toRow(value, source));
-      continue;
-    }
-
-    const { error } = await admin
-      .from("player_catalog")
-      .update({
-        name: value.name,
-        role: value.role,
-        ipl_team: value.iplTeam ?? match.iplTeam,
-        nationality: value.nationality ?? match.nationality,
-        base_price: value.basePrice ?? match.basePrice,
-        photo_url: value.photoUrl ?? match.photoUrl,
-        batting_style: value.battingStyle ?? match.battingStyle,
-        bowling_style: value.bowlingStyle ?? match.bowlingStyle,
-        cricbuzz_id: value.cricbuzzId ?? match.cricbuzzId,
-        is_active: true,
-      })
-      .eq("id", match.id);
-    if (error) throw new AppError(error.message, 500, "CATALOG_SAVE_FAILED");
-    updated += 1;
+  const takenCricbuzzIds = new Set(existing.map((p) => p.cricbuzzId).filter(Boolean));
+  const updates: Array<Record<string, unknown>> = [];
+  const inserts: Array<Record<string, unknown>> = [];
+  for (const [i, p] of players.entries()) {
+    const old = matchExisting(p);
+    let match = cricbuzz.found.get(i);
+    if (match && match.cricbuzzId !== old?.cricbuzzId && takenCricbuzzIds.has(match.cricbuzzId)) match = undefined;
+    if (match) takenCricbuzzIds.add(match.cricbuzzId);
+    const imageId = match?.imageId ?? old?.cricbuzzImageId ?? null;
+    const manualPhoto = old?.photoUrl && !old.photoUrl.startsWith("https://static.cricbuzz.com/") ? old.photoUrl : null;
+    const row = {
+      ipl_id: p.iplId || null,
+      name: p.name,
+      role: normalizeRole(p.role),
+      ipl_team: p.team,
+      nationality: p.nationality ?? old?.nationality ?? null,
+      base_price: p.basePrice ?? (p.capped ? RETAINED_BASE_PRICE.capped : RETAINED_BASE_PRICE.uncapped),
+      cricbuzz_id: match?.cricbuzzId ?? old?.cricbuzzId ?? null,
+      cricbuzz_image_id: imageId,
+      photo_url: manualPhoto ?? cricbuzzPhotoUrl(imageId),
+      batting_style: match?.battingStyle ?? old?.battingStyle ?? null,
+      bowling_style: match?.bowlingStyle ?? old?.bowlingStyle ?? null,
+      is_active: true,
+      source: p.team ? "ipl-squad" : "ipl-auction",
+    };
+    if (old) updates.push({ id: old.id, ...row });
+    else inserts.push(row);
   }
 
+  const admin = getSupabaseAdminClient();
+  if (updates.length > 0) {
+    const { error } = await admin.from("player_catalog").upsert(updates, { onConflict: "id" });
+    if (error) throw new AppError(error.message, 500, "CATALOG_SAVE_FAILED");
+  }
   if (inserts.length > 0) {
     const { error } = await admin.from("player_catalog").insert(inserts);
     if (error) throw new AppError(error.message, 500, "CATALOG_SAVE_FAILED");
   }
 
-  return { added: inserts.length, updated, skipped };
-}
-
-/** IPL squads from Cricbuzz. Uses one API call per team plus one or two. */
-export async function importCricbuzzSquads(season: string) {
-  const series = await findIPLSeries(season);
-  const squadPlayers = await fetchSeriesSquadPlayers(series.id);
-  if (squadPlayers.length === 0) {
-    throw new AppError(`Cricbuzz has no squad players for ${series.name} yet.`, 404, "NO_SQUADS");
-  }
-
-  // Players who left every squad stay in the catalog but no longer go to new rooms.
-  const inSquad = new Set(squadPlayers.map((player) => player.cricbuzzId));
-  const result = await upsertCatalogPlayers(
-    squadPlayers.map((player) => ({
-      name: player.name,
-      role: player.role,
-      iplTeam: teamCode(player.teamName),
-      battingStyle: player.battingStyle,
-      bowlingStyle: player.bowlingStyle,
-      cricbuzzId: player.cricbuzzId,
-    })),
-    "cricbuzz",
-  );
-
-  const admin = getSupabaseAdminClient();
-  const stale = (await listCatalog()).filter((p) => p.cricbuzzId && p.isActive && !inSquad.has(p.cricbuzzId));
+  const listed = new Set(players.map((p) => p.iplId).filter(Boolean));
+  const stale = existing.filter((p) => p.iplId && p.isActive && !listed.has(p.iplId)).map((p) => p.id);
   if (stale.length > 0) {
-    const { error } = await admin.from("player_catalog").update({ is_active: false }).in("id", stale.map((p) => p.id));
+    const { error } = await admin.from("player_catalog").update({ is_active: false }).in("id", stale);
     if (error) throw new AppError(error.message, 500, "CATALOG_SAVE_FAILED");
   }
 
-  // Image IDs go in a second pass: the shared upsert does not know the column.
-  for (const player of squadPlayers.filter((p) => p.imageId)) {
-    await admin.from("player_catalog").update({ cricbuzz_image_id: player.imageId }).eq("cricbuzz_id", player.cricbuzzId);
-  }
+  const series = cricbuzz.series;
+  await updatePoolSettings(
+    series
+      ? { season, cricbuzzSeriesId: series.id, seasonStart: series.startDate, seasonEnd: series.endDate }
+      : { season },
+  );
 
-  await updatePoolSettings({
+  const rows = [...updates, ...inserts];
+  return {
     season,
-    cricbuzzSeriesId: series.id,
-    seasonStart: series.startDate,
-    seasonEnd: series.endDate,
-  });
-
-  return { ...result, deactivated: stale.length, series: series.name, squadPlayers: squadPlayers.length };
+    squadPlayers: squad.length,
+    auctionPlayers: auction.length,
+    added: inserts.length,
+    updated: updates.length,
+    deactivated: stale.length,
+    withCricbuzzId: rows.filter((r) => r.cricbuzz_id).length,
+    withPhoto: rows.filter((r) => r.photo_url).length,
+    searches: cricbuzz.searches,
+    cricbuzzError: cricbuzz.error,
+  };
 }
 
 // ── Rooms ────────────────────────────────────────────────────────────────────

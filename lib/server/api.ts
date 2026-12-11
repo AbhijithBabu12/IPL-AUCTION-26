@@ -69,11 +69,18 @@ function toClientMessage(status: number, code: string, originalMessage: string):
     "RATE_LIMITED",
     // Global player pool (migration 018)
     "PLAYER_EXISTS",
-    "NO_SQUADS",
     "API_NOT_CONFIGURED",
     "BAD_PHOTO_TYPE",
     "PHOTO_TOO_LARGE",
     "POOL_IS_GLOBAL",
+    // IPL import job and offline auction upload (migration 019)
+    "IPL_FEED_FAILED",
+    "NOT_A_PLAYER_LIST",
+    "UNKNOWN_PLAYERS",
+    "SOLD_TWICE",
+    "BAD_PRICE",
+    "PURSE_EXCEEDED",
+    "SQUAD_FULL",
   ]);
 
   if (safePassthrough.has(code)) {
