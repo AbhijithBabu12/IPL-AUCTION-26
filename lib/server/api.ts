@@ -73,6 +73,7 @@ function toClientMessage(status: number, code: string, originalMessage: string):
     "BAD_PHOTO_TYPE",
     "PHOTO_TOO_LARGE",
     "POOL_IS_GLOBAL",
+    "POOL_EMPTY",
     // IPL import job and offline auction upload (migration 019)
     "IPL_FEED_FAILED",
     "NOT_A_PLAYER_LIST",

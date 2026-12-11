@@ -171,7 +171,8 @@ export async function resetRoomStats(
   );
   const count = (players ?? []).length - failed.size;
 
-  await invalidateRoomCache(roomId, roomCode);
+  // Stats only: a running auction keeps its unsaved bids in Redis, so leave those keys.
+  await invalidateRoomCache(roomId, roomCode, { keepRedisLive: true });
   revalidatePath(`/room/${roomCode}`);
   revalidatePath(`/results/${roomCode}`);
 

@@ -8,6 +8,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { AppError } from "@/lib/domain/errors";
+import { getStaticPlayerProfile } from "@/lib/domain/player-profiles";
 import { invalidateRoomCache } from "@/lib/server/room";
 import { normalizeName } from "@/lib/server/score-push";
 import { fetchIplSeasonPlayers, type IplFeedPlayer } from "@/lib/server/webscrape/ipl-feed";
@@ -253,7 +254,7 @@ const CRICBUZZ_SILHOUETTE = "182026";
 /** Cricbuzz's public image server: no API key and no API call. */
 export function cricbuzzPhotoUrl(imageId: string | null | undefined) {
   return imageId && imageId !== CRICBUZZ_SILHOUETTE
-    ? `https://static.cricbuzz.com/a/img/v1/152x152/i1/c${imageId}/i.jpg`
+    ? `https://static.cricbuzz.com/a/img/v1/300x300/i1/c${imageId}/i.jpg`
     : null;
 }
 
@@ -384,7 +385,7 @@ export async function importIplSeasonPool(season: string) {
       base_price: p.basePrice ?? (p.capped ? RETAINED_BASE_PRICE.capped : RETAINED_BASE_PRICE.uncapped),
       cricbuzz_id: match?.cricbuzzId ?? old?.cricbuzzId ?? null,
       cricbuzz_image_id: imageId,
-      photo_url: manualPhoto ?? cricbuzzPhotoUrl(imageId),
+      photo_url: manualPhoto ?? cricbuzzPhotoUrl(imageId) ?? getStaticPlayerProfile(p.name)?.imageUrl ?? null,
       batting_style: match?.battingStyle ?? old?.battingStyle ?? null,
       bowling_style: match?.bowlingStyle ?? old?.bowlingStyle ?? null,
       is_active: true,
@@ -457,7 +458,8 @@ export async function syncRoomFromCatalog(
     phase: String(result?.phase ?? "WAITING"),
   };
   if (summary.linked > 0 || summary.added > 0) {
-    await invalidateRoomCache(roomId, roomCode);
+    // Links and new lots only: a running auction keeps its unsaved bids in Redis.
+    await invalidateRoomCache(roomId, roomCode, { keepRedisLive: true });
     revalidatePath(`/room/${roomCode}`);
     revalidatePath(`/auction/${roomCode}`);
   }

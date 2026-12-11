@@ -171,7 +171,8 @@ export async function recomputeSeasonStats(season: string): Promise<SeasonStatsR
 
   const rooms = (changed ?? []) as Array<{ room_id: string; room_code: string; lots: number }>;
   for (const room of rooms) {
-    await invalidateRoomCache(String(room.room_id), String(room.room_code));
+    // Stats only: a running auction keeps its unsaved bids in Redis, so leave those keys.
+    await invalidateRoomCache(String(room.room_id), String(room.room_code), { keepRedisLive: true });
     revalidatePath(`/room/${room.room_code}`);
     revalidatePath(`/results/${room.room_code}`);
   }

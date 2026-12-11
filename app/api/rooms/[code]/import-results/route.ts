@@ -13,6 +13,7 @@ import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { readAuctionSheet } from "@/lib/server/auction-sheet";
 import { requireApiUser } from "@/lib/server/auth";
+import { notifyWorkerRoomSync } from "@/lib/server/live-worker";
 import { syncRoomFromCatalog } from "@/lib/server/player-pool";
 import { requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
 import { replaceRoomRoster, type RosterPlayer } from "@/lib/server/room-roster";
@@ -145,7 +146,9 @@ export async function POST(request: Request, context: { params: Promise<{ code: 
     // Before migration 019 the roster function drops the pool link; this puts it back by name.
     await syncRoomFromCatalog(room.id, room.code, { add: false });
 
-    await invalidateRoomCache(room.id, room.code);
+    // Everything changed, so the live worker must drop its copy too.
+    await notifyWorkerRoomSync(room.id, { force: true });
+    await invalidateRoomCache(room.id, room.code, { keepWorkerSync: true });
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/auction/${room.code}`);
     revalidatePath(`/results/${room.code}`);

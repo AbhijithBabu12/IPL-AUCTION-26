@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ActionLink } from "@/components/ui/action-link";
 import { SiteLogo } from "@/components/site-logo";
 import {
@@ -10,10 +10,12 @@ import {
 } from "@/components/wabi-sabi-ornaments";
 
 import { ImportResultsForm } from "@/components/room/import-results-form";
+import { ResetRoomPanel } from "@/components/room/reset-room-panel";
 import { MyTeamPanel } from "@/components/room/my-team-panel";
 import { ReadinessPanel } from "@/components/room/readiness-panel";
 import { RoomInvitePanel } from "@/components/room/room-invite-panel";
 import { RoomAuctionExportButton } from "@/components/room/room-auction-export-button";
+import { RoomLiveSync } from "@/components/room/room-live-sync";
 import { StartAuctionButton } from "@/components/room/start-auction-button";
 import { TeamOwnershipPanel } from "@/components/room/team-ownership-panel";
 import { CollapsibleSection } from "@/components/room/collapsible-section";
@@ -22,6 +24,7 @@ import { SelfCreateTeamForm } from "@/components/room/self-create-team-form";
 import { TradePanel } from "@/components/trades/trade-panel";
 import { SquadBoard } from "@/components/auction/squad-board";
 import { SoldPlayerShowcase } from "@/components/sold-player-showcase";
+import { UserAvatar } from "@/components/profile/user-avatar";
 import { hasSecretKeyEnv } from "@/lib/config";
 import { auctionPhaseLabel } from "@/lib/domain/types";
 import { requireSessionUser } from "@/lib/server/auth";
@@ -87,6 +90,7 @@ export default async function RoomPage({
 
   return (
     <main className="shell">
+      <RoomLiveSync roomId={snapshot.room.id} roomCode={snapshot.room.code} />
       <div className="nav">
         <div>
           <div className="brand"><SiteLogo suffix="Room" /></div>
@@ -210,6 +214,8 @@ export default async function RoomPage({
                     return (
                       <MyTeamPanel
                         isAdmin
+                        owner={snapshot.members.find((m) => m.userId === user.id) ?? null}
+                        phase={snapshot.auctionState?.phase ?? "WAITING"}
                         players={snapshot.players}
                         roomCode={snapshot.room.code}
                         squads={snapshot.squads}
@@ -239,6 +245,8 @@ export default async function RoomPage({
                   return (
                     <MyTeamPanel
                       isAdmin={false}
+                      owner={snapshot.members.find((m) => m.userId === user.id) ?? null}
+                      phase={snapshot.auctionState?.phase ?? "WAITING"}
                       players={snapshot.players}
                       roomCode={snapshot.room.code}
                       squads={snapshot.squads}
@@ -300,7 +308,8 @@ export default async function RoomPage({
               </div>
             ) : snapshot.auctionState?.phase !== "WAITING" ? (
               <div className="notice" style={{ marginTop: "1rem" }}>
-                Status: {auctionPhaseLabel(snapshot.auctionState?.phase)}.
+                Status: {auctionPhaseLabel(snapshot.auctionState?.phase)}.{" "}
+                <Link href={`/auction/${snapshot.room.code}`}>Open auction</Link>
               </div>
             ) : (
               <div className="notice" style={{ marginTop: "1rem" }}>
@@ -312,16 +321,58 @@ export default async function RoomPage({
           <div className="panel" style={{ position: "relative", zIndex: 1 }}>
             <h2>Members</h2>
             <div className="member-grid">
-              {snapshot.members.map((member) => (
-                <div className="room-card" key={member.userId}>
-                  <strong>{member.displayName ?? member.email ?? "Unnamed member"}</strong>
-                  <div className="subtle">{deriveRoleLabel(member)}</div>
-                </div>
-              ))}
+              {snapshot.members.map((member) => {
+                const ownedTeam = snapshot.teams.find((t) => t.ownerUserId === member.userId) ?? null;
+                const memberName = member.displayName ?? member.email ?? "Unnamed member";
+                const roleLabel = deriveRoleLabel(member);
+                return (
+                  <div className="room-card member-card-row" key={member.userId}>
+                    <UserAvatar
+                      avatarUrl={member.avatarUrl}
+                      name={memberName}
+                      roleLabel={roleLabel}
+                      size={38}
+                      teamName={ownedTeam?.name}
+                      teamShortCode={ownedTeam?.shortCode}
+                      userId={member.userId}
+                    />
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <strong
+                        style={{
+                          display: "block",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        {memberName}
+                      </strong>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.4rem",
+                          flexWrap: "wrap",
+                          marginTop: "0.2rem",
+                        }}
+                      >
+                        <span className="subtle" style={{ fontSize: "0.8rem" }}>{roleLabel}</span>
+                        {ownedTeam ? (
+                          <span className="pill highlight" style={{ fontSize: "0.72rem", padding: "0.14rem 0.5rem" }}>
+                            {ownedTeam.shortCode} · {ownedTeam.name}
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
+
+      {snapshot.currentMember.isAdmin && <ResetRoomPanel roomCode={snapshot.room.code} />}
 
       {snapshot.currentMember.isAdmin && (
         <div style={{ marginTop: "1rem" }}>
@@ -360,6 +411,7 @@ export default async function RoomPage({
             <SquadBoard
               currentUserId={snapshot.currentMember.userId}
               isAdmin
+              members={snapshot.members}
               phase={snapshot.auctionState?.phase ?? "WAITING"}
               players={snapshot.players}
               roomCode={snapshot.room.code}
@@ -404,6 +456,7 @@ export default async function RoomPage({
             <TradePanel
               currentUserId={snapshot.currentMember.userId}
               isAdmin={snapshot.currentMember.isAdmin}
+              members={snapshot.members}
               roomCode={snapshot.room.code}
               squads={snapshot.squads}
               teams={snapshot.teams}

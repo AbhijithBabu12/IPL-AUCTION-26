@@ -140,7 +140,8 @@ export async function PATCH(request: Request) {
       .eq("room_id", room.id);
     if (updateError) throw new AppError(updateError.message, 500, "DB_QUERY_FAILED");
 
-    await invalidateRoomCache(String(room.id), String(room.code));
+    // Stats only: a running auction keeps its unsaved bids in Redis, so leave those keys.
+    await invalidateRoomCache(String(room.id), String(room.code), { keepRedisLive: true });
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/results/${room.code}`);
 
