@@ -761,9 +761,9 @@ export function AuctionRoomClient({
         return { ok: reply.status === 200, status: reply.status, payload: reply.body as unknown };
       }
       // No reply: the action may or may not have happened. Read the truth,
-      // and fall back to HTTP automatically for control/skip commands.
+      // and fall back to HTTP automatically for control/skip/round commands.
       requestFullSync();
-      if (command !== "pause" && command !== "resume" && command !== "advance" && command !== "skip") {
+      if (command === "bid") {
         return { ok: false, status: 0, payload: reply.body as unknown };
       }
     }
@@ -1216,9 +1216,10 @@ export function AuctionRoomClient({
 
   async function handleEndRound() {
     setEndRoundPending(true);
+    setActionError(null);
     try {
       const res = await sendCommand("endRound");
-      const payload = res.payload as { error?: string; phase?: string };
+      const payload = res.payload as { error?: string; phase?: string; version?: number };
       if (!res.ok) throw new Error(payload.error ?? "Failed to end round.");
       setEndRoundConfirmOpen(false);
       if (payload.phase === "COMPLETED") {
@@ -1226,8 +1227,26 @@ export function AuctionRoomClient({
         router.refresh();
         return;
       }
+      if (payload.phase) {
+        setLocalAuctionState((curr) => {
+          const next = mergeAuctionState(curr, {
+            phase: payload.phase as typeof curr.phase,
+            currentPlayerId: null,
+            currentBid: null,
+            currentTeamId: null,
+            expiresAt: null,
+            pausedRemainingMs: null,
+            skipVoteTeamIds: [],
+            lastEvent: "ROUND_END",
+            version: typeof payload.version === "number" ? payload.version : curr.version,
+          });
+          localAuctionStateRef.current = next;
+          return next;
+        });
+      }
       channelRef.current?.send({ type: "broadcast", event: "REFRESH_ROOM" });
       requestFullSync();
+      router.refresh();
     } catch (err) {
       setActionError(toErrorMessage(err));
     } finally {
@@ -1735,6 +1754,11 @@ export function AuctionRoomClient({
                 ? "All remaining available players will be marked unsold and the round will end. You can start another round later."
                 : "This will complete the auction now. You can still start the auction again later if you want another round."}
             </p>
+            {actionError && (
+              <div className="notice warning" style={{ margin: 0 }}>
+                {actionError}
+              </div>
+            )}
             <div className="app-modal-actions">
               <button
                 className="button ghost"
@@ -2002,7 +2026,10 @@ export function AuctionRoomClient({
                     className="button danger"
                     style={{ minHeight: "34px", padding: "0.35rem 0.8rem", fontSize: "0.82rem" }}
                     disabled={endRoundPending}
-                    onClick={() => setEndRoundConfirmOpen(true)}
+                    onClick={() => {
+                      setActionError(null);
+                      setEndRoundConfirmOpen(true);
+                    }}
                     type="button"
                   >
                     {hasAvailablePlayers ? "End round" : "Complete auction"}
@@ -2443,7 +2470,10 @@ export function AuctionRoomClient({
                     <button
                       className="button danger"
                       disabled={nextRoundPending || endRoundPending}
-                      onClick={() => setEndRoundConfirmOpen(true)}
+                      onClick={() => {
+                        setActionError(null);
+                        setEndRoundConfirmOpen(true);
+                      }}
                       type="button"
                     >
                       Complete auction
