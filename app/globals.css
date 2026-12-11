@@ -3026,13 +3026,13 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 80px;
-  height: 80px;
-  border-radius: 20px;
+  width: 108px;
+  height: 108px;
+  border-radius: 22px;
   background: linear-gradient(145deg, var(--primary-strong), var(--primary));
   color: #16120f;
   font-family: var(--font-display), sans-serif;
-  font-size: 1.75rem;
+  font-size: 2.15rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   flex-shrink: 0;
@@ -3192,7 +3192,7 @@ html {
   .auction-body    { padding: 0.6rem 1.35rem 4rem; }
   .auction-content { gap: 0.65rem; }
   .auction-content .panel { padding: 0.8rem; }
-  .auction-content .player-avatar { width: 54px; height: 54px; font-size: 1.2rem; border-radius: 14px; }
+  .auction-content .player-avatar { width: 74px; height: 74px; font-size: 1.5rem; border-radius: 16px; }
   .auction-content .bid-display { padding: 0.65rem 0.9rem; width: 100%; }
   .auction-bottom-bar { padding: 0.45rem 58px calc(0.5rem + env(safe-area-inset-bottom)) 64px; gap: 0.35rem; flex-wrap: wrap; }
   .auction-bid-btn-row { grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 0.35rem; flex: 1 1 100%; }

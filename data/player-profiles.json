@@ -1,5 +1,6 @@
 {
   "david miller": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846103/david-miller.jpg",
     "mat": 152,
     "runs": 3288,
     "hs": 101,
@@ -7,7 +8,7 @@
     "sr": 139.5
   },
   "sherfane rutherford": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/sherfane-rutherford.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845523/sherfane-rutherford.jpg",
     "mat": 31,
     "runs": 520,
     "hs": 71,
@@ -17,7 +18,7 @@
     "econ": 8.63
   },
   "josh inglis": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/josh-inglis.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845950/josh-inglis.jpg",
     "mat": 17,
     "runs": 544,
     "hs": 85,
@@ -25,7 +26,7 @@
     "sr": 173.2
   },
   "rohit sharma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/rohit-sharma.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616514/rohit-sharma.jpg",
     "mat": 281,
     "runs": 7329,
     "hs": 109,
@@ -35,7 +36,7 @@
     "econ": 8.02
   },
   "jamie overton": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/jamie-overton.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848546/jamie-overton.jpg",
     "mat": 13,
     "runs": 151,
     "hs": 43,
@@ -45,13 +46,12 @@
     "econ": 9.76
   },
   "suyash sharma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/suyash-sharma.png",
     "mat": 39,
     "wkts": 27,
     "econ": 8.89
   },
   "glenn phillips": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/glenn-phillips.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845521/glenn-phillips.jpg",
     "mat": 14,
     "runs": 132,
     "hs": 25,
@@ -61,13 +61,13 @@
     "econ": 8
   },
   "nuwan thushara": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/nuwan-thushara.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226338/nuwan-thushara.jpg",
     "mat": 8,
     "wkts": 9,
     "econ": 9.43
   },
   "anrich nortje": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/anrich-nortje.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846100/anrich-nortje.jpg",
     "mat": 49,
     "runs": 49,
     "hs": 23,
@@ -77,7 +77,6 @@
     "econ": 9.09
   },
   "swapnil singh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/swapnil-singh.png",
     "mat": 14,
     "runs": 51,
     "hs": 15,
@@ -87,7 +86,7 @@
     "econ": 8.93
   },
   "mayank markande": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/mayank-markande.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226510/mayank-markande.jpg",
     "mat": 40,
     "runs": 48,
     "hs": 18,
@@ -97,7 +96,7 @@
     "econ": 9.16
   },
   "kwena maphaka": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/kwena-maphaka.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846111/kwena-maphaka.jpg",
     "mat": 4,
     "runs": 8,
     "hs": 8,
@@ -106,7 +105,7 @@
     "econ": 13
   },
   "shreyas gopal": {
-    "imageUrl": "https://static.cricbuzz.com/a/img/v1/240x240/i1/c226505/shreyas-gopal.jpg",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226505/shreyas-gopal.jpg",
     "mat": 52,
     "runs": 180,
     "hs": 24,
@@ -116,7 +115,7 @@
     "econ": 8.17
   },
   "musheer khan": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/musheer-khan.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c581691/musheer-khan.jpg",
     "mat": 1,
     "runs": 0,
     "hs": 0,
@@ -126,10 +125,10 @@
     "econ": 13.5
   },
   "ben duckett": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ben-duckett.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848549/ben-duckett.jpg"
   },
   "umran malik": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/umran-malik.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c594197/umran-malik.jpg",
     "mat": 26,
     "runs": 23,
     "hs": 19,
@@ -139,7 +138,7 @@
     "econ": 9.4
   },
   "mohammed siraj": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/mohammed-siraj.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591952/mohammed-siraj.jpg",
     "mat": 125,
     "runs": 117,
     "hs": 14,
@@ -149,7 +148,7 @@
     "econ": 8.78
   },
   "nathan ellis": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/nathan-ellis.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845764/nathan-ellis.jpg",
     "mat": 17,
     "runs": 19,
     "hs": 12,
@@ -159,7 +158,7 @@
     "econ": 8.67
   },
   "adam milne": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/adam-milne.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c244816/adam-milne.jpg",
     "mat": 11,
     "runs": 25,
     "hs": 15,
@@ -169,6 +168,7 @@
     "econ": 9.73
   },
   "trent boult": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c351612/trent-boult.jpg",
     "mat": 124,
     "runs": 93,
     "hs": 17,
@@ -178,6 +178,7 @@
     "econ": 8.49
   },
   "nicholas pooran": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c244722/nicholas-pooran.jpg",
     "mat": 104,
     "runs": 2527,
     "hs": 87,
@@ -185,7 +186,7 @@
     "sr": 164.1
   },
   "ms dhoni": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ms-dhoni.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c170677/ms-dhoni.jpg",
     "mat": 277,
     "runs": 5439,
     "hs": 84,
@@ -193,7 +194,7 @@
     "sr": 137.5
   },
   "tim david": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/tim-david.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845940/tim-david.jpg",
     "mat": 66,
     "runs": 1151,
     "hs": 70,
@@ -203,7 +204,7 @@
     "econ": 18
   },
   "tilak varma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/tilak-varma.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846029/tilak-varma.jpg",
     "mat": 68,
     "runs": 1858,
     "hs": 101,
@@ -213,6 +214,7 @@
     "econ": 7.64
   },
   "mitchell starc": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c352462/mitchell-starc.jpg",
     "mat": 58,
     "runs": 111,
     "hs": 29,
@@ -222,7 +224,7 @@
     "econ": 8.82
   },
   "shimron hetmyer": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/shimron-hetmyer.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846142/shimron-hetmyer.jpg",
     "mat": 94,
     "runs": 1560,
     "hs": 75,
@@ -230,7 +232,7 @@
     "sr": 149.3
   },
   "ravindra jadeja": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ravindra-jadeja.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616520/ravindra-jadeja.jpg",
     "mat": 267,
     "runs": 3526,
     "hs": 77,
@@ -240,7 +242,7 @@
     "econ": 7.71
   },
   "rinku singh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/rinku-singh.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846030/rinku-singh.jpg",
     "mat": 72,
     "runs": 1394,
     "hs": 83,
@@ -248,7 +250,7 @@
     "sr": 146
   },
   "prasidh krishna": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/prasidh-krishna.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591958/prasidh-krishna.jpg",
     "mat": 78,
     "runs": 15,
     "hs": 6,
@@ -258,7 +260,6 @@
     "econ": 8.99
   },
   "nehal wadhera": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/nehal-wadhera.png",
     "mat": 45,
     "runs": 784,
     "hs": 70,
@@ -268,7 +269,7 @@
     "econ": 7.76
   },
   "khaleel ahmed": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/khaleel-ahmed.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c655386/khaleel-ahmed.jpg",
     "mat": 76,
     "runs": 2,
     "hs": 1,
@@ -278,7 +279,7 @@
     "econ": 8.96
   },
   "matthew breetzke": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/matthew-breetzke.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c597838/matthew-breetzke.jpg",
     "mat": 1,
     "runs": 14,
     "hs": 14,
@@ -286,7 +287,7 @@
     "sr": 116.7
   },
   "sam curran": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/sam-curran.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848527/sam-curran.jpg",
     "mat": 64,
     "runs": 997,
     "hs": 88,
@@ -296,7 +297,7 @@
     "econ": 9.74
   },
   "nitish rana": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/nitish-rana.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c171047/nitish-rana.jpg",
     "mat": 127,
     "runs": 3078,
     "hs": 91,
@@ -306,7 +307,7 @@
     "econ": 9.03
   },
   "xavier bartlett": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/xavier-bartlett.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845954/xavier-bartlett.jpg",
     "mat": 13,
     "runs": 40,
     "hs": 18,
@@ -316,7 +317,7 @@
     "econ": 11.13
   },
   "harsh dubey": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/harsh-dubey.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c1003996/harsh-dubey.jpg",
     "mat": 11,
     "runs": 13,
     "hs": 9,
@@ -325,17 +326,14 @@
     "wkts": 13,
     "econ": 10.19
   },
-  "danish malewar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/danish-malewar.png"
-  },
   "prashant solanki": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/prashant-solanki.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c788083/prashant-solanki.jpg",
     "mat": 2,
     "wkts": 2,
     "econ": 6.33
   },
   "jacob bethell": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/jacob-bethell.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848524/jacob-bethell.jpg",
     "mat": 9,
     "runs": 163,
     "hs": 55,
@@ -343,7 +341,7 @@
     "sr": 140.5
   },
   "philip salt": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/philip-salt.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848522/philip-salt.jpg",
     "mat": 40,
     "runs": 1258,
     "hs": 89,
@@ -351,7 +349,7 @@
     "sr": 174.5
   },
   "t natarajan": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/t-natarajan.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c198676/t-natarajan.jpg",
     "mat": 74,
     "runs": 4,
     "hs": 3,
@@ -360,7 +358,7 @@
     "econ": 9.19
   },
   "arshdeep singh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/arshdeep-singh.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846038/arshdeep-singh.jpg",
     "mat": 97,
     "runs": 32,
     "hs": 10,
@@ -370,6 +368,7 @@
     "econ": 9.19
   },
   "sai sudharsan": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c717782/sai-sudharsan.jpg",
     "mat": 57,
     "runs": 2515,
     "hs": 108,
@@ -377,7 +376,7 @@
     "sr": 149.2
   },
   "sandeep sharma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/sandeep-sharma.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c153909/sandeep-sharma.jpg",
     "mat": 152,
     "runs": 60,
     "hs": 9,
@@ -387,6 +386,7 @@
     "econ": 8.2
   },
   "jos buttler": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848523/jos-buttler.jpg",
     "mat": 138,
     "runs": 4646,
     "hs": 124,
@@ -394,7 +394,7 @@
     "sr": 149.7
   },
   "harshal patel": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/harshal-patel.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c594314/harshal-patel.jpg",
     "mat": 123,
     "runs": 280,
     "hs": 36,
@@ -404,7 +404,7 @@
     "econ": 8.92
   },
   "rahul chahar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/rahul-chahar.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226225/rahul-chahar.jpg",
     "mat": 80,
     "runs": 129,
     "hs": 25,
@@ -414,7 +414,7 @@
     "econ": 7.78
   },
   "rajat patidar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/rajat-patidar.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c760758/rajat-patidar.jpg",
     "mat": 57,
     "runs": 1612,
     "hs": 112,
@@ -422,7 +422,7 @@
     "sr": 164.5
   },
   "rahul tewatia": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/rahul-tewatia.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c196288/rahul-tewatia.jpg",
     "mat": 124,
     "runs": 1302,
     "hs": 68,
@@ -441,7 +441,6 @@
     "econ": 9.08
   },
   "yash dayal": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/yash-dayal.png",
     "mat": 43,
     "runs": 4,
     "hs": 3,
@@ -451,7 +450,6 @@
     "econ": 9.58
   },
   "eshan malinga": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/eshan-malinga.png",
     "mat": 22,
     "runs": 7,
     "hs": 5,
@@ -461,7 +459,7 @@
     "econ": 9.2
   },
   "arjun tendulkar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/arjun-tendulkar.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c154048/arjun-tendulkar.jpg",
     "mat": 6,
     "runs": 18,
     "hs": 13,
@@ -471,13 +469,13 @@
     "econ": 9.28
   },
   "matheesha pathirana": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/matheesha-pathirana.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c847143/matheesha-pathirana.jpg",
     "mat": 33,
     "wkts": 47,
     "econ": 8.66
   },
   "vijaykumar vyshak": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/vijaykumar-vyshak.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c594320/vijaykumar-vyshak.jpg",
     "mat": 26,
     "runs": 16,
     "hs": 13,
@@ -496,7 +494,7 @@
     "econ": 11
   },
   "kl rahul": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/kl-rahul.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616523/kl-rahul.jpg",
     "mat": 160,
     "runs": 5815,
     "hs": 152,
@@ -504,7 +502,7 @@
     "sr": 139.1
   },
   "liam livingstone": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/liam-livingstone.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c617405/liam-livingstone.jpg",
     "mat": 51,
     "runs": 1066,
     "hs": 94,
@@ -514,7 +512,7 @@
     "econ": 9.02
   },
   "hardik pandya": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/hardik-pandya.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846032/hardik-pandya.jpg",
     "mat": 162,
     "runs": 2955,
     "hs": 91,
@@ -524,7 +522,7 @@
     "econ": 9.36
   },
   "will jacks": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/will-jacks.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848529/will-jacks.jpg",
     "mat": 28,
     "runs": 602,
     "hs": 100,
@@ -534,6 +532,7 @@
     "econ": 9.86
   },
   "vaibhav sooryavanshi": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c826114/vaibhav-sooryavanshi.jpg",
     "mat": 23,
     "runs": 1028,
     "hs": 103,
@@ -541,7 +540,7 @@
     "sr": 229
   },
   "jitesh sharma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/jitesh-sharma.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226474/jitesh-sharma.jpg",
     "mat": 71,
     "runs": 1107,
     "hs": 85,
@@ -549,7 +548,7 @@
     "sr": 152.5
   },
   "shubman gill": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/shubman-gill.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616515/shubman-gill.jpg",
     "mat": 134,
     "runs": 4598,
     "hs": 129,
@@ -557,7 +556,7 @@
     "sr": 142.1
   },
   "kuldeep yadav": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/kuldeep-yadav.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846039/kuldeep-yadav.jpg",
     "mat": 111,
     "runs": 210,
     "hs": 35,
@@ -567,7 +566,7 @@
     "econ": 8.29
   },
   "devdutt padikkal": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/devdutt-padikkal.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591960/devdutt-padikkal.jpg",
     "mat": 90,
     "runs": 2270,
     "hs": 101,
@@ -575,7 +574,7 @@
     "sr": 133.1
   },
   "marco jansen": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/marco-jansen.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846113/marco-jansen.jpg",
     "mat": 49,
     "runs": 192,
     "hs": 34,
@@ -585,7 +584,7 @@
     "econ": 9.63
   },
   "naman dhir": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/naman-dhir.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c1106754/naman-dhir.jpg",
     "mat": 37,
     "runs": 710,
     "hs": 62,
@@ -595,7 +594,7 @@
     "econ": 8.77
   },
   "rachin ravindra": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/rachin-ravindra.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845519/rachin-ravindra.jpg",
     "mat": 18,
     "runs": 413,
     "hs": 65,
@@ -605,7 +604,7 @@
     "econ": 3.5
   },
   "shahrukh khan": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/shahrukh-khan.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226465/shahrukh-khan.jpg",
     "mat": 64,
     "runs": 775,
     "hs": 58,
@@ -615,7 +614,7 @@
     "econ": 9.33
   },
   "shardul thakur": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/shardul-thakur.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c352487/shardul-thakur.jpg",
     "mat": 114,
     "runs": 349,
     "hs": 68,
@@ -633,7 +632,7 @@
     "econ": 10.95
   },
   "krunal pandya": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/krunal-pandya.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c171069/krunal-pandya.jpg",
     "mat": 158,
     "runs": 1982,
     "hs": 86,
@@ -643,7 +642,7 @@
     "econ": 7.57
   },
   "corbin bosch": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/corbin-bosch.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846101/corbin-bosch.jpg",
     "mat": 9,
     "runs": 97,
     "hs": 32,
@@ -653,7 +652,7 @@
     "econ": 9.2
   },
   "ryan rickelton": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ryan-rickelton.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846115/ryan-rickelton.jpg",
     "mat": 26,
     "runs": 836,
     "hs": 123,
@@ -661,7 +660,7 @@
     "sr": 168.2
   },
   "quinton de kock": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/quinton-de-kock.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846114/quinton-de-kock.jpg",
     "mat": 118,
     "runs": 3441,
     "hs": 140,
@@ -669,13 +668,12 @@
     "sr": 134.9
   },
   "vignesh puthur": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/vignesh-puthur.png",
     "mat": 5,
     "wkts": 6,
     "econ": 9.08
   },
   "kagiso rabada": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/kagiso-rabada.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846108/kagiso-rabada.jpg",
     "mat": 101,
     "runs": 262,
     "hs": 44,
@@ -685,7 +683,6 @@
     "econ": 8.8
   },
   "shubham dubey": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/shubham-dubey.png",
     "mat": 20,
     "runs": 220,
     "hs": 34,
@@ -693,7 +690,7 @@
     "sr": 153.8
   },
   "mitchell santner": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/mitchell-santner.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845505/mitchell-santner.jpg",
     "mat": 35,
     "runs": 136,
     "hs": 22,
@@ -703,7 +700,7 @@
     "econ": 7.51
   },
   "shreyas iyer": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/shreyas-iyer.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616518/shreyas-iyer.jpg",
     "mat": 147,
     "runs": 4229,
     "hs": 101,
@@ -713,7 +710,7 @@
     "econ": 7
   },
   "azmatullah omarzai": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/azmatullah-omarzai.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845424/azmatullah-omarzai.jpg",
     "mat": 20,
     "runs": 151,
     "hs": 38,
@@ -723,7 +720,7 @@
     "econ": 9.63
   },
   "noor ahmad": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/noor-ahmad.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616569/noor-ahmad.jpg",
     "mat": 51,
     "runs": 31,
     "hs": 8,
@@ -733,7 +730,7 @@
     "econ": 8.17
   },
   "ruturaj gaikwad": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ruturaj-gaikwad.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c1140284/ruturaj-gaikwad.jpg",
     "mat": 85,
     "runs": 2839,
     "hs": 108,
@@ -741,7 +738,7 @@
     "sr": 135.6
   },
   "prabhsimran singh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/prabhsimran-singh.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226515/prabhsimran-singh.jpg",
     "mat": 66,
     "runs": 1865,
     "hs": 103,
@@ -749,7 +746,7 @@
     "sr": 156.9
   },
   "riyan parag": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/riyan-parag.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c156160/riyan-parag.jpg",
     "mat": 97,
     "runs": 1875,
     "hs": 95,
@@ -759,7 +756,7 @@
     "econ": 9.69
   },
   "mukesh kumar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/mukesh-kumar.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c333872/mukesh-kumar.jpg",
     "mat": 42,
     "runs": 10,
     "hs": 6,
@@ -769,7 +766,7 @@
     "econ": 10.59
   },
   "kyle jamieson": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/kyle-jamieson.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845508/kyle-jamieson.jpg",
     "mat": 15,
     "runs": 77,
     "hs": 16,
@@ -779,6 +776,7 @@
     "econ": 10.12
   },
   "shivam dube": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846034/shivam-dube.jpg",
     "mat": 92,
     "runs": 2129,
     "hs": 95,
@@ -788,6 +786,7 @@
     "econ": 10.79
   },
   "kartik tyagi": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c593781/kartik-tyagi.jpg",
     "mat": 34,
     "runs": 24,
     "hs": 7,
@@ -797,7 +796,7 @@
     "econ": 9.98
   },
   "josh hazlewood": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/josh-hazlewood.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845819/josh-hazlewood.jpg",
     "mat": 52,
     "runs": 19,
     "hs": 7,
@@ -807,6 +806,7 @@
     "econ": 8.62
   },
   "anuj rawat": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226472/anuj-rawat.jpg",
     "mat": 24,
     "runs": 318,
     "hs": 66,
@@ -814,7 +814,6 @@
     "sr": 119.1
   },
   "sakib hussain": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/sakib-hussain.png",
     "mat": 11,
     "runs": 5,
     "hs": 5,
@@ -823,10 +822,9 @@
     "econ": 9.45
   },
   "tom banton": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/tom-banton.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848526/tom-banton.jpg"
   },
   "vipraj nigam": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/vipraj-nigam.png",
     "mat": 19,
     "runs": 157,
     "hs": 39,
@@ -836,10 +834,10 @@
     "econ": 9.77
   },
   "jordan cox": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/jordan-cox.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c593790/jordan-cox.jpg"
   },
   "rovman powell": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/rovman-powell.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845516/rovman-powell.jpg",
     "mat": 39,
     "runs": 555,
     "hs": 67,
@@ -849,7 +847,6 @@
     "econ": 11.67
   },
   "arshad khan": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/arshad-khan.png",
     "mat": 27,
     "runs": 147,
     "hs": 58,
@@ -859,13 +856,12 @@
     "econ": 11.06
   },
   "yash thakur": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/yash-thakur.png",
     "mat": 22,
     "wkts": 27,
     "econ": 10.6
   },
   "ishan kishan": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ishan-kishan.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846036/ishan-kishan.jpg",
     "mat": 134,
     "runs": 3600,
     "hs": 106,
@@ -874,6 +870,7 @@
     "wkts": 0
   },
   "yashasvi jaiswal": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591942/yashasvi-jaiswal.jpg",
     "mat": 82,
     "runs": 2593,
     "hs": 124,
@@ -882,7 +879,7 @@
     "wkts": 0
   },
   "jasprit bumrah": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/jasprit-bumrah.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846037/jasprit-bumrah.jpg",
     "mat": 158,
     "runs": 75,
     "hs": 16,
@@ -892,7 +889,7 @@
     "econ": 7.34
   },
   "cameron green": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/cameron-green.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845943/cameron-green.jpg",
     "mat": 43,
     "runs": 1029,
     "hs": 100,
@@ -902,7 +899,7 @@
     "econ": 9.44
   },
   "rashid khan": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/rashid-khan.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845423/rashid-khan.jpg",
     "mat": 153,
     "runs": 635,
     "hs": 79,
@@ -912,7 +909,7 @@
     "econ": 7.28
   },
   "ayush mhatre": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ayush-mhatre.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c826116/ayush-mhatre.jpg",
     "mat": 13,
     "runs": 441,
     "hs": 94,
@@ -920,7 +917,6 @@
     "sr": 183.8
   },
   "kartik sharma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/kartik-sharma.png",
     "mat": 101,
     "runs": 647,
     "hs": 71,
@@ -930,21 +926,18 @@
     "econ": 8.38
   },
   "rishabh pant": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/rishabh-pant.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616524/rishabh-pant.jpg",
     "mat": 139,
     "runs": 3865,
     "hs": 128,
     "avg": 33.6,
     "sr": 146.8
   },
-  "prashant veer": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/prashant-veer.png"
-  },
   "jacob duffy": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/jacob-duffy.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845524/jacob-duffy.jpg"
   },
   "harpreet brar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/harpreet-brar.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226471/harpreet-brar.jpg",
     "mat": 51,
     "runs": 249,
     "hs": 29,
@@ -954,7 +947,7 @@
     "econ": 8
   },
   "kumar kushagra": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/kumar-kushagra.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c594227/kumar-kushagra.jpg",
     "mat": 5,
     "runs": 21,
     "hs": 18,
@@ -962,7 +955,7 @@
     "sr": 100
   },
   "jofra archer": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/jofra-archer.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848536/jofra-archer.jpg",
     "mat": 68,
     "runs": 326,
     "hs": 32,
@@ -972,7 +965,7 @@
     "econ": 8.22
   },
   "anukul roy": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/anukul-roy.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c593785/anukul-roy.jpg",
     "mat": 25,
     "runs": 78,
     "hs": 29,
@@ -986,14 +979,10 @@
     "wkts": 13,
     "econ": 9.86
   },
-  "sushant mishra": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/sushant-mishra.png"
-  },
   "cooper connolly": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/cooper-connolly.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845942/cooper-connolly.jpg"
   },
   "mayank yadav": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/mayank-yadav.png",
     "mat": 10,
     "runs": 5,
     "hs": 5,
@@ -1003,10 +992,10 @@
     "econ": 10.15
   },
   "vihaan malhotra": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/vihaan-malhotra.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c826112/vihaan-malhotra.jpg"
   },
   "sanju samson": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/sanju-samson.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846035/sanju-samson.jpg",
     "mat": 190,
     "runs": 5181,
     "hs": 119,
@@ -1014,7 +1003,7 @@
     "sr": 141.1
   },
   "virat kohli": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/virat-kohli.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616517/virat-kohli.jpg",
     "mat": 282,
     "runs": 9336,
     "hs": 113,
@@ -1024,7 +1013,7 @@
     "econ": 8.8
   },
   "suryakumar yadav": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/suryakumar-yadav.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846028/suryakumar-yadav.jpg",
     "mat": 179,
     "runs": 4581,
     "hs": 103,
@@ -1034,7 +1023,7 @@
     "econ": 8
   },
   "yuzvendra chahal": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/yuzvendra-chahal.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c244981/yuzvendra-chahal.jpg",
     "mat": 189,
     "runs": 37,
     "hs": 8,
@@ -1044,6 +1033,7 @@
     "econ": 8.05
   },
   "mitchell marsh": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845760/mitchell-marsh.jpg",
     "mat": 68,
     "runs": 1855,
     "hs": 117,
@@ -1053,7 +1043,7 @@
     "econ": 8.52
   },
   "marcus stoinis": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/marcus-stoinis.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845974/marcus-stoinis.jpg",
     "mat": 123,
     "runs": 2242,
     "hs": 124,
@@ -1063,7 +1053,7 @@
     "econ": 9.93
   },
   "washington sundar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/washington-sundar.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616522/washington-sundar.jpg",
     "mat": 83,
     "runs": 888,
     "hs": 55,
@@ -1073,7 +1063,7 @@
     "econ": 7.77
   },
   "venkatesh iyer": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/venkatesh-iyer.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226278/venkatesh-iyer.jpg",
     "mat": 68,
     "runs": 1677,
     "hs": 104,
@@ -1083,10 +1073,10 @@
     "econ": 10.59
   },
   "wanindu hasaranga": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/wanindu-hasaranga.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c847146/wanindu-hasaranga.jpg"
   },
   "ajinkya rahane": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ajinkya-rahane.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c332892/ajinkya-rahane.jpg",
     "mat": 212,
     "runs": 5367,
     "hs": 105,
@@ -1096,7 +1086,7 @@
     "econ": 5
   },
   "akash deep": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/akash-deep.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591951/akash-deep.jpg",
     "mat": 14,
     "runs": 25,
     "hs": 17,
@@ -1106,7 +1096,7 @@
     "econ": 11.83
   },
   "jason holder": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/jason-holder.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845501/jason-holder.jpg",
     "mat": 57,
     "runs": 324,
     "hs": 47,
@@ -1116,6 +1106,7 @@
     "econ": 8.58
   },
   "abdul samad": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226276/abdul-samad.jpg",
     "mat": 71,
     "runs": 857,
     "hs": 45,
@@ -1125,7 +1116,6 @@
     "econ": 13.16
   },
   "mohsin khan": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/mohsin-khan.png",
     "mat": 31,
     "runs": 25,
     "hs": 13,
@@ -1135,7 +1125,7 @@
     "econ": 8.41
   },
   "ishant sharma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ishant-sharma.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c154520/ishant-sharma.jpg",
     "mat": 117,
     "runs": 57,
     "hs": 10,
@@ -1145,7 +1135,6 @@
     "econ": 8.38
   },
   "aniket verma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/aniket-verma.png",
     "mat": 24,
     "runs": 315,
     "hs": 74,
@@ -1153,7 +1142,6 @@
     "sr": 160.7
   },
   "vaibhav arora": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/vaibhav-arora.png",
     "mat": 43,
     "runs": 10,
     "hs": 2,
@@ -1163,7 +1151,6 @@
     "econ": 9.74
   },
   "salil arora": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/salil-arora.png",
     "mat": 1,
     "runs": 35,
     "hs": 35,
@@ -1171,7 +1158,7 @@
     "sr": 166.7
   },
   "mitchell owen": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/mitchell-owen.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c719474/mitchell-owen.jpg",
     "mat": 1,
     "runs": 0,
     "hs": 0,
@@ -1179,7 +1166,7 @@
     "sr": 0
   },
   "travis head": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/travis-head.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845768/travis-head.jpg",
     "mat": 53,
     "runs": 1556,
     "hs": 102,
@@ -1189,7 +1176,6 @@
     "econ": 11.25
   },
   "shashank singh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/shashank-singh.png",
     "mat": 54,
     "runs": 907,
     "hs": 68,
@@ -1199,7 +1185,7 @@
     "econ": 9.33
   },
   "sunil narine": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/sunil-narine.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c152654/sunil-narine.jpg",
     "mat": 201,
     "runs": 1820,
     "hs": 109,
@@ -1209,10 +1195,10 @@
     "econ": 6.79
   },
   "finn allen": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/finn-allen.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845498/finn-allen.jpg"
   },
   "heinrich klaasen": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/heinrich-klaasen.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c619866/heinrich-klaasen.jpg",
     "mat": 64,
     "runs": 2104,
     "hs": 105,
@@ -1220,7 +1206,7 @@
     "sr": 166.7
   },
   "dewald brevis": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/dewald-brevis.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846104/dewald-brevis.jpg",
     "mat": 27,
     "runs": 606,
     "hs": 57,
@@ -1229,7 +1215,7 @@
     "wkts": 1
   },
   "bhuvneshwar kumar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/bhuvneshwar-kumar.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c244967/bhuvneshwar-kumar.jpg",
     "mat": 206,
     "runs": 354,
     "hs": 27,
@@ -1239,6 +1225,7 @@
     "econ": 7.71
   },
   "mohammed shami": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616526/mohammed-shami.jpg",
     "mat": 132,
     "runs": 115,
     "hs": 21,
@@ -1248,7 +1235,7 @@
     "econ": 8.67
   },
   "matt henry": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/matt-henry.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845495/matt-henry.jpg",
     "mat": 9,
     "runs": 7,
     "hs": 5,
@@ -1258,7 +1245,7 @@
     "econ": 11.52
   },
   "deepak chahar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/deepak-chahar.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226392/deepak-chahar.jpg",
     "mat": 103,
     "runs": 142,
     "hs": 39,
@@ -1268,7 +1255,7 @@
     "econ": 8.3
   },
   "tim seifert": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/tim-seifert.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845504/tim-seifert.jpg",
     "mat": 6,
     "runs": 45,
     "hs": 21,
@@ -1276,6 +1263,7 @@
     "sr": 109.8
   },
   "varun chakaravarthy": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846040/varun-chakaravarthy.jpg",
     "mat": 94,
     "runs": 31,
     "hs": 10,
@@ -1285,7 +1273,6 @@
     "econ": 7.72
   },
   "ashutosh sharma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ashutosh-sharma.png",
     "mat": 32,
     "runs": 564,
     "hs": 66,
@@ -1293,10 +1280,10 @@
     "sr": 168.9
   },
   "pathum nissanka": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/pathum-nissanka.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c847160/pathum-nissanka.jpg"
   },
   "harshit rana": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/harshit-rana.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616529/harshit-rana.jpg",
     "mat": 33,
     "runs": 59,
     "hs": 34,
@@ -1306,6 +1293,7 @@
     "econ": 9.51
   },
   "pat cummins": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c352460/pat-cummins.jpg",
     "mat": 80,
     "runs": 642,
     "hs": 66,
@@ -1315,13 +1303,12 @@
     "econ": 8.89
   },
   "abhinandan singh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/abhinandan-singh.png",
     "mat": 3,
     "wkts": 3,
     "econ": 12.62
   },
   "tristan stubbs": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/tristan-stubbs.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846116/tristan-stubbs.jpg",
     "mat": 47,
     "runs": 980,
     "hs": 71,
@@ -1331,7 +1318,7 @@
     "econ": 11.5
   },
   "axar patel": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/axar-patel.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846033/axar-patel.jpg",
     "mat": 177,
     "runs": 2089,
     "hs": 66,
@@ -1341,6 +1328,7 @@
     "econ": 7.43
   },
   "am ghazanfar": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c737997/am-ghazanfar.jpg",
     "mat": 11,
     "runs": 2,
     "hs": 2,
@@ -1349,6 +1337,7 @@
     "econ": 10.02
   },
   "abhishek sharma": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846031/abhishek-sharma.jpg",
     "mat": 92,
     "runs": 2379,
     "hs": 141,
@@ -1358,7 +1347,6 @@
     "econ": 9.04
   },
   "urvil patel": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/urvil-patel.png",
     "mat": 10,
     "runs": 197,
     "hs": 65,
@@ -1366,7 +1354,7 @@
     "sr": 205.2
   },
   "aiden markram": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/aiden-markram.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846099/aiden-markram.jpg",
     "mat": 69,
     "runs": 1671,
     "hs": 68,
@@ -1376,7 +1364,7 @@
     "econ": 9.61
   },
   "priyansh arya": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/priyansh-arya.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c925851/priyansh-arya.jpg",
     "mat": 31,
     "runs": 909,
     "hs": 103,
@@ -1384,7 +1372,7 @@
     "sr": 193
   },
   "nitish kumar reddy": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/nitish-kumar-reddy.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591947/nitish-kumar-reddy.jpg",
     "mat": 42,
     "runs": 787,
     "hs": 76,
@@ -1394,6 +1382,7 @@
     "econ": 10.65
   },
   "lungi ngidi": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846112/lungi-ngidi.jpg",
     "mat": 28,
     "runs": 4,
     "hs": 3,
@@ -1403,7 +1392,7 @@
     "econ": 8.41
   },
   "avesh khan": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/avesh-khan.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c593807/avesh-khan.jpg",
     "mat": 82,
     "runs": 68,
     "hs": 19,
@@ -1413,6 +1402,7 @@
     "econ": 9.28
   },
   "ravi bishnoi": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226280/ravi-bishnoi.jpg",
     "mat": 86,
     "runs": 45,
     "hs": 13,
@@ -1422,7 +1412,6 @@
     "econ": 8.36
   },
   "ayush badoni": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ayush-badoni.png",
     "mat": 66,
     "runs": 1178,
     "hs": 74,
@@ -1432,7 +1421,7 @@
     "econ": 9.22
   },
   "lockie ferguson": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/lockie-ferguson.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845492/lockie-ferguson.jpg",
     "mat": 52,
     "runs": 72,
     "hs": 24,
@@ -1442,7 +1431,7 @@
     "econ": 9.21
   },
   "anshul kamboj": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/anshul-kamboj.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c731465/anshul-kamboj.jpg",
     "mat": 25,
     "runs": 74,
     "hs": 19,
@@ -1452,7 +1441,7 @@
     "econ": 9.97
   },
   "tushar deshpande": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/tushar-deshpande.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c190903/tushar-deshpande.jpg",
     "mat": 53,
     "runs": 54,
     "hs": 25,
@@ -1462,7 +1451,7 @@
     "econ": 10.11
   },
   "dhruv jurel": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/dhruv-jurel.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591954/dhruv-jurel.jpg",
     "mat": 57,
     "runs": 1195,
     "hs": 81,
@@ -1470,7 +1459,6 @@
     "sr": 154.2
   },
   "kuldeep sen": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/kuldeep-sen.png",
     "mat": 12,
     "runs": 0,
     "hs": 0,
@@ -1479,7 +1467,6 @@
     "econ": 9.63
   },
   "ramandeep singh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ramandeep-singh.png",
     "mat": 38,
     "runs": 299,
     "hs": 35,
@@ -1489,7 +1476,7 @@
     "econ": 10.07
   },
   "manish pandey": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/manish-pandey.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c171022/manish-pandey.jpg",
     "mat": 180,
     "runs": 4012,
     "hs": 114,
@@ -1497,7 +1484,6 @@
     "sr": 121.8
   },
   "sameer rizvi": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/sameer-rizvi.png",
     "mat": 25,
     "runs": 424,
     "hs": 90,
@@ -1505,7 +1491,7 @@
     "sr": 144.7
   },
   "ravisrinivasan sai kishore": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ravisrinivasan-sai-kishore.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226507/ravisrinivasan-sai-kishore.jpg",
     "mat": 28,
     "runs": 18,
     "hs": 13,
@@ -1515,7 +1501,7 @@
     "econ": 8.99
   },
   "dushmantha chameera": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/dushmantha-chameera.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c847167/dushmantha-chameera.jpg",
     "mat": 21,
     "runs": 53,
     "hs": 17,
@@ -1525,7 +1511,7 @@
     "econ": 9.82
   },
   "angkrish raghuvanshi": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/angkrish-raghuvanshi.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c626309/angkrish-raghuvanshi.jpg",
     "mat": 35,
     "runs": 885,
     "hs": 82,
@@ -1533,13 +1519,13 @@
     "sr": 145.6
   },
   "kamindu mendis": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/kamindu-mendis.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c847173/kamindu-mendis.jpg"
   },
   "ramakrishna ghosh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ramakrishna-ghosh.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c781087/ramakrishna-ghosh.jpg"
   },
   "arshin kulkarni": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/arshin-kulkarni.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c781896/arshin-kulkarni.jpg",
     "mat": 4,
     "runs": 26,
     "hs": 17,
@@ -1552,6 +1538,7 @@
     "econ": 9.3
   },
   "shahbaz ahmed": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226473/shahbaz-ahmed.jpg",
     "mat": 63,
     "runs": 603,
     "hs": 59,
@@ -1570,7 +1557,6 @@
     "econ": 10.01
   },
   "suryansh shedge": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/suryansh-shedge.png",
     "mat": 12,
     "runs": 165,
     "hs": 57,
@@ -1580,16 +1566,14 @@
     "econ": 13.33
   },
   "manimaran siddharth": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/manimaran-siddharth.png",
     "mat": 9,
     "wkts": 9,
     "econ": 9.13
   },
   "ben dwarshuis": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ben-dwarshuis.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845955/ben-dwarshuis.jpg"
   },
   "ashok sharma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ashok-sharma.png",
     "mat": 6,
     "runs": 1,
     "hs": 1,
@@ -1597,11 +1581,8 @@
     "wkts": 6,
     "econ": 10.86
   },
-  "mukul choudhary": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/mukul-choudhary.png"
-  },
   "sarfaraz khan": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/sarfaraz-khan.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591955/sarfaraz-khan.jpg",
     "mat": 58,
     "runs": 746,
     "hs": 67,
@@ -1610,7 +1591,7 @@
     "wkts": 0
   },
   "romario shepherd": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/romario-shepherd.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845509/romario-shepherd.jpg",
     "mat": 33,
     "runs": 268,
     "hs": 53,
@@ -1620,16 +1601,16 @@
     "econ": 11.77
   },
   "kanishk chouhan": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/kanishk-chouhan.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c826110/kanishk-chouhan.jpg"
   },
   "gurnoor brar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/gurnoor-brar.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c1003995/gurnoor-brar.jpg",
     "mat": 1,
     "wkts": 0,
     "econ": 14
   },
   "luke wood": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/luke-wood.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848539/luke-wood.jpg",
     "mat": 2,
     "runs": 9,
     "hs": 9,
@@ -1638,7 +1619,7 @@
     "econ": 15.5
   },
   "mukesh choudhary": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/mukesh-choudhary.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c781085/mukesh-choudhary.jpg",
     "mat": 24,
     "runs": 8,
     "hs": 4,
@@ -1648,7 +1629,6 @@
     "econ": 9.58
   },
   "abishek porel": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/abishek-porel.png",
     "mat": 36,
     "runs": 769,
     "hs": 65,
@@ -1656,7 +1636,6 @@
     "sr": 145.4
   },
   "ravi singh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/ravi-singh.png",
     "mat": 1,
     "runs": 4,
     "hs": 4,
@@ -1664,7 +1643,7 @@
     "sr": 200
   },
   "praveen dubey": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/praveen-dubey.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c195872/praveen-dubey.jpg",
     "mat": 5,
     "runs": 23,
     "hs": 16,
@@ -1674,22 +1653,17 @@
     "econ": 8.54
   },
   "gurjapneet singh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/gurjapneet-singh.png",
     "mat": 8,
     "wkts": 4,
     "econ": 9.26
   },
   "raghu sharma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/raghu-sharma.png",
     "mat": 6,
     "wkts": 1,
     "econ": 8.67
   },
-  "praful hinge": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/praful-hinge.png"
-  },
   "akeal hosein": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/akeal-hosein.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845497/akeal-hosein.jpg",
     "mat": 8,
     "runs": 21,
     "hs": 16,
@@ -1698,7 +1672,7 @@
     "econ": 8.3
   },
   "shivam mavi": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/shivam-mavi.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c155147/shivam-mavi.jpg",
     "mat": 32,
     "runs": 51,
     "hs": 20,
@@ -1708,7 +1682,6 @@
     "econ": 8.71
   },
   "madhav tiwari": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/madhav-tiwari.png",
     "mat": 5,
     "runs": 21,
     "hs": 18,
@@ -1717,11 +1690,7 @@
     "wkts": 4,
     "econ": 9.18
   },
-  "tripurana vijay": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/tripurana-vijay.png"
-  },
   "robin minz": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/robin-minz.png",
     "mat": 4,
     "runs": 12,
     "hs": 5,
@@ -1729,7 +1698,7 @@
     "sr": 63.2
   },
   "manav suthar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/manav-suthar.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c1003997/manav-suthar.jpg",
     "mat": 5,
     "runs": 1,
     "hs": 1,
@@ -1738,13 +1707,11 @@
     "wkts": 2,
     "econ": 11.75
   },
-  "sarthak ranjan": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/sarthak-ranjan.png"
-  },
   "zakary foulkes": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/zakary-foulkes.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c829852/zakary-foulkes.jpg"
   },
   "harnoor singh": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226292/harnoor-singh.jpg",
     "mat": 9,
     "runs": 123,
     "hs": 41,
@@ -1752,6 +1719,7 @@
     "sr": 103.4
   },
   "donovan ferreira": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c597841/donovan-ferreira.jpg",
     "mat": 18,
     "runs": 326,
     "hs": 69,
@@ -1761,6 +1729,7 @@
     "econ": 13.67
   },
   "raj bawa": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226295/raj-bawa.jpg",
     "mat": 8,
     "runs": 35,
     "hs": 16,
@@ -1769,14 +1738,8 @@
     "wkts": 2,
     "econ": 12.5
   },
-  "daksh kamra": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/daksh-kamra.png"
-  },
-  "atharva ankolekar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/atharva-ankolekar.png"
-  },
   "nandre burger": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/nandre-burger.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616020/nandre-burger.jpg",
     "mat": 18,
     "runs": 14,
     "hs": 10,
@@ -1786,7 +1749,7 @@
     "econ": 9.67
   },
   "rahul tripathi": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/rahul-tripathi.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c788087/rahul-tripathi.jpg",
     "mat": 100,
     "runs": 2291,
     "hs": 93,
@@ -1795,10 +1758,8 @@
     "wkts": 0,
     "econ": 12
   },
-  "vishal nishad": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/vishal-nishad.png"
-  },
   "jaydev unadkat": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c332903/jaydev-unadkat.jpg",
     "mat": 116,
     "runs": 201,
     "hs": 26,
@@ -1808,7 +1769,6 @@
     "econ": 8.94
   },
   "himmat singh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/himmat-singh.png",
     "mat": 9,
     "runs": 92,
     "hs": 40,
@@ -1816,13 +1776,13 @@
     "sr": 133.3
   },
   "nishant sindhu": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/nishant-sindhu.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c594229/nishant-sindhu.jpg"
   },
   "vicky ostwal": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/vicky-ostwal.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c781081/vicky-ostwal.jpg"
   },
   "prince yadav": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/prince-yadav.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c1003998/prince-yadav.jpg",
     "mat": 20,
     "runs": 5,
     "hs": 4,
@@ -1831,7 +1791,6 @@
     "econ": 9.14
   },
   "shivang kumar": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/shivang-kumar.png",
     "mat": 17,
     "runs": 71,
     "hs": 27,
@@ -1841,7 +1800,6 @@
     "econ": 9.76
   },
   "akshat raghuwanshi": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/akshat-raghuwanshi.png",
     "mat": 3,
     "runs": 29,
     "hs": 18,
@@ -1849,7 +1807,6 @@
     "sr": 116
   },
   "brijesh sharma": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/brijesh-sharma.png",
     "mat": 13,
     "runs": 2,
     "hs": 1,
@@ -1857,11 +1814,14 @@
     "wkts": 14,
     "econ": 9.89
   },
+  "matthew short": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c619877/matthew-short.jpg"
+  },
   "brydon carse": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/brydon-carse.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c717796/brydon-carse.jpg"
   },
   "karun nair": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/karun-nair.png",
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c717781/karun-nair.jpg",
     "mat": 86,
     "runs": 1712,
     "hs": 89,
@@ -1869,44 +1829,23 @@
     "sr": 131.3
   },
   "jack edwards": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/jack-edwards.png"
-  },
-  "mangesh yadav": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/mangesh-yadav.png"
-  },
-  "satvik deswal": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/satvik-deswal.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c801650/jack-edwards.jpg"
   },
   "zeeshan ansari": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/zeeshan-ansari.png",
     "mat": 10,
     "wkts": 6,
     "econ": 9.84
   },
   "lhuan-dre pretorius": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/lhuan-dre-pretorius.png"
-  },
-  "naman tiwari": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/naman-tiwari.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c735979/lhuan-dre-pretorius.jpg"
   },
   "jayant yadav": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/jayant-yadav.png"
-  },
-  "aman rao perala": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/aman-rao-perala.png"
-  },
-  "tejasvi dahiya": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/tejasvi-dahiya.png"
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226388/jayant-yadav.jpg"
   },
   "mayank rawat": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/mayank-rawat.png",
     "mat": 1
   },
-  "sahil parakh": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/sahil-parakh.png"
-  },
   "vishnu vinod": {
-    "imageUrl": "https://staticg.sportskeeda.com/skm/assets/player-images/cricket/vishnu-vinod.png",
     "mat": 7,
     "runs": 71,
     "hs": 30,
