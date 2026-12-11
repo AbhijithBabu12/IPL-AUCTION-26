@@ -1,7 +1,11 @@
 import playerProfilesJson from "@/data/player-profiles.json";
 
+export type StatScope = "IPL" | "SMAT" | "T20I";
+
 export interface StaticPlayerProfile {
   imageUrl?: string;
+  team?: string;
+  statScope?: StatScope;
   mat?: number;
   runs?: number;
   avg?: number;
@@ -13,8 +17,26 @@ export interface StaticPlayerProfile {
 
 const PROFILES = playerProfilesJson as Record<string, StaticPlayerProfile>;
 
+const PLAYER_NAME_ALIASES: Record<string, string> = {
+  "auqib nabi": "auqib nabi dar",
+  "digvesh rathi": "digvesh singh rathi",
+  "r sai kishore": "ravisrinivasan sai kishore",
+  "rasikh dar": "rasikh salam dar",
+  "raj angad bawa": "raj bawa",
+  "allah mohammad ghazanfar": "am ghazanfar",
+  "zak foulkes": "zakary foulkes",
+  "ajay mandal": "ajay jadav mandal",
+  "pravin dubey": "praveen dubey",
+  "yudhvir charak": "yudhvir singh charak",
+  "onkar tarmale": "onkar tukaram tarmale",
+  "mohammed izhar": "mohammed salahuddin izhar",
+  "akash singh": "akash maharaj singh",
+  "phil salt": "philip salt",
+};
+
 function normalizePlayerName(name: string): string {
-  return name.toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim();
+  const normalized = name.toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim();
+  return PLAYER_NAME_ALIASES[normalized] ?? normalized;
 }
 
 export function getStaticPlayerProfile(name: string | null | undefined): StaticPlayerProfile | null {

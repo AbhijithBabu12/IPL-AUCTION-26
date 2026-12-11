@@ -2100,11 +2100,20 @@ export function AuctionRoomClient({
                   >
                     {currentPlayer?.name ?? "No active player"}
                   </h2>
-                  {franchise && (
-                    <div className="subtle" style={{ fontSize: "0.85rem" }}>
-                      {franchise}
-                    </div>
-                  )}
+                  {(() => {
+                    const homeTeam = currentProfile?.team ?? null;
+                    const parts = [franchise, homeTeam].filter(Boolean) as string[];
+                    const deduped = parts.filter(
+                      (item, idx) =>
+                        parts.findIndex((p) => p.toLowerCase() === item.toLowerCase()) === idx,
+                    );
+                    if (deduped.length === 0) return null;
+                    return (
+                      <div className="subtle" style={{ fontSize: "0.85rem" }}>
+                        {deduped.join(" · ")}
+                      </div>
+                    );
+                  })()}
                   {currentPlayer?.nationality && (
                     <div className="pill-row" style={{ marginTop: "0.4rem" }}>
                       <span className="pill">{currentPlayer.nationality}</span>
@@ -2114,7 +2123,10 @@ export function AuctionRoomClient({
                     </div>
                   )}
                   {currentCareerChips.length > 0 ? (
-                    <div className="player-career-stats" aria-label="IPL career stats">
+                    <div className="player-career-stats" aria-label="Career stats">
+                      <span className="player-stat-scope">
+                        {currentProfile?.statScope ?? "IPL"}
+                      </span>
                       {currentCareerChips.map((chip) => (
                         <span className="player-stat-chip" key={chip.label}>
                           <span className="player-stat-chip-label">{chip.label}</span>

@@ -3011,13 +3011,15 @@ html {
   letter-spacing: 0.06em;
 }
 
-.role-BATSMAN       { background: var(--primary-soft); color: var(--primary-strong); border: 1px solid rgba(207, 94, 50, 0.32); }
-.role-BOWLER        { background: var(--danger-soft); color: var(--danger-ink); border: 1px solid rgba(201, 107, 99, 0.32); }
-.role-ALL-ROUNDER   { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid rgba(199, 166, 99, 0.32); }
-.role-ALLROUNDER    { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid rgba(199, 166, 99, 0.32); }
-.role-WICKET-KEEPER { background: var(--success-soft); color: var(--success-ink); border: 1px solid rgba(132, 165, 125, 0.32); }
-.role-WICKETKEEPER  { background: var(--success-soft); color: var(--success-ink); border: 1px solid rgba(132, 165, 125, 0.32); }
-.role-WK-BATSMAN    { background: var(--success-soft); color: var(--success-ink); border: 1px solid rgba(132, 165, 125, 0.32); }
+.role-BATSMAN,
+.role-BATTER            { background: var(--primary-soft); color: var(--primary-strong); border: 1px solid rgba(207, 94, 50, 0.32); }
+.role-BOWLER            { background: var(--danger-soft); color: var(--danger-ink); border: 1px solid rgba(201, 107, 99, 0.32); }
+.role-ALL-ROUNDER       { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid rgba(199, 166, 99, 0.32); }
+.role-ALLROUNDER        { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid rgba(199, 166, 99, 0.32); }
+.role-WICKET-KEEPER,
+.role-WICKETKEEPER,
+.role-WICKETKEEPER-BATTER,
+.role-WK-BATSMAN        { background: var(--success-soft); color: var(--success-ink); border: 1px solid rgba(132, 165, 125, 0.32); }
 
 /* ─────────────────────────────────────────────
    PLAYER AVATAR
@@ -3057,8 +3059,24 @@ html {
 .player-career-stats {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.35rem;
   margin-top: 0.45rem;
+}
+
+.player-stat-scope {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.48rem;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  border: 1px solid rgba(207, 94, 50, 0.35);
+  color: var(--primary-strong);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.25;
 }
 
 .player-stat-chip {
