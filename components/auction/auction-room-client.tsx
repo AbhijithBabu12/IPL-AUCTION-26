@@ -32,6 +32,7 @@ import {
 import { connectLiveSocket, type LiveSocket } from "@/lib/client/live-socket";
 import { appConfig, hasBrowserSupabaseEnv } from "@/lib/config";
 import { getAllowedIncrements, getNextBidAmount, MAX_AUCTION_ROUNDS } from "@/lib/domain/auction";
+import { buildPlayerStatChips, getStaticPlayerProfile } from "@/lib/domain/player-profiles";
 import { autoAdvanceDelayMs, mergeAuctionState } from "@/lib/domain/auction-sync";
 import {
   ROOM_EVENTS,
@@ -175,6 +176,7 @@ export function AuctionRoomClient({
   const [bidPending, setBidPending] = useState(false);
   const [bidError, setBidError] = useState<string | null>(null);
   const [skipVotePending, setSkipVotePending] = useState(false);
+  const [failedPhotoUrl, setFailedPhotoUrl] = useState<string | null>(null);
   const [aiHighlightedIncrement, setAiHighlightedIncrement] = useState<number | null>(null);
   const [aiHighlightOpenBid, setAiHighlightOpenBid] = useState(false);
 
@@ -277,6 +279,17 @@ export function AuctionRoomClient({
   const roleClass = currentPlayer
     ? `role-${currentPlayer.role.toUpperCase().replace(/[\s/]+/g, "-")}`
     : "";
+  const currentProfile = useMemo(
+    () => getStaticPlayerProfile(currentPlayer?.name),
+    [currentPlayer?.name],
+  );
+  const currentCareerChips = useMemo(
+    () => buildPlayerStatChips(currentPlayer?.role ?? "", currentProfile),
+    [currentPlayer?.role, currentProfile],
+  );
+  const showPlayerPhoto = Boolean(
+    currentProfile?.imageUrl && failedPhotoUrl !== currentProfile.imageUrl,
+  );
 
   useEffect(() => {
     document.body.dataset.auction = "on";
@@ -2040,8 +2053,22 @@ export function AuctionRoomClient({
                   zIndex: 1,
                 }}
               >
-                <div className="player-avatar">
-                  {currentPlayer ? getInitials(currentPlayer.name) : "?"}
+                <div className={`player-avatar${showPlayerPhoto ? " player-avatar--photo" : ""}`}>
+                  {showPlayerPhoto && currentProfile?.imageUrl && currentPlayer ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      alt={currentPlayer.name}
+                      className="player-avatar-img"
+                      loading="eager"
+                      onError={() => setFailedPhotoUrl(currentProfile.imageUrl ?? null)}
+                      referrerPolicy="no-referrer"
+                      src={currentProfile.imageUrl}
+                    />
+                  ) : currentPlayer ? (
+                    getInitials(currentPlayer.name)
+                  ) : (
+                    "?"
+                  )}
                 </div>
 
                 <div style={{ flex: 1, minWidth: "160px" }}>
@@ -2086,6 +2113,16 @@ export function AuctionRoomClient({
                       </span>
                     </div>
                   )}
+                  {currentCareerChips.length > 0 ? (
+                    <div className="player-career-stats" aria-label="IPL career stats">
+                      {currentCareerChips.map((chip) => (
+                        <span className="player-stat-chip" key={chip.label}>
+                          <span className="player-stat-chip-label">{chip.label}</span>
+                          <span className="player-stat-chip-val">{chip.value}</span>
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
 
                 {/* Bid status */}

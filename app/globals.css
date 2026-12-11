@@ -3036,9 +3036,54 @@ html {
   font-weight: 700;
   letter-spacing: -0.02em;
   flex-shrink: 0;
+  overflow: hidden;
   border: 1px solid rgba(235, 226, 212, 0.2);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.player-avatar--photo {
+  background: var(--surface-inset);
+}
+
+.player-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.player-career-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.player-stat-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 8px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.player-stat-chip-label {
+  color: var(--fg3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.64rem;
+}
+
+.player-stat-chip-val {
+  color: var(--fg1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .player-avatar:hover {

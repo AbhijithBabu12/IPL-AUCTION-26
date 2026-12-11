@@ -1,0 +1,1840 @@
+{
+  "david miller": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/David_Miller_2025_interview_%28cropped%29.png/500px-David_Miller_2025_interview_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 152,
+    "runs": 3288,
+    "hs": 101,
+    "avg": 35.7,
+    "sr": 139.5
+  },
+  "sherfane rutherford": {
+    "mat": 31,
+    "runs": 520,
+    "hs": 71,
+    "avg": 24.8,
+    "sr": 142.9,
+    "wkts": 1,
+    "econ": 8.63
+  },
+  "josh inglis": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/RSA_vs_AUS_Day_3-Josh_Inglis_04.jpg/500px-RSA_vs_AUS_Day_3-Josh_Inglis_04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 17,
+    "runs": 544,
+    "hs": 85,
+    "avg": 38.9,
+    "sr": 173.2
+  },
+  "rohit sharma": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Shri_Rohit_Gurunath_Sharma_%28Cropped%29.jpg/500px-Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Shri_Rohit_Gurunath_Sharma_%28Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 281,
+    "runs": 7329,
+    "hs": 109,
+    "avg": 29.8,
+    "sr": 132.9,
+    "wkts": 15,
+    "econ": 8.02
+  },
+  "jamie overton": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Jamie_Overton.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 13,
+    "runs": 151,
+    "hs": 43,
+    "avg": 30.2,
+    "sr": 162.4,
+    "wkts": 14,
+    "econ": 9.76
+  },
+  "suyash sharma": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Suyash_Sharma.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 39,
+    "wkts": 27,
+    "econ": 8.89
+  },
+  "glenn phillips": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Glenn_Phillips.jpg/500px-Glenn_Phillips.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 14,
+    "runs": 132,
+    "hs": 25,
+    "avg": 12,
+    "sr": 121.1,
+    "wkts": 2,
+    "econ": 8
+  },
+  "nuwan thushara": {
+    "mat": 8,
+    "wkts": 9,
+    "econ": 9.43
+  },
+  "anrich nortje": {
+    "mat": 49,
+    "runs": 49,
+    "hs": 23,
+    "avg": 7,
+    "sr": 98,
+    "wkts": 61,
+    "econ": 9.09
+  },
+  "swapnil singh": {
+    "mat": 14,
+    "runs": 51,
+    "hs": 15,
+    "avg": 10.2,
+    "sr": 113.3,
+    "wkts": 7,
+    "econ": 8.93
+  },
+  "mayank markande": {
+    "mat": 40,
+    "runs": 48,
+    "hs": 18,
+    "avg": 16,
+    "sr": 114.3,
+    "wkts": 37,
+    "econ": 9.16
+  },
+  "kwena maphaka": {
+    "mat": 4,
+    "runs": 8,
+    "hs": 8,
+    "sr": 400,
+    "wkts": 2,
+    "econ": 13
+  },
+  "shreyas gopal": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Rajasthan_Royals_player_Shreyas_Gopal_in_a_post-match_presentation_during_2019_Indian_Premier_League.png/500px-Rajasthan_Royals_player_Shreyas_Gopal_in_a_post-match_presentation_during_2019_Indian_Premier_League.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 52,
+    "runs": 180,
+    "hs": 24,
+    "avg": 12.9,
+    "sr": 106.5,
+    "wkts": 52,
+    "econ": 8.17
+  },
+  "musheer khan": {
+    "mat": 1,
+    "runs": 0,
+    "hs": 0,
+    "avg": 0,
+    "sr": 0,
+    "wkts": 1,
+    "econ": 13.5
+  },
+  "ben duckett": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/3_31_Another_four_%28Ben_Duckett_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  "umran malik": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Umran_Malik_in_GGM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 26,
+    "runs": 23,
+    "hs": 19,
+    "avg": 11.5,
+    "sr": 143.8,
+    "wkts": 29,
+    "econ": 9.4
+  },
+  "mohammed siraj": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Mohammad_Siraj_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 125,
+    "runs": 117,
+    "hs": 14,
+    "avg": 9.8,
+    "sr": 84.2,
+    "wkts": 128,
+    "econ": 8.78
+  },
+  "nathan ellis": {
+    "mat": 17,
+    "runs": 19,
+    "hs": 12,
+    "avg": 4.8,
+    "sr": 76,
+    "wkts": 19,
+    "econ": 8.67
+  },
+  "adam milne": {
+    "mat": 11,
+    "runs": 25,
+    "hs": 15,
+    "avg": 6.3,
+    "sr": 80.6,
+    "wkts": 7,
+    "econ": 9.73
+  },
+  "trent boult": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/2018.02.03.22.23.14-AUSvNZL_T20_AUS_innings%2C_SCG_%2839533156665%29.jpg/500px-2018.02.03.22.23.14-AUSvNZL_T20_AUS_innings%2C_SCG_%2839533156665%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 124,
+    "runs": 93,
+    "hs": 17,
+    "avg": 9.3,
+    "sr": 109.4,
+    "wkts": 145,
+    "econ": 8.49
+  },
+  "nicholas pooran": {
+    "mat": 104,
+    "runs": 2527,
+    "hs": 87,
+    "avg": 31.6,
+    "sr": 164.1
+  },
+  "ms dhoni": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/MS_Dhoni_%28Prabhav_%2723_-_RiGI_2023%29.jpg/500px-MS_Dhoni_%28Prabhav_%2723_-_RiGI_2023%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 277,
+    "runs": 5439,
+    "hs": 84,
+    "avg": 38.3,
+    "sr": 137.5
+  },
+  "tim david": {
+    "mat": 66,
+    "runs": 1151,
+    "hs": 70,
+    "avg": 32.9,
+    "sr": 177.1,
+    "wkts": 0,
+    "econ": 18
+  },
+  "tilak varma": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Tilak_Varma_in_March_2026.png/500px-Tilak_Varma_in_March_2026.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 68,
+    "runs": 1858,
+    "hs": 101,
+    "avg": 35.7,
+    "sr": 144.7,
+    "wkts": 0,
+    "econ": 7.64
+  },
+  "mitchell starc": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/RSA_vs_AUS_Day_1_-_Mitchel_Starch_-2.jpg/500px-RSA_vs_AUS_Day_1_-_Mitchel_Starch_-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 58,
+    "runs": 111,
+    "hs": 29,
+    "avg": 9.3,
+    "sr": 91.7,
+    "wkts": 76,
+    "econ": 8.82
+  },
+  "shimron hetmyer": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Shimron_Hetmyer.jpg/500px-Shimron_Hetmyer.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 94,
+    "runs": 1560,
+    "hs": 75,
+    "avg": 27.4,
+    "sr": 149.3
+  },
+  "ravindra jadeja": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/PM_Shri_Narendra_Modi_with_Ravindra_Jadeja_%28Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 267,
+    "runs": 3526,
+    "hs": 77,
+    "avg": 29.1,
+    "sr": 130.6,
+    "wkts": 180,
+    "econ": 7.71
+  },
+  "rinku singh": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rinkutinkusinghisking.jpg/500px-Rinkutinkusinghisking.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 72,
+    "runs": 1394,
+    "hs": 83,
+    "avg": 34,
+    "sr": 146
+  },
+  "prasidh krishna": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Prasidh_Krishna.jpg/500px-Prasidh_Krishna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 78,
+    "runs": 15,
+    "hs": 6,
+    "avg": 5,
+    "sr": 48.4,
+    "wkts": 90,
+    "econ": 8.99
+  },
+  "nehal wadhera": {
+    "mat": 45,
+    "runs": 784,
+    "hs": 70,
+    "avg": 23.8,
+    "sr": 140,
+    "wkts": 0,
+    "econ": 7.76
+  },
+  "khaleel ahmed": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/2_29_Khaleel_mugshot.jpg/500px-2_29_Khaleel_mugshot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 76,
+    "runs": 2,
+    "hs": 1,
+    "avg": 0.4,
+    "sr": 22.2,
+    "wkts": 91,
+    "econ": 8.96
+  },
+  "matthew breetzke": {
+    "mat": 1,
+    "runs": 14,
+    "hs": 14,
+    "avg": 14,
+    "sr": 116.7
+  },
+  "sam curran": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/The_Prime_Minister_welcomes_the_World_Cup_winning_cricketers_%2852764650104%29_-_Sam_Curran_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 64,
+    "runs": 997,
+    "hs": 88,
+    "avg": 24.9,
+    "sr": 136.4,
+    "wkts": 59,
+    "econ": 9.74
+  },
+  "nitish rana": {
+    "mat": 127,
+    "runs": 3078,
+    "hs": 91,
+    "avg": 27.5,
+    "sr": 137.7,
+    "wkts": 10,
+    "econ": 9.03
+  },
+  "xavier bartlett": {
+    "mat": 13,
+    "runs": 40,
+    "hs": 18,
+    "avg": 20,
+    "sr": 142.9,
+    "wkts": 7,
+    "econ": 11.13
+  },
+  "harsh dubey": {
+    "mat": 11,
+    "runs": 13,
+    "hs": 9,
+    "avg": 6.5,
+    "sr": 144.4,
+    "wkts": 13,
+    "econ": 10.19
+  },
+  "danish malewar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Wankhede_ICC_WCF.jpg/500px-Wankhede_ICC_WCF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "prashant solanki": {
+    "mat": 2,
+    "wkts": 2,
+    "econ": 6.33
+  },
+  "jacob bethell": {
+    "mat": 9,
+    "runs": 163,
+    "hs": 55,
+    "avg": 18.1,
+    "sr": 140.5
+  },
+  "philip salt": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/2_02_Phil_Salt.jpg/500px-2_02_Phil_Salt.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 40,
+    "runs": 1258,
+    "hs": 89,
+    "avg": 34,
+    "sr": 174.5
+  },
+  "t natarajan": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/T_Natarajan.jpg/500px-T_Natarajan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 74,
+    "runs": 4,
+    "hs": 3,
+    "sr": 57.1,
+    "wkts": 73,
+    "econ": 9.19
+  },
+  "arshdeep singh": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Arshdeep_Singh_Family_%28Cropped%29.jpg/500px-Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Arshdeep_Singh_Family_%28Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 97,
+    "runs": 32,
+    "hs": 10,
+    "avg": 5.3,
+    "sr": 68.1,
+    "wkts": 111,
+    "econ": 9.19
+  },
+  "sai sudharsan": {
+    "mat": 57,
+    "runs": 2515,
+    "hs": 108,
+    "avg": 48.4,
+    "sr": 149.2
+  },
+  "sandeep sharma": {
+    "mat": 152,
+    "runs": 60,
+    "hs": 9,
+    "avg": 10,
+    "sr": 80,
+    "wkts": 159,
+    "econ": 8.2
+  },
+  "jos buttler": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Jos_Buttler_in_2023.jpg/500px-Jos_Buttler_in_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 138,
+    "runs": 4646,
+    "hs": 124,
+    "avg": 39.7,
+    "sr": 149.7
+  },
+  "harshal patel": {
+    "mat": 123,
+    "runs": 280,
+    "hs": 36,
+    "avg": 8.8,
+    "sr": 117.6,
+    "wkts": 151,
+    "econ": 8.92
+  },
+  "rahul chahar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Deepak_Chahar.jpg/500px-Deepak_Chahar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 80,
+    "runs": 129,
+    "hs": 25,
+    "avg": 8.1,
+    "sr": 104,
+    "wkts": 75,
+    "econ": 7.78
+  },
+  "rajat patidar": {
+    "mat": 57,
+    "runs": 1612,
+    "hs": 112,
+    "avg": 33.6,
+    "sr": 164.5
+  },
+  "rahul tewatia": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Shivam_Chauhan_Ranji_Batting.jpg/500px-Shivam_Chauhan_Ranji_Batting.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 124,
+    "runs": 1302,
+    "hs": 68,
+    "avg": 23.7,
+    "sr": 138.1,
+    "wkts": 32,
+    "econ": 7.91
+  },
+  "digvesh singh rathi": {
+    "mat": 23,
+    "runs": 3,
+    "hs": 2,
+    "avg": 3,
+    "sr": 37.5,
+    "wkts": 19,
+    "econ": 9.08
+  },
+  "yash dayal": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rinkutinkusinghisking.jpg/500px-Rinkutinkusinghisking.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 43,
+    "runs": 4,
+    "hs": 3,
+    "avg": 1.3,
+    "sr": 44.4,
+    "wkts": 41,
+    "econ": 9.58
+  },
+  "eshan malinga": {
+    "mat": 22,
+    "runs": 7,
+    "hs": 5,
+    "avg": 7,
+    "sr": 41.2,
+    "wkts": 33,
+    "econ": 9.2
+  },
+  "arjun tendulkar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Atendulkarwedding.jpg/500px-Atendulkarwedding.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 6,
+    "runs": 18,
+    "hs": 13,
+    "avg": 18,
+    "sr": 128.6,
+    "wkts": 4,
+    "econ": 9.28
+  },
+  "matheesha pathirana": {
+    "mat": 33,
+    "wkts": 47,
+    "econ": 8.66
+  },
+  "vijaykumar vyshak": {
+    "mat": 26,
+    "runs": 16,
+    "hs": 13,
+    "avg": 8,
+    "sr": 100,
+    "wkts": 26,
+    "econ": 10.47
+  },
+  "yudhvir singh charak": {
+    "mat": 9,
+    "runs": 22,
+    "hs": 14,
+    "avg": 5.5,
+    "sr": 137.5,
+    "wkts": 8,
+    "econ": 11
+  },
+  "kl rahul": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/KL_Rahul_at_Femina_Miss_India_2018_Grand_Finale_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 160,
+    "runs": 5815,
+    "hs": 152,
+    "avg": 46.2,
+    "sr": 139.1
+  },
+  "liam livingstone": {
+    "mat": 51,
+    "runs": 1066,
+    "hs": 94,
+    "avg": 25.4,
+    "sr": 155.2,
+    "wkts": 13,
+    "econ": 9.02
+  },
+  "hardik pandya": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Hardik_Pandya_in_PMO_New_Delhi.jpg/500px-Hardik_Pandya_in_PMO_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 162,
+    "runs": 2955,
+    "hs": 91,
+    "avg": 27.9,
+    "sr": 146.3,
+    "wkts": 82,
+    "econ": 9.36
+  },
+  "will jacks": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/4_20_Will_Jacks.jpg/500px-4_20_Will_Jacks.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 28,
+    "runs": 602,
+    "hs": 100,
+    "avg": 27.4,
+    "sr": 158.8,
+    "wkts": 10,
+    "econ": 9.86
+  },
+  "vaibhav sooryavanshi": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Vaibhav_Suryavanshi_meets_PM_Modi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 23,
+    "runs": 1028,
+    "hs": 103,
+    "avg": 44.7,
+    "sr": 229
+  },
+  "jitesh sharma": {
+    "mat": 71,
+    "runs": 1107,
+    "hs": 85,
+    "avg": 23.1,
+    "sr": 152.5
+  },
+  "shubman gill": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Shubman_Gill_2023_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 134,
+    "runs": 4598,
+    "hs": 129,
+    "avg": 40.3,
+    "sr": 142.1
+  },
+  "kuldeep yadav": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Kuldeep_Yadav_in_PMO_New_Delhi.jpg/500px-Kuldeep_Yadav_in_PMO_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 111,
+    "runs": 210,
+    "hs": 35,
+    "avg": 11.7,
+    "sr": 83,
+    "wkts": 112,
+    "econ": 8.29
+  },
+  "devdutt padikkal": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Devdutt_Padikkal.jpg/500px-Devdutt_Padikkal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 90,
+    "runs": 2270,
+    "hs": 101,
+    "avg": 26.7,
+    "sr": 133.1
+  },
+  "marco jansen": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/RSA_vs_AUS_Day_2_-_Marco_Jansen.jpg/500px-RSA_vs_AUS_Day_2_-_Marco_Jansen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 49,
+    "runs": 192,
+    "hs": 34,
+    "avg": 12.8,
+    "sr": 110.3,
+    "wkts": 45,
+    "econ": 9.63
+  },
+  "naman dhir": {
+    "mat": 37,
+    "runs": 710,
+    "hs": 62,
+    "avg": 27.3,
+    "sr": 164,
+    "wkts": 0,
+    "econ": 8.77
+  },
+  "rachin ravindra": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Rachin_Ravindra.jpg/500px-Rachin_Ravindra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 18,
+    "runs": 413,
+    "hs": 65,
+    "avg": 24.3,
+    "sr": 143.9,
+    "wkts": 0,
+    "econ": 3.5
+  },
+  "shahrukh khan": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Shahrukh_Khan.jpg/500px-Shahrukh_Khan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 64,
+    "runs": 775,
+    "hs": 58,
+    "avg": 20.4,
+    "sr": 147.9,
+    "wkts": 1,
+    "econ": 9.33
+  },
+  "shardul thakur": {
+    "mat": 114,
+    "runs": 349,
+    "hs": 68,
+    "avg": 11.6,
+    "sr": 132.7,
+    "wkts": 119,
+    "econ": 9.57
+  },
+  "ashwani kumar": {
+    "mat": 10,
+    "runs": 1,
+    "hs": 1,
+    "sr": 16.7,
+    "wkts": 17,
+    "econ": 10.95
+  },
+  "krunal pandya": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Krunal_Pandya_and_Hardik_Pandya_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 158,
+    "runs": 1982,
+    "hs": 86,
+    "avg": 22.8,
+    "sr": 133.8,
+    "wkts": 107,
+    "econ": 7.57
+  },
+  "corbin bosch": {
+    "mat": 9,
+    "runs": 97,
+    "hs": 32,
+    "avg": 32.3,
+    "sr": 154,
+    "wkts": 13,
+    "econ": 9.2
+  },
+  "ryan rickelton": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/2_40_Ryan_Rickleton.jpg/500px-2_40_Ryan_Rickleton.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 26,
+    "runs": 836,
+    "hs": 123,
+    "avg": 34.8,
+    "sr": 168.2
+  },
+  "quinton de kock": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/QUINTON_DE_KOCK_%2815681398316%29.jpg/500px-QUINTON_DE_KOCK_%2815681398316%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 118,
+    "runs": 3441,
+    "hs": 140,
+    "avg": 31.3,
+    "sr": 134.9
+  },
+  "vignesh puthur": {
+    "mat": 5,
+    "wkts": 6,
+    "econ": 9.08
+  },
+  "kagiso rabada": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/RSA_vs_AUS_Day_2_-_Kagiso_Rabada.jpg/500px-RSA_vs_AUS_Day_2_-_Kagiso_Rabada.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 101,
+    "runs": 262,
+    "hs": 44,
+    "avg": 13.1,
+    "sr": 109.6,
+    "wkts": 148,
+    "econ": 8.8
+  },
+  "shubham dubey": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sameer_rizvi_With_Rashid_Zirak.jpg/500px-Sameer_rizvi_With_Rashid_Zirak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 20,
+    "runs": 220,
+    "hs": 34,
+    "avg": 22,
+    "sr": 153.8
+  },
+  "mitchell santner": {
+    "mat": 35,
+    "runs": 136,
+    "hs": 22,
+    "avg": 17,
+    "sr": 110.6,
+    "wkts": 30,
+    "econ": 7.51
+  },
+  "shreyas iyer": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Shreyas_Iyer_snapped_at_the_airport_%28Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 147,
+    "runs": 4229,
+    "hs": 101,
+    "avg": 35.8,
+    "sr": 136.7,
+    "wkts": 0,
+    "econ": 7
+  },
+  "azmatullah omarzai": {
+    "mat": 20,
+    "runs": 151,
+    "hs": 38,
+    "avg": 15.1,
+    "sr": 149.5,
+    "wkts": 15,
+    "econ": 9.63
+  },
+  "noor ahmad": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Izharulhaq_Naveed_2023.jpg/500px-Izharulhaq_Naveed_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 51,
+    "runs": 31,
+    "hs": 8,
+    "avg": 2.8,
+    "sr": 53.4,
+    "wkts": 61,
+    "econ": 8.17
+  },
+  "ruturaj gaikwad": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Ruturaj_Gaikwad.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 85,
+    "runs": 2839,
+    "hs": 108,
+    "avg": 38.4,
+    "sr": 135.6
+  },
+  "prabhsimran singh": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Anmolpreet_Singh_2.jpg/500px-Anmolpreet_Singh_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 66,
+    "runs": 1865,
+    "hs": 103,
+    "avg": 29.6,
+    "sr": 156.9
+  },
+  "riyan parag": {
+    "mat": 97,
+    "runs": 1875,
+    "hs": 95,
+    "avg": 25.7,
+    "sr": 144.2,
+    "wkts": 9,
+    "econ": 9.69
+  },
+  "mukesh kumar": {
+    "mat": 42,
+    "runs": 10,
+    "hs": 6,
+    "avg": 10,
+    "sr": 55.6,
+    "wkts": 42,
+    "econ": 10.59
+  },
+  "kyle jamieson": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Kyle_Jamieson_2015_%28cropped%29.jpg/500px-Kyle_Jamieson_2015_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 15,
+    "runs": 77,
+    "hs": 16,
+    "avg": 15.4,
+    "sr": 105.5,
+    "wkts": 16,
+    "econ": 10.12
+  },
+  "shivam dube": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Shivam_Dube_in_PMO_New_Delhi.jpg/500px-Shivam_Dube_in_PMO_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 92,
+    "runs": 2129,
+    "hs": 95,
+    "avg": 31.3,
+    "sr": 145.4,
+    "wkts": 6,
+    "econ": 10.79
+  },
+  "kartik tyagi": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%E0%A6%87%E0%A6%A1%E0%A7%87%E0%A6%A8_%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%93_%E0%A6%AA%E0%A6%BE%E0%A6%95%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE_%E0%A7%AB.jpg/500px-%E0%A6%87%E0%A6%A1%E0%A7%87%E0%A6%A8_%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%93_%E0%A6%AA%E0%A6%BE%E0%A6%95%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE_%E0%A7%AB.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 34,
+    "runs": 24,
+    "hs": 7,
+    "avg": 3.4,
+    "sr": 92.3,
+    "wkts": 33,
+    "econ": 9.98
+  },
+  "josh hazlewood": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/RSA_vs_AUS_Day_1_-_Josh_Hazlewood-1_%28cropped%29.jpg/500px-RSA_vs_AUS_Day_1_-_Josh_Hazlewood-1_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 52,
+    "runs": 19,
+    "hs": 7,
+    "avg": 19,
+    "sr": 63.3,
+    "wkts": 72,
+    "econ": 8.62
+  },
+  "anuj rawat": {
+    "mat": 24,
+    "runs": 318,
+    "hs": 66,
+    "avg": 19.9,
+    "sr": 119.1
+  },
+  "sakib hussain": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg/500px-Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 11,
+    "runs": 5,
+    "hs": 5,
+    "sr": 71.4,
+    "wkts": 15,
+    "econ": 9.45
+  },
+  "tom banton": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Lewis_gregory.jpg/500px-Lewis_gregory.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "vipraj nigam": {
+    "mat": 19,
+    "runs": 157,
+    "hs": 39,
+    "avg": 19.6,
+    "sr": 176.4,
+    "wkts": 13,
+    "econ": 9.77
+  },
+  "rovman powell": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_Jamaica.svg/500px-Flag_of_Jamaica.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 39,
+    "runs": 555,
+    "hs": 67,
+    "avg": 22.2,
+    "sr": 142.3,
+    "wkts": 1,
+    "econ": 11.67
+  },
+  "arshad khan": {
+    "mat": 27,
+    "runs": 147,
+    "hs": 58,
+    "avg": 21,
+    "sr": 148.5,
+    "wkts": 18,
+    "econ": 11.06
+  },
+  "yash thakur": {
+    "mat": 22,
+    "wkts": 27,
+    "econ": 10.6
+  },
+  "ishan kishan": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Ishan_Kishan.jpg/500px-Ishan_Kishan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 134,
+    "runs": 3600,
+    "hs": 106,
+    "avg": 30.5,
+    "sr": 143.5,
+    "wkts": 0
+  },
+  "yashasvi jaiswal": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Yashasvi_Jaiswal_in_PMO_New_Delhi.jpg/500px-Yashasvi_Jaiswal_in_PMO_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 82,
+    "runs": 2593,
+    "hs": 124,
+    "avg": 33.7,
+    "sr": 152.8,
+    "wkts": 0
+  },
+  "jasprit bumrah": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Jasprit_Bumrah_in_PMO_New_Delhi.jpg/500px-Jasprit_Bumrah_in_PMO_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 158,
+    "runs": 75,
+    "hs": 16,
+    "avg": 9.4,
+    "sr": 87.2,
+    "wkts": 187,
+    "econ": 7.34
+  },
+  "cameron green": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/RSA_vs_AUS_Day_4-Cameron_Green-1.jpg/500px-RSA_vs_AUS_Day_4-Cameron_Green-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 43,
+    "runs": 1029,
+    "hs": 100,
+    "avg": 38.1,
+    "sr": 151.1,
+    "wkts": 23,
+    "econ": 9.44
+  },
+  "rashid khan": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Rashid_Khan.jpg/500px-Rashid_Khan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 153,
+    "runs": 635,
+    "hs": 79,
+    "avg": 13.8,
+    "sr": 156.4,
+    "wkts": 179,
+    "econ": 7.28
+  },
+  "ayush mhatre": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/500px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 13,
+    "runs": 441,
+    "hs": 94,
+    "avg": 33.9,
+    "sr": 183.8
+  },
+  "kartik sharma": {
+    "mat": 101,
+    "runs": 647,
+    "hs": 71,
+    "avg": 18.5,
+    "sr": 126.6,
+    "wkts": 83,
+    "econ": 8.38
+  },
+  "rishabh pant": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Rishabh_Pant.jpg/500px-Rishabh_Pant.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 139,
+    "runs": 3865,
+    "hs": 128,
+    "avg": 33.6,
+    "sr": 146.8
+  },
+  "jacob duffy": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/1_01_Jacob_Duffy.jpg/500px-1_01_Jacob_Duffy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "harpreet brar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Ipl.svg/500px-Ipl.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 51,
+    "runs": 249,
+    "hs": 29,
+    "avg": 20.8,
+    "sr": 120.9,
+    "wkts": 37,
+    "econ": 8
+  },
+  "kumar kushagra": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Ishan_Kishan.jpg/500px-Ishan_Kishan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 5,
+    "runs": 21,
+    "hs": 18,
+    "avg": 5.3,
+    "sr": 100
+  },
+  "auqib nabi dar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Auqib_Nabi_bowling_in_a_Ranji_Trophy_2024-25_match_against_Meghalaya_in_Shillong.jpg/500px-Auqib_Nabi_bowling_in_a_Ranji_Trophy_2024-25_match_against_Meghalaya_in_Shillong.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "jofra archer": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Jofra_Archer_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 68,
+    "runs": 326,
+    "hs": 32,
+    "avg": 13,
+    "sr": 144.9,
+    "wkts": 84,
+    "econ": 8.22
+  },
+  "anukul roy": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/500px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 25,
+    "runs": 78,
+    "hs": 29,
+    "avg": 9.8,
+    "sr": 121.9,
+    "wkts": 15,
+    "econ": 8.9
+  },
+  "akash maharaj singh": {
+    "mat": 12,
+    "wkts": 13,
+    "econ": 9.86
+  },
+  "cooper connolly": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/RSA_vs_AUS_Day_-Cooper_Connolly-1.jpg/500px-RSA_vs_AUS_Day_-Cooper_Connolly-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "mayank yadav": {
+    "mat": 10,
+    "runs": 5,
+    "hs": 5,
+    "avg": 5,
+    "sr": 100,
+    "wkts": 9,
+    "econ": 10.15
+  },
+  "vihaan malhotra": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Cricket_pictogram.svg/500px-Cricket_pictogram.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "sanju samson": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Sanju_Samson_in_PMO_New_Delhi.jpg/500px-Sanju_Samson_in_PMO_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 190,
+    "runs": 5181,
+    "hs": 119,
+    "avg": 31.6,
+    "sr": 141.1
+  },
+  "virat kohli": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg/500px-Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 282,
+    "runs": 9336,
+    "hs": 113,
+    "avg": 40.4,
+    "sr": 134.8,
+    "wkts": 4,
+    "econ": 8.8
+  },
+  "suryakumar yadav": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Suryakumar_Yadav_in_PMO_New_Delhi.jpg/500px-Suryakumar_Yadav_in_PMO_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 179,
+    "runs": 4581,
+    "hs": 103,
+    "avg": 33.7,
+    "sr": 148.6,
+    "wkts": 0,
+    "econ": 8
+  },
+  "yuzvendra chahal": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Yuzvendra_Chahal_in_PMO_New_Delhi.jpg/500px-Yuzvendra_Chahal_in_PMO_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 189,
+    "runs": 37,
+    "hs": 8,
+    "avg": 5.3,
+    "sr": 43,
+    "wkts": 233,
+    "econ": 8.05
+  },
+  "mitchell marsh": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Mitchell_Marsh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 68,
+    "runs": 1855,
+    "hs": 117,
+    "avg": 30.9,
+    "sr": 148.5,
+    "wkts": 37,
+    "econ": 8.52
+  },
+  "marcus stoinis": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/2018.01.21.15.22.25-Stoinis_%2839081521620%29.jpg/500px-2018.01.21.15.22.25-Stoinis_%2839081521620%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 123,
+    "runs": 2242,
+    "hs": 124,
+    "avg": 28.7,
+    "sr": 147.5,
+    "wkts": 46,
+    "econ": 9.93
+  },
+  "washington sundar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Washington_Sundar.jpg/500px-Washington_Sundar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 83,
+    "runs": 888,
+    "hs": 55,
+    "avg": 20.7,
+    "sr": 135.4,
+    "wkts": 40,
+    "econ": 7.77
+  },
+  "venkatesh iyer": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Venkatesh_Iyer.png/500px-Venkatesh_Iyer.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 68,
+    "runs": 1677,
+    "hs": 104,
+    "avg": 31.6,
+    "sr": 142,
+    "wkts": 3,
+    "econ": 10.59
+  },
+  "wanindu hasaranga": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Waniya.jpg/500px-Waniya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "ajinkya rahane": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Ajinkya_Rahane_2016_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 212,
+    "runs": 5367,
+    "hs": 105,
+    "avg": 30.2,
+    "sr": 125.6,
+    "wkts": 1,
+    "econ": 5
+  },
+  "akash deep": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Akash_Deep.jpg/500px-Akash_Deep.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 14,
+    "runs": 25,
+    "hs": 17,
+    "avg": 8.3,
+    "sr": 178.6,
+    "wkts": 10,
+    "econ": 11.83
+  },
+  "jason holder": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Jason_Holder.jpg/500px-Jason_Holder.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 57,
+    "runs": 324,
+    "hs": 47,
+    "avg": 12.5,
+    "sr": 123.2,
+    "wkts": 70,
+    "econ": 8.58
+  },
+  "abdul samad": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Abdul_Samad.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 71,
+    "runs": 857,
+    "hs": 45,
+    "avg": 19.5,
+    "sr": 148.8,
+    "wkts": 2,
+    "econ": 13.16
+  },
+  "mohsin khan": {
+    "mat": 31,
+    "runs": 25,
+    "hs": 13,
+    "avg": 5,
+    "sr": 89.3,
+    "wkts": 38,
+    "econ": 8.41
+  },
+  "ishant sharma": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Ishant_Sharma_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 117,
+    "runs": 57,
+    "hs": 10,
+    "avg": 9.5,
+    "sr": 82.6,
+    "wkts": 96,
+    "econ": 8.38
+  },
+  "aniket verma": {
+    "mat": 24,
+    "runs": 315,
+    "hs": 74,
+    "avg": 21,
+    "sr": 160.7
+  },
+  "vaibhav arora": {
+    "mat": 43,
+    "runs": 10,
+    "hs": 2,
+    "avg": 2.5,
+    "sr": 37,
+    "wkts": 47,
+    "econ": 9.74
+  },
+  "salil arora": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg/500px-Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 1,
+    "runs": 35,
+    "hs": 35,
+    "avg": 35,
+    "sr": 166.7
+  },
+  "mitchell owen": {
+    "mat": 1,
+    "runs": 0,
+    "hs": 0,
+    "avg": 0,
+    "sr": 0
+  },
+  "travis head": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/RSA_vs_AUS_Day_3-Travis_Head-1.jpg/500px-RSA_vs_AUS_Day_3-Travis_Head-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 53,
+    "runs": 1556,
+    "hs": 102,
+    "avg": 32.4,
+    "sr": 170.1,
+    "wkts": 3,
+    "econ": 11.25
+  },
+  "shashank singh": {
+    "mat": 54,
+    "runs": 907,
+    "hs": 68,
+    "avg": 36.3,
+    "sr": 161.1,
+    "wkts": 5,
+    "econ": 9.33
+  },
+  "sunil narine": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Sunil_Narine.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 201,
+    "runs": 1820,
+    "hs": 109,
+    "avg": 17.5,
+    "sr": 165.3,
+    "wkts": 207,
+    "econ": 6.79
+  },
+  "finn allen": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Robbie_O%27Donnell.jpg/500px-Robbie_O%27Donnell.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "heinrich klaasen": {
+    "mat": 64,
+    "runs": 2104,
+    "hs": 105,
+    "avg": 42.1,
+    "sr": 166.7
+  },
+  "dewald brevis": {
+    "mat": 27,
+    "runs": 606,
+    "hs": 57,
+    "avg": 25.3,
+    "sr": 146,
+    "wkts": 1
+  },
+  "bhuvneshwar kumar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Bhuvneshwar_kumar_With_Rashid_Zirak_%28Bhuvneshwar_Kumar_cropped%29.jpg/500px-Bhuvneshwar_kumar_With_Rashid_Zirak_%28Bhuvneshwar_Kumar_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 206,
+    "runs": 354,
+    "hs": 27,
+    "avg": 9.3,
+    "sr": 93.9,
+    "wkts": 226,
+    "econ": 7.71
+  },
+  "mohammed shami": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Mohammed_Shami_Arjuna_Award_%28cropped%29.jpg/500px-Mohammed_Shami_Arjuna_Award_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 132,
+    "runs": 115,
+    "hs": 21,
+    "avg": 6.1,
+    "sr": 103.6,
+    "wkts": 145,
+    "econ": 8.67
+  },
+  "matt henry": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Matt_Henry_%28second_photo%29.jpg/500px-Matt_Henry_%28second_photo%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 9,
+    "runs": 7,
+    "hs": 5,
+    "avg": 3.5,
+    "sr": 70,
+    "wkts": 4,
+    "econ": 11.52
+  },
+  "deepak chahar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Deepak_Chahar.jpg/500px-Deepak_Chahar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 103,
+    "runs": 142,
+    "hs": 39,
+    "avg": 14.2,
+    "sr": 137.9,
+    "wkts": 96,
+    "econ": 8.3
+  },
+  "tim seifert": {
+    "mat": 6,
+    "runs": 45,
+    "hs": 21,
+    "avg": 7.5,
+    "sr": 109.8
+  },
+  "varun chakaravarthy": {
+    "mat": 94,
+    "runs": 31,
+    "hs": 10,
+    "avg": 5.2,
+    "sr": 58.5,
+    "wkts": 111,
+    "econ": 7.72
+  },
+  "ashutosh sharma": {
+    "mat": 32,
+    "runs": 564,
+    "hs": 66,
+    "avg": 29.7,
+    "sr": 168.9
+  },
+  "harshit rana": {
+    "mat": 33,
+    "runs": 59,
+    "hs": 34,
+    "avg": 9.8,
+    "sr": 105.4,
+    "wkts": 40,
+    "econ": 9.51
+  },
+  "pat cummins": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/RSA_vs_AUS_Day_1-47_%28cropped%29.jpg/500px-RSA_vs_AUS_Day_1-47_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 80,
+    "runs": 642,
+    "hs": 66,
+    "avg": 19.5,
+    "sr": 152.5,
+    "wkts": 87,
+    "econ": 8.89
+  },
+  "abhinandan singh": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg/500px-Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 3,
+    "wkts": 3,
+    "econ": 12.62
+  },
+  "tristan stubbs": {
+    "mat": 47,
+    "runs": 980,
+    "hs": 71,
+    "avg": 39.2,
+    "sr": 151.2,
+    "wkts": 4,
+    "econ": 11.5
+  },
+  "axar patel": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Axar_Patel_in_PMO_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 177,
+    "runs": 2089,
+    "hs": 66,
+    "avg": 21.5,
+    "sr": 133.7,
+    "wkts": 139,
+    "econ": 7.43
+  },
+  "am ghazanfar": {
+    "mat": 11,
+    "runs": 2,
+    "hs": 2,
+    "sr": 66.7,
+    "wkts": 15,
+    "econ": 10.02
+  },
+  "abhishek sharma": {
+    "mat": 92,
+    "runs": 2379,
+    "hs": 141,
+    "avg": 29.4,
+    "sr": 171.3,
+    "wkts": 11,
+    "econ": 9.04
+  },
+  "urvil patel": {
+    "mat": 10,
+    "runs": 197,
+    "hs": 65,
+    "avg": 19.7,
+    "sr": 205.2
+  },
+  "aiden markram": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Aiden_Markram_interview_after_WTC_final_2025_%28cropped%29.png/500px-Aiden_Markram_interview_after_WTC_final_2025_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 69,
+    "runs": 1671,
+    "hs": 68,
+    "avg": 30.4,
+    "sr": 135.5,
+    "wkts": 6,
+    "econ": 9.61
+  },
+  "priyansh arya": {
+    "mat": 31,
+    "runs": 909,
+    "hs": 103,
+    "avg": 29.3,
+    "sr": 193
+  },
+  "nitish kumar reddy": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Nitish_Kumar_Reddy_BGT_2024_%28cropped%29_2.jpg/500px-Nitish_Kumar_Reddy_BGT_2024_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 42,
+    "runs": 787,
+    "hs": 76,
+    "avg": 29.1,
+    "sr": 145.5,
+    "wkts": 13,
+    "econ": 10.65
+  },
+  "lungi ngidi": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Lungi_Ngidi_2022.jpg/500px-Lungi_Ngidi_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 28,
+    "runs": 4,
+    "hs": 3,
+    "avg": 2,
+    "sr": 44.4,
+    "wkts": 42,
+    "econ": 8.41
+  },
+  "avesh khan": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Hanuma_Vihari.png/500px-Hanuma_Vihari.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 82,
+    "runs": 68,
+    "hs": 19,
+    "avg": 17,
+    "sr": 158.1,
+    "wkts": 93,
+    "econ": 9.28
+  },
+  "ravi bishnoi": {
+    "mat": 86,
+    "runs": 45,
+    "hs": 13,
+    "avg": 3.8,
+    "sr": 65.2,
+    "wkts": 83,
+    "econ": 8.36
+  },
+  "ayush badoni": {
+    "mat": 66,
+    "runs": 1178,
+    "hs": 74,
+    "avg": 25.6,
+    "sr": 140.9,
+    "wkts": 4,
+    "econ": 9.22
+  },
+  "lockie ferguson": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Lockie_Ferguson.jpg/500px-Lockie_Ferguson.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 52,
+    "runs": 72,
+    "hs": 24,
+    "avg": 24,
+    "sr": 153.2,
+    "wkts": 52,
+    "econ": 9.21
+  },
+  "anshul kamboj": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Anshul_Kamboj.jpg/500px-Anshul_Kamboj.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 25,
+    "runs": 74,
+    "hs": 19,
+    "avg": 24.7,
+    "sr": 142.3,
+    "wkts": 31,
+    "econ": 9.97
+  },
+  "tushar deshpande": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tushar_Deshpande.jpg/500px-Tushar_Deshpande.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 53,
+    "runs": 54,
+    "hs": 25,
+    "avg": 13.5,
+    "sr": 150,
+    "wkts": 55,
+    "econ": 10.11
+  },
+  "dhruv jurel": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Dhruv_Jurel.jpg/500px-Dhruv_Jurel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 57,
+    "runs": 1195,
+    "hs": 81,
+    "avg": 31.4,
+    "sr": 154.2
+  },
+  "kuldeep sen": {
+    "mat": 12,
+    "runs": 0,
+    "hs": 0,
+    "sr": 0,
+    "wkts": 14,
+    "econ": 9.63
+  },
+  "ramandeep singh": {
+    "mat": 38,
+    "runs": 299,
+    "hs": 35,
+    "avg": 18.7,
+    "sr": 145.9,
+    "wkts": 7,
+    "econ": 10.07
+  },
+  "manish pandey": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Manish_Pandey_%283%29.jpg/500px-Manish_Pandey_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 180,
+    "runs": 4012,
+    "hs": 114,
+    "avg": 29.5,
+    "sr": 121.8
+  },
+  "sameer rizvi": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sameer_rizvi_With_Rashid_Zirak.jpg/500px-Sameer_rizvi_With_Rashid_Zirak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 25,
+    "runs": 424,
+    "hs": 90,
+    "avg": 30.3,
+    "sr": 144.7
+  },
+  "ravisrinivasan sai kishore": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/4_15_Sai_Kishore.jpg/500px-4_15_Sai_Kishore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 28,
+    "runs": 18,
+    "hs": 13,
+    "avg": 4.5,
+    "sr": 112.5,
+    "wkts": 33,
+    "econ": 8.99
+  },
+  "dushmantha chameera": {
+    "mat": 21,
+    "runs": 53,
+    "hs": 17,
+    "avg": 13.3,
+    "sr": 117.8,
+    "wkts": 13,
+    "econ": 9.82
+  },
+  "angkrish raghuvanshi": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%E0%A6%87%E0%A6%A1%E0%A7%87%E0%A6%A8_%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%93_%E0%A6%AA%E0%A6%BE%E0%A6%95%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE_%E0%A7%AB.jpg/500px-%E0%A6%87%E0%A6%A1%E0%A7%87%E0%A6%A8_%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%93_%E0%A6%AA%E0%A6%BE%E0%A6%95%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE_%E0%A7%AB.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 35,
+    "runs": 885,
+    "hs": 82,
+    "avg": 34,
+    "sr": 145.6
+  },
+  "arshin kulkarni": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/500px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 4,
+    "runs": 26,
+    "hs": 17,
+    "avg": 6.5,
+    "sr": 78.8
+  },
+  "yash raj punja": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/RR_team_2.jpg/500px-RR_team_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 8,
+    "wkts": 9,
+    "econ": 9.3
+  },
+  "shahbaz ahmed": {
+    "mat": 63,
+    "runs": 603,
+    "hs": 59,
+    "avg": 20.8,
+    "sr": 123.3,
+    "wkts": 27,
+    "econ": 9.79
+  },
+  "rasikh salam dar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/IG_20231222_080959.jpg/500px-IG_20231222_080959.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 25,
+    "runs": 43,
+    "hs": 10,
+    "avg": 8.6,
+    "sr": 102.4,
+    "wkts": 29,
+    "econ": 10.01
+  },
+  "suryansh shedge": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Suryansh_Shedge.jpg/500px-Suryansh_Shedge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 12,
+    "runs": 165,
+    "hs": 57,
+    "avg": 23.6,
+    "sr": 163.4,
+    "wkts": 0,
+    "econ": 13.33
+  },
+  "manimaran siddharth": {
+    "mat": 9,
+    "wkts": 9,
+    "econ": 9.13
+  },
+  "ben dwarshuis": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/20261111_Dwarshuis.jpg/500px-20261111_Dwarshuis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "ashok sharma": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/The_Wanderers_2.jpg/500px-The_Wanderers_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 6,
+    "runs": 1,
+    "hs": 1,
+    "sr": 25,
+    "wkts": 6,
+    "econ": 10.86
+  },
+  "sarfaraz khan": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Harpreet_Singh_Bhatia.jpg/500px-Harpreet_Singh_Bhatia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 58,
+    "runs": 746,
+    "hs": 67,
+    "avg": 22.6,
+    "sr": 137.4,
+    "wkts": 0
+  },
+  "romario shepherd": {
+    "mat": 33,
+    "runs": 268,
+    "hs": 53,
+    "avg": 24.4,
+    "sr": 175.2,
+    "wkts": 17,
+    "econ": 11.77
+  },
+  "kanishk chouhan": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Ipl.svg/500px-Ipl.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "gurnoor brar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Suryansh_Shedge.jpg/500px-Suryansh_Shedge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 1,
+    "wkts": 0,
+    "econ": 14
+  },
+  "luke wood": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/2_16_Luke_Wood_sequence_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 2,
+    "runs": 9,
+    "hs": 9,
+    "sr": 300,
+    "wkts": 1,
+    "econ": 15.5
+  },
+  "mukesh choudhary": {
+    "mat": 24,
+    "runs": 8,
+    "hs": 4,
+    "avg": 8,
+    "sr": 100,
+    "wkts": 25,
+    "econ": 9.58
+  },
+  "abishek porel": {
+    "mat": 36,
+    "runs": 769,
+    "hs": 65,
+    "avg": 25.6,
+    "sr": 145.4
+  },
+  "ravi singh": {
+    "mat": 1,
+    "runs": 4,
+    "hs": 4,
+    "avg": 4,
+    "sr": 200
+  },
+  "praveen dubey": {
+    "mat": 5,
+    "runs": 23,
+    "hs": 16,
+    "avg": 23,
+    "sr": 69.7,
+    "wkts": 2,
+    "econ": 8.54
+  },
+  "pyla avinash": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Ipl.svg/500px-Ipl.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "gurjapneet singh": {
+    "mat": 8,
+    "wkts": 4,
+    "econ": 9.26
+  },
+  "raghu sharma": {
+    "mat": 6,
+    "wkts": 1,
+    "econ": 8.67
+  },
+  "praful hinge": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg/500px-Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "akeal hosein": {
+    "mat": 8,
+    "runs": 21,
+    "hs": 16,
+    "sr": 161.5,
+    "wkts": 9,
+    "econ": 8.3
+  },
+  "shivam mavi": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Akash_Deep.jpg/500px-Akash_Deep.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 32,
+    "runs": 51,
+    "hs": 20,
+    "avg": 5.7,
+    "sr": 91.1,
+    "wkts": 30,
+    "econ": 8.71
+  },
+  "madhav tiwari": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Virender_Sehwag_in_2008.jpg/500px-Virender_Sehwag_in_2008.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 5,
+    "runs": 21,
+    "hs": 18,
+    "avg": 21,
+    "sr": 175,
+    "wkts": 4,
+    "econ": 9.18
+  },
+  "robin minz": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sameer_rizvi_With_Rashid_Zirak.jpg/500px-Sameer_rizvi_With_Rashid_Zirak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 4,
+    "runs": 12,
+    "hs": 5,
+    "avg": 4,
+    "sr": 63.2
+  },
+  "manav suthar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/1932_Indian_Test_Cricket_team.jpg/500px-1932_Indian_Test_Cricket_team.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 5,
+    "runs": 1,
+    "hs": 1,
+    "avg": 1,
+    "sr": 50,
+    "wkts": 2,
+    "econ": 11.75
+  },
+  "smaran ravichandran": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg/500px-Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "krains fuletra": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg/500px-Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "sarthak ranjan": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%E0%A6%87%E0%A6%A1%E0%A7%87%E0%A6%A8_%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%93_%E0%A6%AA%E0%A6%BE%E0%A6%95%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE_%E0%A7%AB.jpg/500px-%E0%A6%87%E0%A6%A1%E0%A7%87%E0%A6%A8_%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%93_%E0%A6%AA%E0%A6%BE%E0%A6%95%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE_%E0%A7%AB.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "harnoor singh": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/500px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 9,
+    "runs": 123,
+    "hs": 41,
+    "avg": 17.6,
+    "sr": 103.4
+  },
+  "donovan ferreira": {
+    "mat": 18,
+    "runs": 326,
+    "hs": 69,
+    "avg": 27.2,
+    "sr": 170.7,
+    "wkts": 1,
+    "econ": 13.67
+  },
+  "raj bawa": {
+    "mat": 8,
+    "runs": 35,
+    "hs": 16,
+    "avg": 11.7,
+    "sr": 109.4,
+    "wkts": 2,
+    "econ": 12.5
+  },
+  "daksh kamra": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%E0%A6%87%E0%A6%A1%E0%A7%87%E0%A6%A8_%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%93_%E0%A6%AA%E0%A6%BE%E0%A6%95%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE_%E0%A7%AB.jpg/500px-%E0%A6%87%E0%A6%A1%E0%A7%87%E0%A6%A8_%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%93_%E0%A6%AA%E0%A6%BE%E0%A6%95%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE_%E0%A7%AB.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "atharva ankolekar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/500px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "nandre burger": {
+    "mat": 18,
+    "runs": 14,
+    "hs": 10,
+    "avg": 14,
+    "sr": 155.6,
+    "wkts": 21,
+    "econ": 9.67
+  },
+  "rahul tripathi": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Umran_Malik_in_GGM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 100,
+    "runs": 2291,
+    "hs": 93,
+    "avg": 26,
+    "sr": 137.8,
+    "wkts": 0,
+    "econ": 12
+  },
+  "vishal nishad": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Ipl.svg/500px-Ipl.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "jaydev unadkat": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2_09_Jaydev_Unadkat_1.jpg/500px-2_09_Jaydev_Unadkat_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 116,
+    "runs": 201,
+    "hs": 26,
+    "avg": 12.6,
+    "sr": 118.9,
+    "wkts": 114,
+    "econ": 8.94
+  },
+  "himmat singh": {
+    "mat": 9,
+    "runs": 92,
+    "hs": 40,
+    "avg": 30.7,
+    "sr": 133.3
+  },
+  "nishant sindhu": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/500px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "vicky ostwal": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/500px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "prince yadav": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/The_Wanderers_2.jpg/500px-The_Wanderers_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 20,
+    "runs": 5,
+    "hs": 4,
+    "sr": 45.5,
+    "wkts": 19,
+    "econ": 9.14
+  },
+  "shivang kumar": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg/500px-Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 17,
+    "runs": 71,
+    "hs": 27,
+    "avg": 8.9,
+    "sr": 101.4,
+    "wkts": 9,
+    "econ": 9.76
+  },
+  "akshat raghuwanshi": {
+    "mat": 3,
+    "runs": 29,
+    "hs": 18,
+    "avg": 14.5,
+    "sr": 116
+  },
+  "brijesh sharma": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/RR_team_2.jpg/500px-RR_team_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 13,
+    "runs": 2,
+    "hs": 1,
+    "sr": 50,
+    "wkts": 14,
+    "econ": 9.89
+  },
+  "matthew short": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2018.02.03.20.04.13-AUSvNZL_T20_NZL_innings%2C_SCG_%2825557959457%29.jpg/500px-2018.02.03.20.04.13-AUSvNZL_T20_NZL_innings%2C_SCG_%2825557959457%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "brydon carse": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/1_24_Brydon_Carse.jpg/500px-1_24_Brydon_Carse.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "karun nair": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Karun_nair_With_Rashid_Zirak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "mat": 86,
+    "runs": 1712,
+    "hs": 89,
+    "avg": 23.5,
+    "sr": 131.3
+  },
+  "jack edwards": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Jack_Edwards_01_20251017.jpg/500px-Jack_Edwards_01_20251017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "mangesh yadav": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Ipl.svg/500px-Ipl.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "satvik deswal": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Ipl.svg/500px-Ipl.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "zeeshan ansari": {
+    "mat": 10,
+    "wkts": 6,
+    "econ": 9.84
+  },
+  "lhuan-dre pretorius": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Major_League_Cricket_logo.svg/500px-Major_League_Cricket_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "naman tiwari": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Ipl.svg/500px-Ipl.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "mayank rawat": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Wankhede_ICC_WCF.jpg/500px-Wankhede_ICC_WCF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "mat": 1
+  },
+  "vishnu vinod": {
+    "mat": 7,
+    "runs": 71,
+    "hs": 30,
+    "avg": 11.8,
+    "sr": 109.2
+  }
+}
