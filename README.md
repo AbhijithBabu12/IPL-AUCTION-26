@@ -245,7 +245,10 @@ Copy [`IPL-AUCTION-26/.env.example`](IPL-AUCTION-26/.env.example) to `IPL-AUCTIO
 | `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Publishable key (`sb_publishable_...`), safe in the browser |
 | `SUPABASE_SECRET_KEY` | Yes | Secret key (`sb_secret_...`), server only |
-| `REDIS_URL` | No | Redis connection string; enables API and room caching |
+| `REDIS_URL` | No | Redis connection string; enables API and room caching (not the live auction) |
+| `LIVE_WORKER_URL`, `LIVE_WORKER_SECRET` | For the live auction | The Cloudflare worker (`worker/`) that runs bidding; the same secret is set in the worker |
+| `NEXT_PUBLIC_LIVE_SOCKET_URL` | For the live auction | `wss://` address of the worker, for the browsers' live socket |
+| `REDIS_LIVE_AUCTION` | No | `1` runs the live auction in Redis instead (old path, off by default) |
 | `NEXT_PUBLIC_AUCTION_LIVE_SOCKET` | No | `1` runs bids, sales and the clock over a WebSocket (Vercel). Set it at build time. |
 | `RAPIDAPI_KEY` | No* | Primary RapidAPI key for Cricbuzz live scores |
 | `RAPIDAPI_KEY_2` | No | Fallback key when primary returns 429/402 |
