@@ -5,7 +5,7 @@ import IntroSplashWrapper from "@/components/intro-splash-wrapper";
 import AiLauncher from "@/components/ai/ai-launcher";
 import { AppSidebar } from "@/components/sidebar/app-sidebar";
 import { ThemeProvider } from "@/components/theme/theme-provider";
-import SwarmCursor from "@/components/swarm-cursor";
+import ColorBends from "@/components/color-bends";
 import { getSessionUser } from "@/lib/server/auth";
 
 import "./globals.css";
@@ -221,7 +221,21 @@ export default async function RootLayout({
       </head>
       <body className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}>
         <ThemeProvider>
-          <SwarmCursor clickEffect="burst" count={800} size={2.6} spread={90} swirl={0.6} />
+          <ColorBends
+            colors={["#ff5c7a", "#8a5cff", "#00ffd1"]}
+            rotation={90}
+            speed={0.2}
+            scale={1}
+            frequency={1}
+            warpStrength={1}
+            mouseInfluence={1}
+            noise={0.15}
+            parallax={0.5}
+            iterations={1}
+            intensity={1.5}
+            bandWidth={6}
+            transparent
+          />
           <div className="site-content-layer">
             <a href="#main-content" className="skip-to-main">Skip to main content</a>
             <IntroSplashWrapper />

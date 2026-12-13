@@ -276,7 +276,7 @@ body {
 }
 
 /* Cursor art sits beneath the unchanged shared application tree. */
-.swarm-cursor-layer {
+.color-bends-layer {
   position: fixed;
   inset: 0;
   z-index: 0;
