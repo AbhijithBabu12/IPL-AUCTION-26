@@ -5,6 +5,7 @@ import IntroSplashWrapper from "@/components/intro-splash-wrapper";
 import AiLauncher from "@/components/ai/ai-launcher";
 import { AppSidebar } from "@/components/sidebar/app-sidebar";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import SwarmCursor from "@/components/swarm-cursor";
 import { getSessionUser } from "@/lib/server/auth";
 
 import "./globals.css";
@@ -220,13 +221,16 @@ export default async function RootLayout({
       </head>
       <body className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}>
         <ThemeProvider>
-          <a href="#main-content" className="skip-to-main">Skip to main content</a>
-          <IntroSplashWrapper />
-          <AppSidebar user={user} />
+          <SwarmCursor clickEffect="burst" count={800} size={2.6} spread={90} swirl={0.6} />
+          <div className="site-content-layer">
+            <a href="#main-content" className="skip-to-main">Skip to main content</a>
+            <IntroSplashWrapper />
+            <AppSidebar user={user} />
 
-          {children}
+            {children}
 
-          <AiLauncher />
+            <AiLauncher />
+          </div>
         </ThemeProvider>
       </body>
     </html>
