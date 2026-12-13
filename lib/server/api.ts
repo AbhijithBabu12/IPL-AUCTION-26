@@ -76,6 +76,7 @@ function toClientMessage(status: number, code: string, originalMessage: string):
     "POOL_EMPTY",
     "BAD_POOL_FILE",
     "ROOM_NOT_FILLED",
+    "LIVE_OUTCOME_UNKNOWN",
     // IPL import job and offline auction upload (migration 019)
     "IPL_FEED_FAILED",
     "NOT_A_PLAYER_LIST",
