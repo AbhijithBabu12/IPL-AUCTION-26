@@ -300,7 +300,7 @@ function ProposeForm({
 
       <div className="grid two" style={{ gap: "1rem", marginTop: "1rem", marginBottom: "1rem" }}>
         <div className="panel" style={{ background: "var(--surface-inset)", borderColor: "rgba(212, 115, 72, 0.28)" }}>
-          <strong style={{ fontSize: "1rem", display: "block", marginBottom: "0.2rem", color: "var(--primary-strong)" }}>
+          <strong style={{ fontSize: "1rem", display: "block", marginBottom: "0.2rem", color: "var(--accent-text)" }}>
             {myTeam?.shortCode ?? "Select Team"} offers
           </strong>
           <div className="subtle" style={{ fontSize: "0.75rem", marginBottom: "0.75rem" }}>

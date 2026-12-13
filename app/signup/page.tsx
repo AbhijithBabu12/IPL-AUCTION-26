@@ -15,7 +15,7 @@ import { hasBrowserSupabaseEnv } from "@/lib/config";
 import { getSessionUser } from "@/lib/server/auth";
 
 export const metadata: Metadata = {
-  title: "Create Account | SFL Fantasy IPL",
+  title: "Create Account",
   description: "Create your SFL account to join a fantasy IPL auction room and build your team.",
   alternates: { canonical: "/signup" },
   robots: { index: false, follow: false },
@@ -52,6 +52,7 @@ export default async function SignupPage({
               <SiteLogo suffix="Fantasy IPL" />
             </div>
           </div>
+          <h1 className="sr-only">Create Account</h1>
           <p className="subtle" style={{ marginTop: "0.55rem", fontSize: "0.92rem" }}>
             Create your account and join the league
           </p>

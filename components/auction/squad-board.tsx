@@ -220,6 +220,7 @@ function TeamSection({
       >
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", minWidth: 0 }}>
           <UserAvatar
+            clickable={false} // it sits inside the header button
             avatarUrl={owner?.avatarUrl}
             name={owner?.displayName ?? owner?.email ?? team.name}
             roleLabel={owner ? (owner.isAdmin ? "Admin" : "Owner") : undefined}

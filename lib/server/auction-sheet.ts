@@ -1,20 +1,18 @@
 /**
- * The room's player list as an Excel file, and the reader for the offline
- * auction upload. Sheet "Players": every lot with its pool data, plus the two
- * columns an offline auction fills in (Sold To, Sold Price). Sheet "Teams":
- * team names and short codes.
+ * The room's Excel file, and the reader for the offline auction upload.
+ * "Players": player names and IDs, plus the two columns an offline auction
+ * fills in (Sold To, Sold Price). "Teams": team names and short codes.
+ * "Team Members": who each team has, for reading only; the upload ignores it.
+ * Photos, prices and stats are in the superadmin's export (pool-workbook.ts).
  */
 import * as XLSX from "xlsx";
 
+const PLAYER_ID = "Player ID";
 const SOLD_TO = "Sold To";
 const SOLD_PRICE = "Sold Price (Rs.L)";
 
 export interface SheetLot {
   name: string;
-  role: string;
-  nationality: string | null;
-  base_price: number;
-  stats: Record<string, unknown> | null;
   catalog_player_id: string | null;
   status: string;
   current_team_id: string | null;
@@ -22,38 +20,28 @@ export interface SheetLot {
 }
 
 const lakhs = (rupees: number | null | undefined) => (rupees == null ? "" : Math.round(rupees / 1_000) / 100);
-const text = (value: unknown) => (typeof value === "string" ? value : "");
 
 export function buildAuctionSheet(
   lots: SheetLot[],
   teams: Array<{ id: string; name: string; short_code: string }>,
-  ids: Map<string, { iplId: string | null; cricbuzzId: string | null }>,
+  /** Pool player → universal player ID. */
+  uids: Map<string, string>,
 ): Buffer {
   const teamName = new Map(teams.map((t) => [t.id, t.name]));
   const players = lots.map((lot, i) => {
-    const pool = lot.catalog_player_id ? ids.get(lot.catalog_player_id) : undefined;
+    const id = (lot.catalog_player_id && uids.get(lot.catalog_player_id)) || "";
     const sold = lot.status === "SOLD" && lot.current_team_id ? teamName.get(lot.current_team_id) : undefined;
-    return [
-      i + 1,
-      lot.name,
-      lot.role,
-      text(lot.stats?.ipl_team),
-      lot.nationality ?? "",
-      lakhs(lot.base_price),
-      pool?.iplId ?? "",
-      pool?.cricbuzzId ?? "",
-      text(lot.stats?.photo_url),
-      lot.catalog_player_id ?? "",
-      sold ?? "",
-      sold ? lakhs(lot.sold_price) : "",
-    ];
+    return [i + 1, lot.name, id, sold ?? "", sold ? lakhs(lot.sold_price) : ""] as const;
   });
+  const members = teams.flatMap((team) =>
+    players.filter((p) => p[3] === team.name).map(([, name, id, , price]) => [team.name, name, id, price]),
+  );
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(
     wb,
     XLSX.utils.aoa_to_sheet([
-      ["#", "Player", "Role", "IPL Team", "Nationality", "Base Price (Rs.L)", "IPL ID", "Cricbuzz ID", "Photo URL", "Pool ID", SOLD_TO, SOLD_PRICE],
-      ...players,
+      ["#", "Player", PLAYER_ID, SOLD_TO, SOLD_PRICE],
+      ...players.map((p) => [...p]),
     ]),
     "Players",
   );
@@ -62,6 +50,7 @@ export function buildAuctionSheet(
     XLSX.utils.aoa_to_sheet([["Team", "Short Code"], ...teams.map((t) => [t.name, t.short_code])]),
     "Teams",
   );
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Team", "Player", PLAYER_ID, "Price (Rs.L)"], ...members]), "Team Members");
   return XLSX.write(wb, { type: "buffer", bookType: "xlsx" }) as Buffer;
 }
 
@@ -76,7 +65,7 @@ export function soldPriceCell(raw: unknown): number | null {
 }
 
 export interface SheetSale {
-  poolId: string;
+  playerId: string;
   name: string;
   soldTo: string;
   price: number | null;
@@ -96,7 +85,7 @@ export function readAuctionSheet(data: ArrayBuffer) {
 
   const sales: SheetSale[] = rows
     .map((row) => ({
-      poolId: String(cell(row, "Pool ID")).trim(),
+      playerId: String(cell(row, PLAYER_ID)).trim(),
       name: String(cell(row, "Player")).trim(),
       soldTo: String(cell(row, SOLD_TO)).trim(),
       price: soldPriceCell(cell(row, SOLD_PRICE)),

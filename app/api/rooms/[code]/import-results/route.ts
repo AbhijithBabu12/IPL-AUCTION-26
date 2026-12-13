@@ -14,7 +14,7 @@ import { handleRouteError } from "@/lib/server/api";
 import { readAuctionSheet } from "@/lib/server/auction-sheet";
 import { requireApiUser } from "@/lib/server/auth";
 import { notifyWorkerRoomSync } from "@/lib/server/live-worker";
-import { syncRoomFromCatalog } from "@/lib/server/player-pool";
+import { listCatalog, syncRoomFromCatalog } from "@/lib/server/player-pool";
 import { requireRoomAdmin, invalidateRoomCache } from "@/lib/server/room";
 import { replaceRoomRoster, type RosterPlayer } from "@/lib/server/room-roster";
 import { normalizeName } from "@/lib/server/score-push";
@@ -72,8 +72,9 @@ export async function POST(request: Request, context: { params: Promise<{ code: 
     if (error) throw new AppError(error.message, 500, "DB_QUERY_FAILED");
     const lots = (data ?? []) as Lot[];
 
-    // Match each sold row to a lot: pool ID first, then a unique name.
-    const byPool = new Map(lots.filter((l) => l.catalog_player_id).map((l) => [l.catalog_player_id!, l]));
+    // Match each sold row to a lot: universal player ID first, then a unique name.
+    const uids = new Map((await listCatalog()).map((p) => [p.id, p.uid]));
+    const byId = new Map(lots.flatMap((l) => (l.catalog_player_id && uids.has(l.catalog_player_id) ? [[uids.get(l.catalog_player_id)!, l] as const] : [])));
     const byName = new Map<string, Lot[]>();
     for (const lot of lots) byName.set(normalizeName(lot.name), [...(byName.get(normalizeName(lot.name)) ?? []), lot]);
     const sales = new Map<string, { team: string; price: number }>();
@@ -82,7 +83,7 @@ export async function POST(request: Request, context: { params: Promise<{ code: 
     const badPrice: string[] = [];
     for (const row of sheet.sales) {
       const sameName = byName.get(normalizeName(row.name)) ?? [];
-      const lot = byPool.get(row.poolId) ?? (sameName.length === 1 ? sameName[0] : undefined);
+      const lot = byId.get(row.playerId) ?? (sameName.length === 1 ? sameName[0] : undefined);
       if (!lot) unknown.push(row.name || "(no name)");
       else if (sales.has(lot.id)) twice.push(lot.name);
       else if (Number.isNaN(row.price)) badPrice.push(lot.name);

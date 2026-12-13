@@ -14,7 +14,7 @@ import { hasBrowserSupabaseEnv } from "@/lib/config";
 import { getSessionUser } from "@/lib/server/auth";
 
 export const metadata: Metadata = {
-  title: "Reset Password | SFL Fantasy IPL",
+  title: "Reset Password",
   description: "Send a password reset link to your SFL account email.",
   alternates: { canonical: "/login/reset" },
   robots: { index: false, follow: false },
@@ -48,6 +48,7 @@ export default async function ResetPasswordPage({
               <SiteLogo suffix="Fantasy IPL" />
             </div>
           </div>
+          <h1 className="sr-only">Reset Password</h1>
           <p className="subtle" style={{ marginTop: "0.55rem", fontSize: "0.92rem" }}>
             Enter your email to receive a reset link
           </p>

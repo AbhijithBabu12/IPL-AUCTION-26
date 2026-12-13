@@ -7,8 +7,9 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { FormEvent } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 
+import { POOL_DATA_SHEET } from "@/lib/utils/sheet-names";
 import { formatAmountInput, formatCurrencyShort, parseAmountInput, toErrorMessage } from "@/lib/utils";
 
 const ROLES = ["Batsman", "Bowler", "All-Rounder", "Wicketkeeper"];
@@ -22,8 +23,9 @@ interface PoolPlayer {
   nationality: string | null;
   basePrice: number | null;
   photoUrl: string | null;
-  cricbuzzId: string | null;
-  iplId: string | null;
+  uid: string;
+  providerIds: Record<string, string>;
+  career: { mat?: number } | null;
   isActive: boolean;
   source: string;
 }
@@ -81,7 +83,7 @@ function toDraft(player: PoolPlayer): Draft {
   };
 }
 
-function fromDraft(draft: Draft, cricbuzzId: string | null = null) {
+function fromDraft(draft: Draft) {
   return {
     name: draft.name,
     role: draft.role,
@@ -90,7 +92,6 @@ function fromDraft(draft: Draft, cricbuzzId: string | null = null) {
     basePrice: draft.basePrice.trim() ? parseAmountInput(draft.basePrice) : null,
     photoUrl: draft.photoUrl || null,
     isActive: draft.isActive,
-    cricbuzzId,
   };
 }
 
@@ -118,29 +119,29 @@ function PlayerFields({ draft, onChange, disabled }: { draft: Draft; onChange: (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "0.6rem" }}>
       <div className="field" style={{ marginBottom: 0 }}>
         <label>Name</label>
-        <input className="input" value={draft.name} disabled={disabled} onChange={(e) => set({ name: e.target.value })} required />
+        <input aria-label="Name" className="input" value={draft.name} disabled={disabled} onChange={(e) => set({ name: e.target.value })} required />
       </div>
       <div className="field" style={{ marginBottom: 0 }}>
         <label>Role</label>
-        <select className="select" value={draft.role} disabled={disabled} onChange={(e) => set({ role: e.target.value })}>
+        <select aria-label="Role" className="select" value={draft.role} disabled={disabled} onChange={(e) => set({ role: e.target.value })}>
           {ROLES.map((role) => <option key={role} value={role}>{role}</option>)}
         </select>
       </div>
       <div className="field" style={{ marginBottom: 0 }}>
         <label>IPL team</label>
-        <input className="input" list="ipl-team-codes" value={draft.iplTeam} disabled={disabled} placeholder="CSK" onChange={(e) => set({ iplTeam: e.target.value.toUpperCase() })} />
+        <input aria-label="IPL team" className="input" list="ipl-team-codes" value={draft.iplTeam} disabled={disabled} placeholder="CSK" onChange={(e) => set({ iplTeam: e.target.value.toUpperCase() })} />
       </div>
       <div className="field" style={{ marginBottom: 0 }}>
         <label>Nationality</label>
-        <input className="input" value={draft.nationality} disabled={disabled} placeholder="India" onChange={(e) => set({ nationality: e.target.value })} />
+        <input aria-label="Nationality" className="input" value={draft.nationality} disabled={disabled} placeholder="India" onChange={(e) => set({ nationality: e.target.value })} />
       </div>
       <div className="field" style={{ marginBottom: 0 }}>
         <label>Base price</label>
-        <input className="input" value={draft.basePrice} disabled={disabled} placeholder="Room increment" onChange={(e) => set({ basePrice: e.target.value })} />
+        <input aria-label="Base price" className="input" value={draft.basePrice} disabled={disabled} placeholder="Room increment" onChange={(e) => set({ basePrice: e.target.value })} />
       </div>
       <div className="field" style={{ marginBottom: 0 }}>
         <label>Photo URL (https)</label>
-        <input className="input" value={draft.photoUrl} disabled={disabled} placeholder="or upload below" onChange={(e) => set({ photoUrl: e.target.value })} />
+        <input aria-label="Photo URL (https)" className="input" value={draft.photoUrl} disabled={disabled} placeholder="or upload below" onChange={(e) => set({ photoUrl: e.target.value })} />
       </div>
       <label style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.85rem" }}>
         <input type="checkbox" checked={draft.isActive} disabled={disabled} onChange={(e) => set({ isActive: e.target.checked })} />
@@ -235,9 +236,27 @@ export function PlayerPoolPanel() {
 
   function onSaveEdit(player: PoolPlayer) {
     void run("edit", async () => {
-      await call(`/api/admin/player-pool/${player.id}`, json("PATCH", fromDraft(editDraft, player.cricbuzzId)));
+      await call(`/api/admin/player-pool/${player.id}`, json("PATCH", fromDraft(editDraft)));
       setEditingId(null);
       return `${editDraft.name} saved.`;
+    });
+  }
+
+  function onPoolFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    void run("transfer", async () => {
+      const XLSX = await import("xlsx");
+      const sheet = XLSX.read(await file.arrayBuffer(), { type: "array" }).Sheets[POOL_DATA_SHEET];
+      if (!sheet) throw new Error("This is not a player pool export. Use the file from “Export all players (Excel)”.");
+      const [, settingsRow, ...records] = XLSX.utils.sheet_to_json<string[]>(sheet, { header: 1 });
+      const r = await call<{ season: string; added: number; updated: number; onlyHere: number }>(
+        "/api/admin/player-pool/transfer",
+        json("POST", { settings: JSON.parse(settingsRow![0]!), players: records.map((row) => JSON.parse(row[0]!)) }),
+      );
+      return `Season ${r.season}: ${r.added} players added, ${r.updated} matched and updated.` +
+        (r.onlyHere ? ` ${r.onlyHere} players are only in this pool and were kept.` : "");
     });
   }
 
@@ -247,7 +266,7 @@ export function PlayerPoolPanel() {
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "flex-end" }}>
         <div className="field" style={{ marginBottom: 0 }}>
           <label>Season (new rooms + stats job)</label>
-          <input className="input" style={{ maxWidth: "7rem" }} value={seasonDraft} onChange={(e) => setSeasonDraft(e.target.value)} disabled={!!busy} />
+          <input aria-label="Season (new rooms + stats job)" className="input" style={{ maxWidth: "7rem" }} value={seasonDraft} onChange={(e) => setSeasonDraft(e.target.value)} disabled={!!busy} />
         </div>
         <button
           className="button ghost"
@@ -298,16 +317,25 @@ export function PlayerPoolPanel() {
           onClick={() => void run("ipl", async () => {
             const r = await call<{
               season: string; squadPlayers: number; auctionPlayers: number; added: number; updated: number;
-              deactivated: number; withCricbuzzId: number; withPhoto: number; searches: number; cricbuzzError: string | null;
+              deactivated: number; withCricbuzzId: number; withPhoto: number; withCareer: number; searches: number; cricbuzzError: string | null;
             }>("/api/admin/player-pool/import", json("POST", { season: seasonDraft || settings?.season }));
             return `IPL ${r.season}: ${r.squadPlayers} squad players + ${r.auctionPlayers} in the auction. ` +
               `${r.added} added, ${r.updated} updated, ${r.deactivated} no longer listed (taken out of the pool). ` +
-              `${r.withCricbuzzId} with a Cricbuzz ID, ${r.withPhoto} with a photo (${r.searches} name searches).` +
+              `${r.withCricbuzzId} with a Cricbuzz ID, ${r.withPhoto} with a photo, ${r.withCareer} with career stats (${r.searches} name searches).` +
               (r.cricbuzzError ? ` Cricbuzz stopped early: ${r.cricbuzzError}` : "");
           })}
         >
           {busy === "ipl" ? "Importing…" : `Import IPL ${seasonDraft || settings?.season || ""} squads + auction list`}
         </button>
+        {players.length > 0 ? (
+          <a className="button ghost" download href="/api/admin/player-pool/export" title="Every player with photo, IDs, career and season stats">
+            Export all players (Excel)
+          </a>
+        ) : null}
+        <label className="button ghost" style={{ cursor: busy ? "not-allowed" : "pointer" }}>
+          {busy === "transfer" ? "Importing…" : "Import pool export"}
+          <input type="file" accept=".xlsx" hidden disabled={!!busy} onChange={onPoolFile} />
+        </label>
         <button
           className="button"
           type="button"
@@ -382,7 +410,7 @@ export function PlayerPoolPanel() {
         <h3 style={{ margin: 0, fontSize: "0.92rem" }}>Add a player</h3>
         <PlayerFields draft={newPlayer} onChange={setNewPlayer} disabled={!!busy} />
         <div style={{ display: "flex", gap: "0.6rem", alignItems: "center", flexWrap: "wrap" }}>
-          <input className="input" type="file" accept="image/jpeg,image/png,image/webp" disabled={!!busy} style={{ maxWidth: "320px" }} onChange={(e) => setNewPhoto(e.target.files?.[0] ?? null)} />
+          <input aria-label="Photo file" className="input" type="file" accept="image/jpeg,image/png,image/webp" disabled={!!busy} style={{ maxWidth: "320px" }} onChange={(e) => setNewPhoto(e.target.files?.[0] ?? null)} />
           <button className="button" type="submit" disabled={!!busy || !newPlayer.name.trim()}>
             {busy === "add" ? "Adding…" : "Add player"}
           </button>
@@ -394,11 +422,11 @@ export function PlayerPoolPanel() {
         <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", alignItems: "flex-end" }}>
           <div className="field" style={{ marginBottom: 0, flex: 1, minWidth: "200px" }}>
             <label>Search</label>
-            <input className="input" value={search} placeholder="Name or nationality" onChange={(e) => setSearch(e.target.value)} />
+            <input aria-label="Search" className="input" value={search} placeholder="Name or nationality" onChange={(e) => setSearch(e.target.value)} />
           </div>
           <div className="field" style={{ marginBottom: 0 }}>
             <label>IPL team</label>
-            <select className="select" value={teamFilter} onChange={(e) => setTeamFilter(e.target.value)}>
+            <select aria-label="IPL team" className="select" value={teamFilter} onChange={(e) => setTeamFilter(e.target.value)}>
               <option value="">All</option>
               {teams.map((t) => <option key={t} value={t}>{t}</option>)}
               <option value="-">No team</option>
@@ -427,7 +455,10 @@ export function PlayerPoolPanel() {
                       <div className="subtle" style={{ fontSize: "0.78rem" }}>
                         {player.role} · {player.iplTeam ?? "no team"} · {player.nationality ?? "nationality —"} ·{" "}
                         {player.basePrice != null ? formatCurrencyShort(player.basePrice) : "room increment"} · {player.source}
-                        {player.iplId ? ` · IPL ${player.iplId}` : ""}{player.cricbuzzId ? ` · Cricbuzz ${player.cricbuzzId}` : ""}
+                        {player.career?.mat ? "" : " · no career stats"}
+                        <br />
+                        <span className="mono">{player.uid}</span>
+                        {Object.entries(player.providerIds).map(([provider, id]) => ` · ${provider} ${id}`).join("")}
                       </div>
                     </div>
                     <label className="button ghost" style={{ fontSize: "0.78rem", padding: "0.3rem 0.6rem", cursor: "pointer" }}>

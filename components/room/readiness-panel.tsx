@@ -266,6 +266,7 @@ export function ReadinessPanel({
                   }}
                 >
                   <input
+                    aria-label="Room squad size"
                     className="input"
                     disabled={pendingSquadSize || phase === "LIVE"}
                     min={1}
@@ -298,6 +299,7 @@ export function ReadinessPanel({
                   }}
                 >
                   <input
+                    aria-label="Bid timer in seconds"
                     className="input"
                     disabled={pendingTimerSeconds || phase === "LIVE"}
                     min={5}

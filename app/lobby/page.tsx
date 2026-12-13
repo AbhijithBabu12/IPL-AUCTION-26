@@ -74,6 +74,7 @@ export default async function LobbyPage() {
 
   return (
     <main className="shell">
+      <h1 className="sr-only">Lobby</h1>
       <div className="nav">
         <div>
           <div className="brand"><SiteLogo suffix="Lobby" /></div>

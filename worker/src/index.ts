@@ -150,6 +150,13 @@ export class AuctionRoomDO extends DurableObject<Env> {
     }
   }
 
+  /** The room was deleted in Supabase: drop this object's copy and its timer. */
+  private async forgetRoom(): Promise<void> {
+    this.bundle = null;
+    this.ctx.storage.sql.exec("DELETE FROM do_kv");
+    await this.ctx.storage.deleteAlarm();
+  }
+
   private saveBundleToSql(bundle: RoomBundle): void {
     this.bundle = bundle;
     this.kvSet("bundle", JSON.stringify(bundle));
@@ -288,6 +295,7 @@ export class AuctionRoomDO extends DurableObject<Env> {
 
     if (url.pathname === "/internal/sync" && request.method === "POST") {
       const forceReset = url.searchParams.get("force") === "1";
+      let forgotten = false;
       await this.withLock(async () => {
         const id = roomIdHeader || this.kvGet("roomId");
         if (!id) return;
@@ -295,12 +303,20 @@ export class AuctionRoomDO extends DurableObject<Env> {
         if (current?.dirty && !forceReset) {
           await flushDirtyStateToSupabase(this.env, current).catch(() => {});
         }
-        const fresh = await loadRoomBundleFromSupabase(this.env, id);
+        // A sync for a deleted room threw "Room was not found" and kept the stale copy
+        // and its timer alive. Forget the room instead.
+        const fresh = await loadRoomBundleFromSupabase(this.env, id).catch((error) => error);
+        if (fresh instanceof WorkerError && fresh.code === "ROOM_NOT_FOUND") {
+          await this.forgetRoom();
+          forgotten = true;
+          return;
+        }
+        if (fresh instanceof Error) throw fresh;
         this.saveBundleToSql(fresh);
         await this.scheduleClockAlarm(fresh);
         this.broadcast({ type: "changed" });
       });
-      return jsonResponse({ synced: true });
+      return jsonResponse(forgotten ? { synced: false, roomDeleted: true } : { synced: true });
     }
 
     if (url.pathname === "/internal/command" && request.method === "POST") {
@@ -419,9 +435,19 @@ export class AuctionRoomDO extends DurableObject<Env> {
         );
       } catch (error) {
         console.warn("[do] alarm advance error:", error instanceof Error ? error.message : error);
-        if (bundle.auctionState.phase === "LIVE") {
-          await this.ctx.storage.setAlarm(Date.now() + 2_500);
+        // Retrying the same stale copy failed forever (a deleted room looped every 2.5 s,
+        // calling Supabase each time). Reload the room: gone -> forget it; else retry on fresh state.
+        const fresh = await loadRoomBundleFromSupabase(this.env, bundle.room.id).catch((loadError) => loadError);
+        if (fresh instanceof WorkerError && fresh.code === "ROOM_NOT_FOUND") {
+          await this.forgetRoom();
+          return;
         }
+        if (fresh instanceof Error) {
+          await this.ctx.storage.setAlarm(Date.now() + 2_500);
+          return;
+        }
+        this.saveBundleToSql(fresh);
+        await this.scheduleClockAlarm(fresh);
       }
     });
   }
@@ -470,6 +496,17 @@ export class AuctionRoomDO extends DurableObject<Env> {
           );
         }
 
+        // Price first, step second: a race loser at the 1 Cr line otherwise read
+        // "Invalid bid increment" (their step became too small) instead of the real reason.
+        if (
+          body.expectedAmount !== undefined &&
+          body.increment !== undefined &&
+          auctionState.currentBid !== null &&
+          auctionState.currentBid + body.increment !== body.expectedAmount
+        ) {
+          throw new WorkerError("The price changed. Check the new price and bid again.", 409, "PRICE_CHANGED");
+        }
+
         const squadCount = squads.filter((s) => s.teamId === team.id).length;
         const now = new Date();
         const { nextExpiresAt } = validateBidPlacement({
@@ -513,7 +550,9 @@ export class AuctionRoomDO extends DurableObject<Env> {
             createdBy: actor.userId,
             persisted: false,
           },
-          ...bundle.bids.slice(0, 11),
+          // Unsaved bids must all stay until the flush writes them to Supabase; a cap here
+          // dropped the oldest bids of a long war (15 bids stored 12). Saved ones trim to 11.
+          ...bundle.bids.filter((b, i) => !b.persisted || i < 11),
         ];
         bundle.dirty = true;
         this.saveBundleToSql(bundle);

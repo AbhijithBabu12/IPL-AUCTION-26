@@ -15,8 +15,7 @@ export type AuctionLiveSnapshot = Pick<
 
 // The auction screen reads only these keys from players.stats. Season totals can
 // be large and would otherwise be re-sent to every client after every bid.
-// photo_url: the "On the block" photo (about 80 bytes per player that has one).
-const LIVE_STAT_KEYS = ["franchise", "team", "ipl_team", "photo_url"] as const;
+const LIVE_STAT_KEYS = ["franchise", "team", "ipl_team"] as const;
 
 function slimStats(stats: Record<string, unknown> | null) {
   if (!stats) return null;
@@ -92,7 +91,8 @@ async function loadSnapshot(
 
   const bids =
     redisSnap && (redisSnap.dirty || redisSnap.bids.length > 0)
-      ? redisSnap.bids.map((bid) => ({
+      ? // Redis keeps every unsaved bid; screens only show the latest 12.
+        redisSnap.bids.slice(0, 12).map((bid) => ({
           id: bid.id,
           roomId: bid.roomId,
           playerId: bid.playerId,

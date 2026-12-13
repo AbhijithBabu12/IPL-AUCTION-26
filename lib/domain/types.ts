@@ -1,3 +1,5 @@
+import type { CareerStats } from "@/lib/domain/career-stats";
+
 export type AuctionPhase =
   | "WAITING"
   | "LIVE"
@@ -166,8 +168,16 @@ export interface RoomSnapshot {
   trades: Trade[];
 }
 
+/** Photo and career numbers for the auction card. */
+export interface PlayerCard {
+  photoUrl: string | null;
+  career: CareerStats | null;
+}
+
 export interface AuctionSnapshot {
   room: Room;
+  /** By player name. Sent once with the page, not with live updates. */
+  playerCards: Record<string, PlayerCard>;
   teams: Team[];
   players: Player[];
   auctionState: AuctionState;

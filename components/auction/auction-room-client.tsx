@@ -32,7 +32,7 @@ import {
 import { connectLiveSocket, type LiveSocket } from "@/lib/client/live-socket";
 import { appConfig, hasBrowserSupabaseEnv } from "@/lib/config";
 import { getAllowedIncrements, getNextBidAmount, MAX_AUCTION_ROUNDS } from "@/lib/domain/auction";
-import { buildPlayerStatChips, getStaticPlayerProfile } from "@/lib/domain/player-profiles";
+import { buildPlayerStatChips } from "@/lib/domain/career-stats";
 import { autoAdvanceDelayMs, mergeAuctionState } from "@/lib/domain/auction-sync";
 import {
   ROOM_EVENTS,
@@ -279,17 +279,12 @@ export function AuctionRoomClient({
   const roleClass = currentPlayer
     ? `role-${currentPlayer.role.toUpperCase().replace(/[\s/]+/g, "-")}`
     : "";
-  const currentProfile = useMemo(
-    () => getStaticPlayerProfile(currentPlayer?.name),
-    [currentPlayer?.name],
-  );
+  const currentCard = currentPlayer ? snapshot.playerCards[currentPlayer.name] : undefined;
   const currentCareerChips = useMemo(
-    () => buildPlayerStatChips(currentPlayer?.role ?? "", currentProfile),
-    [currentPlayer?.role, currentProfile],
+    () => buildPlayerStatChips(currentPlayer?.role ?? "", currentCard?.career),
+    [currentPlayer?.role, currentCard],
   );
-  // The global pool's photo first (Cricbuzz, or one the superadmin uploaded), then the static profile.
-  const poolPhoto = currentPlayer?.stats?.["photo_url"];
-  const photoUrl = (typeof poolPhoto === "string" && poolPhoto) || currentProfile?.imageUrl || null;
+  const photoUrl = currentCard?.photoUrl ?? null;
   const showPlayerPhoto = photoUrl !== null && failedPhotoUrl !== photoUrl;
 
   useEffect(() => {
@@ -505,6 +500,18 @@ export function AuctionRoomClient({
     return () => {
       document.body.classList.remove("drawer-scroll-locked");
     };
+  }, [chatOpen, squadOpen]);
+
+  useEffect(() => {
+    if (!chatOpen && !squadOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      // A dialog on top of the drawer takes the key first.
+      if (event.key !== "Escape" || document.querySelector('[aria-modal="true"]')) return;
+      setChatOpen(false);
+      setSquadOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [chatOpen, squadOpen]);
 
   // Timer — single source of truth.
@@ -1797,7 +1804,8 @@ export function AuctionRoomClient({
         onClick={() => setSquadOpen(false)}
       />
 
-      <div className={`drawer-panel drawer-panel-left drawer-panel-chat${chatOpen ? " open" : ""}`}>
+      {/* inert: a closed drawer is off screen, so the Tab key and screen readers must skip it. */}
+      <div aria-label="Chat" className={`drawer-panel drawer-panel-left drawer-panel-chat${chatOpen ? " open" : ""}`} inert={!chatOpen} role="region">
         <div className="drawer-header-row">
           <h2
             style={{
@@ -1824,7 +1832,7 @@ export function AuctionRoomClient({
         />
       </div>
 
-      <div className={`drawer-panel drawer-panel-right${squadOpen ? " open" : ""}`}>
+      <div aria-label="Squads" className={`drawer-panel drawer-panel-right${squadOpen ? " open" : ""}`} inert={!squadOpen} role="region">
         <div className="drawer-header-row">
           <h2
             style={{
@@ -1901,6 +1909,7 @@ export function AuctionRoomClient({
       )}
 
       <div className="auction-full">
+        <h1 className="sr-only">Auction: {snapshot.room.name}</h1>
         {/* TOP NAV BAR */}
         <header className="auction-topbar">
           <div
@@ -2128,20 +2137,7 @@ export function AuctionRoomClient({
                   >
                     {currentPlayer?.name ?? "No active player"}
                   </h2>
-                  {(() => {
-                    const homeTeam = currentProfile?.team ?? null;
-                    const parts = [franchise, homeTeam].filter(Boolean) as string[];
-                    const deduped = parts.filter(
-                      (item, idx) =>
-                        parts.findIndex((p) => p.toLowerCase() === item.toLowerCase()) === idx,
-                    );
-                    if (deduped.length === 0) return null;
-                    return (
-                      <div className="subtle" style={{ fontSize: "0.85rem" }}>
-                        {deduped.join(" · ")}
-                      </div>
-                    );
-                  })()}
+                  {franchise ? <div className="subtle" style={{ fontSize: "0.85rem" }}>{franchise}</div> : null}
                   {currentPlayer?.nationality && (
                     <div className="pill-row" style={{ marginTop: "0.4rem" }}>
                       <span className="pill">{currentPlayer.nationality}</span>
@@ -2153,7 +2149,7 @@ export function AuctionRoomClient({
                   {currentCareerChips.length > 0 ? (
                     <div className="player-career-stats" aria-label="Career stats">
                       <span className="player-stat-scope">
-                        {currentProfile?.statScope ?? "IPL"}
+                        {currentCard?.career?.statScope ?? "IPL"}
                       </span>
                       {currentCareerChips.map((chip) => (
                         <span className="player-stat-chip" key={chip.label}>

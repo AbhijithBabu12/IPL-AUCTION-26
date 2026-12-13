@@ -124,6 +124,13 @@ if tonumber(team.squadCount) >= tonumber(team.squadLimit) then
   return { 0, 400, "SQUAD_FULL", "Team squad is already full." }
 end
 
+-- Price first, step second: a race loser at the 1 Cr line otherwise read
+-- "Invalid bid increment" (their step became too small) instead of the real reason.
+if currentBidStr ~= "" and incArg ~= "" and expectedAmountArg ~= ""
+  and tonumber(currentBidStr) + tonumber(incArg) ~= tonumber(expectedAmountArg) then
+  return { 0, 409, "PRICE_CHANGED", "The price changed. Check the new price and bid again." }
+end
+
 local nextBidAmount
 if currentBidStr == "" then
   nextBidAmount = basePrice
@@ -179,8 +186,12 @@ local nextBids = {
     persisted = false,
   }
 }
-for i = 1, math.min(11, #oldBids) do
-  table.insert(nextBids, oldBids[i])
+-- Keep every unsaved bid until flushRedisAuctionToDb writes it; a plain cap of 11 dropped
+-- the oldest bids of a long war (15 bids stored 12). Saved bids still trim to 11.
+for i = 1, #oldBids do
+  if i <= 11 or oldBids[i].persisted ~= true then
+    table.insert(nextBids, oldBids[i])
+  end
 end
 
 redis.call(

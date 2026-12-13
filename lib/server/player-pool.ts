@@ -8,7 +8,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { AppError } from "@/lib/domain/errors";
-import { getStaticPlayerProfile } from "@/lib/domain/player-profiles";
+import type { CareerStats } from "@/lib/domain/career-stats";
+import { careerOf, getStaticPlayerProfile } from "@/lib/server/player-profiles";
 import { invalidateRoomCache } from "@/lib/server/room";
 import { normalizeName } from "@/lib/server/score-push";
 import { fetchIplSeasonPlayers, type IplFeedPlayer } from "@/lib/server/webscrape/ipl-feed";
@@ -113,8 +114,16 @@ export function teamCode(name: string | null | undefined): string | null {
   return TEAM_CODES[value.toLowerCase()] ?? value.toUpperCase().slice(0, 6);
 }
 
+/** Our ID for a player at each data provider: ipl, cricbuzz, cricsheet, cricinfo, … */
+export type ProviderIds = Record<string, string>;
+
 export interface CatalogPlayer {
+  /** Row ID inside this database only. Use `uid` outside it. */
   id: string;
+  /** Our universal player ID ("PL-3F9A21C0"), the same in every database. */
+  uid: string;
+  providerIds: ProviderIds;
+  career: CareerStats | null;
   name: string;
   role: string;
   iplTeam: string | null;
@@ -126,7 +135,6 @@ export interface CatalogPlayer {
   bowlingStyle: string | null;
   cricbuzzId: string | null;
   cricbuzzImageId: string | null;
-  /** The player's ID on iplt20.com (migration 019). */
   iplId: string | null;
   isActive: boolean;
   source: string;
@@ -137,6 +145,9 @@ export function mapCatalogRow(row: Record<string, unknown>): CatalogPlayer {
   const text = (v: unknown) => (v == null || v === "" ? null : String(v));
   return {
     id: String(row.id),
+    uid: String(row.player_uid ?? ""),
+    providerIds: (row.provider_ids as ProviderIds | null) ?? {},
+    career: (row.career_stats as CareerStats | null) ?? null,
     name: String(row.name),
     role: String(row.role),
     iplTeam: text(row.ipl_team),
@@ -185,7 +196,6 @@ export const catalogPlayerSchema = z.object({
   aliases: z.array(z.string().trim().min(1).max(120)).max(20).optional().default([]),
   battingStyle: optionalText,
   bowlingStyle: optionalText,
-  cricbuzzId: optionalText,
   isActive: z.boolean().optional().default(true),
 });
 export type CatalogPlayerInput = z.input<typeof catalogPlayerSchema>;
@@ -202,7 +212,6 @@ function toRow(values: CatalogPlayerValues, source?: string) {
     aliases: values.aliases,
     batting_style: values.battingStyle,
     bowling_style: values.bowlingStyle,
-    cricbuzz_id: values.cricbuzzId,
     is_active: values.isActive,
     ...(source ? { source } : {}),
   };
@@ -248,12 +257,12 @@ export async function deleteCatalogPlayer(id: string) {
 
 // ── IPL import job ───────────────────────────────────────────────────────────
 
-/** Cricbuzz's grey "no photo" image; many uncapped players only have this one. */
-const CRICBUZZ_SILHOUETTE = "182026";
+/** Cricbuzz's grey "no photo" pictures (checked 2026-12-12); many uncapped players only have one of these. */
+const CRICBUZZ_SILHOUETTES = new Set(["182026", "174146", "582022"]);
 
 /** Cricbuzz's public image server: no API key and no API call. */
 export function cricbuzzPhotoUrl(imageId: string | null | undefined) {
-  return imageId && imageId !== CRICBUZZ_SILHOUETTE
+  return imageId && !CRICBUZZ_SILHOUETTES.has(imageId)
     ? `https://static.cricbuzz.com/a/img/v1/300x300/i1/c${imageId}/i.jpg`
     : null;
 }
@@ -315,15 +324,24 @@ async function matchOnCricbuzz(season: string, players: IplFeedPlayer[], known: 
       }
     }
 
-    missing = missing.filter(([i, p]) => p.capped && !found.has(i)).slice(0, MAX_SEARCHES);
+    // Cricbuzz answers 410 for a name with an apostrophe and finds none without it
+    // (checked 2026-12-12 with "Will O'Rourke"), so those are not searched.
+    missing = missing.filter(([i, p]) => p.capped && !found.has(i) && !/['’]/.test(p.name)).slice(0, MAX_SEARCHES);
+    let searchError: string | null = null;
     for (const [i, p] of missing) {
       searches += 1;
-      const country = normalizeName(p.nationality ?? "");
-      const hits = (await searchCricbuzzPlayers(p.name)).filter((h) => !country || normalizeName(h.teamName) === country);
-      const match = pickByName(p.name, hits);
-      if (match) found.set(i, match);
+      try {
+        const country = normalizeName(p.nationality ?? "");
+        const hits = (await searchCricbuzzPlayers(p.name)).filter((h) => !country || normalizeName(h.teamName) === country);
+        const match = pickByName(p.name, hits);
+        if (match) found.set(i, match);
+      } catch (err) {
+        // One bad name must not stop the others; running out of calls does.
+        searchError = err instanceof Error ? err.message : String(err);
+        if (/RATE_LIMITED/.test(searchError)) break;
+      }
     }
-    return { found, series, searches, error: null };
+    return { found, series, searches, error: searchError };
   } catch (err) {
     return { found, series, searches, error: err instanceof Error ? err.message : String(err) };
   }
@@ -336,7 +354,7 @@ async function matchOnCricbuzz(season: string, players: IplFeedPlayer[], known: 
  */
 export async function importIplSeasonPool(season: string) {
   // Before any outside call: without migration 019 the save would fail after spending Cricbuzz calls.
-  const probe = await getSupabaseAdminClient().from("player_catalog").select("ipl_id").limit(1);
+  const probe = await getSupabaseAdminClient().from("player_catalog").select("player_uid").limit(1);
   if (probe.error) {
     throw probe.error.code === "42703"
       ? new AppError("The database needs an update (migration 019) before this can run. Nothing was changed.", 400, "DB_UPDATE_NEEDED")
@@ -375,17 +393,27 @@ export async function importIplSeasonPool(season: string) {
     if (match && match.cricbuzzId !== old?.cricbuzzId && takenCricbuzzIds.has(match.cricbuzzId)) match = undefined;
     if (match) takenCricbuzzIds.add(match.cricbuzzId);
     const imageId = match?.imageId ?? old?.cricbuzzImageId ?? null;
+    const profile = getStaticPlayerProfile(p.name);
+    const scorecardName = profile?.scorecardName;
     const manualPhoto = old?.photoUrl && !old.photoUrl.startsWith("https://static.cricbuzz.com/") ? old.photoUrl : null;
     const row = {
-      ipl_id: p.iplId || null,
+      provider_ids: {
+        ...old?.providerIds,
+        ...(profile?.cricsheetId ? { cricsheet: profile.cricsheetId } : {}),
+        ...(profile?.cricinfoId ? { cricinfo: profile.cricinfoId } : {}),
+        ...(match ? { cricbuzz: match.cricbuzzId } : {}),
+        ...(p.iplId ? { ipl: p.iplId } : {}),
+      },
+      career_stats: careerOf(profile) ?? old?.career ?? null,
+      // The scorecard spelling ("RD Gaikwad") makes the stats job match exactly.
+      aliases: [...new Set([...(old?.aliases ?? []), ...(scorecardName && normalizeName(scorecardName) !== normalizeName(p.name) ? [scorecardName] : [])])],
       name: p.name,
       role: normalizeRole(p.role),
       ipl_team: p.team,
       nationality: p.nationality ?? old?.nationality ?? null,
       base_price: p.basePrice ?? (p.capped ? RETAINED_BASE_PRICE.capped : RETAINED_BASE_PRICE.uncapped),
-      cricbuzz_id: match?.cricbuzzId ?? old?.cricbuzzId ?? null,
       cricbuzz_image_id: imageId,
-      photo_url: manualPhoto ?? cricbuzzPhotoUrl(imageId) ?? getStaticPlayerProfile(p.name)?.imageUrl ?? null,
+      photo_url: manualPhoto ?? cricbuzzPhotoUrl(imageId) ?? profile?.imageUrl ?? null,
       batting_style: match?.battingStyle ?? old?.battingStyle ?? null,
       bowling_style: match?.bowlingStyle ?? old?.bowlingStyle ?? null,
       is_active: true,
@@ -427,7 +455,8 @@ export async function importIplSeasonPool(season: string) {
     added: inserts.length,
     updated: updates.length,
     deactivated: stale.length,
-    withCricbuzzId: rows.filter((r) => r.cricbuzz_id).length,
+    withCricbuzzId: rows.filter((r) => (r.provider_ids as ProviderIds).cricbuzz).length,
+    withCareer: rows.filter((r) => r.career_stats).length,
     withPhoto: rows.filter((r) => r.photo_url).length,
     searches: cricbuzz.searches,
     cricbuzzError: cricbuzz.error,

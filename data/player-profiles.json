@@ -7,7 +7,10 @@
     "runs": 3288,
     "hs": 101,
     "avg": 35.7,
-    "sr": 139.5
+    "sr": 139.5,
+    "cricsheetId": "d67d5f00",
+    "cricinfoId": "321777",
+    "scorecardName": "DA Miller"
   },
   "sherfane rutherford": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845523/sherfane-rutherford.jpg",
@@ -19,7 +22,10 @@
     "avg": 24.8,
     "sr": 142.9,
     "wkts": 1,
-    "econ": 8.63
+    "econ": 8.63,
+    "cricsheetId": "d014d5ac",
+    "cricinfoId": "914541",
+    "scorecardName": "SE Rutherford"
   },
   "josh inglis": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845950/josh-inglis.jpg",
@@ -29,7 +35,10 @@
     "runs": 544,
     "hs": 85,
     "avg": 38.9,
-    "sr": 173.2
+    "sr": 173.2,
+    "cricsheetId": "989889ff",
+    "cricinfoId": "662235",
+    "scorecardName": "JP Inglis"
   },
   "rohit sharma": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616514/rohit-sharma.jpg",
@@ -53,14 +62,20 @@
     "avg": 30.2,
     "sr": 162.4,
     "wkts": 14,
-    "econ": 9.76
+    "econ": 9.76,
+    "cricsheetId": "59559bc2",
+    "cricinfoId": "510530",
+    "scorecardName": "J Overton"
   },
   "suyash sharma": {
     "team": "Delhi",
     "statScope": "IPL",
     "mat": 39,
     "wkts": 27,
-    "econ": 8.89
+    "econ": 8.89,
+    "cricsheetId": "9440ef41",
+    "cricinfoId": "1350792",
+    "scorecardName": "Suyash Sharma"
   },
   "glenn phillips": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845521/glenn-phillips.jpg",
@@ -72,7 +87,10 @@
     "avg": 12,
     "sr": 121.1,
     "wkts": 2,
-    "econ": 8
+    "econ": 8,
+    "cricsheetId": "9a46c4e5",
+    "cricinfoId": "823509",
+    "scorecardName": "GD Phillips"
   },
   "nuwan thushara": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226338/nuwan-thushara.jpg",
@@ -80,7 +98,10 @@
     "statScope": "IPL",
     "mat": 8,
     "wkts": 9,
-    "econ": 9.43
+    "econ": 9.43,
+    "cricsheetId": "ee1b6c27",
+    "cricinfoId": "955235",
+    "scorecardName": "N Thushara"
   },
   "anrich nortje": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846100/anrich-nortje.jpg",
@@ -92,7 +113,10 @@
     "avg": 7,
     "sr": 98,
     "wkts": 61,
-    "econ": 9.09
+    "econ": 9.09,
+    "cricsheetId": "acdc62f5",
+    "cricinfoId": "481979",
+    "scorecardName": "A Nortje"
   },
   "swapnil singh": {
     "team": "Uttarakhand",
@@ -115,7 +139,10 @@
     "avg": 16,
     "sr": 114.3,
     "wkts": 37,
-    "econ": 9.16
+    "econ": 9.16,
+    "cricsheetId": "a9fd84fb",
+    "cricinfoId": "1081442",
+    "scorecardName": "M Markande"
   },
   "kwena maphaka": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846111/kwena-maphaka.jpg",
@@ -126,7 +153,10 @@
     "hs": 8,
     "sr": 400,
     "wkts": 2,
-    "econ": 13
+    "econ": 13,
+    "cricsheetId": "107c26fb",
+    "cricinfoId": "1294342",
+    "scorecardName": "KT Maphaka"
   },
   "shreyas gopal": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226505/shreyas-gopal.jpg",
@@ -138,7 +168,10 @@
     "avg": 12.9,
     "sr": 106.5,
     "wkts": 52,
-    "econ": 8.17
+    "econ": 8.17,
+    "cricsheetId": "7a8bd078",
+    "cricinfoId": "344580",
+    "scorecardName": "S Gopal"
   },
   "mohammed salahuddin izhar": {
     "team": "Bihar",
@@ -148,7 +181,10 @@
     "hs": 1,
     "sr": 50,
     "wkts": 2,
-    "econ": 4.14
+    "econ": 4.14,
+    "cricsheetId": "6a0fd443",
+    "cricinfoId": "1512648",
+    "scorecardName": "Mohammed Izhar"
   },
   "musheer khan": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c581691/musheer-khan.jpg",
@@ -160,7 +196,10 @@
     "avg": 0,
     "sr": 0,
     "wkts": 1,
-    "econ": 13.5
+    "econ": 13.5,
+    "cricsheetId": "d621b427",
+    "cricinfoId": "1316430",
+    "scorecardName": "Musheer Khan"
   },
   "ben duckett": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848549/ben-duckett.jpg",
@@ -182,7 +221,10 @@
     "avg": 11.5,
     "sr": 143.8,
     "wkts": 29,
-    "econ": 9.4
+    "econ": 9.4,
+    "cricsheetId": "81c08fa3",
+    "cricinfoId": "1246528",
+    "scorecardName": "Umran Malik"
   },
   "mohammed siraj": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591952/mohammed-siraj.jpg",
@@ -194,7 +236,10 @@
     "avg": 9.8,
     "sr": 84.2,
     "wkts": 128,
-    "econ": 8.78
+    "econ": 8.78,
+    "cricsheetId": "2f49c897",
+    "cricinfoId": "940973",
+    "scorecardName": "Mohammed Siraj"
   },
   "nathan ellis": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845764/nathan-ellis.jpg",
@@ -206,7 +251,10 @@
     "avg": 4.8,
     "sr": 76,
     "wkts": 19,
-    "econ": 8.67
+    "econ": 8.67,
+    "cricsheetId": "9eb1455b",
+    "cricinfoId": "826915",
+    "scorecardName": "NT Ellis"
   },
   "adam milne": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c244816/adam-milne.jpg",
@@ -218,7 +266,10 @@
     "avg": 6.3,
     "sr": 80.6,
     "wkts": 7,
-    "econ": 9.73
+    "econ": 9.73,
+    "cricsheetId": "350bb1b1",
+    "cricinfoId": "450860",
+    "scorecardName": "AF Milne"
   },
   "trent boult": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c351612/trent-boult.jpg",
@@ -230,7 +281,10 @@
     "avg": 9.3,
     "sr": 109.4,
     "wkts": 145,
-    "econ": 8.49
+    "econ": 8.49,
+    "cricsheetId": "a818c1be",
+    "cricinfoId": "277912",
+    "scorecardName": "TA Boult"
   },
   "nicholas pooran": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c244722/nicholas-pooran.jpg",
@@ -240,7 +294,10 @@
     "runs": 2527,
     "hs": 87,
     "avg": 31.6,
-    "sr": 164.1
+    "sr": 164.1,
+    "cricsheetId": "3241e3fd",
+    "cricinfoId": "604302",
+    "scorecardName": "N Pooran"
   },
   "ms dhoni": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c170677/ms-dhoni.jpg",
@@ -262,7 +319,10 @@
     "avg": 32.9,
     "sr": 177.1,
     "wkts": 0,
-    "econ": 18
+    "econ": 18,
+    "cricsheetId": "f1f99156",
+    "cricinfoId": "892749",
+    "scorecardName": "TH David"
   },
   "tilak varma": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846029/tilak-varma.jpg",
@@ -274,7 +334,10 @@
     "avg": 35.7,
     "sr": 144.7,
     "wkts": 0,
-    "econ": 7.64
+    "econ": 7.64,
+    "cricsheetId": "b0482a1d",
+    "cricinfoId": "1170265",
+    "scorecardName": "Tilak Varma"
   },
   "mitchell starc": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c352462/mitchell-starc.jpg",
@@ -296,7 +359,10 @@
     "runs": 1560,
     "hs": 75,
     "avg": 27.4,
-    "sr": 149.3
+    "sr": 149.3,
+    "cricsheetId": "48a1d7b7",
+    "cricinfoId": "670025",
+    "scorecardName": "SO Hetmyer"
   },
   "ravindra jadeja": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616520/ravindra-jadeja.jpg",
@@ -308,7 +374,10 @@
     "avg": 29.1,
     "sr": 130.6,
     "wkts": 180,
-    "econ": 7.71
+    "econ": 7.71,
+    "cricsheetId": "fe93fd9d",
+    "cricinfoId": "234675",
+    "scorecardName": "RA Jadeja"
   },
   "rinku singh": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846030/rinku-singh.jpg",
@@ -318,7 +387,10 @@
     "runs": 1394,
     "hs": 83,
     "avg": 34,
-    "sr": 146
+    "sr": 146,
+    "cricsheetId": "0a509d6b",
+    "cricinfoId": "723105",
+    "scorecardName": "RK Singh"
   },
   "prasidh krishna": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591958/prasidh-krishna.jpg",
@@ -330,7 +402,10 @@
     "avg": 5,
     "sr": 48.4,
     "wkts": 90,
-    "econ": 8.99
+    "econ": 8.99,
+    "cricsheetId": "85e0cf10",
+    "cricinfoId": "917159",
+    "scorecardName": "M Prasidh Krishna"
   },
   "nehal wadhera": {
     "team": "Himachal Pradesh",
@@ -341,7 +416,10 @@
     "avg": 23.8,
     "sr": 140,
     "wkts": 0,
-    "econ": 7.76
+    "econ": 7.76,
+    "cricsheetId": "d1a60072",
+    "cricinfoId": "1151273",
+    "scorecardName": "N Wadhera"
   },
   "khaleel ahmed": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c655386/khaleel-ahmed.jpg",
@@ -353,7 +431,10 @@
     "avg": 0.4,
     "sr": 22.2,
     "wkts": 91,
-    "econ": 8.96
+    "econ": 8.96,
+    "cricsheetId": "a2f46292",
+    "cricinfoId": "942645",
+    "scorecardName": "KK Ahmed"
   },
   "matthew breetzke": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c597838/matthew-breetzke.jpg",
@@ -375,7 +456,10 @@
     "avg": 24.9,
     "sr": 136.4,
     "wkts": 59,
-    "econ": 9.74
+    "econ": 9.74,
+    "cricsheetId": "e94915e6",
+    "cricinfoId": "662973",
+    "scorecardName": "SM Curran"
   },
   "nitish rana": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c171047/nitish-rana.jpg",
@@ -387,7 +471,10 @@
     "avg": 27.5,
     "sr": 137.7,
     "wkts": 10,
-    "econ": 9.03
+    "econ": 9.03,
+    "cricsheetId": "fb2d1dda",
+    "cricinfoId": "604527",
+    "scorecardName": "N Rana"
   },
   "xavier bartlett": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845954/xavier-bartlett.jpg",
@@ -399,7 +486,10 @@
     "avg": 20,
     "sr": 142.9,
     "wkts": 7,
-    "econ": 11.13
+    "econ": 11.13,
+    "cricsheetId": "3b53243a",
+    "cricinfoId": "1050545",
+    "scorecardName": "XC Bartlett"
   },
   "harsh dubey": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c1003996/harsh-dubey.jpg",
@@ -411,7 +501,10 @@
     "avg": 6.5,
     "sr": 144.4,
     "wkts": 13,
-    "econ": 10.19
+    "econ": 10.19,
+    "cricsheetId": "25228673",
+    "cricinfoId": "1216159",
+    "scorecardName": "Harsh Dubey"
   },
   "danish malewar": {
     "team": "Vidarbha",
@@ -420,7 +513,10 @@
     "runs": 2,
     "hs": 2,
     "avg": 1,
-    "sr": 40
+    "sr": 40,
+    "cricsheetId": "9e6032fa",
+    "cricinfoId": "1421992",
+    "scorecardName": "DV Malewar"
   },
   "prashant solanki": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c788083/prashant-solanki.jpg",
@@ -448,18 +544,10 @@
     "runs": 1258,
     "hs": 89,
     "avg": 34,
-    "sr": 174.5
-  },
-  "t natarajan": {
-    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c198676/t-natarajan.jpg",
-    "team": "India",
-    "statScope": "IPL",
-    "mat": 74,
-    "runs": 4,
-    "hs": 3,
-    "sr": 57.1,
-    "wkts": 73,
-    "econ": 9.19
+    "sr": 174.5,
+    "cricsheetId": "3d284ca3",
+    "cricinfoId": "669365",
+    "scorecardName": "PD Salt"
   },
   "arshdeep singh": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846038/arshdeep-singh.jpg",
@@ -471,7 +559,10 @@
     "avg": 5.3,
     "sr": 68.1,
     "wkts": 111,
-    "econ": 9.19
+    "econ": 9.19,
+    "cricsheetId": "244048f6",
+    "cricinfoId": "1125976",
+    "scorecardName": "Arshdeep Singh"
   },
   "sai sudharsan": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c717782/sai-sudharsan.jpg",
@@ -493,7 +584,10 @@
     "avg": 10,
     "sr": 80,
     "wkts": 159,
-    "econ": 8.2
+    "econ": 8.2,
+    "cricsheetId": "ce820073",
+    "cricinfoId": "438362",
+    "scorecardName": "Sandeep Sharma"
   },
   "jos buttler": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848523/jos-buttler.jpg",
@@ -503,7 +597,10 @@
     "runs": 4646,
     "hs": 124,
     "avg": 39.7,
-    "sr": 149.7
+    "sr": 149.7,
+    "cricsheetId": "99b75528",
+    "cricinfoId": "308967",
+    "scorecardName": "JC Buttler"
   },
   "harshal patel": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c594314/harshal-patel.jpg",
@@ -527,7 +624,10 @@
     "avg": 8.1,
     "sr": 104,
     "wkts": 75,
-    "econ": 7.78
+    "econ": 7.78,
+    "cricsheetId": "2ed569a0",
+    "cricinfoId": "1064812",
+    "scorecardName": "RD Chahar"
   },
   "rajat patidar": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c760758/rajat-patidar.jpg",
@@ -537,7 +637,10 @@
     "runs": 1612,
     "hs": 112,
     "avg": 33.6,
-    "sr": 164.5
+    "sr": 164.5,
+    "cricsheetId": "c740ea83",
+    "cricinfoId": "823703",
+    "scorecardName": "RM Patidar"
   },
   "rahul tewatia": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c196288/rahul-tewatia.jpg",
@@ -549,7 +652,10 @@
     "avg": 23.7,
     "sr": 138.1,
     "wkts": 32,
-    "econ": 7.91
+    "econ": 7.91,
+    "cricsheetId": "39a2dfa8",
+    "cricinfoId": "423838",
+    "scorecardName": "R Tewatia"
   },
   "digvesh singh rathi": {
     "team": "Delhi",
@@ -560,7 +666,10 @@
     "avg": 3,
     "sr": 37.5,
     "wkts": 19,
-    "econ": 9.08
+    "econ": 9.08,
+    "cricsheetId": "13fc5c6d",
+    "cricinfoId": "1460529",
+    "scorecardName": "DS Rathi"
   },
   "yash dayal": {
     "team": "Uttar Pradesh",
@@ -571,7 +680,10 @@
     "avg": 1.3,
     "sr": 44.4,
     "wkts": 41,
-    "econ": 9.58
+    "econ": 9.58,
+    "cricsheetId": "7210d461",
+    "cricinfoId": "1159720",
+    "scorecardName": "Yash Dayal"
   },
   "eshan malinga": {
     "team": "Sri Lanka",
@@ -582,7 +694,10 @@
     "avg": 7,
     "sr": 41.2,
     "wkts": 33,
-    "econ": 9.2
+    "econ": 9.2,
+    "cricsheetId": "5750bcb4",
+    "cricinfoId": "1306214",
+    "scorecardName": "E Malinga"
   },
   "arjun tendulkar": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c154048/arjun-tendulkar.jpg",
@@ -594,7 +709,10 @@
     "avg": 18,
     "sr": 128.6,
     "wkts": 4,
-    "econ": 9.28
+    "econ": 9.28,
+    "cricsheetId": "44aac2f0",
+    "cricinfoId": "1148776",
+    "scorecardName": "Arjun Tendulkar"
   },
   "matheesha pathirana": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c847143/matheesha-pathirana.jpg",
@@ -602,7 +720,10 @@
     "statScope": "IPL",
     "mat": 33,
     "wkts": 47,
-    "econ": 8.66
+    "econ": 8.66,
+    "cricsheetId": "64839cb3",
+    "cricinfoId": "1194795",
+    "scorecardName": "M Pathirana"
   },
   "vijaykumar vyshak": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c594320/vijaykumar-vyshak.jpg",
@@ -614,7 +735,10 @@
     "avg": 8,
     "sr": 100,
     "wkts": 26,
-    "econ": 10.47
+    "econ": 10.47,
+    "cricsheetId": "54e52590",
+    "cricinfoId": "777815",
+    "scorecardName": "Vijaykumar Vyshak"
   },
   "yudhvir singh charak": {
     "team": "Jammu & Kashmir",
@@ -635,7 +759,10 @@
     "runs": 5815,
     "hs": 152,
     "avg": 46.2,
-    "sr": 139.1
+    "sr": 139.1,
+    "cricsheetId": "b17e2f24",
+    "cricinfoId": "422108",
+    "scorecardName": "KL Rahul"
   },
   "liam livingstone": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c617405/liam-livingstone.jpg",
@@ -647,7 +774,10 @@
     "avg": 25.4,
     "sr": 155.2,
     "wkts": 13,
-    "econ": 9.02
+    "econ": 9.02,
+    "cricsheetId": "50c6bc2b",
+    "cricinfoId": "403902",
+    "scorecardName": "LS Livingstone"
   },
   "hardik pandya": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846032/hardik-pandya.jpg",
@@ -659,7 +789,10 @@
     "avg": 27.9,
     "sr": 146.3,
     "wkts": 82,
-    "econ": 9.36
+    "econ": 9.36,
+    "cricsheetId": "dbe50b21",
+    "cricinfoId": "625371",
+    "scorecardName": "HH Pandya"
   },
   "will jacks": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848529/will-jacks.jpg",
@@ -671,7 +804,10 @@
     "avg": 27.4,
     "sr": 158.8,
     "wkts": 10,
-    "econ": 9.86
+    "econ": 9.86,
+    "cricsheetId": "9caf69a1",
+    "cricinfoId": "897549",
+    "scorecardName": "WG Jacks"
   },
   "vaibhav sooryavanshi": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c826114/vaibhav-sooryavanshi.jpg",
@@ -691,7 +827,10 @@
     "runs": 1107,
     "hs": 85,
     "avg": 23.1,
-    "sr": 152.5
+    "sr": 152.5,
+    "cricsheetId": "800d2d97",
+    "cricinfoId": "721867",
+    "scorecardName": "JM Sharma"
   },
   "shubman gill": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616515/shubman-gill.jpg",
@@ -701,7 +840,10 @@
     "runs": 4598,
     "hs": 129,
     "avg": 40.3,
-    "sr": 142.1
+    "sr": 142.1,
+    "cricsheetId": "b4b99816",
+    "cricinfoId": "1070173",
+    "scorecardName": "Shubman Gill"
   },
   "kuldeep yadav": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846039/kuldeep-yadav.jpg",
@@ -713,7 +855,10 @@
     "avg": 11.7,
     "sr": 83,
     "wkts": 112,
-    "econ": 8.29
+    "econ": 8.29,
+    "cricsheetId": "8d2c70ad",
+    "cricinfoId": "559235",
+    "scorecardName": "Kuldeep Yadav"
   },
   "devdutt padikkal": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591960/devdutt-padikkal.jpg",
@@ -723,7 +868,10 @@
     "runs": 2270,
     "hs": 101,
     "avg": 26.7,
-    "sr": 133.1
+    "sr": 133.1,
+    "cricsheetId": "2c25d4f5",
+    "cricinfoId": "1119026",
+    "scorecardName": "D Padikkal"
   },
   "marco jansen": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846113/marco-jansen.jpg",
@@ -735,7 +883,10 @@
     "avg": 12.8,
     "sr": 110.3,
     "wkts": 45,
-    "econ": 9.63
+    "econ": 9.63,
+    "cricsheetId": "81c36ee9",
+    "cricinfoId": "696401",
+    "scorecardName": "M Jansen"
   },
   "naman dhir": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c1106754/naman-dhir.jpg",
@@ -747,7 +898,10 @@
     "avg": 27.3,
     "sr": 164,
     "wkts": 0,
-    "econ": 8.77
+    "econ": 8.77,
+    "cricsheetId": "fffa744b",
+    "cricinfoId": "1287032",
+    "scorecardName": "Naman Dhir"
   },
   "rachin ravindra": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845519/rachin-ravindra.jpg",
@@ -759,7 +913,10 @@
     "avg": 24.3,
     "sr": 143.9,
     "wkts": 0,
-    "econ": 3.5
+    "econ": 3.5,
+    "cricsheetId": "ba5e1069",
+    "cricinfoId": "959767",
+    "scorecardName": "R Ravindra"
   },
   "shahrukh khan": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226465/shahrukh-khan.jpg",
@@ -771,7 +928,10 @@
     "avg": 20.4,
     "sr": 147.9,
     "wkts": 1,
-    "econ": 9.33
+    "econ": 9.33,
+    "cricsheetId": "7dcb9bc9",
+    "cricinfoId": "719719",
+    "scorecardName": "M Shahrukh Khan"
   },
   "shardul thakur": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c352487/shardul-thakur.jpg",
@@ -783,7 +943,10 @@
     "avg": 11.6,
     "sr": 132.7,
     "wkts": 119,
-    "econ": 9.57
+    "econ": 9.57,
+    "cricsheetId": "1abb78f8",
+    "cricinfoId": "475281",
+    "scorecardName": "SN Thakur"
   },
   "ashwani kumar": {
     "team": "Punjab",
@@ -793,7 +956,10 @@
     "hs": 1,
     "sr": 16.7,
     "wkts": 17,
-    "econ": 10.95
+    "econ": 10.95,
+    "cricsheetId": "d45c29b1",
+    "cricinfoId": "1209126",
+    "scorecardName": "Ashwani Kumar"
   },
   "krunal pandya": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c171069/krunal-pandya.jpg",
@@ -805,7 +971,10 @@
     "avg": 22.8,
     "sr": 133.8,
     "wkts": 107,
-    "econ": 7.57
+    "econ": 7.57,
+    "cricsheetId": "5b8c830e",
+    "cricinfoId": "471342",
+    "scorecardName": "KH Pandya"
   },
   "corbin bosch": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846101/corbin-bosch.jpg",
@@ -817,7 +986,10 @@
     "avg": 32.3,
     "sr": 154,
     "wkts": 13,
-    "econ": 9.2
+    "econ": 9.2,
+    "cricsheetId": "172dff15",
+    "cricinfoId": "594322",
+    "scorecardName": "C Bosch"
   },
   "ryan rickelton": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846115/ryan-rickelton.jpg",
@@ -827,7 +999,10 @@
     "runs": 836,
     "hs": 123,
     "avg": 34.8,
-    "sr": 168.2
+    "sr": 168.2,
+    "cricsheetId": "e66732f8",
+    "cricinfoId": "605661",
+    "scorecardName": "RD Rickelton"
   },
   "quinton de kock": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846114/quinton-de-kock.jpg",
@@ -837,14 +1012,20 @@
     "runs": 3441,
     "hs": 140,
     "avg": 31.3,
-    "sr": 134.9
+    "sr": 134.9,
+    "cricsheetId": "372455c4",
+    "cricinfoId": "379143",
+    "scorecardName": "Q de Kock"
   },
   "vignesh puthur": {
     "team": "Keralam",
     "statScope": "IPL",
     "mat": 5,
     "wkts": 6,
-    "econ": 9.08
+    "econ": 9.08,
+    "cricsheetId": "1e030637",
+    "cricinfoId": "1460388",
+    "scorecardName": "V Puthur"
   },
   "kagiso rabada": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846108/kagiso-rabada.jpg",
@@ -856,7 +1037,10 @@
     "avg": 13.1,
     "sr": 109.6,
     "wkts": 148,
-    "econ": 8.8
+    "econ": 8.8,
+    "cricsheetId": "e62dd25d",
+    "cricinfoId": "550215",
+    "scorecardName": "K Rabada"
   },
   "shubham dubey": {
     "team": "Vidarbha",
@@ -865,19 +1049,10 @@
     "runs": 220,
     "hs": 34,
     "avg": 22,
-    "sr": 153.8
-  },
-  "mitchell santner": {
-    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845505/mitchell-santner.jpg",
-    "team": "New Zealand",
-    "statScope": "IPL",
-    "mat": 35,
-    "runs": 136,
-    "hs": 22,
-    "avg": 17,
-    "sr": 110.6,
-    "wkts": 30,
-    "econ": 7.51
+    "sr": 153.8,
+    "cricsheetId": "6b2ff18f",
+    "cricinfoId": "1252585",
+    "scorecardName": "SB Dubey"
   },
   "shreyas iyer": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616518/shreyas-iyer.jpg",
@@ -889,7 +1064,10 @@
     "avg": 35.8,
     "sr": 136.7,
     "wkts": 0,
-    "econ": 7
+    "econ": 7,
+    "cricsheetId": "85ec8e33",
+    "cricinfoId": "642519",
+    "scorecardName": "SS Iyer"
   },
   "azmatullah omarzai": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845424/azmatullah-omarzai.jpg",
@@ -900,7 +1078,10 @@
     "avg": 15.1,
     "sr": 149.5,
     "wkts": 15,
-    "econ": 9.63
+    "econ": 9.63,
+    "cricsheetId": "8f6dd463",
+    "cricinfoId": "819429",
+    "scorecardName": "Azmatullah Omarzai"
   },
   "noor ahmad": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616569/noor-ahmad.jpg",
@@ -911,7 +1092,10 @@
     "avg": 2.8,
     "sr": 53.4,
     "wkts": 61,
-    "econ": 8.17
+    "econ": 8.17,
+    "cricsheetId": "efc04be7",
+    "cricinfoId": "1182529",
+    "scorecardName": "Noor Ahmad"
   },
   "ruturaj gaikwad": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c1140284/ruturaj-gaikwad.jpg",
@@ -921,7 +1105,10 @@
     "runs": 2839,
     "hs": 108,
     "avg": 38.4,
-    "sr": 135.6
+    "sr": 135.6,
+    "cricsheetId": "45a43fe2",
+    "cricinfoId": "1060380",
+    "scorecardName": "RD Gaikwad"
   },
   "prabhsimran singh": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226515/prabhsimran-singh.jpg",
@@ -931,7 +1118,10 @@
     "runs": 1865,
     "hs": 103,
     "avg": 29.6,
-    "sr": 156.9
+    "sr": 156.9,
+    "cricsheetId": "9418198b",
+    "cricinfoId": "1161024",
+    "scorecardName": "P Simran Singh"
   },
   "riyan parag": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c156160/riyan-parag.jpg",
@@ -943,7 +1133,10 @@
     "avg": 25.7,
     "sr": 144.2,
     "wkts": 9,
-    "econ": 9.69
+    "econ": 9.69,
+    "cricsheetId": "04a418e8",
+    "cricinfoId": "1079434",
+    "scorecardName": "R Parag"
   },
   "mukesh kumar": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c333872/mukesh-kumar.jpg",
@@ -955,7 +1148,10 @@
     "avg": 10,
     "sr": 55.6,
     "wkts": 42,
-    "econ": 10.59
+    "econ": 10.59,
+    "cricsheetId": "2cffab74",
+    "cricinfoId": "926851",
+    "scorecardName": "Mukesh Kumar"
   },
   "kyle jamieson": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845508/kyle-jamieson.jpg",
@@ -967,7 +1163,10 @@
     "avg": 15.4,
     "sr": 105.5,
     "wkts": 16,
-    "econ": 10.12
+    "econ": 10.12,
+    "cricsheetId": "68c56d09",
+    "cricinfoId": "625960",
+    "scorecardName": "KA Jamieson"
   },
   "shivam dube": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846034/shivam-dube.jpg",
@@ -979,7 +1178,10 @@
     "avg": 31.3,
     "sr": 145.4,
     "wkts": 6,
-    "econ": 10.79
+    "econ": 10.79,
+    "cricsheetId": "a4e37e47",
+    "cricinfoId": "714451",
+    "scorecardName": "S Dube"
   },
   "kartik tyagi": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c593781/kartik-tyagi.jpg",
@@ -991,7 +1193,10 @@
     "avg": 3.4,
     "sr": 92.3,
     "wkts": 33,
-    "econ": 9.98
+    "econ": 9.98,
+    "cricsheetId": "5d2eea49",
+    "cricinfoId": "1122918",
+    "scorecardName": "Kartik Tyagi"
   },
   "josh hazlewood": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845819/josh-hazlewood.jpg",
@@ -1003,7 +1208,10 @@
     "avg": 19,
     "sr": 63.3,
     "wkts": 72,
-    "econ": 8.62
+    "econ": 8.62,
+    "cricsheetId": "03806cf8",
+    "cricinfoId": "288284",
+    "scorecardName": "JR Hazlewood"
   },
   "anuj rawat": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226472/anuj-rawat.jpg",
@@ -1013,7 +1221,10 @@
     "runs": 318,
     "hs": 66,
     "avg": 19.9,
-    "sr": 119.1
+    "sr": 119.1,
+    "cricsheetId": "c8f5f961",
+    "cricinfoId": "1123073",
+    "scorecardName": "Anuj Rawat"
   },
   "sakib hussain": {
     "team": "Bihar",
@@ -1023,7 +1234,10 @@
     "hs": 5,
     "sr": 71.4,
     "wkts": 15,
-    "econ": 9.45
+    "econ": 9.45,
+    "cricsheetId": "280fff14",
+    "cricinfoId": "1340422",
+    "scorecardName": "Sakib Hussain"
   },
   "tom banton": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848526/tom-banton.jpg",
@@ -1033,7 +1247,10 @@
     "runs": 18,
     "hs": 10,
     "avg": 9,
-    "sr": 90
+    "sr": 90,
+    "cricsheetId": "25f7b7d6",
+    "cricinfoId": "877051",
+    "scorecardName": "T Banton"
   },
   "vipraj nigam": {
     "team": "Uttar Pradesh",
@@ -1044,7 +1261,10 @@
     "avg": 19.6,
     "sr": 176.4,
     "wkts": 13,
-    "econ": 9.77
+    "econ": 9.77,
+    "cricsheetId": "5ffc0565",
+    "cricinfoId": "1449074",
+    "scorecardName": "V Nigam"
   },
   "jordan cox": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c593790/jordan-cox.jpg",
@@ -1054,7 +1274,10 @@
     "runs": 183,
     "hs": 55,
     "avg": 26.1,
-    "sr": 144.1
+    "sr": 144.1,
+    "cricsheetId": "ff154ecd",
+    "cricinfoId": "1112537",
+    "scorecardName": "JM Cox"
   },
   "rovman powell": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845516/rovman-powell.jpg",
@@ -1066,7 +1289,10 @@
     "avg": 22.2,
     "sr": 142.3,
     "wkts": 1,
-    "econ": 11.67
+    "econ": 11.67,
+    "cricsheetId": "650d5e49",
+    "cricinfoId": "820351",
+    "scorecardName": "R Powell"
   },
   "arshad khan": {
     "team": "Madhya Pradesh",
@@ -1077,14 +1303,20 @@
     "avg": 21,
     "sr": 148.5,
     "wkts": 18,
-    "econ": 11.06
+    "econ": 11.06,
+    "cricsheetId": "12314277",
+    "cricinfoId": "1244751",
+    "scorecardName": "Arshad Khan"
   },
   "yash thakur": {
     "team": "India",
     "statScope": "IPL",
     "mat": 22,
     "wkts": 27,
-    "econ": 10.6
+    "econ": 10.6,
+    "cricsheetId": "4b31f3a3",
+    "cricinfoId": "1070196",
+    "scorecardName": "Yash Thakur"
   },
   "ishan kishan": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846036/ishan-kishan.jpg",
@@ -1095,7 +1327,10 @@
     "hs": 106,
     "avg": 30.5,
     "sr": 143.5,
-    "wkts": 0
+    "wkts": 0,
+    "cricsheetId": "752f7486",
+    "cricinfoId": "720471",
+    "scorecardName": "Ishan Kishan"
   },
   "yashasvi jaiswal": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591942/yashasvi-jaiswal.jpg",
@@ -1106,7 +1341,10 @@
     "hs": 124,
     "avg": 33.7,
     "sr": 152.8,
-    "wkts": 0
+    "wkts": 0,
+    "cricsheetId": "6c19c6e5",
+    "cricinfoId": "1151278",
+    "scorecardName": "YBK Jaiswal"
   },
   "jasprit bumrah": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846037/jasprit-bumrah.jpg",
@@ -1118,7 +1356,10 @@
     "avg": 9.4,
     "sr": 87.2,
     "wkts": 187,
-    "econ": 7.34
+    "econ": 7.34,
+    "cricsheetId": "462411b3",
+    "cricinfoId": "625383",
+    "scorecardName": "JJ Bumrah"
   },
   "cameron green": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845943/cameron-green.jpg",
@@ -1130,7 +1371,10 @@
     "avg": 38.1,
     "sr": 151.1,
     "wkts": 23,
-    "econ": 9.44
+    "econ": 9.44,
+    "cricsheetId": "eaa76d3c",
+    "cricinfoId": "1076713",
+    "scorecardName": "C Green"
   },
   "rashid khan": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845423/rashid-khan.jpg",
@@ -1151,18 +1395,22 @@
     "runs": 441,
     "hs": 94,
     "avg": 33.9,
-    "sr": 183.8
+    "sr": 183.8,
+    "cricsheetId": "b2b4f545",
+    "cricinfoId": "1452455",
+    "scorecardName": "A Mhatre"
   },
   "kartik sharma": {
     "team": "India",
     "statScope": "IPL",
-    "mat": 101,
-    "runs": 647,
+    "mat": 11,
+    "runs": 295,
     "hs": 71,
-    "avg": 18.5,
-    "sr": 126.6,
-    "wkts": 83,
-    "econ": 8.38
+    "avg": 32.8,
+    "sr": 136.6,
+    "cricsheetId": "7b679de5",
+    "cricinfoId": "1459392",
+    "scorecardName": "Kartik Sharma"
   },
   "rishabh pant": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616524/rishabh-pant.jpg",
@@ -1172,7 +1420,10 @@
     "runs": 3865,
     "hs": 128,
     "avg": 33.6,
-    "sr": 146.8
+    "sr": 146.8,
+    "cricsheetId": "919a3be2",
+    "cricinfoId": "931581",
+    "scorecardName": "RR Pant"
   },
   "prashant veer": {
     "team": "Uttar Pradesh",
@@ -1183,7 +1434,10 @@
     "avg": 45,
     "sr": 134.3,
     "wkts": 0,
-    "econ": 12.5
+    "econ": 12.5,
+    "cricsheetId": "e148e6bd",
+    "cricinfoId": "1403197",
+    "scorecardName": "PR Veer"
   },
   "jacob duffy": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845524/jacob-duffy.jpg",
@@ -1191,7 +1445,10 @@
     "statScope": "IPL",
     "mat": 6,
     "wkts": 9,
-    "econ": 10.96
+    "econ": 10.96,
+    "cricsheetId": "dadbdb68",
+    "cricinfoId": "547766",
+    "scorecardName": "JA Duffy"
   },
   "harpreet brar": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226471/harpreet-brar.jpg",
@@ -1203,7 +1460,10 @@
     "avg": 20.8,
     "sr": 120.9,
     "wkts": 37,
-    "econ": 8
+    "econ": 8,
+    "cricsheetId": "c05edf8e",
+    "cricinfoId": "1168641",
+    "scorecardName": "Harpreet Brar"
   },
   "kumar kushagra": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c594227/kumar-kushagra.jpg",
@@ -1213,7 +1473,10 @@
     "runs": 21,
     "hs": 18,
     "avg": 5.3,
-    "sr": 100
+    "sr": 100,
+    "cricsheetId": "57ca01b3",
+    "cricinfoId": "1207295",
+    "scorecardName": "Kumar Kushagra"
   },
   "auqib nabi dar": {
     "team": "Jammu & Kashmir",
@@ -1224,7 +1487,10 @@
     "avg": 14,
     "sr": 350,
     "wkts": 0,
-    "econ": 11.46
+    "econ": 11.46,
+    "cricsheetId": "7c3c0337",
+    "cricinfoId": "1159732",
+    "scorecardName": "Auqib Nabi"
   },
   "jofra archer": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848536/jofra-archer.jpg",
@@ -1236,7 +1502,10 @@
     "avg": 13,
     "sr": 144.9,
     "wkts": 84,
-    "econ": 8.22
+    "econ": 8.22,
+    "cricsheetId": "5574750c",
+    "cricinfoId": "669855",
+    "scorecardName": "JC Archer"
   },
   "anukul roy": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c593785/anukul-roy.jpg",
@@ -1248,14 +1517,20 @@
     "avg": 9.8,
     "sr": 121.9,
     "wkts": 15,
-    "econ": 8.9
+    "econ": 8.9,
+    "cricsheetId": "e4cdf230",
+    "cricinfoId": "1079839",
+    "scorecardName": "AS Roy"
   },
   "akash maharaj singh": {
     "team": "Baroda",
     "statScope": "IPL",
     "mat": 12,
     "wkts": 13,
-    "econ": 9.86
+    "econ": 9.86,
+    "cricsheetId": "b483905d",
+    "cricinfoId": "1175458",
+    "scorecardName": "Akash Singh"
   },
   "sushant mishra": {
     "team": "Jharkhand",
@@ -1265,7 +1540,10 @@
     "hs": 1,
     "sr": 33.3,
     "wkts": 2,
-    "econ": 10.58
+    "econ": 10.58,
+    "cricsheetId": "92500ad5",
+    "cricinfoId": "1175457",
+    "scorecardName": "SS Mishra"
   },
   "cooper connolly": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845942/cooper-connolly.jpg",
@@ -1275,7 +1553,10 @@
     "runs": 491,
     "hs": 107,
     "avg": 44.6,
-    "sr": 163.1
+    "sr": 163.1,
+    "cricsheetId": "fe366f34",
+    "cricinfoId": "1210488",
+    "scorecardName": "C Connolly"
   },
   "mayank yadav": {
     "team": "India",
@@ -1286,7 +1567,10 @@
     "avg": 5,
     "sr": 100,
     "wkts": 9,
-    "econ": 10.15
+    "econ": 10.15,
+    "cricsheetId": "b1ad996b",
+    "cricinfoId": "1292563",
+    "scorecardName": "MP Yadav"
   },
   "vihaan malhotra": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c826112/vihaan-malhotra.jpg",
@@ -1298,7 +1582,10 @@
     "avg": 40.3,
     "sr": 154.1,
     "wkts": 0,
-    "econ": 8.5
+    "econ": 8.5,
+    "cricsheetId": "ab302ce2",
+    "cricinfoId": "1354132",
+    "scorecardName": "VM Malhotra"
   },
   "sanju samson": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846035/sanju-samson.jpg",
@@ -1308,7 +1595,10 @@
     "runs": 5181,
     "hs": 119,
     "avg": 31.6,
-    "sr": 141.1
+    "sr": 141.1,
+    "cricsheetId": "a4cc73aa",
+    "cricinfoId": "425943",
+    "scorecardName": "SV Samson"
   },
   "virat kohli": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616517/virat-kohli.jpg",
@@ -1320,7 +1610,10 @@
     "avg": 40.4,
     "sr": 134.8,
     "wkts": 4,
-    "econ": 8.8
+    "econ": 8.8,
+    "cricsheetId": "ba607b88",
+    "cricinfoId": "253802",
+    "scorecardName": "V Kohli"
   },
   "suryakumar yadav": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846028/suryakumar-yadav.jpg",
@@ -1344,19 +1637,10 @@
     "avg": 5.3,
     "sr": 43,
     "wkts": 233,
-    "econ": 8.05
-  },
-  "mitchell marsh": {
-    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845760/mitchell-marsh.jpg",
-    "team": "Australia",
-    "statScope": "IPL",
-    "mat": 68,
-    "runs": 1855,
-    "hs": 117,
-    "avg": 30.9,
-    "sr": 148.5,
-    "wkts": 37,
-    "econ": 8.52
+    "econ": 8.05,
+    "cricsheetId": "57ee1fde",
+    "cricinfoId": "430246",
+    "scorecardName": "YS Chahal"
   },
   "marcus stoinis": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845974/marcus-stoinis.jpg",
@@ -1368,7 +1652,10 @@
     "avg": 28.7,
     "sr": 147.5,
     "wkts": 46,
-    "econ": 9.93
+    "econ": 9.93,
+    "cricsheetId": "d9273ee7",
+    "cricinfoId": "325012",
+    "scorecardName": "MP Stoinis"
   },
   "washington sundar": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616522/washington-sundar.jpg",
@@ -1380,7 +1667,10 @@
     "avg": 20.7,
     "sr": 135.4,
     "wkts": 40,
-    "econ": 7.77
+    "econ": 7.77,
+    "cricsheetId": "f19ccfad",
+    "cricinfoId": "719715",
+    "scorecardName": "Washington Sundar"
   },
   "venkatesh iyer": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226278/venkatesh-iyer.jpg",
@@ -1392,7 +1682,10 @@
     "avg": 31.6,
     "sr": 142,
     "wkts": 3,
-    "econ": 10.59
+    "econ": 10.59,
+    "cricsheetId": "a24be938",
+    "cricinfoId": "851403",
+    "scorecardName": "VR Iyer"
   },
   "wanindu hasaranga": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c847146/wanindu-hasaranga.jpg",
@@ -1404,7 +1697,10 @@
     "avg": 5.4,
     "sr": 92,
     "wkts": 46,
-    "econ": 8.41
+    "econ": 8.41,
+    "cricsheetId": "a97c8ec2",
+    "cricinfoId": "784379",
+    "scorecardName": "PWH de Silva"
   },
   "ajinkya rahane": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c332892/ajinkya-rahane.jpg",
@@ -1428,7 +1724,10 @@
     "avg": 8.3,
     "sr": 178.6,
     "wkts": 10,
-    "econ": 11.83
+    "econ": 11.83,
+    "cricsheetId": "0a67aec0",
+    "cricinfoId": "1176959",
+    "scorecardName": "Akash Deep"
   },
   "jason holder": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845501/jason-holder.jpg",
@@ -1440,7 +1739,10 @@
     "avg": 12.5,
     "sr": 123.2,
     "wkts": 70,
-    "econ": 8.58
+    "econ": 8.58,
+    "cricsheetId": "0f721006",
+    "cricinfoId": "391485",
+    "scorecardName": "JO Holder"
   },
   "abdul samad": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226276/abdul-samad.jpg",
@@ -1452,7 +1754,10 @@
     "avg": 19.5,
     "sr": 148.8,
     "wkts": 2,
-    "econ": 13.16
+    "econ": 13.16,
+    "cricsheetId": "8e514b4c",
+    "cricinfoId": "1175485",
+    "scorecardName": "Abdul Samad"
   },
   "mohsin khan": {
     "team": "Hong Kong",
@@ -1463,7 +1768,10 @@
     "avg": 5,
     "sr": 89.3,
     "wkts": 38,
-    "econ": 8.41
+    "econ": 8.41,
+    "cricsheetId": "c33d8116",
+    "cricinfoId": "1132005",
+    "scorecardName": "Mohsin Khan"
   },
   "ishant sharma": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c154520/ishant-sharma.jpg",
@@ -1475,7 +1783,10 @@
     "avg": 9.5,
     "sr": 82.6,
     "wkts": 96,
-    "econ": 8.38
+    "econ": 8.38,
+    "cricsheetId": "5bb1a1c4",
+    "cricinfoId": "236779",
+    "scorecardName": "I Sharma"
   },
   "aniket verma": {
     "team": "Madhya Pradesh",
@@ -1484,7 +1795,10 @@
     "runs": 315,
     "hs": 74,
     "avg": 21,
-    "sr": 160.7
+    "sr": 160.7,
+    "cricsheetId": "a3b0600d",
+    "cricinfoId": "1409976",
+    "scorecardName": "Aniket Verma"
   },
   "vaibhav arora": {
     "team": "Himachal Pradesh",
@@ -1495,7 +1809,10 @@
     "avg": 2.5,
     "sr": 37,
     "wkts": 47,
-    "econ": 9.74
+    "econ": 9.74,
+    "cricsheetId": "7c3b3b78",
+    "cricinfoId": "1209292",
+    "scorecardName": "VG Arora"
   },
   "ajay jadav mandal": {
     "team": "Chhattisgarh",
@@ -1506,7 +1823,10 @@
     "avg": 18.7,
     "sr": 128.6,
     "wkts": 29,
-    "econ": 7.6
+    "econ": 7.6,
+    "cricsheetId": "31ee319e",
+    "cricinfoId": "1059570",
+    "scorecardName": "Ajay Mandal"
   },
   "salil arora": {
     "team": "Punjab",
@@ -1560,7 +1880,10 @@
     "avg": 17.5,
     "sr": 165.3,
     "wkts": 207,
-    "econ": 6.79
+    "econ": 6.79,
+    "cricsheetId": "9d430b40",
+    "cricinfoId": "230558",
+    "scorecardName": "SP Narine"
   },
   "finn allen": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845498/finn-allen.jpg",
@@ -1570,7 +1893,10 @@
     "runs": 349,
     "hs": 100,
     "avg": 34.9,
-    "sr": 214.1
+    "sr": 214.1,
+    "cricsheetId": "bf74b130",
+    "cricinfoId": "959759",
+    "scorecardName": "FH Allen"
   },
   "heinrich klaasen": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c619866/heinrich-klaasen.jpg",
@@ -1580,7 +1906,10 @@
     "runs": 2104,
     "hs": 105,
     "avg": 42.1,
-    "sr": 166.7
+    "sr": 166.7,
+    "cricsheetId": "235c2bb6",
+    "cricinfoId": "436757",
+    "scorecardName": "H Klaasen"
   },
   "dewald brevis": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846104/dewald-brevis.jpg",
@@ -1591,7 +1920,10 @@
     "hs": 57,
     "avg": 25.3,
     "sr": 146,
-    "wkts": 1
+    "wkts": 1,
+    "cricsheetId": "844e79d1",
+    "cricinfoId": "1070665",
+    "scorecardName": "D Brevis"
   },
   "bhuvneshwar kumar": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c244967/bhuvneshwar-kumar.jpg",
@@ -1603,19 +1935,10 @@
     "avg": 9.3,
     "sr": 93.9,
     "wkts": 226,
-    "econ": 7.71
-  },
-  "mohammed shami": {
-    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616526/mohammed-shami.jpg",
-    "team": "India",
-    "statScope": "IPL",
-    "mat": 132,
-    "runs": 115,
-    "hs": 21,
-    "avg": 6.1,
-    "sr": 103.6,
-    "wkts": 145,
-    "econ": 8.67
+    "econ": 7.71,
+    "cricsheetId": "2e81a32d",
+    "cricinfoId": "326016",
+    "scorecardName": "B Kumar"
   },
   "matt henry": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845495/matt-henry.jpg",
@@ -1639,7 +1962,10 @@
     "avg": 14.2,
     "sr": 137.9,
     "wkts": 96,
-    "econ": 8.3
+    "econ": 8.3,
+    "cricsheetId": "23eeb873",
+    "cricinfoId": "447261",
+    "scorecardName": "DL Chahar"
   },
   "tim seifert": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845504/tim-seifert.jpg",
@@ -1649,7 +1975,10 @@
     "runs": 45,
     "hs": 21,
     "avg": 7.5,
-    "sr": 109.8
+    "sr": 109.8,
+    "cricsheetId": "4663bd23",
+    "cricinfoId": "625964",
+    "scorecardName": "TL Seifert"
   },
   "varun chakaravarthy": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846040/varun-chakaravarthy.jpg",
@@ -1670,7 +1999,10 @@
     "runs": 564,
     "hs": 66,
     "avg": 29.7,
-    "sr": 168.9
+    "sr": 168.9,
+    "cricsheetId": "84d9c311",
+    "cricinfoId": "1131978",
+    "scorecardName": "Ashutosh Sharma"
   },
   "pathum nissanka": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c847160/pathum-nissanka.jpg",
@@ -1680,7 +2012,10 @@
     "runs": 278,
     "hs": 62,
     "avg": 27.8,
-    "sr": 158.9
+    "sr": 158.9,
+    "cricsheetId": "8ee36b18",
+    "cricinfoId": "1028655",
+    "scorecardName": "P Nissanka"
   },
   "harshit rana": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616529/harshit-rana.jpg",
@@ -1692,7 +2027,10 @@
     "avg": 9.8,
     "sr": 105.4,
     "wkts": 40,
-    "econ": 9.51
+    "econ": 9.51,
+    "cricsheetId": "77b1aa15",
+    "cricinfoId": "1312645",
+    "scorecardName": "Harshit Rana"
   },
   "pat cummins": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c352460/pat-cummins.jpg",
@@ -1704,14 +2042,20 @@
     "avg": 19.5,
     "sr": 152.5,
     "wkts": 87,
-    "econ": 8.89
+    "econ": 8.89,
+    "cricsheetId": "ded9240e",
+    "cricinfoId": "489889",
+    "scorecardName": "PJ Cummins"
   },
   "abhinandan singh": {
     "team": "Uttar Pradesh",
     "statScope": "IPL",
     "mat": 3,
     "wkts": 3,
-    "econ": 12.62
+    "econ": 12.62,
+    "cricsheetId": "82c10dac",
+    "cricinfoId": "1449085",
+    "scorecardName": "Abhinandan Singh"
   },
   "tristan stubbs": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846116/tristan-stubbs.jpg",
@@ -1723,7 +2067,10 @@
     "avg": 39.2,
     "sr": 151.2,
     "wkts": 4,
-    "econ": 11.5
+    "econ": 11.5,
+    "cricsheetId": "85b3fab2",
+    "cricinfoId": "595978",
+    "scorecardName": "T Stubbs"
   },
   "axar patel": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846033/axar-patel.jpg",
@@ -1735,7 +2082,10 @@
     "avg": 21.5,
     "sr": 133.7,
     "wkts": 139,
-    "econ": 7.43
+    "econ": 7.43,
+    "cricsheetId": "2e171977",
+    "cricinfoId": "554691",
+    "scorecardName": "AR Patel"
   },
   "am ghazanfar": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c737997/am-ghazanfar.jpg",
@@ -1745,7 +2095,10 @@
     "hs": 2,
     "sr": 66.7,
     "wkts": 15,
-    "econ": 10.02
+    "econ": 10.02,
+    "cricsheetId": "9ca68676",
+    "cricinfoId": "1326798",
+    "scorecardName": "AM Ghazanfar"
   },
   "abhishek sharma": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846031/abhishek-sharma.jpg",
@@ -1757,7 +2110,10 @@
     "avg": 29.4,
     "sr": 171.3,
     "wkts": 11,
-    "econ": 9.04
+    "econ": 9.04,
+    "cricsheetId": "f29185a1",
+    "cricinfoId": "1070183",
+    "scorecardName": "Abhishek Sharma"
   },
   "urvil patel": {
     "team": "Gujarat",
@@ -1766,7 +2122,10 @@
     "runs": 197,
     "hs": 65,
     "avg": 19.7,
-    "sr": 205.2
+    "sr": 205.2,
+    "cricsheetId": "cf59b3f0",
+    "cricinfoId": "1131570",
+    "scorecardName": "Urvil Patel"
   },
   "aiden markram": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c846099/aiden-markram.jpg",
@@ -1778,7 +2137,10 @@
     "avg": 30.4,
     "sr": 135.5,
     "wkts": 6,
-    "econ": 9.61
+    "econ": 9.61,
+    "cricsheetId": "6a26221c",
+    "cricinfoId": "600498",
+    "scorecardName": "AK Markram"
   },
   "priyansh arya": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c925851/priyansh-arya.jpg",
@@ -1788,7 +2150,10 @@
     "runs": 909,
     "hs": 103,
     "avg": 29.3,
-    "sr": 193
+    "sr": 193,
+    "cricsheetId": "b5797845",
+    "cricinfoId": "1175456",
+    "scorecardName": "Priyansh Arya"
   },
   "nitish kumar reddy": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591947/nitish-kumar-reddy.jpg",
@@ -1812,7 +2177,10 @@
     "avg": 2,
     "sr": 44.4,
     "wkts": 42,
-    "econ": 8.41
+    "econ": 8.41,
+    "cricsheetId": "f834dcfc",
+    "cricinfoId": "542023",
+    "scorecardName": "L Ngidi"
   },
   "avesh khan": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c593807/avesh-khan.jpg",
@@ -1824,7 +2192,10 @@
     "avg": 17,
     "sr": 158.1,
     "wkts": 93,
-    "econ": 9.28
+    "econ": 9.28,
+    "cricsheetId": "eef2536f",
+    "cricinfoId": "694211",
+    "scorecardName": "Avesh Khan"
   },
   "ravi bishnoi": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226280/ravi-bishnoi.jpg",
@@ -1836,7 +2207,10 @@
     "avg": 3.8,
     "sr": 65.2,
     "wkts": 83,
-    "econ": 8.36
+    "econ": 8.36,
+    "cricsheetId": "df064e1a",
+    "cricinfoId": "1175441",
+    "scorecardName": "Ravi Bishnoi"
   },
   "ayush badoni": {
     "team": "Delhi",
@@ -1847,7 +2221,10 @@
     "avg": 25.6,
     "sr": 140.9,
     "wkts": 4,
-    "econ": 9.22
+    "econ": 9.22,
+    "cricsheetId": "872b03f7",
+    "cricinfoId": "1151270",
+    "scorecardName": "A Badoni"
   },
   "lockie ferguson": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845492/lockie-ferguson.jpg",
@@ -1871,7 +2248,10 @@
     "avg": 24.7,
     "sr": 142.3,
     "wkts": 31,
-    "econ": 9.97
+    "econ": 9.97,
+    "cricsheetId": "fcc21ace",
+    "cricinfoId": "1175428",
+    "scorecardName": "A Kamboj"
   },
   "tushar deshpande": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c190903/tushar-deshpande.jpg",
@@ -1883,7 +2263,10 @@
     "avg": 13.5,
     "sr": 150,
     "wkts": 55,
-    "econ": 10.11
+    "econ": 10.11,
+    "cricsheetId": "46a9bea1",
+    "cricinfoId": "822553",
+    "scorecardName": "TU Deshpande"
   },
   "dhruv jurel": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591954/dhruv-jurel.jpg",
@@ -1893,7 +2276,10 @@
     "runs": 1195,
     "hs": 81,
     "avg": 31.4,
-    "sr": 154.2
+    "sr": 154.2,
+    "cricsheetId": "bcf325d2",
+    "cricinfoId": "1175488",
+    "scorecardName": "Dhruv Jurel"
   },
   "kuldeep sen": {
     "team": "Tamil Nadu",
@@ -1903,7 +2289,10 @@
     "hs": 0,
     "sr": 0,
     "wkts": 14,
-    "econ": 9.63
+    "econ": 9.63,
+    "cricsheetId": "2e78f685",
+    "cricinfoId": "1163695",
+    "scorecardName": "KR Sen"
   },
   "ramandeep singh": {
     "team": "India",
@@ -1914,7 +2303,10 @@
     "avg": 18.7,
     "sr": 145.9,
     "wkts": 7,
-    "econ": 10.07
+    "econ": 10.07,
+    "cricsheetId": "be24ead0",
+    "cricinfoId": "1079470",
+    "scorecardName": "Ramandeep Singh"
   },
   "manish pandey": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c171022/manish-pandey.jpg",
@@ -1924,7 +2316,10 @@
     "runs": 4012,
     "hs": 114,
     "avg": 29.5,
-    "sr": 121.8
+    "sr": 121.8,
+    "cricsheetId": "93b4fc78",
+    "cricinfoId": "290630",
+    "scorecardName": "MK Pandey"
   },
   "sameer rizvi": {
     "team": "Uttar Pradesh",
@@ -1933,19 +2328,10 @@
     "runs": 424,
     "hs": 90,
     "avg": 30.3,
-    "sr": 144.7
-  },
-  "ravisrinivasan sai kishore": {
-    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226507/ravisrinivasan-sai-kishore.jpg",
-    "team": "India",
-    "statScope": "IPL",
-    "mat": 28,
-    "runs": 18,
-    "hs": 13,
-    "avg": 4.5,
-    "sr": 112.5,
-    "wkts": 33,
-    "econ": 8.99
+    "sr": 144.7,
+    "cricsheetId": "f89d3b11",
+    "cricinfoId": "1175489",
+    "scorecardName": "Sameer Rizvi"
   },
   "dushmantha chameera": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c847167/dushmantha-chameera.jpg",
@@ -1957,7 +2343,10 @@
     "avg": 13.3,
     "sr": 117.8,
     "wkts": 13,
-    "econ": 9.82
+    "econ": 9.82,
+    "cricsheetId": "327b58d3",
+    "cricinfoId": "552152",
+    "scorecardName": "PVD Chameera"
   },
   "angkrish raghuvanshi": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c626309/angkrish-raghuvanshi.jpg",
@@ -1967,7 +2356,10 @@
     "runs": 885,
     "hs": 82,
     "avg": 34,
-    "sr": 145.6
+    "sr": 145.6,
+    "cricsheetId": "d7017798",
+    "cricinfoId": "1292495",
+    "scorecardName": "A Raghuvanshi"
   },
   "kamindu mendis": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c847173/kamindu-mendis.jpg",
@@ -1987,7 +2379,10 @@
     "statScope": "IPL",
     "mat": 1,
     "wkts": 1,
-    "econ": 8
+    "econ": 8,
+    "cricsheetId": "dee07622",
+    "cricinfoId": "1339053",
+    "scorecardName": "RS Ghosh"
   },
   "arshin kulkarni": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c781896/arshin-kulkarni.jpg",
@@ -1997,14 +2392,10 @@
     "runs": 26,
     "hs": 17,
     "avg": 6.5,
-    "sr": 78.8
-  },
-  "yash raj punja": {
-    "team": "Karnataka",
-    "statScope": "IPL",
-    "mat": 8,
-    "wkts": 9,
-    "econ": 9.3
+    "sr": 78.8,
+    "cricsheetId": "2d140b79",
+    "cricinfoId": "1403153",
+    "scorecardName": "AA Kulkarni"
   },
   "shahbaz ahmed": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226473/shahbaz-ahmed.jpg",
@@ -2016,7 +2407,10 @@
     "avg": 20.8,
     "sr": 123.3,
     "wkts": 27,
-    "econ": 9.79
+    "econ": 9.79,
+    "cricsheetId": "f9e6e7ef",
+    "cricinfoId": "1159711",
+    "scorecardName": "Shahbaz Ahmed"
   },
   "rasikh salam dar": {
     "team": "Baroda",
@@ -2027,7 +2421,10 @@
     "avg": 8.6,
     "sr": 102.4,
     "wkts": 29,
-    "econ": 10.01
+    "econ": 10.01,
+    "cricsheetId": "b8527c3d",
+    "cricinfoId": "1161489",
+    "scorecardName": "Rasikh Salam"
   },
   "suryansh shedge": {
     "team": "India",
@@ -2038,14 +2435,20 @@
     "avg": 23.6,
     "sr": 163.4,
     "wkts": 0,
-    "econ": 13.33
+    "econ": 13.33,
+    "cricsheetId": "970ddd24",
+    "cricinfoId": "1339698",
+    "scorecardName": "Suryansh Shedge"
   },
   "manimaran siddharth": {
     "team": "Tamil Nadu",
     "statScope": "IPL",
     "mat": 9,
     "wkts": 9,
-    "econ": 9.13
+    "econ": 9.13,
+    "cricsheetId": "cf0ccafa",
+    "cricinfoId": "1151286",
+    "scorecardName": "M Siddharth"
   },
   "ben dwarshuis": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845955/ben-dwarshuis.jpg",
@@ -2053,7 +2456,10 @@
     "statScope": "IPL",
     "mat": 1,
     "wkts": 1,
-    "econ": 12.75
+    "econ": 12.75,
+    "cricsheetId": "e1b9f3a9",
+    "cricinfoId": "679567",
+    "scorecardName": "BJ Dwarshuis"
   },
   "ashok sharma": {
     "team": "India",
@@ -2063,7 +2469,10 @@
     "hs": 1,
     "sr": 25,
     "wkts": 6,
-    "econ": 10.86
+    "econ": 10.86,
+    "cricsheetId": "50c09020",
+    "cricinfoId": "1299879",
+    "scorecardName": "Ashok Sharma"
   },
   "mukul choudhary": {
     "team": "Rajasthan",
@@ -2072,7 +2481,10 @@
     "runs": 170,
     "hs": 54,
     "avg": 28.3,
-    "sr": 141.7
+    "sr": 141.7,
+    "cricsheetId": "1c84109e",
+    "cricinfoId": "1354217",
+    "scorecardName": "MD Choudhary"
   },
   "sarfaraz khan": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c591955/sarfaraz-khan.jpg",
@@ -2095,7 +2507,10 @@
     "avg": 24.4,
     "sr": 175.2,
     "wkts": 17,
-    "econ": 11.77
+    "econ": 11.77,
+    "cricsheetId": "c5aef772",
+    "cricinfoId": "677077",
+    "scorecardName": "R Shepherd"
   },
   "kanishk chouhan": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c826110/kanishk-chouhan.jpg",
@@ -2114,7 +2529,10 @@
     "statScope": "IPL",
     "mat": 1,
     "wkts": 0,
-    "econ": 14
+    "econ": 14,
+    "cricsheetId": "99258814",
+    "cricinfoId": "1287033",
+    "scorecardName": "Gurnoor Brar"
   },
   "luke wood": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c848539/luke-wood.jpg",
@@ -2137,7 +2555,10 @@
     "avg": 8,
     "sr": 100,
     "wkts": 25,
-    "econ": 9.58
+    "econ": 9.58,
+    "cricsheetId": "765a4731",
+    "cricinfoId": "1125688",
+    "scorecardName": "Mukesh Choudhary"
   },
   "abishek porel": {
     "team": "Bengal",
@@ -2146,7 +2567,10 @@
     "runs": 769,
     "hs": 65,
     "avg": 25.6,
-    "sr": 145.4
+    "sr": 145.4,
+    "cricsheetId": "ad3b6e95",
+    "cricinfoId": "1277545",
+    "scorecardName": "Abishek Porel"
   },
   "ravi singh": {
     "team": "Railways",
@@ -2155,7 +2579,10 @@
     "runs": 4,
     "hs": 4,
     "avg": 4,
-    "sr": 200
+    "sr": 200,
+    "cricsheetId": "548516a6",
+    "cricinfoId": "1461577",
+    "scorecardName": "Ravi Singh"
   },
   "praveen dubey": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c195872/praveen-dubey.jpg",
@@ -2167,21 +2594,30 @@
     "avg": 23,
     "sr": 69.7,
     "wkts": 2,
-    "econ": 8.54
+    "econ": 8.54,
+    "cricsheetId": "ed5a5510",
+    "cricinfoId": "777515",
+    "scorecardName": "P Dubey"
   },
   "gurjapneet singh": {
     "team": "Tamil Nadu",
     "statScope": "IPL",
     "mat": 8,
     "wkts": 4,
-    "econ": 9.26
+    "econ": 9.26,
+    "cricsheetId": "cc61ee8f",
+    "cricinfoId": "1269869",
+    "scorecardName": "Gurjapneet Singh"
   },
   "raghu sharma": {
     "team": "Punjab",
     "statScope": "IPL",
     "mat": 6,
     "wkts": 1,
-    "econ": 8.67
+    "econ": 8.67,
+    "cricsheetId": "5b615e7c",
+    "cricinfoId": "1122621",
+    "scorecardName": "Raghu Sharma"
   },
   "praful hinge": {
     "team": "Vidarbha",
@@ -2192,7 +2628,10 @@
     "avg": 3,
     "sr": 33.3,
     "wkts": 14,
-    "econ": 11.73
+    "econ": 11.73,
+    "cricsheetId": "ece7b6b3",
+    "cricinfoId": "1216167",
+    "scorecardName": "PP Hinge"
   },
   "akeal hosein": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845497/akeal-hosein.jpg",
@@ -2203,7 +2642,10 @@
     "hs": 16,
     "sr": 161.5,
     "wkts": 9,
-    "econ": 8.3
+    "econ": 8.3,
+    "cricsheetId": "4d7f517e",
+    "cricinfoId": "530812",
+    "scorecardName": "AJ Hosein"
   },
   "shivam mavi": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c155147/shivam-mavi.jpg",
@@ -2215,7 +2657,10 @@
     "avg": 5.7,
     "sr": 91.1,
     "wkts": 30,
-    "econ": 8.71
+    "econ": 8.71,
+    "cricsheetId": "c38d3503",
+    "cricinfoId": "1079848",
+    "scorecardName": "Shivam Mavi"
   },
   "madhav tiwari": {
     "statScope": "IPL",
@@ -2225,14 +2670,20 @@
     "avg": 21,
     "sr": 175,
     "wkts": 4,
-    "econ": 9.18
+    "econ": 9.18,
+    "cricsheetId": "fb5f69e4",
+    "cricinfoId": "1460385",
+    "scorecardName": "M Tiwari"
   },
   "tripurana vijay": {
     "team": "Andhra",
     "statScope": "IPL",
     "mat": 1,
     "wkts": 0,
-    "econ": 14.5
+    "econ": 14.5,
+    "cricsheetId": "51ec3919",
+    "cricinfoId": "1292527",
+    "scorecardName": "T Vijay"
   },
   "robin minz": {
     "team": "Jharkhand",
@@ -2241,7 +2692,10 @@
     "runs": 12,
     "hs": 5,
     "avg": 4,
-    "sr": 63.2
+    "sr": 63.2,
+    "cricsheetId": "bafd0398",
+    "cricinfoId": "1350762",
+    "scorecardName": "R Minz"
   },
   "manav suthar": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c1003997/manav-suthar.jpg",
@@ -2253,16 +2707,10 @@
     "avg": 1,
     "sr": 50,
     "wkts": 2,
-    "econ": 11.75
-  },
-  "smaran ravichandran": {
-    "team": "Karnataka",
-    "statScope": "IPL",
-    "mat": 6,
-    "runs": 19,
-    "hs": 9,
-    "avg": 6.3,
-    "sr": 76
+    "econ": 11.75,
+    "cricsheetId": "025c4400",
+    "cricinfoId": "1175426",
+    "scorecardName": "MJ Suthar"
   },
   "krains fuletra": {
     "team": "Saurashtra",
@@ -2282,7 +2730,10 @@
     "runs": 109,
     "hs": 31,
     "avg": 15.6,
-    "sr": 131.3
+    "sr": 131.3,
+    "cricsheetId": "d7cdefa9",
+    "cricinfoId": "956405",
+    "scorecardName": "Sarthak Ranjan"
   },
   "zakary foulkes": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c829852/zakary-foulkes.jpg",
@@ -2294,7 +2745,10 @@
     "avg": 14.3,
     "sr": 149.3,
     "wkts": 22,
-    "econ": 8.99
+    "econ": 8.99,
+    "cricsheetId": "30f92334",
+    "cricinfoId": "1202098",
+    "scorecardName": "ZGF Foulkes"
   },
   "prithvi raj yarra": {
     "team": "Bihar",
@@ -2325,7 +2779,10 @@
     "avg": 27.2,
     "sr": 170.7,
     "wkts": 1,
-    "econ": 13.67
+    "econ": 13.67,
+    "cricsheetId": "f0af99a7",
+    "cricinfoId": "698315",
+    "scorecardName": "D Ferreira"
   },
   "raj bawa": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226295/raj-bawa.jpg",
@@ -2337,7 +2794,10 @@
     "avg": 11.7,
     "sr": 109.4,
     "wkts": 2,
-    "econ": 12.5
+    "econ": 12.5,
+    "cricsheetId": "ba6b2f91",
+    "cricinfoId": "1292502",
+    "scorecardName": "RA Bawa"
   },
   "amit kumar": {
     "team": "Jharkhand",
@@ -2355,7 +2815,10 @@
     "avg": 19.2,
     "sr": 147.4,
     "wkts": 22,
-    "econ": 7.14
+    "econ": 7.14,
+    "cricsheetId": "d6cd318e",
+    "cricinfoId": "1175467",
+    "scorecardName": "Atharva Ankolekar"
   },
   "nandre burger": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616020/nandre-burger.jpg",
@@ -2367,7 +2830,10 @@
     "avg": 14,
     "sr": 155.6,
     "wkts": 21,
-    "econ": 9.67
+    "econ": 9.67,
+    "cricsheetId": "465aa633",
+    "cricinfoId": "971349",
+    "scorecardName": "N Burger"
   },
   "rahul tripathi": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c788087/rahul-tripathi.jpg",
@@ -2379,7 +2845,10 @@
     "avg": 26,
     "sr": 137.8,
     "wkts": 0,
-    "econ": 12
+    "econ": 12,
+    "cricsheetId": "77255a9e",
+    "cricinfoId": "446763",
+    "scorecardName": "RA Tripathi"
   },
   "jaydev unadkat": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c332903/jaydev-unadkat.jpg",
@@ -2391,7 +2860,10 @@
     "avg": 12.6,
     "sr": 118.9,
     "wkts": 114,
-    "econ": 8.94
+    "econ": 8.94,
+    "cricsheetId": "1e66c162",
+    "cricinfoId": "390484",
+    "scorecardName": "JD Unadkat"
   },
   "himmat singh": {
     "team": "Delhi",
@@ -2400,7 +2872,10 @@
     "runs": 92,
     "hs": 40,
     "avg": 30.7,
-    "sr": 133.3
+    "sr": 133.3,
+    "cricsheetId": "ebcfef83",
+    "cricinfoId": "805235",
+    "scorecardName": "Himmat Singh"
   },
   "nishant sindhu": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c594229/nishant-sindhu.jpg",
@@ -2410,7 +2885,10 @@
     "runs": 63,
     "hs": 22,
     "avg": 12.6,
-    "sr": 126
+    "sr": 126,
+    "cricsheetId": "3cea23da",
+    "cricinfoId": "1292506",
+    "scorecardName": "N Sindhu"
   },
   "vicky ostwal": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c781081/vicky-ostwal.jpg",
@@ -2433,7 +2911,10 @@
     "hs": 4,
     "sr": 45.5,
     "wkts": 19,
-    "econ": 9.14
+    "econ": 9.14,
+    "cricsheetId": "80b2fb19",
+    "cricinfoId": "1350768",
+    "scorecardName": "Prince Yadav"
   },
   "shivang kumar": {
     "team": "Madhya Pradesh",
@@ -2444,7 +2925,10 @@
     "avg": 8.9,
     "sr": 101.4,
     "wkts": 9,
-    "econ": 9.76
+    "econ": 9.76,
+    "cricsheetId": "7b44eb3e",
+    "cricinfoId": "1512089",
+    "scorecardName": "Shivang Kumar"
   },
   "akshat raghuwanshi": {
     "team": "Madhya Pradesh",
@@ -2453,7 +2937,10 @@
     "runs": 29,
     "hs": 18,
     "avg": 14.5,
-    "sr": 116
+    "sr": 116,
+    "cricsheetId": "d8d67045",
+    "cricinfoId": "1300795",
+    "scorecardName": "Akshat Raghuwanshi"
   },
   "brijesh sharma": {
     "team": "Jammu & Kashmir",
@@ -2463,7 +2950,10 @@
     "hs": 1,
     "sr": 50,
     "wkts": 14,
-    "econ": 9.89
+    "econ": 9.89,
+    "cricsheetId": "133bbd61",
+    "cricinfoId": "1515046",
+    "scorecardName": "Brijesh Sharma"
   },
   "matthew short": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c619877/matthew-short.jpg",
@@ -2487,7 +2977,10 @@
     "avg": 9.2,
     "sr": 124.3,
     "wkts": 20,
-    "econ": 9.22
+    "econ": 9.22,
+    "cricsheetId": "cad40f5e",
+    "cricinfoId": "596417",
+    "scorecardName": "BA Carse"
   },
   "karun nair": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c717781/karun-nair.jpg",
@@ -2497,7 +2990,10 @@
     "runs": 1712,
     "hs": 89,
     "avg": 23.5,
-    "sr": 131.3
+    "sr": 131.3,
+    "cricsheetId": "944533a5",
+    "cricinfoId": "398439",
+    "scorecardName": "KK Nair"
   },
   "jack edwards": {
     "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c801650/jack-edwards.jpg",
@@ -2509,7 +3005,10 @@
     "avg": 20,
     "sr": 146.3,
     "wkts": 4,
-    "econ": 10.05
+    "econ": 10.05,
+    "cricsheetId": "f787e0eb",
+    "cricinfoId": "1088610",
+    "scorecardName": "J Edwards"
   },
   "mangesh yadav": {
     "team": "Madhya Pradesh",
@@ -2520,24 +3019,20 @@
     "avg": 1,
     "sr": 20,
     "wkts": 0,
-    "econ": 16
+    "econ": 16,
+    "cricsheetId": "721906a8",
+    "cricinfoId": "1515303",
+    "scorecardName": "Mangesh Yadav"
   },
   "zeeshan ansari": {
     "team": "Uttar Pradesh",
     "statScope": "IPL",
     "mat": 10,
     "wkts": 6,
-    "econ": 9.84
-  },
-  "lhuan-dre pretorius": {
-    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c735979/lhuan-dre-pretorius.jpg",
-    "team": "South Africa",
-    "statScope": "IPL",
-    "mat": 2,
-    "runs": 7,
-    "hs": 7,
-    "avg": 3.5,
-    "sr": 87.5
+    "econ": 9.84,
+    "cricsheetId": "36619795",
+    "cricinfoId": "942371",
+    "scorecardName": "Zeeshan Ansari"
   },
   "naman tiwari": {
     "team": "Cyprus",
@@ -2560,16 +3055,10 @@
     "avg": 10,
     "sr": 111.1,
     "wkts": 8,
-    "econ": 6.85
-  },
-  "aman rao perala": {
-    "team": "Hyderabad (India)",
-    "statScope": "SMAT",
-    "mat": 6,
-    "runs": 148,
-    "hs": 59,
-    "avg": 24.7,
-    "sr": 151
+    "econ": 6.85,
+    "cricsheetId": "81049310",
+    "cricinfoId": "447587",
+    "scorecardName": "J Yadav"
   },
   "tejasvi dahiya": {
     "team": "Delhi",
@@ -2578,12 +3067,18 @@
     "runs": 12,
     "hs": 11,
     "avg": 6,
-    "sr": 80
+    "sr": 80,
+    "cricsheetId": "f12fe2a1",
+    "cricinfoId": "1460372",
+    "scorecardName": "T Dahiya"
   },
   "mayank rawat": {
     "team": "Delhi",
     "statScope": "IPL",
-    "mat": 1
+    "mat": 1,
+    "cricsheetId": "2b801189",
+    "cricinfoId": "1079847",
+    "scorecardName": "Mayank Rawat"
   },
   "sahil parakh": {
     "team": "Maharashtra",
@@ -2592,7 +3087,10 @@
     "runs": 46,
     "hs": 24,
     "avg": 11.5,
-    "sr": 139.4
+    "sr": 139.4,
+    "cricsheetId": "926c7443",
+    "cricinfoId": "1451028",
+    "scorecardName": "SU Parakh"
   },
   "vishnu vinod": {
     "team": "Keralam",
@@ -2601,7 +3099,10 @@
     "runs": 71,
     "hs": 30,
     "avg": 11.8,
-    "sr": 109.2
+    "sr": 109.2,
+    "cricsheetId": "0494fa6e",
+    "cricinfoId": "732293",
+    "scorecardName": "Vishnu Vinod"
   },
   "prithvi shaw": {
     "team": "India",
@@ -2610,7 +3111,10 @@
     "runs": 1892,
     "hs": 99,
     "avg": 23.9,
-    "sr": 147.5
+    "sr": 147.5,
+    "cricsheetId": "8b3e9c7c",
+    "cricinfoId": "1070168",
+    "scorecardName": "PP Shaw"
   },
   "saurabh dubey": {
     "team": "Uttar Pradesh",
@@ -2620,7 +3124,10 @@
     "hs": 38,
     "sr": 236.8,
     "wkts": 0,
-    "econ": 8
+    "econ": 8,
+    "cricsheetId": "66317b81",
+    "cricinfoId": "340017",
+    "scorecardName": "Saurabh Dubey"
   },
   "dasun shanaka": {
     "team": "Sri Lanka",
@@ -2631,7 +3138,10 @@
     "avg": 12.7,
     "sr": 123.6,
     "wkts": 1,
-    "econ": 10
+    "econ": 10,
+    "cricsheetId": "3ff033bb",
+    "cricinfoId": "437316",
+    "scorecardName": "MD Shanaka"
   },
   "bevon jacobs": {
     "team": "New Zealand",
@@ -2640,7 +3150,10 @@
     "runs": 319,
     "hs": 62,
     "avg": 31.9,
-    "sr": 144.3
+    "sr": 144.3,
+    "cricsheetId": "972f217b",
+    "cricinfoId": "1410577",
+    "scorecardName": "BJ Jacobs"
   },
   "daryl mitchell": {
     "team": "New Zealand",
@@ -2651,7 +3164,10 @@
     "avg": 27,
     "sr": 131.5,
     "wkts": 1,
-    "econ": 12.13
+    "econ": 12.13,
+    "cricsheetId": "eade4650",
+    "cricinfoId": "381743",
+    "scorecardName": "DJ Mitchell"
   },
   "jake fraser-mcgurk": {
     "team": "Australia",
@@ -2660,7 +3176,10 @@
     "runs": 385,
     "hs": 84,
     "avg": 25.7,
-    "sr": 199.5
+    "sr": 199.5,
+    "cricsheetId": "9b6e1b3f",
+    "cricinfoId": "1168049",
+    "scorecardName": "J Fraser-McGurk"
   },
   "sineth jayawardena": {
     "team": "Sri Lanka",
@@ -2669,7 +3188,10 @@
     "runs": 63,
     "hs": 38,
     "avg": 15.8,
-    "sr": 108.6
+    "sr": 108.6,
+    "cricsheetId": "e4bf3570",
+    "cricinfoId": "1302642",
+    "scorecardName": "Sineth Jayawardena"
   },
   "ben stokes": {
     "team": "England",
@@ -2680,7 +3202,10 @@
     "avg": 24.6,
     "sr": 134,
     "wkts": 28,
-    "econ": 8.64
+    "econ": 8.64,
+    "cricsheetId": "e087956b",
+    "cricinfoId": "311158",
+    "scorecardName": "BA Stokes"
   },
   "deepak hooda": {
     "team": "India",
@@ -2691,7 +3216,10 @@
     "avg": 17.6,
     "sr": 127.6,
     "wkts": 10,
-    "econ": 8.64
+    "econ": 8.64,
+    "cricsheetId": "73ad96ed",
+    "cricinfoId": "497121",
+    "scorecardName": "DJ Hooda"
   },
   "dian forrester": {
     "team": "South Africa",
@@ -2702,14 +3230,20 @@
     "avg": 27.7,
     "sr": 107.8,
     "wkts": 0,
-    "econ": 4
+    "econ": 4,
+    "cricsheetId": "23393635",
+    "cricinfoId": "696471",
+    "scorecardName": "D Forrester"
   },
   "duan jansen": {
     "team": "South Africa",
     "statScope": "IPL",
     "mat": 1,
     "wkts": 1,
-    "econ": 13.25
+    "econ": 13.25,
+    "cricsheetId": "8dc152d1",
+    "cricinfoId": "595954",
+    "scorecardName": "D Jansen"
   },
   "nathan smith": {
     "team": "New Zealand",
@@ -2730,7 +3264,10 @@
     "avg": 25,
     "sr": 166.7,
     "wkts": 12,
-    "econ": 11.02
+    "econ": 11.02,
+    "cricsheetId": "4175d211",
+    "cricinfoId": "820689",
+    "scorecardName": "SK Springer"
   },
   "connor esterhuizen": {
     "team": "South Africa",
@@ -2739,7 +3276,10 @@
     "runs": 352,
     "hs": 88,
     "avg": 39.1,
-    "sr": 150.4
+    "sr": 150.4,
+    "cricsheetId": "ef9acbcc",
+    "cricinfoId": "1070997",
+    "scorecardName": "C Esterhuizen"
   },
   "kusal mendis": {
     "team": "Sri Lanka",
@@ -2748,7 +3288,10 @@
     "runs": 20,
     "hs": 20,
     "avg": 20,
-    "sr": 200
+    "sr": 200,
+    "cricsheetId": "5d1e7582",
+    "cricinfoId": "629074",
+    "scorecardName": "BKG Mendis"
   },
   "shai hope": {
     "team": "West Indies",
@@ -2757,7 +3300,10 @@
     "runs": 183,
     "hs": 41,
     "avg": 22.9,
-    "sr": 150
+    "sr": 150,
+    "cricsheetId": "1fc6ef83",
+    "cricinfoId": "581379",
+    "scorecardName": "SD Hope"
   },
   "maheesh theekshana": {
     "team": "Sri Lanka",
@@ -2768,7 +3314,10 @@
     "avg": 5.7,
     "sr": 50,
     "wkts": 36,
-    "econ": 8.27
+    "econ": 8.27,
+    "cricsheetId": "f24c6701",
+    "cricinfoId": "1138316",
+    "scorecardName": "M Theekshana"
   },
   "mujeeb ur rahman": {
     "statScope": "IPL",
@@ -2778,7 +3327,10 @@
     "avg": 4,
     "sr": 80,
     "wkts": 20,
-    "econ": 8.34
+    "econ": 8.34,
+    "cricsheetId": "7d92277a",
+    "cricinfoId": "974109",
+    "scorecardName": "Mujeeb Ur Rahman"
   },
   "mahipal lomror": {
     "team": "Rajasthan",
@@ -2789,7 +3341,10 @@
     "avg": 18.2,
     "sr": 141.3,
     "wkts": 1,
-    "econ": 8.47
+    "econ": 8.47,
+    "cricsheetId": "da934ee8",
+    "cricinfoId": "853265",
+    "scorecardName": "MK Lomror"
   },
   "pukhraj mann": {
     "team": "Himachal Pradesh",
@@ -2798,7 +3353,10 @@
     "runs": 228,
     "hs": 66,
     "avg": 32.6,
-    "sr": 157.2
+    "sr": 157.2,
+    "cricsheetId": "4a9a8c3d",
+    "cricinfoId": "1299843",
+    "scorecardName": "Pukhraj Mann"
   },
   "uday saharan": {
     "team": "Punjab",
@@ -2807,7 +3365,10 @@
     "runs": 231,
     "hs": 73,
     "avg": 28.9,
-    "sr": 171.1
+    "sr": 171.1,
+    "cricsheetId": "09919b95",
+    "cricinfoId": "1292511",
+    "scorecardName": "UP Saharan"
   },
   "yash dhull": {
     "team": "Delhi",
@@ -2816,7 +3377,10 @@
     "runs": 16,
     "hs": 13,
     "avg": 5.3,
-    "sr": 69.6
+    "sr": 69.6,
+    "cricsheetId": "dd7e9b3b",
+    "cricinfoId": "1292498",
+    "scorecardName": "YV Dhull"
   },
   "khilan patel": {
     "team": "Gujarat",
@@ -2827,7 +3391,10 @@
     "avg": 31,
     "sr": 253.1,
     "wkts": 0,
-    "econ": 9
+    "econ": 9,
+    "cricsheetId": "de85a35e",
+    "cricinfoId": "1490148",
+    "scorecardName": "Khilan Patel"
   },
   "krish bhagat": {
     "team": "Punjab",
@@ -2838,7 +3405,10 @@
     "avg": 10,
     "sr": 47.6,
     "wkts": 0,
-    "econ": 10.5
+    "econ": 10.5,
+    "cricsheetId": "e48a4814",
+    "cricinfoId": "1454586",
+    "scorecardName": "Krish Bhagat"
   },
   "m hemanth reddy": {
     "team": "Andhra",
@@ -2849,7 +3419,10 @@
     "avg": 26.9,
     "sr": 170.1,
     "wkts": 0,
-    "econ": 14
+    "econ": 14,
+    "cricsheetId": "82eb91c3",
+    "cricinfoId": "1324459",
+    "scorecardName": "M Hemanth Reddy"
   },
   "manvanth kumar": {
     "team": "Karnataka",
@@ -2871,7 +3444,10 @@
     "avg": 16,
     "sr": 192,
     "wkts": 17,
-    "econ": 9.3
+    "econ": 9.3,
+    "cricsheetId": "889e817b",
+    "cricinfoId": "1319155",
+    "scorecardName": "SS Bajwa"
   },
   "vikalp tiwari": {
     "team": "Chhattisgarh",
@@ -2882,7 +3458,10 @@
     "avg": 39.5,
     "sr": 191.1,
     "wkts": 0,
-    "econ": 10.5
+    "econ": 10.5,
+    "cricsheetId": "16e94e65",
+    "cricinfoId": "1490397",
+    "scorecardName": "Vikalp Tiwari"
   },
   "bipin saurabh": {
     "team": "Bihar",
@@ -2891,7 +3470,10 @@
     "runs": 363,
     "hs": 84,
     "avg": 27.9,
-    "sr": 134.9
+    "sr": 134.9,
+    "cricsheetId": "4cb5e3d1",
+    "cricinfoId": "1287029",
+    "scorecardName": "Bipin Saurabh"
   },
   "mohammed azharuddeen": {
     "team": "Keralam",
@@ -2900,7 +3482,10 @@
     "runs": 884,
     "hs": 101,
     "avg": 26,
-    "sr": 137.3
+    "sr": 137.3,
+    "cricsheetId": "4ae89f36",
+    "cricinfoId": "940733",
+    "scorecardName": "Mohammed Azharuddeen"
   },
   "sdnv prasad": {
     "team": "Andhra",
@@ -2909,7 +3494,10 @@
     "runs": 231,
     "hs": 52,
     "avg": 38.5,
-    "sr": 148.1
+    "sr": 148.1,
+    "cricsheetId": "5b7c8d40",
+    "cricinfoId": "1441764",
+    "scorecardName": "SDNV Prasad"
   },
   "yash dalal": {
     "team": "Haryana",
@@ -2929,7 +3517,10 @@
     "avg": 0.7,
     "sr": 28.6,
     "wkts": 6,
-    "econ": 7.73
+    "econ": 7.73,
+    "cricsheetId": "6b3fb8f8",
+    "cricinfoId": "1155401",
+    "scorecardName": "Abhilash Shetty"
   },
   "pratyush kumar": {
     "team": "Jharkhand",
@@ -2939,7 +3530,10 @@
     "hs": 1,
     "sr": 100,
     "wkts": 3,
-    "econ": 9.4
+    "econ": 9.4,
+    "cricsheetId": "87657dc6",
+    "cricinfoId": "1540626",
+    "scorecardName": "Pratyush Kumar"
   },
   "raj limbani": {
     "team": "Baroda",
@@ -2950,7 +3544,10 @@
     "avg": 17,
     "sr": 106.3,
     "wkts": 14,
-    "econ": 7.97
+    "econ": 7.97,
+    "cricsheetId": "04d1cdd2",
+    "cricinfoId": "1410814",
+    "scorecardName": "R Limbani"
   },
   "satyanarayana raju": {
     "team": "Andhra",
@@ -2970,7 +3567,10 @@
     "hs": 1,
     "sr": 50,
     "wkts": 9,
-    "econ": 7.07
+    "econ": 7.07,
+    "cricsheetId": "5b437ef5",
+    "cricinfoId": "1562294",
+    "scorecardName": "Badal Rawat"
   },
   "bailapudi yeswanth": {
     "team": "Andhra",
@@ -2981,7 +3581,10 @@
     "avg": 0.5,
     "sr": 33.3,
     "wkts": 12,
-    "econ": 6.36
+    "econ": 6.36,
+    "cricsheetId": "13343b2e",
+    "cricinfoId": "1441778",
+    "scorecardName": "B Yeswanth"
   },
   "gurdeep singh sodhi": {
     "team": "Kenya",
@@ -2999,7 +3602,10 @@
     "statScope": "SMAT",
     "mat": 3,
     "wkts": 4,
-    "econ": 9.73
+    "econ": 9.73,
+    "cricsheetId": "a0b59259",
+    "cricinfoId": "1460378",
+    "scorecardName": "K Chadha"
   },
   "kumar kartikeya": {
     "team": "Madhya Pradesh",
@@ -3010,7 +3616,10 @@
     "avg": 3,
     "sr": 70.6,
     "wkts": 12,
-    "econ": 8.66
+    "econ": 8.66,
+    "cricsheetId": "f6d8a7ab",
+    "cricinfoId": "1159843",
+    "scorecardName": "K Kartikeya"
   },
   "shivam shukla": {
     "team": "Madhya Pradesh",
@@ -3021,7 +3630,10 @@
     "avg": 5.3,
     "sr": 72.7,
     "wkts": 6,
-    "econ": 6.68
+    "econ": 6.68,
+    "cricsheetId": "4de4c0e9",
+    "cricinfoId": "1460342",
+    "scorecardName": "Shivam Shukla"
   },
   "michael bracewell": {
     "team": "New Zealand",
@@ -3032,7 +3644,10 @@
     "avg": 29,
     "sr": 123.4,
     "wkts": 6,
-    "econ": 8.64
+    "econ": 8.64,
+    "cricsheetId": "e38bce7a",
+    "cricinfoId": "326968",
+    "scorecardName": "MG Bracewell"
   },
   "tom curran": {
     "team": "England",
@@ -3043,7 +3658,10 @@
     "avg": 25.4,
     "sr": 118.7,
     "wkts": 13,
-    "econ": 10.84
+    "econ": 10.84,
+    "cricsheetId": "e86754b2",
+    "cricinfoId": "550235",
+    "scorecardName": "TK Curran"
   },
   "wiaan mulder": {
     "team": "South Africa",
@@ -3054,21 +3672,30 @@
     "avg": 9,
     "sr": 81.8,
     "wkts": 0,
-    "econ": 16
+    "econ": 16,
+    "cricsheetId": "c96f6ac5",
+    "cricinfoId": "698189",
+    "scorecardName": "PWA Mulder"
   },
   "mahli beardman": {
     "team": "Australia",
     "statScope": "T20I",
     "mat": 1,
     "wkts": 2,
-    "econ": 8.25
+    "econ": 8.25,
+    "cricsheetId": "b5a12740",
+    "cricinfoId": "1393948",
+    "scorecardName": "M Beardman"
   },
   "sonny baker": {
     "team": "England",
     "statScope": "T20I",
     "mat": 4,
     "wkts": 6,
-    "econ": 6.06
+    "econ": 6.06,
+    "cricsheetId": "78c12883",
+    "cricinfoId": "1191192",
+    "scorecardName": "S Baker"
   },
   "spencer johnson": {
     "team": "Australia",
@@ -3079,7 +3706,10 @@
     "avg": 8,
     "sr": 66.7,
     "wkts": 7,
-    "econ": 10.33
+    "econ": 10.33,
+    "cricsheetId": "83c3e8e3",
+    "cricinfoId": "1123718",
+    "scorecardName": "SH Johnson"
   },
   "fazalhaq farooqi": {
     "statScope": "IPL",
@@ -3088,7 +3718,10 @@
     "hs": 2,
     "sr": 33.3,
     "wkts": 6,
-    "econ": 10.32
+    "econ": 10.32,
+    "cricsheetId": "e9c7f0d0",
+    "cricinfoId": "974175",
+    "scorecardName": "Fazalhaq Farooqi"
   },
   "gerald coetzee": {
     "team": "South Africa",
@@ -3099,14 +3732,20 @@
     "avg": 5.2,
     "sr": 93.9,
     "wkts": 15,
-    "econ": 10.37
+    "econ": 10.37,
+    "cricsheetId": "3204c99f",
+    "cricinfoId": "596010",
+    "scorecardName": "G Coetzee"
   },
   "will o'rourke": {
     "team": "New Zealand",
     "statScope": "IPL",
     "mat": 3,
     "wkts": 6,
-    "econ": 12.77
+    "econ": 12.77,
+    "cricsheetId": "cb9b8664",
+    "cricinfoId": "1211825",
+    "scorecardName": "W O'Rourke"
   },
   "matthew forde": {
     "team": "West Indies",
@@ -3117,7 +3756,10 @@
     "avg": 13.9,
     "sr": 141.8,
     "wkts": 22,
-    "econ": 8.61
+    "econ": 8.61,
+    "cricsheetId": "83d17bbc",
+    "cricinfoId": "1209190",
+    "scorecardName": "MW Forde"
   },
   "billy stanlake": {
     "team": "Australia",
@@ -3127,7 +3769,10 @@
     "hs": 5,
     "sr": 250,
     "wkts": 7,
-    "econ": 8.33
+    "econ": 8.33,
+    "cricsheetId": "6834d1f2",
+    "cricinfoId": "533042",
+    "scorecardName": "B Stanlake"
   },
   "umesh yadav": {
     "team": "India",
@@ -3138,7 +3783,10 @@
     "avg": 9.9,
     "sr": 103.5,
     "wkts": 144,
-    "econ": 8.49
+    "econ": 8.49,
+    "cricsheetId": "cc1e8c68",
+    "cricinfoId": "376116",
+    "scorecardName": "UT Yadav"
   },
   "andries gous": {
     "team": "United States of America",
@@ -3147,7 +3795,10 @@
     "runs": 770,
     "hs": 81,
     "avg": 30.8,
-    "sr": 142.9
+    "sr": 142.9,
+    "cricsheetId": "d1305df0",
+    "cricinfoId": "485379",
+    "scorecardName": "AGS Gous"
   },
   "aman khan": {
     "team": "Puducherry",
@@ -3158,7 +3809,10 @@
     "avg": 12.8,
     "sr": 110.6,
     "wkts": 0,
-    "econ": 13
+    "econ": 13,
+    "cricsheetId": "378daa89",
+    "cricinfoId": "1254269",
+    "scorecardName": "Aman Hakim Khan"
   },
   "kuldip yadav": {
     "team": "Mizoram",
@@ -3168,14 +3822,20 @@
     "hs": 0,
     "sr": 0,
     "wkts": 2,
-    "econ": 9.33
+    "econ": 9.33,
+    "cricsheetId": "030f3089",
+    "cricinfoId": "1206495",
+    "scorecardName": "K Yadav"
   },
   "blessing muzarabani": {
     "team": "Zimbabwe",
     "statScope": "IPL",
     "mat": 2,
     "wkts": 4,
-    "econ": 10.71
+    "econ": 10.71,
+    "cricsheetId": "449f4e3c",
+    "cricinfoId": "827051",
+    "scorecardName": "B Muzarabani"
   },
   "emanjot chahal": {
     "team": "Punjab",
@@ -3196,7 +3856,10 @@
     "hs": 2,
     "sr": 100,
     "wkts": 2,
-    "econ": 9.71
+    "econ": 9.71,
+    "cricsheetId": "402f8494",
+    "cricinfoId": "473191",
+    "scorecardName": "RJ Gleeson"
   },
   "dilshan madushanka": {
     "team": "Sri Lanka",
@@ -3204,5 +3867,1414 @@
     "mat": 1,
     "wkts": 1,
     "econ": 9
+  },
+  "sai kishore": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c226507/ravisrinivasan-sai-kishore.jpg",
+    "team": "India",
+    "statScope": "IPL",
+    "mat": 28,
+    "runs": 18,
+    "hs": 13,
+    "avg": 4.5,
+    "sr": 112.5,
+    "wkts": 33,
+    "econ": 8.99,
+    "cricsheetId": "c7a995d3",
+    "cricinfoId": "1048739",
+    "scorecardName": "R Sai Kishore"
+  },
+  "mitch marsh": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845760/mitchell-marsh.jpg",
+    "team": "Australia",
+    "statScope": "IPL",
+    "mat": 68,
+    "runs": 1855,
+    "hs": 117,
+    "avg": 30.9,
+    "sr": 148.5,
+    "wkts": 37,
+    "econ": 8.52,
+    "cricsheetId": "3d8feaf8",
+    "cricinfoId": "272450",
+    "scorecardName": "MR Marsh"
+  },
+  "mitch santner": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c845505/mitchell-santner.jpg",
+    "team": "New Zealand",
+    "statScope": "IPL",
+    "mat": 35,
+    "runs": 136,
+    "hs": 22,
+    "avg": 17,
+    "sr": 110.6,
+    "wkts": 30,
+    "econ": 7.51,
+    "cricsheetId": "e4a0deae",
+    "cricinfoId": "502714",
+    "scorecardName": "MJ Santner"
+  },
+  "mohammad shami": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c616526/mohammed-shami.jpg",
+    "team": "India",
+    "statScope": "IPL",
+    "mat": 132,
+    "runs": 115,
+    "hs": 21,
+    "avg": 6.1,
+    "sr": 103.6,
+    "wkts": 145,
+    "econ": 8.67,
+    "cricsheetId": "8cf9814c",
+    "cricinfoId": "481896",
+    "scorecardName": "Mohammed Shami"
+  },
+  "aman rao": {
+    "team": "Hyderabad (India)",
+    "statScope": "SMAT",
+    "mat": 6,
+    "runs": 148,
+    "hs": 59,
+    "avg": 24.7,
+    "sr": 151,
+    "cricsheetId": "d25e7bb5",
+    "cricinfoId": "1403261",
+    "scorecardName": "Aman Rao"
+  },
+  "lhuan-dré pretorius": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c735979/lhuan-dre-pretorius.jpg",
+    "team": "South Africa",
+    "statScope": "IPL",
+    "mat": 2,
+    "runs": 7,
+    "hs": 7,
+    "avg": 3.5,
+    "sr": 87.5,
+    "cricsheetId": "60aa2db3",
+    "cricinfoId": "1385640",
+    "scorecardName": "LG Pretorius"
+  },
+  "yash punja": {
+    "team": "Karnataka",
+    "statScope": "IPL",
+    "mat": 8,
+    "wkts": 9,
+    "econ": 9.3,
+    "cricsheetId": "02dfebbe",
+    "cricinfoId": "1515186",
+    "scorecardName": "Yash Raj Punja"
+  },
+  "thangarasu natarajan": {
+    "imageUrl": "https://static.cricbuzz.com/a/img/v1/300x300/i1/c198676/t-natarajan.jpg",
+    "team": "India",
+    "statScope": "IPL",
+    "mat": 74,
+    "runs": 4,
+    "hs": 3,
+    "sr": 57.1,
+    "wkts": 73,
+    "econ": 9.19,
+    "cricsheetId": "ce794613",
+    "cricinfoId": "802575",
+    "scorecardName": "T Natarajan"
+  },
+  "ravichandran smaran": {
+    "team": "Karnataka",
+    "statScope": "IPL",
+    "mat": 6,
+    "runs": 19,
+    "hs": 9,
+    "avg": 6.3,
+    "sr": 76,
+    "cricsheetId": "c1e53c3f",
+    "cricinfoId": "1327722",
+    "scorecardName": "R Smaran"
+  },
+  "aarya desai": {
+    "statScope": "SMAT",
+    "mat": 9,
+    "runs": 187,
+    "hs": 47,
+    "avg": 20.8,
+    "sr": 132.6,
+    "wkts": 0,
+    "econ": 11,
+    "cricsheetId": "8053c798",
+    "cricinfoId": "1353014",
+    "scorecardName": "Aarya Desai"
+  },
+  "adarsh singh": {
+    "statScope": "SMAT",
+    "mat": 4,
+    "runs": 52,
+    "hs": 29,
+    "avg": 13,
+    "sr": 115.6,
+    "cricsheetId": "fe04825d",
+    "cricinfoId": "1408678",
+    "scorecardName": "Adarsh Singh"
+  },
+  "rohan kunnummal": {
+    "statScope": "SMAT",
+    "mat": 21,
+    "runs": 668,
+    "hs": 75,
+    "avg": 35.2,
+    "sr": 132.8,
+    "cricsheetId": "a6004ded",
+    "cricinfoId": "1079382",
+    "scorecardName": "Rohan Kunnummal"
+  },
+  "salman nizar": {
+    "statScope": "SMAT",
+    "mat": 23,
+    "runs": 459,
+    "hs": 69,
+    "avg": 51,
+    "sr": 144.3,
+    "cricsheetId": "47ff3985",
+    "cricinfoId": "826349",
+    "scorecardName": "Salman Nizar"
+  },
+  "aman bhadoriya": {
+    "statScope": "SMAT",
+    "mat": 2,
+    "runs": 0,
+    "wkts": 0,
+    "econ": 6.14,
+    "cricsheetId": "1760e2c7",
+    "cricinfoId": "1292716",
+    "scorecardName": "AB Bhadoriya"
+  },
+  "arjun azad": {
+    "statScope": "SMAT",
+    "mat": 7,
+    "runs": 174,
+    "hs": 47,
+    "avg": 24.9,
+    "sr": 156.8,
+    "cricsheetId": "05f904a0",
+    "cricinfoId": "1175464",
+    "scorecardName": "Arjun Azad"
+  },
+  "aryaman singh": {
+    "statScope": "SMAT",
+    "mat": 7,
+    "runs": 36,
+    "hs": 30,
+    "avg": 18,
+    "sr": 144,
+    "wkts": 9,
+    "econ": 6.58,
+    "cricsheetId": "29d8f4f5",
+    "cricinfoId": "1319150",
+    "scorecardName": "Aryaman Singh"
+  },
+  "maxwell swaminathan": {
+    "statScope": "SMAT",
+    "mat": 7,
+    "runs": 32,
+    "hs": 28,
+    "avg": 10.7,
+    "sr": 152.4,
+    "wkts": 9,
+    "econ": 8.05,
+    "cricsheetId": "1a310194",
+    "cricinfoId": "1299925",
+    "scorecardName": "M Swaminathan"
+  },
+  "pugazhendi akash": {
+    "statScope": "SMAT",
+    "mat": 7,
+    "runs": 146,
+    "hs": 42,
+    "avg": 24.3,
+    "sr": 214.7,
+    "wkts": 3,
+    "econ": 7.18,
+    "cricsheetId": "37185bd8",
+    "cricinfoId": "1324969",
+    "scorecardName": "P Akash"
+  },
+  "ritik tada": {
+    "statScope": "SMAT",
+    "mat": 2,
+    "runs": 11,
+    "hs": 10,
+    "avg": 5.5,
+    "sr": 137.5,
+    "cricsheetId": "21b7d47e",
+    "cricinfoId": "1512088",
+    "scorecardName": "Ritik Tada"
+  },
+  "sunny sandhu": {
+    "statScope": "SMAT",
+    "mat": 4,
+    "runs": 55,
+    "hs": 44,
+    "avg": 13.8,
+    "sr": 196.4,
+    "wkts": 5,
+    "econ": 9.23,
+    "cricsheetId": "59de09fb",
+    "cricinfoId": "1320766",
+    "scorecardName": "Sunny Sandhu"
+  },
+  "yash kadam": {
+    "statScope": "SMAT",
+    "mat": 8,
+    "runs": 178,
+    "hs": 70,
+    "avg": 44.5,
+    "sr": 148.3,
+    "wkts": 13,
+    "econ": 7.97,
+    "cricsheetId": "9caa1cad",
+    "cricinfoId": "1409965",
+    "scorecardName": "YD Kadam"
+  },
+  "rakshan readdi": {
+    "statScope": "SMAT",
+    "mat": 15,
+    "runs": 8,
+    "hs": 5,
+    "avg": 8,
+    "sr": 53.3,
+    "wkts": 20,
+    "econ": 8.12,
+    "cricsheetId": "adee5bbd",
+    "cricinfoId": "1246438",
+    "scorecardName": "Rakshan Readdi"
+  },
+  "vidwath kaverappa": {
+    "statScope": "SMAT",
+    "mat": 6,
+    "runs": 0,
+    "hs": 0,
+    "avg": 0,
+    "sr": 0,
+    "wkts": 10,
+    "econ": 7.13,
+    "cricsheetId": "d4d929b0",
+    "cricinfoId": "1155262",
+    "scorecardName": "V Kaverappa"
+  },
+  "rahul raj namala": {
+    "statScope": "SMAT",
+    "mat": 1,
+    "runs": 1,
+    "hs": 1,
+    "avg": 1,
+    "sr": 14.3,
+    "cricsheetId": "34aee48b",
+    "cricinfoId": "1449098",
+    "scorecardName": "RR Namala"
+  },
+  "dev lakra": {
+    "statScope": "SMAT",
+    "mat": 4,
+    "runs": 1,
+    "hs": 1,
+    "avg": 1,
+    "sr": 100,
+    "cricsheetId": "e41832f1",
+    "cricinfoId": "1299881",
+    "scorecardName": "Dev Lakra"
+  },
+  "sairaj patil": {
+    "statScope": "SMAT",
+    "mat": 11,
+    "runs": 137,
+    "hs": 40,
+    "avg": 34.3,
+    "sr": 157.5,
+    "wkts": 12,
+    "econ": 10.27,
+    "cricsheetId": "79b35258",
+    "cricinfoId": "1079560",
+    "scorecardName": "Sairaj Patil"
+  },
+  "jitender rana": {
+    "statScope": "SMAT",
+    "mat": 4,
+    "runs": 1,
+    "hs": 1,
+    "sr": 100,
+    "wkts": 3,
+    "econ": 9.33,
+    "cricsheetId": "773340d5",
+    "cricinfoId": "1557484",
+    "scorecardName": "Jitender Rana"
+  },
+  "lalit yadav": {
+    "statScope": "SMAT",
+    "mat": 9,
+    "runs": 33,
+    "hs": 28,
+    "avg": 16.5,
+    "sr": 150,
+    "wkts": 8,
+    "econ": 9.02,
+    "cricsheetId": "e0c30d35",
+    "cricinfoId": "1060363",
+    "scorecardName": "LM Yadav"
+  },
+  "shubham khajuria": {
+    "statScope": "SMAT",
+    "mat": 26,
+    "runs": 519,
+    "hs": 73,
+    "avg": 21.6,
+    "sr": 128.8,
+    "cricsheetId": "d8a90827",
+    "cricinfoId": "543078",
+    "scorecardName": "Shubham Khajuria"
+  },
+  "atit sheth": {
+    "statScope": "SMAT",
+    "mat": 54,
+    "runs": 274,
+    "hs": 45,
+    "avg": 30.4,
+    "sr": 134.3,
+    "wkts": 73,
+    "econ": 7.91,
+    "cricsheetId": "4312e8f9",
+    "cricinfoId": "652361",
+    "scorecardName": "A Sheth"
+  },
+  "chiragvir dhindsa": {
+    "statScope": "SMAT",
+    "mat": 7,
+    "runs": 41,
+    "hs": 27,
+    "avg": 8.2,
+    "sr": 117.1,
+    "wkts": 6,
+    "econ": 5.5,
+    "cricsheetId": "48b74711",
+    "cricinfoId": "1460559",
+    "scorecardName": "CS Dhindsa"
+  },
+  "hrithik shokeen": {
+    "statScope": "IPL",
+    "mat": 13,
+    "runs": 66,
+    "hs": 25,
+    "avg": 22,
+    "sr": 101.5,
+    "wkts": 5,
+    "econ": 9.24,
+    "cricsheetId": "0c9652b0",
+    "cricinfoId": "1175423",
+    "scorecardName": "HR Shokeen"
+  },
+  "tanush kotian": {
+    "statScope": "SMAT",
+    "mat": 16,
+    "runs": 51,
+    "hs": 28,
+    "avg": 25.5,
+    "sr": 130.8,
+    "wkts": 18,
+    "econ": 6.15,
+    "cricsheetId": "5724e517",
+    "cricinfoId": "1125960",
+    "scorecardName": "Tanush Kotian"
+  },
+  "yuvraj chaudhary": {
+    "statScope": "SMAT",
+    "mat": 6,
+    "runs": 145,
+    "hs": 59,
+    "avg": 29,
+    "sr": 143.6,
+    "wkts": 2,
+    "econ": 10,
+    "cricsheetId": "1730e08e",
+    "cricinfoId": "1175463",
+    "scorecardName": "Yuvraj Chaudhary"
+  },
+  "divyansh joshi": {
+    "statScope": "SMAT",
+    "mat": 8,
+    "runs": 124,
+    "hs": 65,
+    "avg": 17.7,
+    "sr": 142.5,
+    "wkts": 0,
+    "econ": 18.92,
+    "cricsheetId": "989006c5",
+    "cricinfoId": "1207296",
+    "scorecardName": "D Joshi"
+  },
+  "r rajkumar": {
+    "statScope": "SMAT",
+    "mat": 7,
+    "runs": 109,
+    "hs": 36,
+    "avg": 15.6,
+    "sr": 165.2,
+    "wkts": 5,
+    "econ": 9.42,
+    "cricsheetId": "bf944ed9",
+    "cricinfoId": "1048869",
+    "scorecardName": "R Rajkumar"
+  },
+  "rajandeep singh": {
+    "statScope": "SMAT",
+    "mat": 6,
+    "runs": 29,
+    "hs": 14,
+    "avg": 7.3,
+    "sr": 76.3,
+    "wkts": 2,
+    "econ": 9.47,
+    "cricsheetId": "9813ef6c",
+    "cricinfoId": "1216140",
+    "scorecardName": "Rajandeep Singh"
+  },
+  "sammar gajjar": {
+    "statScope": "SMAT",
+    "mat": 8,
+    "runs": 80,
+    "hs": 49,
+    "avg": 11.4,
+    "sr": 121.2,
+    "wkts": 1,
+    "econ": 8.29,
+    "cricsheetId": "ba19f1be",
+    "cricinfoId": "1350773",
+    "scorecardName": "Sammar Gajjar"
+  },
+  "shubhang hegde": {
+    "statScope": "SMAT",
+    "mat": 3,
+    "runs": 0,
+    "hs": 0,
+    "avg": 0,
+    "sr": 0,
+    "wkts": 1,
+    "econ": 7.9,
+    "cricsheetId": "4fc7fc34",
+    "cricinfoId": "1119008",
+    "scorecardName": "S Hegde"
+  },
+  "vanshaj sharma": {
+    "statScope": "SMAT",
+    "mat": 4,
+    "runs": 5,
+    "hs": 5,
+    "avg": 5,
+    "sr": 50,
+    "wkts": 6,
+    "econ": 7.56,
+    "cricsheetId": "c99b9c89",
+    "cricinfoId": "1410595",
+    "scorecardName": "VY Sharma"
+  },
+  "harsh tyagi": {
+    "statScope": "SMAT",
+    "mat": 31,
+    "runs": 276,
+    "hs": 38,
+    "avg": 30.7,
+    "sr": 133.3,
+    "wkts": 18,
+    "econ": 7,
+    "cricsheetId": "4a15018a",
+    "cricinfoId": "1081444",
+    "scorecardName": "Harsh Tyagi"
+  },
+  "yash rathod": {
+    "statScope": "SMAT",
+    "mat": 2,
+    "runs": 75,
+    "hs": 39,
+    "avg": 37.5,
+    "sr": 133.9,
+    "cricsheetId": "5e941faa",
+    "cricinfoId": "1151269",
+    "scorecardName": "YV Rathod"
+  },
+  "jonty sidhu": {
+    "statScope": "SMAT",
+    "mat": 1,
+    "runs": 21,
+    "hs": 21,
+    "avg": 21,
+    "sr": 175,
+    "wkts": 2,
+    "econ": 3.5,
+    "cricsheetId": "b3309131",
+    "cricinfoId": "1081438",
+    "scorecardName": "Jonty Sidhu"
+  },
+  "abhinav manohar": {
+    "statScope": "IPL",
+    "mat": 27,
+    "runs": 292,
+    "hs": 43,
+    "avg": 15.4,
+    "sr": 124.3,
+    "cricsheetId": "0890552f",
+    "cricinfoId": "778963",
+    "scorecardName": "A Manohar"
+  },
+  "ashwin hebbar": {
+    "statScope": "SMAT",
+    "mat": 46,
+    "runs": 1239,
+    "hs": 103,
+    "avg": 31.8,
+    "sr": 136.6,
+    "wkts": 0,
+    "econ": 12.22,
+    "cricsheetId": "b11d8647",
+    "cricinfoId": "801019",
+    "scorecardName": "Ashwin Hebbar"
+  },
+  "atharva taide": {
+    "statScope": "IPL",
+    "mat": 10,
+    "runs": 260,
+    "hs": 66,
+    "avg": 26,
+    "sr": 146.9,
+    "wkts": 0,
+    "econ": 24,
+    "cricsheetId": "1ac746c8",
+    "cricinfoId": "1125958",
+    "scorecardName": "Atharva Taide"
+  },
+  "balasubramaniam sachin": {
+    "statScope": "SMAT",
+    "mat": 7,
+    "runs": 282,
+    "hs": 82,
+    "avg": 40.3,
+    "sr": 143.1,
+    "cricsheetId": "248dec76",
+    "cricinfoId": "1380104",
+    "scorecardName": "B Sachin"
+  },
+  "kodimela himateja": {
+    "statScope": "SMAT",
+    "mat": 6,
+    "runs": 315,
+    "hs": 81,
+    "avg": 63,
+    "sr": 159.1,
+    "wkts": 1,
+    "econ": 8,
+    "cricsheetId": "7bdcc4d2",
+    "cricinfoId": "1454578",
+    "scorecardName": "KM Himateja"
+  },
+  "shikhar mohan": {
+    "statScope": "SMAT",
+    "mat": 7,
+    "runs": 184,
+    "hs": 100,
+    "avg": 26.3,
+    "sr": 153.3,
+    "cricsheetId": "fbfa9af0",
+    "cricinfoId": "1460696",
+    "scorecardName": "SS Mohan"
+  },
+  "emanjot singh chahal": {
+    "statScope": "SMAT",
+    "mat": 4,
+    "runs": 1,
+    "hs": 1,
+    "avg": 1,
+    "sr": 25,
+    "wkts": 6,
+    "econ": 8.17,
+    "cricsheetId": "1a4900b4",
+    "cricinfoId": "1454587",
+    "scorecardName": "Emanjot Singh Chahal"
+  },
+  "karan lal": {
+    "statScope": "SMAT",
+    "mat": 14,
+    "runs": 299,
+    "hs": 82,
+    "avg": 24.9,
+    "sr": 151.8,
+    "wkts": 10,
+    "econ": 6.14,
+    "cricsheetId": "72147266",
+    "cricinfoId": "1175495",
+    "scorecardName": "Karan Lal"
+  },
+  "md kounain quraishi": {
+    "statScope": "SMAT",
+    "mat": 7,
+    "runs": 80,
+    "hs": 52,
+    "avg": 16,
+    "sr": 148.1,
+    "wkts": 2,
+    "econ": 6.38,
+    "cricsheetId": "26d4bd85",
+    "cricinfoId": "1512254",
+    "scorecardName": "Md Kounain Quraishi"
+  },
+  "nachiket bhute": {
+    "statScope": "SMAT",
+    "mat": 10,
+    "runs": 85,
+    "hs": 45,
+    "avg": 14.2,
+    "sr": 151.8,
+    "wkts": 13,
+    "econ": 8.89,
+    "cricsheetId": "5f06c5a8",
+    "cricinfoId": "1210279",
+    "scorecardName": "NN Bhute"
+  },
+  "samant jakhar": {
+    "statScope": "SMAT",
+    "mat": 7,
+    "runs": 98,
+    "hs": 33,
+    "avg": 16.3,
+    "sr": 146.3,
+    "wkts": 8,
+    "econ": 12.07,
+    "cricsheetId": "ec181c76",
+    "cricinfoId": "1512662",
+    "scorecardName": "SD Jakhar"
+  },
+  "sanvir singh": {
+    "statScope": "SMAT",
+    "mat": 22,
+    "runs": 283,
+    "hs": 55,
+    "avg": 40.4,
+    "sr": 180.3,
+    "wkts": 5,
+    "econ": 10,
+    "cricsheetId": "b0f2baf4",
+    "cricinfoId": "1132219",
+    "scorecardName": "Sanvir Singh"
+  },
+  "yudhvir singh": {
+    "statScope": "SMAT",
+    "mat": 14,
+    "runs": 82,
+    "hs": 36,
+    "avg": 10.3,
+    "sr": 210.3,
+    "wkts": 14,
+    "econ": 8.96,
+    "cricsheetId": "4885bbe6",
+    "cricinfoId": "1206052",
+    "scorecardName": "Yudhvir Singh"
+  },
+  "aryan juyal": {
+    "statScope": "SMAT",
+    "mat": 14,
+    "runs": 239,
+    "hs": 83,
+    "avg": 21.7,
+    "sr": 140.6,
+    "cricsheetId": "5f2732f7",
+    "cricinfoId": "1130300",
+    "scorecardName": "Aryan Juyal"
+  },
+  "harvansh pangalia": {
+    "statScope": "SMAT",
+    "mat": 7,
+    "runs": 193,
+    "hs": 80,
+    "avg": 32.2,
+    "sr": 152,
+    "cricsheetId": "75a16532",
+    "cricinfoId": "1450636",
+    "scorecardName": "HS Pangalia"
+  },
+  "harvik desai": {
+    "statScope": "SMAT",
+    "mat": 28,
+    "runs": 539,
+    "hs": 56,
+    "avg": 20.7,
+    "sr": 128.3,
+    "cricsheetId": "9c86350f",
+    "cricinfoId": "1070195",
+    "scorecardName": "H Desai"
+  },
+  "kunal chandela": {
+    "statScope": "SMAT",
+    "mat": 19,
+    "runs": 376,
+    "hs": 72,
+    "avg": 25.1,
+    "sr": 120.1,
+    "wkts": 0,
+    "econ": 5,
+    "cricsheetId": "d38c03d4",
+    "cricinfoId": "1121574",
+    "scorecardName": "Kunal Chandela"
+  },
+  "kunal singh rathore": {
+    "statScope": "SMAT",
+    "mat": 12,
+    "runs": 243,
+    "hs": 116,
+    "avg": 30.4,
+    "sr": 168.8,
+    "cricsheetId": "e3851766",
+    "cricinfoId": "1339031",
+    "scorecardName": "KS Rathore"
+  },
+  "ruchit ahir": {
+    "statScope": "SMAT",
+    "mat": 8,
+    "runs": 71,
+    "hs": 21,
+    "avg": 14.2,
+    "sr": 126.8,
+    "cricsheetId": "a24c3894",
+    "cricinfoId": "1395884",
+    "scorecardName": "R Ahir"
+  },
+  "chetan sakariya": {
+    "statScope": "IPL",
+    "mat": 20,
+    "runs": 20,
+    "hs": 7,
+    "avg": 3.3,
+    "sr": 64.5,
+    "wkts": 20,
+    "econ": 8.62,
+    "cricsheetId": "2cdce1be",
+    "cricinfoId": "1131754",
+    "scorecardName": "C Sakariya"
+  },
+  "harsh raj": {
+    "statScope": "SMAT",
+    "mat": 5,
+    "runs": 8,
+    "hs": 7,
+    "avg": 4,
+    "sr": 100,
+    "wkts": 9,
+    "econ": 8,
+    "cricsheetId": "18582dcd",
+    "cricinfoId": "1403211",
+    "scorecardName": "Harsh Raj"
+  },
+  "m nidheesh": {
+    "statScope": "SMAT",
+    "mat": 20,
+    "runs": 35,
+    "hs": 20,
+    "avg": 8.8,
+    "sr": 134.6,
+    "wkts": 30,
+    "econ": 8.31,
+    "cricsheetId": "96513a65",
+    "cricinfoId": "822703",
+    "scorecardName": "MD Nidheesh"
+  },
+  "safvan patel": {
+    "statScope": "SMAT",
+    "mat": 9,
+    "runs": 1,
+    "hs": 1,
+    "sr": 100,
+    "wkts": 10,
+    "econ": 9,
+    "cricsheetId": "6d797d07",
+    "cricinfoId": "1168639",
+    "scorecardName": "SD Patel"
+  },
+  "simarjeet singh": {
+    "statScope": "IPL",
+    "mat": 14,
+    "runs": 10,
+    "hs": 3,
+    "avg": 3.3,
+    "sr": 66.7,
+    "wkts": 11,
+    "econ": 10,
+    "cricsheetId": "30df8c66",
+    "cricinfoId": "1159722",
+    "scorecardName": "Simarjeet Singh"
+  },
+  "vivek shelar": {
+    "statScope": "SMAT",
+    "mat": 5,
+    "runs": 0,
+    "hs": 0,
+    "avg": 0,
+    "sr": 0,
+    "wkts": 12,
+    "econ": 8.89,
+    "cricsheetId": "386a79ff",
+    "cricinfoId": "1518676",
+    "scorecardName": "Vivek Shelar"
+  },
+  "jhathavedh subramanyan": {
+    "statScope": "SMAT",
+    "mat": 1,
+    "runs": 0,
+    "wkts": 1,
+    "econ": 6,
+    "cricsheetId": "eb19d010",
+    "cricinfoId": "919531",
+    "scorecardName": "J Subramanyan"
+  },
+  "karthik b nair": {
+    "statScope": "SMAT",
+    "mat": 10,
+    "runs": 22,
+    "hs": 13,
+    "avg": 11,
+    "sr": 91.7,
+    "wkts": 13,
+    "econ": 8.43,
+    "cricsheetId": "3dc70ddd",
+    "cricinfoId": "1273911",
+    "scorecardName": "Karthik B Nair"
+  },
+  "mohit rathee": {
+    "statScope": "IPL",
+    "mat": 1,
+    "runs": 1,
+    "hs": 1,
+    "sr": 50,
+    "wkts": 0,
+    "econ": 14.5,
+    "cricsheetId": "9a5f2863",
+    "cricinfoId": "1349361",
+    "scorecardName": "Mohit Rathee"
+  },
+  "aman mokhade": {
+    "statScope": "SMAT",
+    "mat": 4,
+    "runs": 70,
+    "hs": 68,
+    "avg": 23.3,
+    "sr": 145.8,
+    "wkts": 1,
+    "econ": 0,
+    "cricsheetId": "e2f3201a",
+    "cricinfoId": "1216158",
+    "scorecardName": "AR Mokhade"
+  },
+  "ankit kumar": {
+    "statScope": "SMAT",
+    "mat": 11,
+    "runs": 426,
+    "hs": 116,
+    "avg": 38.7,
+    "sr": 154.9,
+    "cricsheetId": "9765545f",
+    "cricinfoId": "1168733",
+    "scorecardName": "Ankit Kumar"
+  },
+  "anmolpreet singh": {
+    "statScope": "SMAT",
+    "mat": 50,
+    "runs": 1194,
+    "hs": 113,
+    "avg": 32.3,
+    "sr": 143.2,
+    "cricsheetId": "1399b39c",
+    "cricinfoId": "851261",
+    "scorecardName": "Anmolpreet Singh"
+  },
+  "manan vohra": {
+    "statScope": "IPL",
+    "mat": 56,
+    "runs": 1083,
+    "hs": 95,
+    "avg": 22.1,
+    "sr": 130.6,
+    "cricsheetId": "c03e2850",
+    "cricinfoId": "532856",
+    "scorecardName": "M Vohra"
+  },
+  "arjun rajput": {
+    "statScope": "SMAT",
+    "mat": 1,
+    "runs": 0,
+    "hs": 0,
+    "avg": 0,
+    "sr": 0,
+    "wkts": 1,
+    "econ": 12.5,
+    "cricsheetId": "ba87f6ab",
+    "cricinfoId": "1354134",
+    "scorecardName": "Arjun Rajput"
+  },
+  "kartik yadav": {
+    "statScope": "SMAT",
+    "mat": 1,
+    "runs": 0,
+    "wkts": 1,
+    "econ": 7.25,
+    "cricsheetId": "3f906330",
+    "cricinfoId": "1449094",
+    "scorecardName": "Kartik Yadav"
+  },
+  "mohit ulva": {
+    "statScope": "SMAT",
+    "mat": 2,
+    "runs": 30,
+    "hs": 22,
+    "avg": 15,
+    "sr": 157.9,
+    "wkts": 4,
+    "econ": 11.88,
+    "cricsheetId": "f301c88c",
+    "cricinfoId": "1544190",
+    "scorecardName": "MM Ulva"
+  },
+  "tripuresh singh": {
+    "statScope": "SMAT",
+    "mat": 9,
+    "runs": 24,
+    "hs": 21,
+    "avg": 4.8,
+    "sr": 120,
+    "wkts": 12,
+    "econ": 9.5,
+    "cricsheetId": "3c29632a",
+    "cricinfoId": "1460345",
+    "scorecardName": "Tripuresh Singh"
+  },
+  "varun bisht": {
+    "statScope": "SMAT",
+    "mat": 8,
+    "runs": 81,
+    "hs": 27,
+    "avg": 20.3,
+    "sr": 162,
+    "wkts": 2,
+    "econ": 9.83,
+    "cricsheetId": "c489ef5c",
+    "cricinfoId": "1512354",
+    "scorecardName": "V Bisht"
+  },
+  "dinesh bana": {
+    "statScope": "SMAT",
+    "mat": 6,
+    "runs": 74,
+    "hs": 42,
+    "avg": 14.8,
+    "sr": 160.9,
+    "cricsheetId": "224fe44d",
+    "cricinfoId": "1292500",
+    "scorecardName": "DB Bana"
+  },
+  "hardik tamore": {
+    "statScope": "SMAT",
+    "mat": 15,
+    "runs": 207,
+    "hs": 42,
+    "avg": 23,
+    "sr": 138.9,
+    "cricsheetId": "3082eac3",
+    "cricinfoId": "1212583",
+    "scorecardName": "Hardik Tamore"
+  },
+  "tushar raheja": {
+    "statScope": "SMAT",
+    "mat": 6,
+    "runs": 51,
+    "hs": 31,
+    "avg": 10.2,
+    "sr": 134.2,
+    "cricsheetId": "cd649e47",
+    "cricinfoId": "1151295",
+    "scorecardName": "Tushar Raheja"
+  },
+  "km asif": {
+    "statScope": "SMAT",
+    "mat": 28,
+    "runs": 1,
+    "hs": 1,
+    "sr": 33.3,
+    "wkts": 27,
+    "econ": 8.66,
+    "cricsheetId": "798cc28e",
+    "cricinfoId": "1083030",
+    "scorecardName": "KM Asif"
+  },
+  "sahil bhaskar": {
+    "statScope": "SMAT",
+    "mat": 2,
+    "runs": 0,
+    "hs": 0,
+    "avg": 0,
+    "sr": 0,
+    "wkts": 2,
+    "econ": 10.38,
+    "cricsheetId": "2098d644",
+    "cricinfoId": "1562269",
+    "scorecardName": "SR Bhaskar"
+  },
+  "sayan ghosh": {
+    "statScope": "SMAT",
+    "mat": 32,
+    "runs": 18,
+    "hs": 8,
+    "avg": 9,
+    "sr": 100,
+    "wkts": 45,
+    "econ": 7.36,
+    "cricsheetId": "d4b8ea98",
+    "cricinfoId": "736413",
+    "scorecardName": "Sayan Ghosh"
+  },
+  "amshi de silva": {
+    "statScope": "MLC",
+    "mat": 10,
+    "runs": 19,
+    "hs": 9,
+    "avg": 3.8,
+    "sr": 158.3,
+    "wkts": 13,
+    "econ": 8.7,
+    "cricsheetId": "dbe38f35",
+    "cricinfoId": "1194775",
+    "scorecardName": "Amshi de Silva"
+  },
+  "paul walter": {
+    "statScope": "T20 Blast",
+    "mat": 131,
+    "runs": 2263,
+    "hs": 78,
+    "avg": 24.3,
+    "sr": 146.9,
+    "wkts": 68,
+    "econ": 9.49,
+    "cricsheetId": "57590dbb",
+    "cricinfoId": "909225",
+    "scorecardName": "PI Walter"
+  },
+  "jordan thompson": {
+    "statScope": "T20 Blast",
+    "mat": 98,
+    "runs": 1100,
+    "hs": 74,
+    "avg": 20,
+    "sr": 157.1,
+    "wkts": 111,
+    "econ": 9.57,
+    "cricsheetId": "1d2f290a",
+    "cricinfoId": "766809",
+    "scorecardName": "JA Thompson"
+  },
+  "reece topley": {
+    "statScope": "T20 Blast",
+    "mat": 81,
+    "runs": 25,
+    "hs": 6,
+    "avg": 3.1,
+    "sr": 67.6,
+    "wkts": 111,
+    "econ": 8.3,
+    "cricsheetId": "8db7f47f",
+    "cricinfoId": "461632",
+    "scorecardName": "RJW Topley"
+  },
+  "james coles": {
+    "statScope": "T20 Blast",
+    "mat": 47,
+    "runs": 1030,
+    "hs": 77,
+    "avg": 29.4,
+    "sr": 144.1,
+    "wkts": 36,
+    "econ": 8.71,
+    "cricsheetId": "9c643d7b",
+    "cricinfoId": "1231590",
+    "scorecardName": "JM Coles"
+  },
+  "lizaad williams": {
+    "statScope": "SA20",
+    "mat": 21,
+    "runs": 31,
+    "hs": 17,
+    "avg": 5.2,
+    "sr": 77.5,
+    "wkts": 30,
+    "econ": 9.11,
+    "cricsheetId": "a1d95bd8",
+    "cricinfoId": "379887",
+    "scorecardName": "LB Williams"
+  },
+  "will sutherland": {
+    "statScope": "BBL",
+    "mat": 72,
+    "runs": 750,
+    "hs": 70,
+    "avg": 17.9,
+    "sr": 131.8,
+    "wkts": 43,
+    "econ": 8.86,
+    "cricsheetId": "bc2d4f2e",
+    "cricinfoId": "1076722",
+    "scorecardName": "W Sutherland"
+  },
+  "shamar joseph": {
+    "statScope": "T20I",
+    "mat": 28,
+    "runs": 39,
+    "hs": 21,
+    "sr": 169.6,
+    "wkts": 39,
+    "econ": 9.87,
+    "cricsheetId": "97290faf",
+    "cricinfoId": "1356971",
+    "scorecardName": "S Joseph"
+  },
+  "arab gul": {
+    "statScope": "ILT20",
+    "mat": 9,
+    "runs": 5,
+    "hs": 5,
+    "sr": 250,
+    "wkts": 6,
+    "econ": 7.04,
+    "cricsheetId": "aed2b202",
+    "cricinfoId": "1361613",
+    "scorecardName": "Arab Gul"
+  },
+  "matthew potts": {
+    "statScope": "T20 Blast",
+    "mat": 62,
+    "runs": 206,
+    "hs": 40,
+    "avg": 13.7,
+    "sr": 125.6,
+    "wkts": 87,
+    "econ": 8.48,
+    "cricsheetId": "894b2d25",
+    "cricinfoId": "1027781",
+    "scorecardName": "MJ Potts"
+  },
+  "chris green": {
+    "statScope": "BBL",
+    "mat": 119,
+    "runs": 831,
+    "hs": 50,
+    "avg": 15.7,
+    "sr": 133.4,
+    "wkts": 86,
+    "econ": 7.27,
+    "cricsheetId": "19b9f399",
+    "cricinfoId": "787073",
+    "scorecardName": "CJ Green"
+  },
+  "nqobani mokoena": {
+    "statScope": "SA20",
+    "mat": 10,
+    "runs": 4,
+    "hs": 4,
+    "avg": 2,
+    "sr": 66.7,
+    "wkts": 13,
+    "econ": 9.63,
+    "cricsheetId": "201facae",
+    "cricinfoId": "1414819",
+    "scorecardName": "N Mokoena"
+  },
+  "roston chase": {
+    "statScope": "CPL",
+    "mat": 78,
+    "runs": 1552,
+    "hs": 90,
+    "avg": 29.3,
+    "sr": 128.5,
+    "wkts": 71,
+    "econ": 6.96,
+    "cricsheetId": "3feda4fa",
+    "cricinfoId": "391832",
+    "scorecardName": "RL Chase"
+  },
+  "eathan bosch": {
+    "statScope": "SA20",
+    "mat": 35,
+    "runs": 173,
+    "hs": 23,
+    "avg": 10.8,
+    "sr": 105.5,
+    "wkts": 34,
+    "econ": 8.58,
+    "cricsheetId": "28d6c44d",
+    "cricinfoId": "698343",
+    "scorecardName": "E Bosch"
+  },
+  "jason smith": {
+    "statScope": "SA20",
+    "mat": 12,
+    "runs": 103,
+    "hs": 41,
+    "avg": 9.4,
+    "sr": 139.2,
+    "cricsheetId": "91cd48e0",
+    "cricinfoId": "498582",
+    "scorecardName": "JF Smith"
+  },
+  "nikhil chaudhary": {
+    "statScope": "BBL",
+    "mat": 32,
+    "runs": 693,
+    "hs": 79,
+    "avg": 26.7,
+    "sr": 142,
+    "wkts": 9,
+    "econ": 7.12,
+    "cricsheetId": "1f84183a",
+    "cricinfoId": "1079380",
+    "scorecardName": "Nikhil Chaudhary"
+  },
+  "matthew fisher": {
+    "statScope": "Super Smash",
+    "mat": 34,
+    "runs": 26,
+    "hs": 8,
+    "avg": 26,
+    "sr": 59.1,
+    "wkts": 27,
+    "econ": 9.11,
+    "cricsheetId": "7068c81e",
+    "cricinfoId": "1129635",
+    "scorecardName": "MJ Fisher"
+  },
+  "blair tickner": {
+    "statScope": "Super Smash",
+    "mat": 72,
+    "runs": 41,
+    "hs": 22,
+    "avg": 8.2,
+    "sr": 120.6,
+    "wkts": 104,
+    "econ": 8.75,
+    "cricsheetId": "48ad3373",
+    "cricinfoId": "854909",
+    "scorecardName": "BM Tickner"
+  },
+  "ottneil baartman": {
+    "statScope": "SA20",
+    "mat": 34,
+    "runs": 14,
+    "hs": 6,
+    "avg": 4.7,
+    "sr": 66.7,
+    "wkts": 61,
+    "econ": 8.32,
+    "cricsheetId": "6b9eb501",
+    "cricinfoId": "535353",
+    "scorecardName": "OEG Baartman"
+  },
+  "mohammad nabi": {
+    "statScope": "IPL",
+    "mat": 24,
+    "runs": 215,
+    "hs": 31,
+    "avg": 13.4,
+    "sr": 143.3,
+    "wkts": 15,
+    "econ": 7.44,
+    "cricsheetId": "62af8546",
+    "cricinfoId": "25913",
+    "scorecardName": "Mohammad Nabi"
+  },
+  "dunith wellalage": {
+    "statScope": "LPL",
+    "mat": 38,
+    "runs": 453,
+    "hs": 56,
+    "avg": 25.2,
+    "sr": 117.7,
+    "wkts": 39,
+    "econ": 6.95,
+    "cricsheetId": "736123bb",
+    "cricinfoId": "1152427",
+    "scorecardName": "DN Wellalage"
+  },
+  "daniel sams": {
+    "statScope": "IPL",
+    "mat": 16,
+    "runs": 44,
+    "hs": 15,
+    "avg": 4.9,
+    "sr": 100,
+    "wkts": 14,
+    "econ": 8.72,
+    "cricsheetId": "caf69bf7",
+    "cricinfoId": "826901",
+    "scorecardName": "DR Sams"
+  },
+  "riley meredith": {
+    "statScope": "IPL",
+    "mat": 18,
+    "runs": 0,
+    "hs": 0,
+    "sr": 0,
+    "wkts": 19,
+    "econ": 9.46,
+    "cricsheetId": "64775749",
+    "cricinfoId": "961713",
+    "scorecardName": "RP Meredith"
+  },
+  "keemo paul": {
+    "statScope": "CPL",
+    "mat": 94,
+    "runs": 885,
+    "hs": 65,
+    "avg": 18.8,
+    "sr": 128.8,
+    "wkts": 58,
+    "econ": 9.26,
+    "cricsheetId": "75224f22",
+    "cricinfoId": "677081",
+    "scorecardName": "KMA Paul"
+  },
+  "jayden seales": {
+    "statScope": "CPL",
+    "mat": 44,
+    "runs": 24,
+    "hs": 16,
+    "avg": 12,
+    "sr": 85.7,
+    "wkts": 33,
+    "econ": 9.1,
+    "cricsheetId": "ded9ff1e",
+    "cricinfoId": "1199304",
+    "scorecardName": "JNT Seales"
+  },
+  "david wiese": {
+    "statScope": "IPL",
+    "mat": 18,
+    "runs": 148,
+    "hs": 47,
+    "avg": 29.6,
+    "sr": 146.5,
+    "wkts": 16,
+    "econ": 8.92,
+    "cricsheetId": "aa8d28ae",
+    "cricinfoId": "221140",
+    "scorecardName": "D Wiese"
+  },
+  "dan lawrence": {
+    "statScope": "T20 Blast",
+    "mat": 114,
+    "runs": 2645,
+    "hs": 120,
+    "avg": 28.8,
+    "sr": 145.9,
+    "wkts": 49,
+    "econ": 7.49,
+    "cricsheetId": "4b685e2d",
+    "cricinfoId": "641423",
+    "scorecardName": "DW Lawrence"
   }
 }

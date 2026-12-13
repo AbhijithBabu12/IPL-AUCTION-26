@@ -98,7 +98,11 @@ export function buildStartingAuctionState({
   const firstPlayer = getNextPlayerInRound(players, 1);
 
   if (!firstPlayer) {
-    throw new AppError("Upload players before starting the auction.", 400, "NO_PLAYERS");
+    throw new AppError(
+      "This room has no players. Use Reset room to load the player pool, or ask a superadmin to push the pool to rooms.",
+      400,
+      "NO_PLAYERS",
+    );
   }
 
   return {

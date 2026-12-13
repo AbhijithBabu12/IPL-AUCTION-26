@@ -265,7 +265,7 @@ function ScoreSyncTab() {
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "flex-end", marginBottom: "1rem" }}>
           <div className="field" style={{ marginBottom: 0 }}>
             <label>Season</label>
-            <input
+            <input aria-label="Season"
               className="input"
               style={{ maxWidth: "7rem" }}
               type="text"
@@ -286,7 +286,7 @@ function ScoreSyncTab() {
         {(syncMode === "upload" || syncMode === "json") && (
           <div className="field" style={{ marginBottom: "1rem" }}>
             <label>{syncMode === "json" ? "Single match JSON" : "Full season ZIP"}</label>
-            <input
+            <input aria-label={syncMode === "json" ? "Single match JSON" : "Full season ZIP"}
               className="input"
               type="file"
               accept={syncMode === "json" ? ".json" : ".zip"}
@@ -527,7 +527,7 @@ function PointsManagementPanel() {
 
       <div className="field" style={{ marginBottom: "1rem", maxWidth: "320px" }}>
         <label>Scope</label>
-        <select
+        <select aria-label="Scope"
           className="select"
           value={selectedRoomCode}
           onChange={(e) => {
@@ -693,7 +693,7 @@ function PlayersTeamsTab() {
   }, []);
 
   if (loading) return <p className="subtle">Loading rooms…</p>;
-  if (rooms.length === 0) return <p className="subtle">No rooms found.</p>;
+  // The pool is global: it must show even before any room exists.
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
@@ -713,9 +713,13 @@ function PlayersTeamsTab() {
       <div className="panel" style={{ borderColor: "rgba(212,115,72,0.28)", background: "var(--surface-card)" }}>
         <span className="eyebrow">Per-room</span>
         <h2 style={{ marginTop: "0.4rem", marginBottom: "1rem" }}>Team Upload</h2>
+        {rooms.length === 0 ? (
+          <p className="subtle">No rooms yet.</p>
+        ) : (
+          <>
         <div className="field" style={{ marginBottom: "1rem" }}>
           <label>Room</label>
-          <select
+          <select aria-label="Room"
             className="select"
             value={selectedRoomCode}
             onChange={(e) => setSelectedRoomCode(e.target.value)}
@@ -728,6 +732,8 @@ function PlayersTeamsTab() {
           </select>
         </div>
         {selectedRoomCode && <UploadTeamsForm roomCode={selectedRoomCode} />}
+          </>
+        )}
       </div>
     </div>
   );
@@ -854,7 +860,7 @@ function PlayersPointsTab() {
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "flex-end" }}>
         <div className="field" style={{ marginBottom: 0, minWidth: "200px" }}>
           <label>Room</label>
-          <select
+          <select aria-label="Room"
             className="select"
             value={selectedRoomCode}
             onChange={(e) => setSelectedRoomCode(e.target.value)}
@@ -869,7 +875,7 @@ function PlayersPointsTab() {
         </div>
         <div className="field" style={{ marginBottom: 0, flex: 1, minWidth: "200px" }}>
           <label>Search player or IPL team</label>
-          <input
+          <input aria-label="Search player or IPL team"
             className="input"
             type="text"
             placeholder="e.g. Kohli, RCB…"
@@ -1095,7 +1101,7 @@ function ScoreCorrectionTab() {
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           <div className="field" style={{ flex: 1, minWidth: "180px", marginBottom: 0 }}>
             <label>Room</label>
-            <select
+            <select aria-label="Room"
               className="select"
               value={selectedRoomCode}
               onChange={(e) => setSelectedRoomCode(e.target.value)}
@@ -1178,7 +1184,7 @@ function ScoreCorrectionTab() {
                 {group.fields.map((field) => (
                   <div className="field" key={field.key} style={{ marginBottom: 0 }}>
                     <label style={{ fontSize: "0.78rem" }}>{field.label}</label>
-                    <input
+                    <input aria-label={field.label}
                       className="input"
                       type="number"
                       min={0}
@@ -1306,7 +1312,7 @@ function SuperadminTab() {
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
           <div className="field" style={{ flex: 1, minWidth: "220px", marginBottom: 0 }}>
             <label>Email address</label>
-            <input
+            <input aria-label="Email address"
               className="input"
               type="email"
               placeholder="user@example.com"
@@ -1328,7 +1334,7 @@ function SuperadminTab() {
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
           <div className="field" style={{ flex: 1, minWidth: "220px", marginBottom: 0 }}>
             <label>Email address</label>
-            <input
+            <input aria-label="Email address"
               className="input"
               type="email"
               placeholder="user@example.com"
@@ -1421,7 +1427,7 @@ function DangerZonePanel() {
 
       <div className="field" style={{ marginBottom: "1rem", maxWidth: "320px" }}>
         <label>Scope</label>
-        <select
+        <select aria-label="Scope"
           className="select"
           value={selectedRoomCode}
           onChange={(e) => { setSelectedRoomCode(e.target.value); setMessage(null); setError(null); }}

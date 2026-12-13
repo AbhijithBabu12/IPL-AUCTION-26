@@ -19,3 +19,6 @@ export function excelSheetNames(names: string[], reserved: string[] = []): strin
     return candidate;
   });
 }
+
+/** The sheet of the superadmin's pool export that the pool import reads. */
+export const POOL_DATA_SHEET = "System Data";

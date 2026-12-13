@@ -1,6 +1,6 @@
 /**
- * GET /api/rooms/[code]/auction-sheet — the room's player list as Excel, for
- * every member. It is also the file the offline auction upload reads back.
+ * GET /api/rooms/[code]/auction-sheet — the room's player names, IDs and team
+ * members as Excel, for every member. It is also the file the offline auction upload reads back.
  */
 import { buildAuctionSheet, type SheetLot } from "@/lib/server/auction-sheet";
 import { AppError } from "@/lib/domain/errors";
@@ -22,7 +22,7 @@ export async function GET(_request: Request, context: { params: Promise<{ code: 
     const [lots, teams, catalog] = await Promise.all([
       admin
         .from("players")
-        .select("name, role, nationality, base_price, stats, catalog_player_id, status, current_team_id, sold_price")
+        .select("name, catalog_player_id, status, current_team_id, sold_price")
         .eq("room_id", room.id)
         .order("order_index"),
       admin.from("teams").select("id, name, short_code").eq("room_id", room.id).order("created_at"),
@@ -35,7 +35,7 @@ export async function GET(_request: Request, context: { params: Promise<{ code: 
     const file = buildAuctionSheet(
       (lots.data ?? []) as SheetLot[],
       teams.data ?? [],
-      new Map(catalog.map((p) => [p.id, { iplId: p.iplId, cricbuzzId: p.cricbuzzId }])),
+      new Map(catalog.map((p) => [p.id, p.uid])),
     );
     const name = room.name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || room.code;
     return new Response(new Uint8Array(file), {

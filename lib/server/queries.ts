@@ -2,6 +2,8 @@ import { buildTeamLeaderboard } from "@/lib/domain/scoring";
 import type {
   AuctionSnapshot,
   LobbySnapshot,
+  Player,
+  PlayerCard,
   ResultsSnapshot,
   RoomSnapshot,
   UserProfile,
@@ -16,6 +18,7 @@ import {
   mapRoom,
   mapTrade,
 } from "@/lib/server/room";
+import { listCatalog } from "@/lib/server/player-pool";
 import { getAuctionLiveSnapshot } from "@/lib/server/auction-live";
 
 export async function getLobbySnapshot(
@@ -139,6 +142,17 @@ export async function getRoomSnapshot(
   };
 }
 
+/** Photo and career numbers of the room's players, from the global pool. */
+async function getPlayerCards(players: Player[]): Promise<Record<string, PlayerCard>> {
+  const names = new Set(players.map((p) => p.name));
+  const pool = await listCatalog();
+  return Object.fromEntries(
+    pool
+      .filter((p) => names.has(p.name) && (p.photoUrl || p.career))
+      .map((p) => [p.name, { photoUrl: p.photoUrl, career: p.career }]),
+  );
+}
+
 export async function getAuctionSnapshot(
   code: string,
   user: UserProfile,
@@ -166,6 +180,8 @@ export async function getAuctionSnapshot(
 
   return {
     room,
+    // A missing photo must not keep anyone out of the auction.
+    playerCards: await getPlayerCards(liveSnapshot.players).catch(() => ({})),
     teams: liveSnapshot.teams,
     players: liveSnapshot.players,
     auctionState: liveSnapshot.auctionState,

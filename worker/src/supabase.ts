@@ -16,8 +16,7 @@ export interface SupabaseEnv {
   SUPABASE_SECRET_KEY: string;
 }
 
-// Keep in step with lib/server/auction-live.ts.
-const LIVE_STAT_KEYS = ["franchise", "team", "ipl_team", "photo_url"] as const;
+const LIVE_STAT_KEYS = ["franchise", "team", "ipl_team"] as const;
 
 function slimStats(stats: Record<string, unknown> | null) {
   if (!stats) return null;

@@ -84,13 +84,28 @@ export async function POST(request: Request) {
       throw new AppError(auctionError.message, 500, "AUCTION_INIT_FAILED");
     }
 
-    // Every new room starts with the global player pool. The room still works
-    // if this fails: the superadmin can push the pool again from /admin.
+    // Every new room starts with the global player pool. A room whose fill failed was
+    // left empty and could never start, with no error shown. Try twice; then remove the
+    // room and say so, so a room always exists with its players or not at all.
     let playersAdded = 0;
-    try {
-      playersAdded = (await syncRoomFromCatalog(room.id, room.code)).added;
-    } catch (poolError) {
-      console.error("[rooms] player pool fill failed", poolError);
+    let fillError: unknown = null;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        playersAdded = (await syncRoomFromCatalog(room.id, room.code)).added;
+        fillError = null;
+        break;
+      } catch (poolError) {
+        fillError = poolError;
+        console.error(`[rooms] player pool fill failed (attempt ${attempt + 1})`, poolError);
+      }
+    }
+    if (fillError) {
+      await admin.from("rooms").delete().eq("id", room.id);
+      throw new AppError(
+        "The player list could not be loaded, so the room was not created. Try again.",
+        503,
+        "ROOM_NOT_FILLED",
+      );
     }
 
     revalidatePath("/lobby");

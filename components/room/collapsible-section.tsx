@@ -47,6 +47,7 @@ export function CollapsibleSection({
           border: "none",
           borderBottom: open ? `1px solid ${accentColor}` : "none",
           cursor: "pointer",
+          color: "var(--text)",
           textAlign: "left",
           transition: "background 0.15s",
         }}

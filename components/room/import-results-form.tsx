@@ -38,8 +38,8 @@ export function ImportResultsForm({ roomCode }: { roomCode: string }) {
     <div className="form-grid">
       <ol className="subtle" style={{ margin: 0, paddingLeft: "1.2rem", display: "grid", gap: "0.35rem" }}>
         <li>
-          <a href={`/api/rooms/${roomCode}/auction-sheet`}>Download the player list</a>: every player in this
-          room with IPL ID, Cricbuzz ID and photo.
+          <a href={`/api/rooms/${roomCode}/auction-sheet`}>Download the player list</a>: player names and IDs, and
+          who each team has.
         </li>
         <li>
           For each player your offline auction sold, fill in <span className="mono">Sold To</span> (team name) and{" "}

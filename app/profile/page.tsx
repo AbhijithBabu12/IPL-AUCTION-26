@@ -64,6 +64,7 @@ export default async function ProfilePage({
 
   return (
     <main className="shell">
+      <h1 className="sr-only">Profile</h1>
       {/* Nav */}
       <div className="nav">
         <div>

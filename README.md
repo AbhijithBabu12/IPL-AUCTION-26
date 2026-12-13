@@ -78,7 +78,7 @@ Fantasy points follow the rules in [`IPL-AUCTION-26/RULES.MD`](IPL-AUCTION-26/RU
 
 ### Teams and players
 
-- **One global player pool**, managed only by the superadmin: import the season's IPL squads and auction list from the official IPL site (with IPL ID, Cricbuzz ID and photo), or add players one by one with role, IPL team, nationality, base price and photo.
+- **One global player pool**, managed only by the superadmin: import the season's IPL squads and auction list from the official IPL site (with IPL ID, Cricbuzz ID and photo), or add players one by one with role, IPL team, nationality, base price and photo. The superadmin can export every player to Excel with photos, IDs, career and season stats. Every player has one universal ID (`PL-3F9A21C0`) mapped to the IDs of each data provider (IPL, Cricbuzz, Cricsheet, Cricinfo). "Import pool export" reads that Excel file into another installation's database, so both have the same players and IDs.
 - **Every new room starts with the pool**: all active pool players become auction lots (base price from the pool, or the room increment). Room admins cannot add or remove players.
 - Upload **teams** from CSV or Excel (PapaParse + SheetJS; dynamic import for bundle size).
 - Assign **team owners** so members manage their own squads and round-interest ballots.
@@ -89,7 +89,7 @@ Fantasy points follow the rules in [`IPL-AUCTION-26/RULES.MD`](IPL-AUCTION-26/RU
 - Season leaderboard and per-player fantasy breakdown.
 - Team-wise leaderboards, squad archive, and trade log (heavy sections open in **drawers** on demand).
 - **Export to CSV** or **Excel** (leaderboard + player stats sheets).
-- **Offline auction**: every member can download the room's player list (Excel, all pool data); a room admin uploads it back with "Sold To" and "Sold Price" filled in. Only players from the pool are accepted.
+- **Offline auction**: every member can download the room's Excel (player names, IDs and team members); a room admin uploads it back with "Sold To" and "Sold Price" filled in. Only players from the pool are accepted.
 
 ### Player stats (global, automatic)
 
@@ -118,7 +118,7 @@ A separate **global administration module** exists for **superadmin** operators 
 |------|----------------|
 | **Score sync** | Cricsheet: auto-fetch IPL ZIP, upload ZIP, or upload single match JSON. Live: RapidAPI / Cricbuzz fetch into `global_match_results`. Accept one match or bulk-accept a season; one global rebuild (`recomputeSeasonStats()`) reaches every room. |
 | **Rooms overview** | List rooms with player/team/member counts and last sync metadata. |
-| **Player pool** | Season, daily stats job switch, IPL squads + auction list import, manual add with photo upload, edit, delete, push pool to rooms, fetch or rebuild stats, recent job runs. Per-room team upload. |
+| **Player pool** | Season, daily stats job switch, IPL squads + auction list import, export all players to Excel and import such an export, manual add with photo upload, edit, delete, push pool to rooms, fetch or rebuild stats, recent job runs. Per-room team upload. |
 | **Players and points** | Per-room searchable table: rank, name, IPL team, role, sold status, fantasy team, total points. |
 | **Score correction** | Select room + player; edit individual stat fields; save via PATCH. |
 | **Points management** | Reset points for one room or all rooms; rebuild the global season stats. |
