@@ -124,6 +124,13 @@ if tonumber(team.squadCount) >= tonumber(team.squadLimit) then
   return { 0, 400, "SQUAD_FULL", "Team squad is already full." }
 end
 
+-- Price first, step second: a race loser at the 1 Cr line otherwise read
+-- "Invalid bid increment" (their step became too small) instead of the real reason.
+if currentBidStr ~= "" and incArg ~= "" and expectedAmountArg ~= ""
+  and tonumber(currentBidStr) + tonumber(incArg) ~= tonumber(expectedAmountArg) then
+  return { 0, 409, "PRICE_CHANGED", "The price changed. Check the new price and bid again." }
+end
+
 local nextBidAmount
 if currentBidStr == "" then
   nextBidAmount = basePrice
@@ -179,8 +186,12 @@ local nextBids = {
     persisted = false,
   }
 }
-for i = 1, math.min(11, #oldBids) do
-  table.insert(nextBids, oldBids[i])
+-- Keep every unsaved bid until flushRedisAuctionToDb writes it; a plain cap of 11 dropped
+-- the oldest bids of a long war (15 bids stored 12). Saved bids still trim to 11.
+for i = 1, #oldBids do
+  if i <= 11 or oldBids[i].persisted ~= true then
+    table.insert(nextBids, oldBids[i])
+  end
 end
 
 redis.call(
@@ -551,6 +562,18 @@ export async function ensureRedisAuctionReady(roomId: string, timerSeconds: numb
   return true;
 }
 
+// A Redis timeout does not mean a script failed: Redis may have run it and only the
+// reply was late. Falling back to the database then refused a bid Redis had already
+// saved ("price changed" for a bid that counted). Fall back only when the command can
+// never have reached Redis (no ready connection when it was sent).
+function liveCommandOutcomeUnknown(action: string): AppError {
+  return new AppError(
+    `No answer from the server about your ${action}. Check the screen before you try again.`,
+    503,
+    "LIVE_OUTCOME_UNKNOWN",
+  );
+}
+
 export async function placeBidInRedis({
   roomId,
   timerSeconds,
@@ -578,6 +601,8 @@ export async function placeBidInRedis({
   const redis = getLiveCommandRedis();
   if (!redis) return null;
 
+  const bidId = crypto.randomUUID();
+  const readyAtSend = redis.status === "ready";
   const execBid = async () => {
     const now = new Date();
     return (await redis.eval(
@@ -592,7 +617,7 @@ export async function placeBidInRedis({
       expectedPlayerId ?? "",
       expectedAmount !== undefined ? String(expectedAmount) : "",
       String(now.getTime()),
-      crypto.randomUUID(),
+      bidId,
       now.toISOString(),
       roomId,
       String(REDIS_LIVE_TTL_SECONDS),
@@ -608,8 +633,35 @@ export async function placeBidInRedis({
     }
   } catch (error) {
     if (error instanceof AppError) throw error;
-    console.warn("[redis-auction] placeBid failed, falling back:", error instanceof Error ? error.message : error);
-    return null;
+    if (!readyAtSend) {
+      console.warn("[redis-auction] placeBid: Redis not connected, falling back:", error instanceof Error ? error.message : error);
+      return null;
+    }
+    // The script may have run. Redis answers one connection in order, so this read
+    // runs after it: our bid id in the list means it was saved.
+    console.warn("[redis-auction] placeBid: no reply, checking the outcome:", error instanceof Error ? error.message : error);
+    let outcome: Array<string | null>;
+    try {
+      outcome = await redis.hmget(stateKey(roomId), "bids", "version", "expiresAtMs", "timerSeconds");
+    } catch {
+      throw liveCommandOutcomeUnknown("bid");
+    }
+    const saved = (JSON.parse(outcome[0] ?? "[]") as RedisBidEntry[]).find((bid) => bid.id === bidId);
+    if (saved) {
+      return {
+        amount: saved.amount,
+        version: Number(outcome[1]),
+        expiresAt: new Date(Number(outcome[2])).toISOString(),
+        playerId: saved.playerId,
+        timerSeconds: Number(outcome[3] ?? timerSeconds),
+      };
+    }
+    // Not saved, so it never ran: running it once more cannot double the bid.
+    try {
+      res = await execBid();
+    } catch {
+      throw liveCommandOutcomeUnknown("bid");
+    }
   }
 
   const ok = Number(res[0]);
@@ -669,6 +721,7 @@ export async function voteSkipInRedis({
       String(REDIS_LIVE_TTL_SECONDS),
     )) as Array<string | number>;
 
+  const readyAtSend = redis.status === "ready";
   let res: Array<string | number>;
   try {
     res = await execSkip();
@@ -678,7 +731,8 @@ export async function voteSkipInRedis({
     }
   } catch (error) {
     if (error instanceof AppError) throw error;
-    console.warn("[redis-auction] voteSkip failed, falling back:", error instanceof Error ? error.message : error);
+    console.warn("[redis-auction] voteSkip failed:", error instanceof Error ? error.message : error);
+    if (readyAtSend) throw liveCommandOutcomeUnknown("skip vote");
     return null;
   }
 
@@ -789,6 +843,7 @@ export async function pauseAuctionInRedis(
       String(REDIS_LIVE_TTL_SECONDS),
     )) as Array<string | number>;
 
+  const readyAtSend = redis.status === "ready";
   try {
     let res = await execPause();
     if (Number(res[0]) === -1) {
@@ -811,7 +866,8 @@ export async function pauseAuctionInRedis(
     return { pausedState: snap.auctionState, bids: snap.bids };
   } catch (error) {
     if (error instanceof AppError) throw error;
-    console.warn("[redis-auction] pause failed, falling back:", error instanceof Error ? error.message : error);
+    console.warn("[redis-auction] pause failed:", error instanceof Error ? error.message : error);
+    if (readyAtSend) throw liveCommandOutcomeUnknown("pause");
     return null;
   }
 }

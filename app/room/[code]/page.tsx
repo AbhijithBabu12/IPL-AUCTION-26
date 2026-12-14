@@ -10,7 +10,7 @@ import {
 } from "@/components/wabi-sabi-ornaments";
 
 import { ImportResultsForm } from "@/components/room/import-results-form";
-import { LoadDefaultPlayersPanel } from "@/components/room/load-default-players-panel";
+import { ResetRoomPanel } from "@/components/room/reset-room-panel";
 import { MyTeamPanel } from "@/components/room/my-team-panel";
 import { ReadinessPanel } from "@/components/room/readiness-panel";
 import { RoomInvitePanel } from "@/components/room/room-invite-panel";
@@ -26,7 +26,6 @@ import { SquadBoard } from "@/components/auction/squad-board";
 import { SoldPlayerShowcase } from "@/components/sold-player-showcase";
 import { UserAvatar } from "@/components/profile/user-avatar";
 import { hasSecretKeyEnv } from "@/lib/config";
-import { defaultPlayerPoolCount } from "@/lib/default-player-pool";
 import { auctionPhaseLabel } from "@/lib/domain/types";
 import { requireSessionUser } from "@/lib/server/auth";
 import { getRoomSnapshot } from "@/lib/server/queries";
@@ -107,6 +106,9 @@ export default async function RoomPage({
               teams={snapshot.teams}
             />
           ) : null}
+          <a className="button ghost" href={`/api/rooms/${snapshot.room.code}/auction-sheet`}>
+            Player list (Excel)
+          </a>
           <ActionLink className="button ghost" href="/lobby" pendingLabel="Opening…">
             Lobby
           </ActionLink>
@@ -370,22 +372,16 @@ export default async function RoomPage({
         </div>
       </section>
 
-      {snapshot.currentMember.isAdmin && (
-        <LoadDefaultPlayersPanel
-          existingPlayerCount={snapshot.players.length}
-          poolCount={defaultPlayerPoolCount}
-          roomCode={snapshot.room.code}
-        />
-      )}
+      {snapshot.currentMember.isAdmin && <ResetRoomPanel roomCode={snapshot.room.code} />}
 
       {snapshot.currentMember.isAdmin && (
         <div style={{ marginTop: "1rem" }}>
           <DrawerSection
-            title="Import past results"
-            eyebrow="Bulk upload"
+            title="Upload offline auction"
+            eyebrow="Excel"
             summary={
               <span className="subtle" style={{ fontSize: "0.82rem" }}>
-                Upload a completed auction sheet to fill teams, players, and squads in one step.
+                Fill the player list with your offline auction&apos;s sales and upload it to set every team and squad.
               </span>
             }
             accentColor="rgba(235, 226, 212, 0.14)"

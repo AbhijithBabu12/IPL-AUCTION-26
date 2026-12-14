@@ -5,6 +5,7 @@ import { AppError } from "@/lib/domain/errors";
 import { handleRouteError } from "@/lib/server/api";
 import { requireApiUserId } from "@/lib/server/auth";
 import { notifyWorkerRoomSync } from "@/lib/server/live-worker";
+import { syncRoomFromCatalog } from "@/lib/server/player-pool";
 import { invalidateRoomCache, requireRoomAdmin } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -17,6 +18,16 @@ export async function POST(
     const userId = await requireApiUserId();
     const { room } = await requireRoomAdmin(code, userId);
     const admin = getSupabaseAdminClient();
+
+    // The reset deletes the room's players; only the global pool can bring players back.
+    const { count: poolCount, error: poolError } = await admin
+      .from("player_catalog")
+      .select("id", { count: "exact", head: true })
+      .eq("is_active", true);
+    if (poolError) throw new AppError(poolError.message, 500, "CATALOG_FETCH_FAILED");
+    if (!poolCount) {
+      throw new AppError("The global player pool is empty, so the room cannot be refilled. Nothing was changed.", 400, "POOL_EMPTY");
+    }
 
     const { data: stateRow, error: stateFetchError } = await admin
       .from("auction_state")
@@ -82,13 +93,15 @@ export async function POST(
       throw new AppError(teamResetError.message, 500, "TEAM_RESET_FAILED");
     }
 
+    const pool = await syncRoomFromCatalog(room.id, room.code);
+
     await notifyWorkerRoomSync(room.id, { force: true });
     await invalidateRoomCache(room.id, room.code, { keepWorkerSync: true });
     revalidatePath(`/room/${room.code}`);
     revalidatePath(`/auction/${room.code}`);
     revalidatePath(`/results/${room.code}`);
 
-    return NextResponse.json({ ok: true, phase: "WAITING", version: nextVersion });
+    return NextResponse.json({ ok: true, phase: "WAITING", version: nextVersion, players: pool.added });
   } catch (error) {
     return handleRouteError(error);
   }

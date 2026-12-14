@@ -202,8 +202,10 @@ export async function claimOnce(key: string, ttlMs: number): Promise<boolean> {
  * subscribed connection refuses. ioredis then drops the connection, and messages
  * are lost.
  */
+// The live auction runs in the Cloudflare worker (LIVE_WORKER_URL), or on the database
+// without it. Redis only caches by default; its live-auction path is opt-in.
 export function isRedisLiveAuctionEnabled(): boolean {
-  return Boolean(process.env.REDIS_URL) && process.env.REDIS_LIVE_AUCTION !== "0";
+  return Boolean(process.env.REDIS_URL) && process.env.REDIS_LIVE_AUCTION === "1";
 }
 
 /** Command Redis connection for atomic live-bidding scripts, ignoring cache circuit-breaker. */

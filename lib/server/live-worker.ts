@@ -92,15 +92,26 @@ export async function forwardCommandToWorker<T>(
     throw new AppError("Live worker is not configured.", 500, "FEATURE_DISABLED");
   }
 
-  const response = await fetch(`${base}/internal/rooms/${roomId}/command`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${secret}`,
-    },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(10_000),
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${base}/internal/rooms/${roomId}/command`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${secret}`,
+      },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch {
+    // No reply does not mean the worker did nothing: the command may have run.
+    // Say so instead of a generic error, so the user checks before trying again.
+    throw new AppError(
+      "No answer from the server. Check the screen before you try again.",
+      503,
+      "LIVE_OUTCOME_UNKNOWN",
+    );
+  }
 
   const data = (await response.json().catch(() => ({}))) as Record<string, unknown>;
   if (!response.ok) {

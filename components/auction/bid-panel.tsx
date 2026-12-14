@@ -235,8 +235,10 @@ function AdminBidPanel({
                 {isLeading ? (
                   <motion.span
                     className="pill highlight"
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
+                    // Scale only: fading in from opacity 0 left the text unreadable mid-fade
+                    // (contrast 3.65, below WCAG AA 4.5).
+                    initial={{ scale: 0.8 }}
+                    animate={{ scale: 1 }}
                     transition={spring.bouncy}
                     style={{ fontSize: "0.75rem" }}
                   >

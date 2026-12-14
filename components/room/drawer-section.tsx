@@ -52,6 +52,7 @@ export function DrawerSection({
           border: "none",
           borderBottom: open ? `1px solid ${accentColor}` : "none",
           cursor: "pointer",
+          color: "var(--text)",
           textAlign: "left",
           transition: "background 0.15s",
           flexWrap: "wrap",
@@ -63,7 +64,7 @@ export function DrawerSection({
           </span>
         )}
         <span
-          style={{ fontWeight: 600, fontSize: "1rem", flex: 1, color: "var(--foreground, #fff)", minWidth: 0 }}
+          style={{ fontWeight: 600, fontSize: "1rem", flex: 1, color: "var(--text)", minWidth: 0 }}
         >
           {title}
         </span>

@@ -332,6 +332,17 @@ async function placeBidWithoutRpc({
     throw new AppError("That player is closed. Check the new player and bid again.", 409, "PLAYER_CHANGED");
   }
 
+  // Price first, step second: a race loser at the 1 Cr line otherwise read
+  // "Invalid bid increment" (their step became too small) instead of the real reason.
+  if (
+    expectedAmount !== undefined &&
+    increment !== undefined &&
+    auctionState.currentBid !== null &&
+    auctionState.currentBid + increment !== expectedAmount
+  ) {
+    throw new AppError("The price changed. Check the new price and bid again.", 409, "PRICE_CHANGED");
+  }
+
   const { nextExpiresAt } = validateBidPlacement({
     room,
     auctionState,

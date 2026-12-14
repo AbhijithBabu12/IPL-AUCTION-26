@@ -91,7 +91,8 @@ async function loadSnapshot(
 
   const bids =
     redisSnap && (redisSnap.dirty || redisSnap.bids.length > 0)
-      ? redisSnap.bids.map((bid) => ({
+      ? // Redis keeps every unsaved bid; screens only show the latest 12.
+        redisSnap.bids.slice(0, 12).map((bid) => ({
           id: bid.id,
           roomId: bid.roomId,
           playerId: bid.playerId,

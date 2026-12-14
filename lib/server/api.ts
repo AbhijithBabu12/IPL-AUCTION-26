@@ -67,6 +67,24 @@ function toClientMessage(status: number, code: string, originalMessage: string):
     "ROSTER_NOT_REPLACED",
     "ROOM_NOT_EMPTY",
     "RATE_LIMITED",
+    // Global player pool (migration 018)
+    "PLAYER_EXISTS",
+    "API_NOT_CONFIGURED",
+    "BAD_PHOTO_TYPE",
+    "PHOTO_TOO_LARGE",
+    "POOL_IS_GLOBAL",
+    "POOL_EMPTY",
+    "BAD_POOL_FILE",
+    "ROOM_NOT_FILLED",
+    "LIVE_OUTCOME_UNKNOWN",
+    // IPL import job and offline auction upload (migration 019)
+    "IPL_FEED_FAILED",
+    "NOT_A_PLAYER_LIST",
+    "UNKNOWN_PLAYERS",
+    "SOLD_TWICE",
+    "BAD_PRICE",
+    "PURSE_EXCEEDED",
+    "SQUAD_FULL",
   ]);
 
   if (safePassthrough.has(code)) {

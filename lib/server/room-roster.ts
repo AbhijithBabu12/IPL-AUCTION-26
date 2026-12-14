@@ -18,6 +18,9 @@ export type RosterPlayer = {
   order_index: number;
   team_name: string | null;
   sold_price: number | null;
+  /** Kept by migration 019; ignored by older databases. */
+  nationality?: string | null;
+  catalog_player_id?: string | null;
 };
 
 /**

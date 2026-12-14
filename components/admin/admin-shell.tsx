@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toErrorMessage } from "@/lib/utils";
 import { auctionPhaseLabel } from "@/lib/domain/types";
-import { AdminPlayersForm } from "@/components/admin/admin-players-form";
+import { PlayerPoolPanel } from "@/components/admin/player-pool-panel";
 import { UploadTeamsForm } from "@/components/room/upload-teams-form";
 import { DrawerSection } from "@/components/room/drawer-section";
 import { HankoSeal, KintsugiCorner, KintsugiSeam, SumiLandscapeWatermark } from "@/components/wabi-sabi-ornaments";
@@ -265,7 +265,7 @@ function ScoreSyncTab() {
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "flex-end", marginBottom: "1rem" }}>
           <div className="field" style={{ marginBottom: 0 }}>
             <label>Season</label>
-            <input
+            <input aria-label="Season"
               className="input"
               style={{ maxWidth: "7rem" }}
               type="text"
@@ -286,7 +286,7 @@ function ScoreSyncTab() {
         {(syncMode === "upload" || syncMode === "json") && (
           <div className="field" style={{ marginBottom: "1rem" }}>
             <label>{syncMode === "json" ? "Single match JSON" : "Full season ZIP"}</label>
-            <input
+            <input aria-label={syncMode === "json" ? "Single match JSON" : "Full season ZIP"}
               className="input"
               type="file"
               accept={syncMode === "json" ? ".json" : ".zip"}
@@ -491,7 +491,7 @@ function PointsManagementPanel() {
       const res = await fetch("/api/admin/recalculate-points", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(scope ? { roomCode: scope } : {}),
+        body: JSON.stringify({}),
       });
       const data = (await res.json()) as {
         ok: boolean;
@@ -522,12 +522,12 @@ function PointsManagementPanel() {
       <p className="subtle" style={{ marginBottom: "1rem", fontSize: "0.88rem" }}>
         <strong>Reset points</strong> zeroes player stats but keeps match data — follow with Update Points to rebuild.
         <br />
-        <strong>Update points</strong> rebuilds from all accepted match results.
+        <strong>Update points</strong> rebuilds the global season stats from all accepted matches and copies them into every room.
       </p>
 
       <div className="field" style={{ marginBottom: "1rem", maxWidth: "320px" }}>
         <label>Scope</label>
-        <select
+        <select aria-label="Scope"
           className="select"
           value={selectedRoomCode}
           onChange={(e) => {
@@ -595,7 +595,7 @@ function PointsManagementPanel() {
           disabled={busy}
           type="button"
         >
-          {recalculating ? "Recalculating…" : `Update points — ${scopeLabel}`}
+          {recalculating ? "Recalculating…" : "Update points — all rooms"}
         </button>
       </div>
 
@@ -693,7 +693,7 @@ function PlayersTeamsTab() {
   }, []);
 
   if (loading) return <p className="subtle">Loading rooms…</p>;
-  if (rooms.length === 0) return <p className="subtle">No rooms found.</p>;
+  // The pool is global: it must show even before any room exists.
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
@@ -702,19 +702,24 @@ function PlayersTeamsTab() {
         <span className="eyebrow">Global — affects every room</span>
         <h2 style={{ marginTop: "0.4rem", marginBottom: "0.5rem" }}>Player Pool</h2>
         <p className="subtle" style={{ marginBottom: "1rem", fontSize: "0.88rem" }}>
-          The player list is shared across all rooms. Uploading here pushes to every room simultaneously.
-          Room admins cannot modify this list.
+          The one player list for the whole app. Every new room starts with the players marked
+          &quot;in pool&quot;. Room admins cannot change it. Match stats are summed here once and
+          copied into every room, so each team gets the points of the players it bought.
         </p>
-        <AdminPlayersForm />
+        <PlayerPoolPanel />
       </div>
 
       {/* Per-room team upload */}
       <div className="panel" style={{ borderColor: "rgba(212,115,72,0.28)", background: "var(--surface-card)" }}>
         <span className="eyebrow">Per-room</span>
         <h2 style={{ marginTop: "0.4rem", marginBottom: "1rem" }}>Team Upload</h2>
+        {rooms.length === 0 ? (
+          <p className="subtle">No rooms yet.</p>
+        ) : (
+          <>
         <div className="field" style={{ marginBottom: "1rem" }}>
           <label>Room</label>
-          <select
+          <select aria-label="Room"
             className="select"
             value={selectedRoomCode}
             onChange={(e) => setSelectedRoomCode(e.target.value)}
@@ -727,6 +732,8 @@ function PlayersTeamsTab() {
           </select>
         </div>
         {selectedRoomCode && <UploadTeamsForm roomCode={selectedRoomCode} />}
+          </>
+        )}
       </div>
     </div>
   );
@@ -853,7 +860,7 @@ function PlayersPointsTab() {
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "flex-end" }}>
         <div className="field" style={{ marginBottom: 0, minWidth: "200px" }}>
           <label>Room</label>
-          <select
+          <select aria-label="Room"
             className="select"
             value={selectedRoomCode}
             onChange={(e) => setSelectedRoomCode(e.target.value)}
@@ -868,7 +875,7 @@ function PlayersPointsTab() {
         </div>
         <div className="field" style={{ marginBottom: 0, flex: 1, minWidth: "200px" }}>
           <label>Search player or IPL team</label>
-          <input
+          <input aria-label="Search player or IPL team"
             className="input"
             type="text"
             placeholder="e.g. Kohli, RCB…"
@@ -1068,9 +1075,11 @@ function ScoreCorrectionTab() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ roomCode: selectedRoomCode, playerId: selectedPlayerId, stats: merged }),
       });
-      const data = (await res.json()) as { ok: boolean; error?: string };
+      const data = (await res.json()) as { ok: boolean; error?: string; global?: boolean; roomsUpdated?: number };
       if (!res.ok || !data.ok) throw new Error(data.error ?? "Save failed.");
-      setMessage("Stats saved.");
+      setMessage(data.global
+        ? `Stats saved for every room of the season (${data.roomsUpdated ?? 0} rooms changed).`
+        : "Stats saved for this room only (player is not in the global pool).");
       setPlayers((prev) =>
         prev.map((p) => (p.id === selectedPlayerId ? { ...p, stats: merged } : p)),
       );
@@ -1092,7 +1101,7 @@ function ScoreCorrectionTab() {
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           <div className="field" style={{ flex: 1, minWidth: "180px", marginBottom: 0 }}>
             <label>Room</label>
-            <select
+            <select aria-label="Room"
               className="select"
               value={selectedRoomCode}
               onChange={(e) => setSelectedRoomCode(e.target.value)}
@@ -1175,7 +1184,7 @@ function ScoreCorrectionTab() {
                 {group.fields.map((field) => (
                   <div className="field" key={field.key} style={{ marginBottom: 0 }}>
                     <label style={{ fontSize: "0.78rem" }}>{field.label}</label>
-                    <input
+                    <input aria-label={field.label}
                       className="input"
                       type="number"
                       min={0}
@@ -1303,7 +1312,7 @@ function SuperadminTab() {
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
           <div className="field" style={{ flex: 1, minWidth: "220px", marginBottom: 0 }}>
             <label>Email address</label>
-            <input
+            <input aria-label="Email address"
               className="input"
               type="email"
               placeholder="user@example.com"
@@ -1325,7 +1334,7 @@ function SuperadminTab() {
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
           <div className="field" style={{ flex: 1, minWidth: "220px", marginBottom: 0 }}>
             <label>Email address</label>
-            <input
+            <input aria-label="Email address"
               className="input"
               type="email"
               placeholder="user@example.com"
@@ -1418,7 +1427,7 @@ function DangerZonePanel() {
 
       <div className="field" style={{ marginBottom: "1rem", maxWidth: "320px" }}>
         <label>Scope</label>
-        <select
+        <select aria-label="Scope"
           className="select"
           value={selectedRoomCode}
           onChange={(e) => { setSelectedRoomCode(e.target.value); setMessage(null); setError(null); }}
@@ -1485,122 +1494,10 @@ function DangerZonePanel() {
 }
 
 function SettingsTab() {
-  const [flags, setFlags] = useState<{ user_score_fetch: boolean } | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function load() {
-      try {
-        const res = await fetch("/api/admin/settings");
-        const data = (await res.json()) as { ok: boolean; flags?: { user_score_fetch: boolean } };
-        if (data.ok && data.flags) setFlags(data.flags);
-      } catch { /* ignore */ } finally {
-        setLoading(false);
-      }
-    }
-    void load();
-  }, []);
-
-  async function toggle(flag: "user_score_fetch", value: boolean) {
-    setSaving(true);
-    setMessage(null);
-    setError(null);
-    try {
-      const res = await fetch("/api/admin/settings", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ [flag]: value }),
-      });
-      const data = (await res.json()) as { ok: boolean; flags?: typeof flags; error?: string };
-      if (!res.ok || !data.ok) throw new Error(data.error ?? "Save failed.");
-      if (data.flags) setFlags(data.flags);
-      setMessage("Settings saved.");
-    } catch (err) {
-      setError(toErrorMessage(err));
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  if (loading) return <div className="subtle" style={{ padding: "2rem" }}>Loading settings…</div>;
-
+  // The old "User Score Updates" switch is gone: since migration 018 points
+  // update globally (Player Pool tab → daily stats job), never per room.
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-      <div
-        className="panel"
-        style={{ borderColor: "rgba(212,115,72,0.28)", background: "var(--surface-card)" }}
-      >
-        <span className="eyebrow">Feature Flags</span>
-        <h2 style={{ marginTop: "0.4rem", marginBottom: "0.5rem" }}>User Permissions</h2>
-        <p className="subtle" style={{ marginBottom: "1.25rem", fontSize: "0.88rem" }}>
-          Control which features are accessible to regular room members.
-        </p>
-
-        {message && <div className="notice success" style={{ marginBottom: "0.75rem" }}>{message}</div>}
-        {error   && <div className="notice warning" style={{ marginBottom: "0.75rem" }}>{error}</div>}
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "1rem",
-            borderRadius: "8px",
-            border: "1px solid var(--border)",
-            background: "var(--surface-inset)",
-          }}
-        >
-          <div>
-            <div style={{ fontWeight: 600, fontSize: "0.95rem", marginBottom: "0.2rem" }}>
-              User Score Updates
-            </div>
-            <div className="subtle" style={{ fontSize: "0.82rem" }}>
-              When ON — all room members see &ldquo;Update Scores&rdquo; on the results page.
-              <br />
-              When OFF — hidden for regular members. Room admins always see it regardless.
-            </div>
-          </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={!!flags?.user_score_fetch}
-            disabled={saving || !flags}
-            onClick={() => flags && void toggle("user_score_fetch", !flags.user_score_fetch)}
-            style={{
-              marginLeft: "1.5rem",
-              flexShrink: 0,
-              width: "52px",
-              height: "28px",
-              borderRadius: "14px",
-              border: "none",
-              cursor: saving ? "not-allowed" : "pointer",
-              background: flags?.user_score_fetch ? "#d47348" : "rgba(235,226,212,0.14)",
-              position: "relative",
-              transition: "background 0.2s",
-              opacity: saving ? 0.6 : 1,
-            }}
-            aria-label={flags?.user_score_fetch ? "Disable user score updates" : "Enable user score updates"}
-          >
-            <span
-              style={{
-                position: "absolute",
-                top: "3px",
-                left: flags?.user_score_fetch ? "26px" : "3px",
-                width: "22px",
-                height: "22px",
-                borderRadius: "50%",
-                background: "#fff",
-                transition: "left 0.2s",
-                display: "block",
-              }}
-            />
-          </button>
-        </div>
-      </div>
-
       <DangerZonePanel />
     </div>
   );
