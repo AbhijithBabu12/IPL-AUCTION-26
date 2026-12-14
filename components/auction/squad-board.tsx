@@ -4,8 +4,9 @@ import { memo, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 
-import type { AuctionPhase, Player, RoomMember, SquadEntry, Team } from "@/lib/domain/types";
+import type { AuctionPhase, Player, PlayerCard, PlayerCards, RoomMember, SquadEntry, Team } from "@/lib/domain/types";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { PlayerLine } from "@/components/room/player-line";
 import { formatCurrencyShort } from "@/lib/utils";
 
 export interface DroppedPlayerInfo {
@@ -28,12 +29,14 @@ async function releasePlayer(
 function PlayerRow({
   entry,
   player,
+  card,
   canRelease,
   roomCode,
   onDropped,
 }: {
   entry: SquadEntry;
   player: Player | null;
+  card: PlayerCard | undefined;
   canRelease: boolean;
   roomCode: string;
   onDropped?: (info: DroppedPlayerInfo) => void;
@@ -83,8 +86,9 @@ function PlayerRow({
   return (
     <>
       <div className="squad-player-row" style={{ gap: "0.4rem" }}>
-        <span className="squad-player-name">{player?.name ?? "Unknown"}</span>
-        <span className="squad-player-role">{player?.role ?? ""}</span>
+        <span className="squad-player-name">
+          <PlayerLine card={card} name={player?.name ?? "Unknown"} role={player?.role ?? ""} size={34} />
+        </span>
         <span className="squad-player-price">{formatCurrencyShort(entry.purchasePrice)}</span>
         {canRelease ? (
           <button
@@ -163,6 +167,7 @@ function TeamSection({
   owner,
   entries,
   players,
+  playerCards,
   canRelease,
   roomCode,
   onPlayerDropped,
@@ -171,6 +176,7 @@ function TeamSection({
   owner: RoomMember | null;
   entries: SquadEntry[];
   players: Map<string, Player>;
+  playerCards: PlayerCards;
   canRelease: boolean;
   roomCode: string;
   onPlayerDropped?: (info: DroppedPlayerInfo) => void;
@@ -302,6 +308,7 @@ function TeamSection({
                 return (
                   <PlayerRow
                     canRelease={canRelease}
+                    card={playerCards[entry.playerId]}
                     entry={entry}
                     key={entry.id}
                     player={player ?? null}
@@ -329,6 +336,7 @@ function SquadBoardView({
   members = [],
   squads,
   players,
+  playerCards,
   roomCode,
   currentUserId,
   isAdmin = false,
@@ -340,6 +348,7 @@ function SquadBoardView({
   members?: RoomMember[];
   squads: SquadEntry[];
   players: Player[];
+  playerCards: PlayerCards;
   roomCode: string;
   phase?: AuctionPhase;
   currentUserId: string | null;
@@ -368,6 +377,7 @@ function SquadBoardView({
             entries={entries}
             key={team.id}
             owner={owner}
+            playerCards={playerCards}
             players={playerById}
             roomCode={roomCode}
             team={team}

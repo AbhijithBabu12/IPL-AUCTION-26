@@ -84,7 +84,8 @@ export default async function RoomPage({
         teamCode: team?.shortCode ?? "?",
         teamName: team?.name ?? null,
         amount: entry.purchasePrice,
-        role: player?.role ?? null,
+        role: player?.role ?? "",
+        card: snapshot.playerCards[entry.playerId],
       };
     });
 
@@ -101,6 +102,7 @@ export default async function RoomPage({
           {snapshot.currentMember.isAdmin ? (
             <RoomAuctionExportButton
               room={snapshot.room}
+              playerCards={snapshot.playerCards}
               players={snapshot.players}
               squads={snapshot.squads}
               teams={snapshot.teams}
@@ -216,6 +218,7 @@ export default async function RoomPage({
                         isAdmin
                         owner={snapshot.members.find((m) => m.userId === user.id) ?? null}
                         phase={snapshot.auctionState?.phase ?? "WAITING"}
+                        playerCards={snapshot.playerCards}
                         players={snapshot.players}
                         roomCode={snapshot.room.code}
                         squads={snapshot.squads}
@@ -247,6 +250,7 @@ export default async function RoomPage({
                       isAdmin={false}
                       owner={snapshot.members.find((m) => m.userId === user.id) ?? null}
                       phase={snapshot.auctionState?.phase ?? "WAITING"}
+                      playerCards={snapshot.playerCards}
                       players={snapshot.players}
                       roomCode={snapshot.room.code}
                       squads={snapshot.squads}
@@ -274,6 +278,7 @@ export default async function RoomPage({
               isAdmin={snapshot.currentMember.isAdmin}
               members={snapshot.members}
               phase={snapshot.auctionState?.phase ?? "WAITING"}
+              playerCards={snapshot.playerCards}
               players={snapshot.players}
               roomCode={snapshot.room.code}
               squadSize={snapshot.room.squadSize}
@@ -413,6 +418,7 @@ export default async function RoomPage({
               isAdmin
               members={snapshot.members}
               phase={snapshot.auctionState?.phase ?? "WAITING"}
+              playerCards={snapshot.playerCards}
               players={snapshot.players}
               roomCode={snapshot.room.code}
               scrollable={false}
@@ -460,6 +466,7 @@ export default async function RoomPage({
               roomCode={snapshot.room.code}
               squads={snapshot.squads}
               teams={snapshot.teams}
+              playerCards={snapshot.playerCards}
               players={snapshot.players}
               trades={snapshot.trades}
             />

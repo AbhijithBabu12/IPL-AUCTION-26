@@ -1,8 +1,8 @@
 /**
  * GET /api/cron/player-stats
  *
- * The daily stats job (vercel.json → crons). Vercel sends
- * "Authorization: Bearer $CRON_SECRET". Without CRON_SECRET set, the route refuses.
+ * The daily match updates. The timer in our database calls it (lib/server/match-timer.ts)
+ * with "Authorization: Bearer $CRON_SECRET". Without CRON_SECRET set, the route refuses.
  *
  * Fetches newly finished IPL match scorecards, rebuilds the global season stats
  * and copies them into every room, so each team's points follow its players.

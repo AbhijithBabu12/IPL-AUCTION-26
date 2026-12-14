@@ -2,11 +2,14 @@
  * Moves the global player pool between two databases: the superadmin's Excel
  * export carries these records, and the import of another installation reads
  * them. The universal player ID is what makes the two pools match afterwards.
+ * The photos are pictures in the same file; they arrive after the records
+ * (POST /api/admin/player-pool/photos).
  */
 import { z } from "zod";
 
 import { AppError } from "@/lib/domain/errors";
-import { getPoolSettings, listCatalog, updatePoolSettings, type CatalogPlayer } from "@/lib/server/player-pool";
+import { isStoredPhoto } from "@/lib/server/player-photos";
+import { getPoolSettings, listCatalog, requirePoolSchema, updatePoolSettings, type CatalogPlayer } from "@/lib/server/player-pool";
 import { normalizeName } from "@/lib/server/score-push";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -18,9 +21,10 @@ export const poolRecordSchema = z.object({
   name: z.string().trim().min(1).max(120),
   role: z.string().trim().min(1).max(60),
   iplTeam: text,
+  /** Not in files made before 14 December 2026. */
+  formerTeam: text.optional(),
   nationality: text,
   basePrice: z.number().int().min(0).max(1_000_000_000).nullable(),
-  photoUrl: z.string().max(1000).regex(/^https:\/\//i).nullable(),
   cricbuzzImageId: text,
   aliases: z.array(z.string().max(120)).max(20),
   battingStyle: text,
@@ -77,8 +81,8 @@ export async function readPoolTransfer(): Promise<{ transfer: PoolTransfer; play
         seasonEnd: settings.seasonEnd,
       },
       players: players.map((p) => ({
-        uid: p.uid, name: p.name, role: p.role, iplTeam: p.iplTeam, nationality: p.nationality, basePrice: p.basePrice,
-        photoUrl: p.photoUrl, cricbuzzImageId: p.cricbuzzImageId, aliases: p.aliases, battingStyle: p.battingStyle,
+        uid: p.uid, name: p.name, role: p.role, iplTeam: p.iplTeam, formerTeam: p.formerTeam, nationality: p.nationality, basePrice: p.basePrice,
+        cricbuzzImageId: p.cricbuzzImageId, aliases: p.aliases, battingStyle: p.battingStyle,
         bowlingStyle: p.bowlingStyle, providerIds: p.providerIds, career: p.career as Record<string, string | number> | null,
         isActive: p.isActive, source: p.source, seasons: seasons.get(p.id) ?? {},
       })),
@@ -88,10 +92,12 @@ export async function readPoolTransfer(): Promise<{ transfer: PoolTransfer; play
 
 /**
  * Make this pool match the file. A player is recognised by universal ID, then by
- * a shared provider ID, then by a unique name; he then takes the file's universal
- * ID. Players only this pool has are kept.
+ * a shared provider ID, then by a unique name, and then takes the file's universal
+ * ID. Players only this pool has are kept. A photo in our own storage stays until
+ * the file's photo replaces it; a link to another website is dropped.
  */
 export async function importPoolTransfer({ settings, players }: PoolTransfer) {
+  await requirePoolSchema();
   const admin = getSupabaseAdminClient();
   const existing = await listCatalog();
   const byUid = new Map(existing.map((p) => [p.uid, p]));
@@ -115,12 +121,21 @@ export async function importPoolTransfer({ settings, players }: PoolTransfer) {
   });
 
   const toRow = (r: PoolTransfer["players"][number]) => ({
-    player_uid: r.uid, name: r.name, role: r.role, ipl_team: r.iplTeam, nationality: r.nationality, base_price: r.basePrice,
-    photo_url: r.photoUrl, cricbuzz_image_id: r.cricbuzzImageId, aliases: r.aliases, batting_style: r.battingStyle,
+    player_uid: r.uid, name: r.name, role: r.role, ipl_team: r.iplTeam, former_team: r.formerTeam ?? null, nationality: r.nationality, base_price: r.basePrice,
+    cricbuzz_image_id: r.cricbuzzImageId, aliases: r.aliases, batting_style: r.battingStyle,
     bowling_style: r.bowlingStyle, provider_ids: r.providerIds, career_stats: r.career, is_active: r.isActive, source: r.source,
   });
-  const updates = players.flatMap((r, i) => (matched.has(i) ? [{ id: matched.get(i)!.id, ...toRow(r) }] : []));
+  const updates = players.flatMap((r, i) => {
+    const old = matched.get(i);
+    return old ? [{ id: old.id, ...toRow(r), photo_url: isStoredPhoto(old.photoUrl) ? old.photoUrl : null }] : [];
+  });
   const inserts = players.filter((_, i) => !matched.has(i)).map(toRow);
+  // A corrected ID can move from one player to another (Cricbuzz 8257 did). An ID belongs to one
+  // player only, so the old owner must lose it before the new owner is saved.
+  const moved = players.flatMap((r, i) =>
+    Object.entries(matched.get(i)?.providerIds ?? {}).some(([k, v]) => r.providerIds[k] !== v) ? [matched.get(i)!.id] : [],
+  );
+  if (moved.length) must(await admin.from("player_catalog").update({ provider_ids: {} }).in("id", moved));
   if (updates.length) must(await admin.from("player_catalog").upsert(updates, { onConflict: "id" }));
   if (inserts.length) must(await admin.from("player_catalog").insert(inserts));
 

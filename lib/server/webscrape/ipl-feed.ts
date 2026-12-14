@@ -5,7 +5,8 @@
  *   /{season}/teams             → { data: { teams: [{ shortName: "CSK" }] } }
  *   /{season}/squad?team=CSK    → { data: { players: [{ id, displayName, nationality, role, capped, squadStatus }] } }
  *   /{season}/to-be-auctioned   → { data: { players: [{ id, displayName, nationality, role, capped, basePrice, status }] } }
- * basePrice is in crore (0.3 = ₹30 L).
+ * basePrice is in crore (0.3 = ₹30 L). A released or traded player also has
+ * previousTeam: { shortName: "RR" } (checked 2026-12-14: 63 of 282 in the auction, 16 in squads).
  */
 
 const BASE = "https://www.iplt20.com/api/bff/auction";
@@ -19,6 +20,8 @@ export interface IplFeedPlayer {
   capped: boolean;
   /** Team code for squad players; null for players still to be auctioned. */
   team: string | null;
+  /** Team code of the season before, for a player who was released or traded. */
+  formerTeam: string | null;
   /** Official auction base price in rupees; null for squad players. */
   basePrice: number | null;
 }
@@ -31,6 +34,7 @@ interface FeedPlayer {
   capped?: unknown;
   basePrice?: unknown;
   status?: unknown;
+  previousTeam?: { shortName?: unknown } | null;
 }
 
 async function feed<T>(path: string): Promise<T> {
@@ -56,6 +60,7 @@ function toPlayer(p: FeedPlayer, team: string | null): IplFeedPlayer | null {
     nationality: typeof p.nationality === "string" && p.nationality.trim() ? p.nationality.trim() : null,
     capped: p.capped === true,
     team,
+    formerTeam: typeof p.previousTeam?.shortName === "string" ? p.previousTeam.shortName : null,
     basePrice: team === null && crore > 0 ? Math.round(crore * 10_000_000) : null,
   };
 }

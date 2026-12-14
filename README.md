@@ -78,9 +78,10 @@ Fantasy points follow the rules in [`IPL-AUCTION-26/RULES.MD`](IPL-AUCTION-26/RU
 
 ### Teams and players
 
-- **One global player pool**, managed only by the superadmin: import the season's IPL squads and auction list from the official IPL site (with IPL ID, Cricbuzz ID and photo), or add players one by one with role, IPL team, nationality, base price and photo. The superadmin can export every player to Excel with photos, IDs, career and season stats. Every player has one universal ID (`PL-3F9A21C0`) mapped to the IDs of each data provider (IPL, Cricbuzz, Cricsheet, Cricinfo). "Import pool export" reads that Excel file into another installation's database, so both have the same players and IDs.
+- **One global player pool**, managed only by the superadmin: import the season's IPL squads and auction list from the official IPL site (with IPL ID, former team, Cricbuzz ID and photo), or add players one by one with role, IPL team, former team, nationality, base price and photo. The superadmin can export every player to Excel with photos, IDs, career and season stats. Every player has one universal ID (`PL-3F9A21C0`) mapped to the IDs of each data provider (IPL, Cricbuzz, Cricsheet, Cricinfo). "Import pool export" reads that Excel file into another installation's database, so both have the same players, IDs and photos.
+- **Photos** are files in the project's own Supabase Storage (public bucket `player-photos`, 240 px JPEG, about 8 KB each). The pool never links to another website. A player without a photo shows a drawn avatar.
+- **What a room shows of a player**: photo or avatar, name, role, IPL team (or the former team, or `-`), the universal ID, and stats. Other providers' IDs and all other details stay in the superadmin's pool.
 - **Every new room starts with the pool**: all active pool players become auction lots (base price from the pool, or the room increment). Room admins cannot add or remove players.
-- Upload **teams** from CSV or Excel (PapaParse + SheetJS; dynamic import for bundle size).
 - Assign **team owners** so members manage their own squads and round-interest ballots.
 - **My team** panel for owned squads.
 
@@ -91,11 +92,12 @@ Fantasy points follow the rules in [`IPL-AUCTION-26/RULES.MD`](IPL-AUCTION-26/RU
 - **Export to CSV** or **Excel** (leaderboard + player stats sheets).
 - **Offline auction**: every member can download the room's Excel (player names, IDs and team members); a room admin uploads it back with "Sold To" and "Sold Price" filled in. Only players from the pool are accepted.
 
-### Player stats (global, automatic)
+### Player stats (global)
 
-- A **daily cron job** (`vercel.json` → `GET /api/cron/player-stats`, 18:45 UTC / 00:15 IST, guarded by `CRON_SECRET`) fetches scorecards of newly finished IPL matches from Cricbuzz and accepts them.
+- **Match updates** fetch the scorecards of newly finished IPL matches from Cricbuzz and add their points. The superadmin starts them by hand ("Manually trigger") or sets a daily time ("Edit schedule"). The timer is a `pg_cron` job in the project's own database (migration `021`); it calls `GET /api/cron/player-stats` with `CRON_SECRET`. After you change `CRON_SECRET`, save the schedule again.
+- It is the only job that runs by itself. The IPL import, the pool export and import, the push to rooms and the stats rebuild run only when the superadmin clicks.
 - Stats are summed **once per player per season** (`player_season_stats`) and copied into every room of that season in one statement, so each team gets the points of the players it bought.
-- The job makes **no API calls outside the season dates** or when switched off, and fetches only new scorecards (quota-friendly).
+- The timer makes **no API calls outside the season dates**, and fetches only new scorecards (quota-friendly).
 - Rooms no longer run their own score syncs; the results page shows the time of the last update.
 
 ### UX and accessibility
@@ -114,29 +116,25 @@ A separate **global administration module** exists for **superadmin** operators 
 
 ### What superadmins can do
 
+The superadmin works on the player pool and on points, for all rooms together. No superadmin screen or route shows or changes a single room; a room belongs to its room admin.
+
 | Area | Capabilities |
 |------|----------------|
-| **Score sync** | Cricsheet: auto-fetch IPL ZIP, upload ZIP, or upload single match JSON. Live: RapidAPI / Cricbuzz fetch into `global_match_results`. Accept one match or bulk-accept a season; one global rebuild (`recomputeSeasonStats()`) reaches every room. |
-| **Rooms overview** | List rooms with player/team/member counts and last sync metadata. |
-| **Player pool** | Season, daily stats job switch, IPL squads + auction list import, export all players to Excel and import such an export, manual add with photo upload, edit, delete, push pool to rooms, fetch or rebuild stats, recent job runs. Per-room team upload. |
-| **Players and points** | Per-room searchable table: rank, name, IPL team, role, sold status, fantasy team, total points. |
-| **Score correction** | Select room + player; edit individual stat fields; save via PATCH. |
-| **Points management** | Reset points for one room or all rooms; rebuild the global season stats. |
-| **Superadmin management** | Grant or revoke superadmin by email. |
-| **Settings** | App settings; danger zone with two-step **DB reset** (must type `RESET` to confirm). |
-| **Diagnostics** | Bid timing summary (p50/p95 latency) for production tuning. |
+| **Score sync** | Match updates (run now, or a daily time) and a rebuild of the season stats. Cricsheet: auto-fetch IPL ZIP, upload ZIP, or upload single match JSON. Live: RapidAPI / Cricbuzz fetch into `global_match_results`. Accept one match or bulk-accept a season. |
+| **Player pool** | Season, IPL squads + auction list import, export all players to Excel with photos and import such an export, manual add with photo upload, edit, delete, push pool to rooms. |
+| **Score correction** | Select a pool player; edit stat fields. The correction is the same in every room and survives a rebuild. |
+| **Superadmins** | Grant or revoke superadmin by email. |
+| **Diagnostics** | `GET /api/admin/bid-timing`: bid timing summary (p50/p95 latency). |
 
 ### Room admin vs global admin
 
 | Capability | Room admin | Global admin |
 |------------|:----------:|:------------:|
-| Run live auction, trades, skip votes | Yes | Yes |
-| Update points | No (automatic) | Yes (global rebuild) |
+| Run live auction, trades, skip votes, reset the room | Yes | No |
+| Update points | No | Yes (match updates, global rebuild) |
 | Add, edit or remove players | No | Yes (global pool) |
-| Upload team lists for a room | No | Yes (admin panel) |
 | Ingest scores once and push to all rooms | No | Yes |
 | Grant superadmin access | No | Yes |
-| Full database reset | No | Yes (settings danger zone) |
 
 Room admins **cannot** upload the global player or team lists directly on the room page; that is centralized in the global administration module.
 

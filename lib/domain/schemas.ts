@@ -12,19 +12,6 @@ export const joinRoomSchema = z.object({
   code: z.string().trim().min(4).max(8).transform((value) => value.toUpperCase()),
 });
 
-export const playerUploadRowSchema = z.object({
-  name: z.string().trim().min(1),
-  role: z.string().trim().min(1),
-  nationality: z.string().trim().optional().nullable(),
-  basePrice: z.coerce.number().int().nonnegative(),
-  stats: z.record(z.unknown()).optional().nullable(),
-  currentTeamId: z.string().uuid().optional().nullable(),
-});
-
-export const playerUploadSchema = z.object({
-  players: z.array(playerUploadRowSchema).min(1),
-});
-
 export const teamUploadRowSchema = z.object({
   name: z.string().trim().min(1),
   shortCode: z.string().trim().max(6).optional().nullable(),
@@ -42,16 +29,6 @@ export const bidSchema = z.object({
   expectedPlayerId: z.string().uuid().optional(),
   expectedAmount: z.number().int().nonnegative().optional(),
 });
-
-export const removePlayersSchema = z
-  .object({
-    playerIds: z.array(z.string().uuid()).default([]),
-    removeAll: z.boolean().optional().default(false),
-  })
-  .refine((value) => value.removeAll || value.playerIds.length > 0, {
-    message: "Select at least one player to remove.",
-    path: ["playerIds"],
-  });
 
 export const teamRenameSchema = z.object({
   name: z.string().trim().min(1).max(60),
@@ -120,12 +97,9 @@ export const tradeSchema = z
 
 export type CreateRoomInput = z.infer<typeof createRoomSchema>;
 export type JoinRoomInput = z.infer<typeof joinRoomSchema>;
-export type PlayerUploadInput = z.infer<typeof playerUploadSchema>;
-export type PlayerUploadRowInput = z.infer<typeof playerUploadRowSchema>;
 export type TeamUploadInput = z.infer<typeof teamUploadSchema>;
 export type TeamUploadRowInput = z.infer<typeof teamUploadRowSchema>;
 export type BidInput = z.infer<typeof bidSchema>;
-export type RemovePlayersInput = z.infer<typeof removePlayersSchema>;
 export type TradeInput = z.infer<typeof tradeSchema>;
 export type TeamOwnerInput = z.infer<typeof teamOwnerSchema>;
 export type TeamPurseInput = z.infer<typeof teamPurseSchema>;

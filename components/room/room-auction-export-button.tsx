@@ -3,7 +3,7 @@
 import { exportToExcelMultiSheet } from "@/lib/utils/export";
 import { excelSheetNames } from "@/lib/utils/sheet-names";
 import { scorePlayer } from "@/lib/domain/scoring";
-import type { Player, Room, SquadEntry, Team } from "@/lib/domain/types";
+import type { Player, PlayerCards, Room, SquadEntry, Team } from "@/lib/domain/types";
 import type { ExportColumn } from "@/lib/utils/export";
 
 function toLakhs(amount: number): number {
@@ -33,6 +33,7 @@ interface RoomAuctionExportButtonProps {
   room: Room;
   teams: Team[];
   players: Player[];
+  playerCards: PlayerCards;
   squads: SquadEntry[];
 }
 
@@ -40,6 +41,7 @@ export function RoomAuctionExportButton({
   room,
   teams,
   players,
+  playerCards,
   squads,
 }: RoomAuctionExportButtonProps) {
   async function handleExport() {
@@ -58,17 +60,17 @@ export function RoomAuctionExportButton({
         .filter((entry) => entry.teamId === team.id)
         .map((entry, index) => {
           const player = playerById.get(entry.playerId);
-          const stats = player ? scorePlayer(player) : 0;
-          const iplTeam = String(player?.stats?.["ipl_team"] ?? "");
+          const card = playerCards[entry.playerId];
 
           return {
             "#": index + 1,
             Player: player?.name ?? "Unknown player",
             Role: player?.role ?? "",
-            "IPL Team": iplTeam,
+            "Player ID": card?.uid ?? "",
+            "IPL Team": card?.team ?? "-",
             Price: formatWorkbookPrice(entry.purchasePrice),
             "Price (Rs.L)": toLakhs(entry.purchasePrice),
-            Points: stats,
+            Points: player ? scorePlayer(player) : 0,
           };
         });
 
@@ -78,13 +80,14 @@ export function RoomAuctionExportButton({
           "#": "",
           Player: "REMAINING PURSE",
           Role: "",
+          "Player ID": "",
           "IPL Team": "",
           Price: formatWorkbookPrice(team.purseRemaining),
           "Price (Rs.L)": toLakhs(team.purseRemaining),
           Points: "",
         },
-        // The sheet name may be shortened or cleaned; the import reads this one.
-        { "#": "", Player: "TEAM NAME", Role: team.name, "IPL Team": "", Price: "", "Price (Rs.L)": "", Points: "" },
+        // The sheet name may be shortened or cleaned.
+        { "#": "", Player: "TEAM NAME", Role: team.name, "Player ID": "", "IPL Team": "", Price: "", "Price (Rs.L)": "", Points: "" },
       ];
 
       sheets.push({
@@ -94,6 +97,7 @@ export function RoomAuctionExportButton({
           { key: "#", header: "#" },
           { key: "Player", header: "Player" },
           { key: "Role", header: "Role" },
+          { key: "Player ID", header: "Player ID" },
           { key: "IPL Team", header: "IPL Team" },
           { key: "Price", header: "Price" },
           { key: "Price (Rs.L)", header: "Price (Rs.L)" },
@@ -108,7 +112,8 @@ export function RoomAuctionExportButton({
         "#": index + 1,
         Player: player.name,
         Role: player.role,
-        "IPL Team": String(player.stats?.["ipl_team"] ?? ""),
+        "Player ID": playerCards[player.id]?.uid ?? "",
+        "IPL Team": playerCards[player.id]?.team ?? "-",
         "Base Price": formatWorkbookPrice(player.basePrice),
       }));
 
@@ -119,6 +124,7 @@ export function RoomAuctionExportButton({
         { key: "#", header: "#" },
         { key: "Player", header: "Player" },
         { key: "Role", header: "Role" },
+        { key: "Player ID", header: "Player ID" },
         { key: "IPL Team", header: "IPL Team" },
         { key: "Base Price", header: "Base Price" },
       ],

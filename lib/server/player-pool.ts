@@ -9,6 +9,7 @@ import { z } from "zod";
 
 import { AppError } from "@/lib/domain/errors";
 import type { CareerStats } from "@/lib/domain/career-stats";
+import { copyCricbuzzPhotos, isStoredPhoto, removeStoredPhoto } from "@/lib/server/player-photos";
 import { careerOf, getStaticPlayerProfile } from "@/lib/server/player-profiles";
 import { invalidateRoomCache } from "@/lib/server/room";
 import { normalizeName } from "@/lib/server/score-push";
@@ -24,13 +25,11 @@ import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 // ── Settings ─────────────────────────────────────────────────────────────────
 
 export interface PoolSettings {
-  /** Season that new rooms and the stats job use, e.g. "2027". */
+  /** Season that new rooms and the match updates use, e.g. "2027". */
   season: string;
-  /** The daily stats job runs only when this is on. */
-  cronEnabled: boolean;
-  /** Cricbuzz series of the season. Saved so the job does not spend calls looking it up. */
+  /** Cricbuzz series of the season. Saved so the match updates do not spend calls looking it up. */
   cricbuzzSeriesId: string | null;
-  /** Season dates (YYYY-MM-DD). Outside them the job makes no API calls. */
+  /** Season dates (YYYY-MM-DD). Outside them the timer makes no API calls. */
   seasonStart: string | null;
   seasonEnd: string | null;
 }
@@ -45,7 +44,6 @@ export async function getPoolSettings(): Promise<PoolSettings> {
   const text = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
   return {
     season: text(value.season) ?? "2026",
-    cronEnabled: value.cron_enabled !== false,
     cricbuzzSeriesId: text(value.cricbuzz_series_id),
     seasonStart: text(value.season_start),
     seasonEnd: text(value.season_end),
@@ -67,7 +65,6 @@ export async function updatePoolSettings(patch: Partial<PoolSettings>): Promise<
       key: SETTINGS_KEY,
       value: {
         season: next.season,
-        cron_enabled: next.cronEnabled,
         cricbuzz_series_id: next.cricbuzzSeriesId,
         season_start: next.seasonStart,
         season_end: next.seasonEnd,
@@ -127,6 +124,8 @@ export interface CatalogPlayer {
   name: string;
   role: string;
   iplTeam: string | null;
+  /** The IPL team before, for a player who has none now. */
+  formerTeam: string | null;
   nationality: string | null;
   basePrice: number | null;
   photoUrl: string | null;
@@ -151,6 +150,7 @@ export function mapCatalogRow(row: Record<string, unknown>): CatalogPlayer {
     name: String(row.name),
     role: String(row.role),
     iplTeam: text(row.ipl_team),
+    formerTeam: text(row.former_team),
     nationality: text(row.nationality),
     basePrice: row.base_price == null ? null : Number(row.base_price),
     photoUrl: text(row.photo_url),
@@ -184,15 +184,9 @@ export const catalogPlayerSchema = z.object({
   name: z.string().trim().min(1, "Name is required.").max(120),
   role: z.string().trim().min(1, "Role is required.").transform(normalizeRole),
   iplTeam: optionalText,
+  formerTeam: optionalText,
   nationality: optionalText,
   basePrice: z.number().int().min(0).max(1_000_000_000).nullish().transform((v) => v ?? null),
-  photoUrl: z
-    .string()
-    .trim()
-    .max(1000)
-    .nullish()
-    .transform((v) => (v ? v : null))
-    .refine((v) => v === null || /^https:\/\//i.test(v), "Photo URL must start with https://"),
   aliases: z.array(z.string().trim().min(1).max(120)).max(20).optional().default([]),
   battingStyle: optionalText,
   bowlingStyle: optionalText,
@@ -201,47 +195,56 @@ export const catalogPlayerSchema = z.object({
 export type CatalogPlayerInput = z.input<typeof catalogPlayerSchema>;
 type CatalogPlayerValues = z.output<typeof catalogPlayerSchema>;
 
-function toRow(values: CatalogPlayerValues, source?: string) {
-  return {
-    name: values.name,
-    role: values.role,
-    ipl_team: values.iplTeam,
-    nationality: values.nationality,
-    base_price: values.basePrice,
-    photo_url: values.photoUrl,
-    aliases: values.aliases,
-    batting_style: values.battingStyle,
-    bowling_style: values.bowlingStyle,
-    is_active: values.isActive,
-    ...(source ? { source } : {}),
-  };
+const COLUMNS = {
+  name: "name",
+  role: "role",
+  iplTeam: "ipl_team",
+  formerTeam: "former_team",
+  nationality: "nationality",
+  basePrice: "base_price",
+  aliases: "aliases",
+  battingStyle: "batting_style",
+  bowlingStyle: "bowling_style",
+  isActive: "is_active",
+} as const satisfies Record<keyof CatalogPlayerValues, string>;
+
+/** Only the fields that were sent: changing a team must not clear the aliases that the match updates need. */
+function toRow(values: Partial<CatalogPlayerValues>) {
+  return Object.fromEntries(
+    (Object.keys(COLUMNS) as Array<keyof CatalogPlayerValues>)
+      .filter((field) => values[field] !== undefined)
+      .map((field) => [COLUMNS[field], values[field]]),
+  );
+}
+
+/** Before a save: a clear message when this database does not have the newest column yet. */
+export async function requirePoolSchema() {
+  const { error } = await getSupabaseAdminClient().from("player_catalog").select("player_uid, former_team").limit(1);
+  if (!error) return;
+  throw error.code === "42703"
+    ? new AppError("The database needs an update (migration 021) before this can run. Nothing was changed.", 400, "DB_UPDATE_NEEDED")
+    : new AppError(error.message, 500, "CATALOG_FETCH_FAILED");
 }
 
 export async function createCatalogPlayer(input: CatalogPlayerInput): Promise<CatalogPlayer> {
   const values = catalogPlayerSchema.parse(input);
+  await requirePoolSchema();
   const existing = await listCatalog();
   const key = normalizeName(values.name);
   if (existing.some((player) => normalizeName(player.name) === key)) {
     throw new AppError(`A player named "${values.name}" is already in the pool.`, 409, "PLAYER_EXISTS");
   }
   const admin = getSupabaseAdminClient();
-  const { data, error } = await admin.from("player_catalog").insert(toRow(values, "manual")).select("*").single();
+  const { data, error } = await admin.from("player_catalog").insert({ ...toRow(values), source: "manual" }).select("*").single();
   if (error) throw new AppError(error.message, 500, "CATALOG_SAVE_FAILED");
   return mapCatalogRow(data as Record<string, unknown>);
 }
 
-export async function updateCatalogPlayer(id: string, input: CatalogPlayerInput): Promise<CatalogPlayer> {
-  const values = catalogPlayerSchema.parse(input);
+export async function updateCatalogPlayer(id: string, input: Partial<CatalogPlayerInput>): Promise<CatalogPlayer> {
+  const values = catalogPlayerSchema.partial().parse(input);
+  await requirePoolSchema();
   const admin = getSupabaseAdminClient();
   const { data, error } = await admin.from("player_catalog").update(toRow(values)).eq("id", id).select("*").maybeSingle();
-  if (error) throw new AppError(error.message, 500, "CATALOG_SAVE_FAILED");
-  if (!data) throw new AppError("Player not found.", 404, "NOT_FOUND");
-  return mapCatalogRow(data as Record<string, unknown>);
-}
-
-export async function setCatalogPhoto(id: string, photoUrl: string | null) {
-  const admin = getSupabaseAdminClient();
-  const { data, error } = await admin.from("player_catalog").update({ photo_url: photoUrl }).eq("id", id).select("*").maybeSingle();
   if (error) throw new AppError(error.message, 500, "CATALOG_SAVE_FAILED");
   if (!data) throw new AppError("Player not found.", 404, "NOT_FOUND");
   return mapCatalogRow(data as Record<string, unknown>);
@@ -250,15 +253,16 @@ export async function setCatalogPhoto(id: string, photoUrl: string | null) {
 /** Lots already in rooms keep their data; they only lose the link. */
 export async function deleteCatalogPlayer(id: string) {
   const admin = getSupabaseAdminClient();
-  const { data, error } = await admin.from("player_catalog").delete().eq("id", id).select("id");
+  const { data, error } = await admin.from("player_catalog").delete().eq("id", id).select("id, photo_url");
   if (error) throw new AppError(error.message, 500, "CATALOG_DELETE_FAILED");
   if (!data?.length) throw new AppError("Player not found.", 404, "NOT_FOUND");
+  await removeStoredPhoto(data[0]!.photo_url);
 }
 
 // ── IPL import job ───────────────────────────────────────────────────────────
 
-/** Cricbuzz's grey "no photo" pictures (checked 2026-12-12); many uncapped players only have one of these. */
-const CRICBUZZ_SILHOUETTES = new Set(["182026", "174146", "582022"]);
+/** Cricbuzz's "no photo" pictures: three grey silhouettes, and its logo (578387, seen 2026-12-14). Many uncapped players only have one of these. */
+const CRICBUZZ_SILHOUETTES = new Set(["182026", "174146", "582022", "578387"]);
 
 /** Cricbuzz's public image server: no API key and no API call. */
 export function cricbuzzPhotoUrl(imageId: string | null | undefined) {
@@ -270,17 +274,36 @@ export function cricbuzzPhotoUrl(imageId: string | null | undefined) {
 /** Lowest IPL base price of the slab, checked on the 2027 list: capped ₹75 L, uncapped ₹30 L. */
 const RETAINED_BASE_PRICE = { capped: 7_500_000, uncapped: 3_000_000 };
 
-/** One candidate with the same name, or the same first initial and surname ("Phil" / "Philip Salt"). */
+/**
+ * Same surname and a first name that can be the same one: "Phil" / "Philip", "T" / "Thangarasu",
+ * "AM" / "Allah Mohammad", "Mohammad" / "Mohammed". The first letter alone is not enough: that
+ * gave Karthik B Nair the Cricbuzz ID of Karun Nair, and Kusal Mendis that of Kamindu Mendis.
+ */
+function isSamePerson(a: string, b: string): boolean {
+  const split = (name: string) => {
+    const words = normalizeName(name).normalize("NFD").replace(/[^a-z ]/g, "").split(" ").filter(Boolean);
+    return { given: words.slice(0, -1), surname: words.at(-1) };
+  };
+  const x = split(a), y = split(b);
+  if (!x.given[0] || !y.given[0] || x.surname !== y.surname) return false;
+  const initials = (given: string[]) => given.map((word) => word[0]).join("");
+  // First letter, then no vowels and no double letters: "mohammad" and "mohammed" are both "mhmd".
+  const sound = (word: string) => word[0] + word.slice(1).replace(/[aeiou]/g, "").replace(/(.)\1+/g, "$1");
+  return (
+    x.given[0].startsWith(y.given[0]) ||
+    y.given[0].startsWith(x.given[0]) ||
+    (sound(x.given[0]).length > 3 && sound(x.given[0]) === sound(y.given[0])) ||
+    x.given.join("") === initials(y.given) ||
+    y.given.join("") === initials(x.given)
+  );
+}
+
+/** The one candidate with the same name, else the one candidate that can be the same person. */
 export function pickByName<T extends { name: string }>(name: string, candidates: T[]): T | null {
   const key = normalizeName(name);
   const exact = candidates.filter((c) => normalizeName(c.name) === key);
-  if (exact.length > 0) return exact.length === 1 ? exact[0]! : null;
-  const short = (n: string) => {
-    const parts = normalizeName(n).split(" ");
-    return `${parts[0]?.[0] ?? ""} ${parts.at(-1) ?? ""}`;
-  };
-  const loose = candidates.filter((c) => short(c.name) === short(name));
-  return loose.length === 1 ? loose[0]! : null;
+  const found = exact.length > 0 ? exact : candidates.filter((c) => isSamePerson(c.name, name));
+  return found.length === 1 ? found[0]! : null;
 }
 
 interface CricbuzzMatch {
@@ -347,19 +370,18 @@ async function matchOnCricbuzz(season: string, players: IplFeedPlayer[], known: 
   }
 }
 
+/** The import route may run for 60 s. Photos not copied by then are copied by the next import. */
+const PHOTO_COPY_MS = 45_000;
+
 /**
  * Season pool from the official IPL site: every squad player plus every player
- * to be auctioned, with IPL ID, Cricbuzz ID and photo. Players with an IPL ID
- * who are no longer listed leave the pool. Manual photos are kept.
+ * to be auctioned, with IPL ID, former team, Cricbuzz ID and photo. Players with
+ * an IPL ID who are no longer listed leave the pool. Saved photos are kept.
  */
 export async function importIplSeasonPool(season: string) {
-  // Before any outside call: without migration 019 the save would fail after spending Cricbuzz calls.
-  const probe = await getSupabaseAdminClient().from("player_catalog").select("player_uid").limit(1);
-  if (probe.error) {
-    throw probe.error.code === "42703"
-      ? new AppError("The database needs an update (migration 019) before this can run. Nothing was changed.", 400, "DB_UPDATE_NEEDED")
-      : new AppError(probe.error.message, 500, "CATALOG_FETCH_FAILED");
-  }
+  const startedAt = Date.now();
+  // Before any outside call, or the save would fail after spending Cricbuzz calls.
+  await requirePoolSchema();
 
   const { squad, auction } = await fetchIplSeasonPlayers(season).catch((err: unknown) => {
     throw new AppError(
@@ -395,7 +417,6 @@ export async function importIplSeasonPool(season: string) {
     const imageId = match?.imageId ?? old?.cricbuzzImageId ?? null;
     const profile = getStaticPlayerProfile(p.name);
     const scorecardName = profile?.scorecardName;
-    const manualPhoto = old?.photoUrl && !old.photoUrl.startsWith("https://static.cricbuzz.com/") ? old.photoUrl : null;
     const row = {
       provider_ids: {
         ...old?.providerIds,
@@ -410,10 +431,12 @@ export async function importIplSeasonPool(season: string) {
       name: p.name,
       role: normalizeRole(p.role),
       ipl_team: p.team,
+      // A player who had a team here and has none now was released by that team.
+      former_team: p.formerTeam ?? (p.team ? null : old?.iplTeam) ?? old?.formerTeam ?? null,
       nationality: p.nationality ?? old?.nationality ?? null,
       base_price: p.basePrice ?? (p.capped ? RETAINED_BASE_PRICE.capped : RETAINED_BASE_PRICE.uncapped),
       cricbuzz_image_id: imageId,
-      photo_url: manualPhoto ?? cricbuzzPhotoUrl(imageId) ?? profile?.imageUrl ?? null,
+      photo_url: old?.photoUrl ?? null,
       batting_style: match?.battingStyle ?? old?.battingStyle ?? null,
       bowling_style: match?.bowlingStyle ?? old?.bowlingStyle ?? null,
       is_active: true,
@@ -447,6 +470,15 @@ export async function importIplSeasonPool(season: string) {
       : { season },
   );
 
+  const saved = (await listCatalog()).filter((player) => player.isActive);
+  const photosCopied = await copyCricbuzzPhotos(
+    saved.flatMap((player) => {
+      const source = cricbuzzPhotoUrl(player.cricbuzzImageId) ?? getStaticPlayerProfile(player.name)?.imageUrl;
+      return source && !isStoredPhoto(player.photoUrl) ? [{ player, source }] : [];
+    }),
+    startedAt + PHOTO_COPY_MS,
+  );
+
   const rows = [...updates, ...inserts];
   return {
     season,
@@ -457,7 +489,8 @@ export async function importIplSeasonPool(season: string) {
     deactivated: stale.length,
     withCricbuzzId: rows.filter((r) => (r.provider_ids as ProviderIds).cricbuzz).length,
     withCareer: rows.filter((r) => r.career_stats).length,
-    withPhoto: rows.filter((r) => r.photo_url).length,
+    withPhoto: saved.filter((player) => isStoredPhoto(player.photoUrl)).length + photosCopied,
+    photosCopied,
     searches: cricbuzz.searches,
     cricbuzzError: cricbuzz.error,
   };
@@ -512,7 +545,9 @@ export async function syncAllRoomsFromCatalog() {
       linked += result.linked;
       if (result.added || result.linked) roomsChanged += 1;
     } catch (err) {
-      errors.push(`${room.code}: ${err instanceof Error ? err.message : String(err)}`);
+      // Without the room code: the superadmin does not look into single rooms.
+      console.error("[pool] push failed for room", room.code, err);
+      errors.push(err instanceof Error ? err.message : String(err));
     }
   }
   return { rooms: (rooms ?? []).length, roomsChanged, added, linked, errors };

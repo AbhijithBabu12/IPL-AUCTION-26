@@ -85,6 +85,10 @@ function toClientMessage(status: number, code: string, originalMessage: string):
     "BAD_PRICE",
     "PURSE_EXCEEDED",
     "SQUAD_FULL",
+    "PHOTO_NOT_READ",
+    // Match update timer (migration 021)
+    "CRON_SECRET_MISSING",
+    "TIMER_NEEDS_LIVE_SITE",
   ]);
 
   if (safePassthrough.has(code)) {

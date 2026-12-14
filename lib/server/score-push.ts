@@ -1,17 +1,11 @@
 /**
  * lib/server/score-push.ts
  *
- * Shared score helpers: name matching, season aggregation, and the admin
- * per-room reset. The global season pass lives in lib/server/global-stats.ts.
+ * Shared score helpers: name matching and season aggregation. The global season pass lives in lib/server/global-stats.ts.
  */
 
-import { revalidatePath } from "next/cache";
-
 import type { PlayerStats } from "@/lib/domain/scoring";
-import { writePlayerStats } from "@/lib/server/bulk-player-stats";
-import { invalidateRoomCache } from "@/lib/server/room";
 import type { PlayerMatchStats } from "@/lib/server/webscrape/parser";
-import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 // ── Name-mapping helpers ──────────────────────────────────────────────────────
 
@@ -142,40 +136,3 @@ export function buildSeasonStatsPayload(
     matches_played: src.matches_played ?? 0,
   };
 }
-
-// ── Per-room helpers (reset + recalculate) ────────────────────────────────────
-
-/**
- * Zero out all scoring stats for every player in a room.
- * Meta fields (ipl_team, cricsheet_name, etc.) are preserved.
- * Does NOT touch match_results — those remain as the source of truth.
- */
-export async function resetRoomStats(
-  roomId: string,
-  roomCode: string,
-): Promise<{ playersReset: number }> {
-  const admin = getSupabaseAdminClient();
-
-  const { data: players, error } = await admin
-    .from("players")
-    .select("id, stats")
-    .eq("room_id", roomId);
-  if (error) throw new Error(error.message);
-
-  // zeroes all scoring fields, keeps meta fields
-  const failed = await writePlayerStats(
-    (players ?? []).map((player) => ({
-      id: String(player.id),
-      stats: buildSeasonStatsPayload((player.stats ?? {}) as Record<string, unknown>, undefined),
-    })),
-  );
-  const count = (players ?? []).length - failed.size;
-
-  // Stats only: a running auction keeps its unsaved bids in Redis, so leave those keys.
-  await invalidateRoomCache(roomId, roomCode, { keepRedisLive: true });
-  revalidatePath(`/room/${roomCode}`);
-  revalidatePath(`/results/${roomCode}`);
-
-  return { playersReset: count };
-}
-

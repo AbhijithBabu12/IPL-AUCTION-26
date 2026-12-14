@@ -1652,7 +1652,7 @@ code, kbd, samp, pre {
 
 .results-squad-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.75rem;
   align-items: center;
 }
@@ -1710,6 +1710,40 @@ code, kbd, samp, pre {
 ───────────────────────────────────────────── */
 .team-grid, .member-grid, .checkbox-grid { display: grid; gap: 0.75rem; }
 .checkbox-row { display: flex; align-items: center; gap: 0.6rem; }
+
+/* Superadmin player pool: the match updates card, and one line per manual action. */
+.match-updates {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-inset);
+}
+
+.match-updates-head,
+.match-updates-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.match-updates-head { justify-content: space-between; }
+.match-updates-editor { font-size: 0.88rem; }
+
+.pool-actions { display: grid; gap: 0.85rem; }
+
+.pool-action {
+  display: grid;
+  grid-template-columns: 345px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .pool-action { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+}
 
 .player-manager-toolbar {
   display: flex;
@@ -1863,13 +1897,7 @@ code, kbd, samp, pre {
 .squad-player-name {
   flex: 1 1 110px;
   min-width: 0;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
-
-.squad-player-role { font-size: 0.72rem; color: var(--muted); flex-shrink: 0; }
 
 .squad-player-price {
   font-family: var(--font-body), sans-serif;
@@ -2999,31 +3027,6 @@ html {
   flex-wrap: wrap;
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   ROLE BADGES
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-.role-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.24rem 0.68rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  font-family: var(--font-body), sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.role-BATSMAN,
-.role-BATTER            { background: var(--primary-soft); color: var(--primary-strong); border: 1px solid rgba(207, 94, 50, 0.32); }
-.role-BOWLER            { background: var(--danger-soft); color: var(--danger-ink); border: 1px solid rgba(201, 107, 99, 0.32); }
-.role-ALL-ROUNDER       { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid rgba(199, 166, 99, 0.32); }
-.role-ALLROUNDER        { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid rgba(199, 166, 99, 0.32); }
-.role-WICKET-KEEPER,
-.role-WICKETKEEPER,
-.role-WICKETKEEPER-BATTER,
-.role-WK-BATSMAN        { background: var(--success-soft); color: var(--success-ink); border: 1px solid rgba(132, 165, 125, 0.32); }
-
 /* ─────────────────────────────────────────────
    PLAYER AVATAR
 ───────────────────────────────────────────── */
@@ -3053,13 +3056,90 @@ html {
   background: var(--surface-inset);
 }
 
-.player-avatar-img {
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: var(--font-body), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.role-BATSMAN,
+.role-BATTER            { background: var(--primary-soft); color: var(--primary-strong); border: 1px solid rgba(207, 94, 50, 0.32); }
+.role-BOWLER            { background: var(--danger-soft); color: var(--danger-ink); border: 1px solid rgba(201, 107, 99, 0.32); }
+.role-ALL-ROUNDER       { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid rgba(199, 166, 99, 0.32); }
+.role-ALLROUNDER        { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid rgba(199, 166, 99, 0.32); }
+.role-WICKET-KEEPER,
+.role-WICKETKEEPER,
+.role-WICKETKEEPER-BATTER,
+.role-WK-BATSMAN        { background: var(--success-soft); color: var(--success-ink); border: 1px solid rgba(132, 165, 125, 0.32); }
+
+/* A player in the rooms: photo or avatar, name, IPL team, player ID and stats. */
+.player-photo {
+  display: inline-block;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 24%;
+  background: var(--surface-inset);
+  line-height: 0;
+}
+
+.player-avatar .player-photo { border-radius: 0; }
+
+.player-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  display: block;
 }
+
+.player-line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.player-line-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.player-line-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* "PL-3F9A21C0" must not break at its hyphen. */
+.player-id { white-space: nowrap; }
+
+.player-line-meta {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 400;
+}
+
+.player-line-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 0.5rem;
+}
+
+.player-line-card {
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+  font-size: 0.86rem;
+}
+
+.player-line-card.is-current { border-color: var(--primary); }
 
 .player-career-stats {
   display: flex;

@@ -2,10 +2,10 @@
  * POST /api/admin/player-pool/import  { season: "2027" }
  *
  * Superadmin only. Loads the season's IPL squads and auction list from the
- * official IPL site into the pool, with Cricbuzz IDs and photos where Cricbuzz
- * has them (about 25 Cricbuzz calls plus one per capped auction player not in
- * a squad, cached). Run it again after the IPL auction to move bought players
- * to their teams.
+ * official IPL site into the pool, with former teams, and with Cricbuzz IDs and
+ * photos where Cricbuzz has them (about 25 Cricbuzz calls plus one per capped
+ * auction player not in a squad, cached). Photos are copied into our storage. Run
+ * it again after the IPL auction to move bought players to their teams.
  */
 import { NextResponse } from "next/server";
 import { z } from "zod";

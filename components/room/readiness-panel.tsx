@@ -4,8 +4,9 @@ import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 
-import type { Player, RoomMember, Team } from "@/lib/domain/types";
+import type { Player, PlayerCards, RoomMember, Team } from "@/lib/domain/types";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { PlayerLine } from "@/components/room/player-line";
 import {
   deriveRoleLabel,
   formatAmountInput,
@@ -39,6 +40,7 @@ export function ReadinessPanel({
   isAdmin,
   members,
   phase,
+  playerCards,
   players,
   roomCode,
   squadSize,
@@ -48,6 +50,7 @@ export function ReadinessPanel({
   isAdmin: boolean;
   members: RoomMember[];
   phase: string;
+  playerCards: PlayerCards;
   players: Player[];
   roomCode: string;
   squadSize: number;
@@ -182,23 +185,19 @@ export function ReadinessPanel({
           display: "flex",
           justifyContent: "space-between",
           gap: "0.75rem",
-          alignItems: "flex-start",
+          alignItems: "center",
           fontSize: "0.85rem",
           padding: "0.3rem 0",
           borderBottom: "1px solid var(--border)",
         }}
       >
-        <div style={{ minWidth: 0, flex: 1 }}>
-          <div style={{ fontWeight: 600, whiteSpace: "normal", wordBreak: "break-word" }}>
-            {player.name} <span className="subtle">({player.role})</span>
+        <PlayerLine card={playerCards[player.id]} name={player.name} role={player.role} />
+        {showSaleDetails && soldTeam ? (
+          <div className="subtle" style={{ fontSize: "0.75rem", textAlign: "right", flexShrink: 0 }}>
+            {soldTeam.shortCode}
+            {player.soldPrice ? ` | ${formatCurrencyShort(player.soldPrice)}` : ""}
           </div>
-          {showSaleDetails && soldTeam ? (
-            <div className="subtle" style={{ fontSize: "0.75rem", marginTop: "0.15rem" }}>
-              {soldTeam.shortCode}
-              {player.soldPrice ? ` | ${formatCurrencyShort(player.soldPrice)}` : ""}
-            </div>
-          ) : null}
-        </div>
+        ) : null}
       </div>
     );
   }

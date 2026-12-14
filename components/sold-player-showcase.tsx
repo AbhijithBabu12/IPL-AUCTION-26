@@ -2,6 +2,8 @@
 
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 
+import { PlayerPhoto, PlayerTeamAndId } from "@/components/room/player-line";
+import type { PlayerCard } from "@/lib/domain/types";
 import { formatCurrencyShort } from "@/lib/utils";
 
 export type SoldShowcaseItem = {
@@ -10,7 +12,8 @@ export type SoldShowcaseItem = {
   teamCode: string;
   teamName?: string | null;
   amount: number;
-  role?: string | null;
+  role: string;
+  card: PlayerCard | undefined;
 };
 
 function SoldPlayerShowcaseView({
@@ -107,6 +110,7 @@ function SoldPlayerShowcaseView({
                 type="button"
               >
                 <span className="sold-showcase-badge">SOLD</span>
+                <PlayerPhoto card={item.card} name={item.playerName} size={variant === "ticker" ? 22 : 44} />
                 <strong>{item.playerName}</strong>
                 <span className="subtle">{item.teamCode}</span>
                 <span className="sold-showcase-price">{formatCurrencyShort(item.amount)}</span>
@@ -121,8 +125,7 @@ function SoldPlayerShowcaseView({
           <div>
             <div className="sold-showcase-detail-title">{selectedItem.playerName}</div>
             <div className="subtle" style={{ fontSize: "0.82rem" }}>
-              {selectedItem.teamName ?? selectedItem.teamCode}
-              {selectedItem.role ? ` • ${selectedItem.role}` : ""}
+              {selectedItem.teamName ?? selectedItem.teamCode} • <PlayerTeamAndId card={selectedItem.card} role={selectedItem.role} />
             </div>
           </div>
           <div className="sold-showcase-detail-price">

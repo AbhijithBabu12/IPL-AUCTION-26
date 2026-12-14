@@ -32,7 +32,7 @@ import {
 } from "@/lib/server/webscrape/rapidapi";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
-/** When two sources hold the same match, this one counts (same order as dedupe-accepted). */
+/** When two sources hold the same match, this one counts. */
 const SOURCE_PRIORITY = ["rapidapi", "cricsheet"];
 /** Scorecards fetched per run. Bounds the run time and the API quota. */
 const MAX_NEW_MATCHES_PER_RUN = 6;
@@ -225,7 +225,7 @@ export async function correctSeasonStats(playerId: string, season: string, edite
   return recomputeSeasonStats(season);
 }
 
-// ── The stats job ────────────────────────────────────────────────────────────
+// ── Match updates ────────────────────────────────────────────────────────────
 
 export type SyncTrigger = "cron" | "admin";
 
@@ -265,8 +265,9 @@ async function recordRun(trigger: SyncTrigger, run: StatsRun, startedAt: string)
 }
 
 /**
- * Fetch scorecards of newly finished IPL matches from Cricbuzz, accept them, and
- * rebuild the season. Called once a day by the cron job, or by the superadmin.
+ * Match updates: fetch the scorecards of newly finished IPL matches from Cricbuzz,
+ * accept them, and add their points to every room. Called by the daily timer
+ * (lib/server/match-timer.ts) or by the superadmin's button.
  */
 export async function runStatsSync(trigger: SyncTrigger, today = new Date().toISOString().slice(0, 10)): Promise<StatsRun> {
   const startedAt = new Date().toISOString();
@@ -277,9 +278,6 @@ export async function runStatsSync(trigger: SyncTrigger, today = new Date().toIS
     return run;
   };
 
-  if (trigger === "cron" && !settings.cronEnabled) {
-    return finish({ status: "skipped", message: "The daily stats job is switched off.", season, matchesNew: 0, result: null });
-  }
   if (trigger === "cron" && !insideSeason(today, settings.seasonStart, settings.seasonEnd)) {
     return finish({ status: "skipped", message: `Outside IPL ${season} dates; no API calls made.`, season, matchesNew: 0, result: null });
   }

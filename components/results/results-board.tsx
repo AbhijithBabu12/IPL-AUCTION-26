@@ -8,6 +8,7 @@ import { fadeUp, staggerContainer, spring, slideRight } from "@/lib/animations";
 import { AnimatedNumber } from "@/components/ui/animated-number";
 import { UserAvatar } from "@/components/profile/user-avatar";
 import { DrawerSection } from "@/components/room/drawer-section";
+import { PlayerLine, PlayerPhoto, PlayerTeamAndId } from "@/components/room/player-line";
 import {
   BrushDivider,
   EnsoWatermark,
@@ -59,7 +60,8 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
       team.squadEntries.map((entry) => ({
         id: entry.id,
         playerName: entry.player?.name ?? "Unknown player",
-        role: entry.player?.role ?? "Player",
+        role: entry.player?.role ?? "",
+        card: snapshot.playerCards[entry.playerId],
         teamName: team.teamName,
         teamCode: team.shortCode,
         points: entry.points,
@@ -212,10 +214,14 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
                 transition={spring.snappy}
               >
                 <div className="results-scorer-rank">#{index + 1}</div>
-                <div>
-                  <strong>{player.playerName}</strong>
-                  <div className="subtle" style={{ fontSize: "0.8rem", marginTop: "0.2rem" }}>
-                    {player.teamCode} • {player.role}
+                <div className="player-line">
+                  <PlayerPhoto card={player.card} name={player.playerName} size={44} />
+                  <div className="player-line-text">
+                    <strong>{player.playerName}</strong>
+                    <div className="subtle" style={{ fontSize: "0.8rem" }}>
+                      <PlayerTeamAndId card={player.card} role={player.role} />
+                    </div>
+                    <div className="subtle" style={{ fontSize: "0.8rem" }}>Bought by {player.teamCode}</div>
                   </div>
                 </div>
                 <div className="results-scorer-points">
@@ -294,10 +300,14 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
                   teamScore.squadEntries.map((entry, playerIndex) => (
                     <div className="results-player-row" key={entry.id}>
                       <div className="results-player-rank">{playerIndex + 1}</div>
-                      <div>
-                        <strong>{entry.player?.name ?? "Unknown player"}</strong>
-                        <div className="subtle" style={{ fontSize: "0.78rem", marginTop: "0.15rem" }}>
-                          {entry.player?.role ?? "Player"} • Bought for {formatCurrencyShort(entry.purchasePrice)}
+                      <div style={{ minWidth: 0 }}>
+                        <PlayerLine
+                          card={snapshot.playerCards[entry.playerId]}
+                          name={entry.player?.name ?? "Unknown player"}
+                          role={entry.player?.role ?? ""}
+                        />
+                        <div className="subtle" style={{ fontSize: "0.78rem", marginTop: "0.25rem" }}>
+                          Bought for {formatCurrencyShort(entry.purchasePrice)}
                         </div>
                       </div>
                       <div className="results-player-points">{entry.points} pts</div>
@@ -334,8 +344,11 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
                 <div className="card-list" style={{ marginTop: "0.75rem" }}>
                   {(squadsByTeamId.get(team.id) ?? []).map((entry) => (
                     <div className="bid-row results-squad-row" key={entry.id}>
-                      <strong>{entry.player?.name ?? "Unknown player"}</strong>
-                      <span className="subtle">{entry.player?.role ?? "Player"}</span>
+                      <PlayerLine
+                        card={snapshot.playerCards[entry.playerId]}
+                        name={entry.player?.name ?? "Unknown player"}
+                        role={entry.player?.role ?? ""}
+                      />
                       <span>{formatCurrency(entry.purchasePrice)}</span>
                     </div>
                   ))}

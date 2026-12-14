@@ -28,6 +28,8 @@ export const roomMembersKey = (roomId: string) =>
   `room:members:${roomId}`;
 export const auctionLiveKey = (roomId: string) =>
   `room:auction-live:${roomId}`;
+export const roomCardsKey = (roomId: string) =>
+  `room:cards:${roomId}`;
 
 /**
  * Invalidate every room-level cache. Call after ANY write to teams, players,
@@ -65,7 +67,7 @@ export async function invalidateRoomCache(
   const keys =
     scope === "live"
       ? [auctionLiveKey(roomId)]
-      : [roomEntitiesKey(roomId), roomMembersKey(roomId), auctionLiveKey(roomId)];
+      : [roomEntitiesKey(roomId), roomMembersKey(roomId), auctionLiveKey(roomId), roomCardsKey(roomId)];
   if (code && scope === "all") keys.push(roomCodeKey(code));
   await Promise.all([
     cacheDel(...keys),

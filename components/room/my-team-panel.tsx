@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 
-import type { Player, RoomMember, SquadEntry, Team } from "@/lib/domain/types";
+import type { Player, PlayerCards, RoomMember, SquadEntry, Team } from "@/lib/domain/types";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { PlayerLine } from "@/components/room/player-line";
 import { formatCurrencyShort, toErrorMessage } from "@/lib/utils";
 
 async function releasePlayer(roomCode: string, entryId: string) {
@@ -38,6 +39,7 @@ export function MyTeamPanel({
   isAdmin,
   owner,
   phase = "WAITING",
+  playerCards,
   players,
   roomCode,
   squads,
@@ -46,6 +48,7 @@ export function MyTeamPanel({
   isAdmin: boolean;
   owner?: RoomMember | null;
   phase?: string;
+  playerCards: PlayerCards;
   players: Player[];
   roomCode: string;
   squads: SquadEntry[];
@@ -311,14 +314,12 @@ export function MyTeamPanel({
                     border: "1px solid var(--border)",
                   }}
                 >
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: "0.95rem", fontWeight: 600 }}>
-                      {player?.name ?? "Unknown player"}
-                    </div>
-                    <div className="subtle" style={{ fontSize: "0.82rem" }}>
-                      {player?.role ?? "Player"}
-                    </div>
-                  </div>
+                  <PlayerLine
+                    card={playerCards[entry.playerId]}
+                    name={player?.name ?? "Unknown player"}
+                    role={player?.role ?? ""}
+                    size={42}
+                  />
                   <strong
                     style={{
                       color: isAdmin ? "var(--primary-strong)" : "var(--text)",

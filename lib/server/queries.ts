@@ -2,8 +2,7 @@ import { buildTeamLeaderboard } from "@/lib/domain/scoring";
 import type {
   AuctionSnapshot,
   LobbySnapshot,
-  Player,
-  PlayerCard,
+  PlayerCards,
   ResultsSnapshot,
   RoomSnapshot,
   UserProfile,
@@ -17,9 +16,11 @@ import {
   listRoomMembers,
   mapRoom,
   mapTrade,
+  roomCardsKey,
 } from "@/lib/server/room";
-import { listCatalog } from "@/lib/server/player-pool";
 import { getAuctionLiveSnapshot } from "@/lib/server/auction-live";
+import { listCatalog } from "@/lib/server/player-pool";
+import { TTL, withCache } from "@/lib/server/redis";
 
 export async function getLobbySnapshot(
   user: UserProfile | null,
@@ -115,10 +116,11 @@ export async function getRoomSnapshot(
 ): Promise<RoomSnapshot> {
   const room = await findRoomByCode(code);
   const admin = getSupabaseAdminClient();
-  const [currentMember, entities, members, { data: tradeRows }] = await Promise.all([
+  const [currentMember, entities, members, playerCards, { data: tradeRows }] = await Promise.all([
     getRoomMember(room.id, user.id),
     getRoomEntities(room.id),
     listRoomMembers(room.id),
+    getPlayerCards(room.id),
     admin
       .from("trades")
       .select("*")
@@ -137,20 +139,44 @@ export async function getRoomSnapshot(
     auctionState,
     squads,
     trades: (tradeRows ?? []).map((row) => mapTrade(row as Record<string, unknown>)),
+    playerCards,
     user,
     currentMember,
   };
 }
 
-/** Photo and career numbers of the room's players, from the global pool. */
-async function getPlayerCards(players: Player[]): Promise<Record<string, PlayerCard>> {
-  const names = new Set(players.map((p) => p.name));
-  const pool = await listCatalog();
-  return Object.fromEntries(
-    pool
-      .filter((p) => names.has(p.name) && (p.photoUrl || p.career))
-      .map((p) => [p.name, { photoUrl: p.photoUrl, career: p.career }]),
-  );
+/** Photo, IPL team, player ID and career stats of the room's players, from the global pool. */
+async function getPlayerCards(roomId: string): Promise<PlayerCards> {
+  try {
+    return await withCache(roomCardsKey(roomId), TTL.LEADERBOARD, async () => {
+      const [lots, pool] = await Promise.all([
+        getSupabaseAdminClient().from("players").select("id, catalog_player_id").eq("room_id", roomId),
+        listCatalog(),
+      ]);
+      if (lots.error) throw new Error(lots.error.message);
+      const cards = new Map(
+        pool.map((p) => [
+          p.id,
+          {
+            uid: p.uid,
+            photoUrl: p.photoUrl,
+            team: p.iplTeam ?? (p.formerTeam ? `${p.formerTeam} (former)` : "-"),
+            career: p.career,
+          },
+        ]),
+      );
+      return Object.fromEntries(
+        (lots.data ?? []).flatMap((lot) => {
+          const card = cards.get(String(lot.catalog_player_id));
+          return card ? [[String(lot.id), card]] : [];
+        }),
+      );
+    });
+  } catch (error) {
+    // A missing photo must not keep anyone out of the room.
+    console.error("[player-cards]", error instanceof Error ? error.message : error);
+    return {};
+  }
 }
 
 export async function getAuctionSnapshot(
@@ -161,10 +187,11 @@ export async function getAuctionSnapshot(
   const admin = getSupabaseAdminClient();
 
   // Parallelize all per-room queries after we have room.id
-  const [currentMember, liveSnapshot, members, tradeResult] = await Promise.all([
+  const [currentMember, liveSnapshot, members, playerCards, tradeResult] = await Promise.all([
     getRoomMember(room.id, user.id),
     getAuctionLiveSnapshot(room.id, room.timerSeconds),
     listRoomMembers(room.id),
+    getPlayerCards(room.id),
     admin
       .from("trades")
       .select("*")
@@ -180,8 +207,7 @@ export async function getAuctionSnapshot(
 
   return {
     room,
-    // A missing photo must not keep anyone out of the auction.
-    playerCards: await getPlayerCards(liveSnapshot.players).catch(() => ({})),
+    playerCards,
     teams: liveSnapshot.teams,
     players: liveSnapshot.players,
     auctionState: liveSnapshot.auctionState,
@@ -207,9 +233,10 @@ export async function getResultsSnapshot(
   }
 
   const admin = getSupabaseAdminClient();
-  const [{ teams, players, squads }, members, { data: tradeRows }] = await Promise.all([
+  const [{ teams, players, squads }, members, playerCards, { data: tradeRows }] = await Promise.all([
     getRoomEntities(room.id),
     listRoomMembers(room.id),
+    getPlayerCards(room.id),
     admin
       .from("trades")
       .select("*")
@@ -227,6 +254,10 @@ export async function getResultsSnapshot(
       ...entry,
       player: playerById.get(entry.playerId) ?? null,
     })),
+    // This page lists only the players that a team bought.
+    playerCards: Object.fromEntries(
+      squads.flatMap(({ playerId }) => (playerCards[playerId] ? [[playerId, playerCards[playerId]]] : [])),
+    ),
     trades: (tradeRows ?? []).map((row) => mapTrade(row as Record<string, unknown>)),
     leaderboard,
     currentMember,

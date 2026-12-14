@@ -82,7 +82,7 @@ export default async function ResultsPage({
       <ResultsBoard snapshot={snapshot} />
 
       <p className="subtle" style={{ marginTop: "1rem", fontSize: "0.82rem" }}>
-        Player points update automatically after each IPL match, for every room.
+        Player points come from the IPL match updates and are the same in every room.
         {lastStatsUpdate ? ` Last update: ${new Date(lastStatsUpdate).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST.` : ""}
       </p>
     </main>

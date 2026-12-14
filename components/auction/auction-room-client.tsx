@@ -19,6 +19,7 @@ import type {
 import { BidPanel } from "@/components/auction/bid-panel";
 import { SquadBoard } from "@/components/auction/squad-board";
 import { TimerBar } from "@/components/auction/timer-bar";
+import { PlayerLine, PlayerPhoto } from "@/components/room/player-line";
 import { SoldPlayerShowcase } from "@/components/sold-player-showcase";
 import { TradePanel } from "@/components/trades/trade-panel";
 import {
@@ -103,15 +104,6 @@ function getRemainingSeconds(expiresAt: string | null) {
   return Math.max(0, Math.ceil((new Date(expiresAt).getTime() - correctedNow) / 1000));
 }
 
-function getInitials(name: string) {
-  return name
-    .split(" ")
-    .map((w) => w[0] ?? "")
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
-}
-
 export function AuctionRoomClient({
   snapshot,
   serverTime,
@@ -176,7 +168,6 @@ export function AuctionRoomClient({
   const [bidPending, setBidPending] = useState(false);
   const [bidError, setBidError] = useState<string | null>(null);
   const [skipVotePending, setSkipVotePending] = useState(false);
-  const [failedPhotoUrl, setFailedPhotoUrl] = useState<string | null>(null);
   const [aiHighlightedIncrement, setAiHighlightedIncrement] = useState<number | null>(null);
   const [aiHighlightOpenBid, setAiHighlightOpenBid] = useState(false);
 
@@ -270,22 +261,19 @@ export function AuctionRoomClient({
         .sort((left, right) => left.name.localeCompare(right.name)),
     [localPlayers, localAuctionState.currentPlayerId],
   );
-  const franchise =
-    (currentPlayer?.stats?.["franchise"] as string | undefined) ??
-    (currentPlayer?.stats?.["team"] as string | undefined) ??
-    (currentPlayer?.stats?.["ipl_team"] as string | undefined) ??
-    null;
-
-  const roleClass = currentPlayer
-    ? `role-${currentPlayer.role.toUpperCase().replace(/[\s/]+/g, "-")}`
-    : "";
-  const currentCard = currentPlayer ? snapshot.playerCards[currentPlayer.name] : undefined;
+  const currentCard = currentPlayer ? snapshot.playerCards[currentPlayer.id] : undefined;
   const currentCareerChips = useMemo(
     () => buildPlayerStatChips(currentPlayer?.role ?? "", currentCard?.career),
     [currentPlayer?.role, currentCard],
   );
-  const photoUrl = currentCard?.photoUrl ?? null;
-  const showPlayerPhoto = photoUrl !== null && failedPhotoUrl !== photoUrl;
+
+  // The cards come with the page. After a room reset the same players have new room IDs,
+  // so an open screen must load the page data again.
+  const currentPlayerId = currentPlayer?.id ?? null;
+  const cardMissing = currentPlayerId !== null && !currentCard;
+  useEffect(() => {
+    if (cardMissing) router.refresh();
+  }, [cardMissing, currentPlayerId, router]);
 
   useEffect(() => {
     document.body.dataset.auction = "on";
@@ -1693,10 +1681,11 @@ export function AuctionRoomClient({
         teamCode: team?.shortCode ?? "?",
         teamName: team?.name ?? null,
         amount: entry.purchasePrice,
-        role: player?.role ?? null,
+        role: player?.role ?? "",
+        card: snapshot.playerCards[entry.playerId],
       };
     });
-  }, [localPlayers, localSquads, localTeams]);
+  }, [localPlayers, localSquads, localTeams, snapshot.playerCards]);
 
   return (
     <>
@@ -1858,6 +1847,7 @@ export function AuctionRoomClient({
           isAdmin={isAdmin}
           members={snapshot.members}
           phase={localAuctionState.phase}
+          playerCards={snapshot.playerCards}
           players={localPlayers}
           roomCode={snapshot.room.code}
           squads={localSquads}
@@ -2090,19 +2080,9 @@ export function AuctionRoomClient({
                   zIndex: 1,
                 }}
               >
-                <div className={`player-avatar${showPlayerPhoto ? " player-avatar--photo" : ""}`}>
-                  {showPlayerPhoto && photoUrl && currentPlayer ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      alt={currentPlayer.name}
-                      className="player-avatar-img"
-                      loading="eager"
-                      onError={() => setFailedPhotoUrl(photoUrl)}
-                      referrerPolicy="no-referrer"
-                      src={photoUrl}
-                    />
-                  ) : currentPlayer ? (
-                    getInitials(currentPlayer.name)
+                <div className={`player-avatar${currentPlayer ? " player-avatar--photo" : ""}`}>
+                  {currentPlayer ? (
+                    <PlayerPhoto card={currentCard} eager key={currentPlayer.id} name={currentPlayer.name} size="100%" />
                   ) : (
                     "?"
                   )}
@@ -2121,11 +2101,9 @@ export function AuctionRoomClient({
                     <HankoSeal variant="vessel" size={20} />
                     <span className="eyebrow">On the block</span>
                     <StoneAccentDots />
-                    {currentPlayer && (
-                      <span className={`role-badge ${roleClass}`}>
-                        {currentPlayer.role}
-                      </span>
-                    )}
+                    {currentPlayer ? (
+                      <span className={`role-badge role-${currentPlayer.role.toUpperCase().replace(/[\s/]+/g, "-")}`}>{currentPlayer.role}</span>
+                    ) : null}
                   </div>
                   <h2
                     style={{
@@ -2137,15 +2115,11 @@ export function AuctionRoomClient({
                   >
                     {currentPlayer?.name ?? "No active player"}
                   </h2>
-                  {franchise ? <div className="subtle" style={{ fontSize: "0.85rem" }}>{franchise}</div> : null}
-                  {currentPlayer?.nationality && (
-                    <div className="pill-row" style={{ marginTop: "0.4rem" }}>
-                      <span className="pill">{currentPlayer.nationality}</span>
-                      <span className="pill highlight">
-                        Base {formatCurrencyShort(currentPlayer.basePrice)}
-                      </span>
+                  {currentPlayer ? (
+                    <div className="subtle" style={{ fontSize: "0.9rem" }}>
+                      IPL team: {currentCard?.team ?? "-"} · ID: <span className="mono player-id">{currentCard?.uid ?? "-"}</span>
                     </div>
-                  )}
+                  ) : null}
                   {currentCareerChips.length > 0 ? (
                     <div className="player-career-stats" aria-label="Career stats">
                       <span className="player-stat-scope">
@@ -2158,6 +2132,8 @@ export function AuctionRoomClient({
                         </span>
                       ))}
                     </div>
+                  ) : currentPlayer ? (
+                    <div className="subtle" style={{ fontSize: "0.82rem", marginTop: "0.45rem" }}>No career stats</div>
                   ) : null}
                 </div>
 
@@ -2258,23 +2234,19 @@ export function AuctionRoomClient({
                   </div>
                   <span className="pill">{auctionPoolPlayers.length} players</span>
                 </summary>
-                <div className="pill-row" style={{ marginTop: "1rem" }}>
+                <div className="player-line-grid" style={{ marginTop: "1rem" }}>
                   {auctionPoolPlayers.length === 0 ? (
-                    <div className="empty-state" style={{ width: "100%" }}>
+                    <div className="empty-state" style={{ gridColumn: "1 / -1" }}>
                       No players left in the auction pool.
                     </div>
                   ) : (
                     auctionPoolPlayers.map((player) => (
-                      <span
-                        className={`pill${player.id === localAuctionState.currentPlayerId ? " highlight" : ""}`}
+                      <div
+                        className={`player-line-card${player.id === localAuctionState.currentPlayerId ? " is-current" : ""}`}
                         key={player.id}
-                        style={{ fontSize: "0.8rem" }}
                       >
-                        {player.name}
-                        <span style={{ opacity: 0.7, marginLeft: "0.35rem" }}>
-                          {player.role}
-                        </span>
-                      </span>
+                        <PlayerLine card={snapshot.playerCards[player.id]} name={player.name} role={player.role} />
+                      </div>
                     ))
                   )}
                 </div>
@@ -2317,11 +2289,9 @@ export function AuctionRoomClient({
                             }
                             type="checkbox"
                           />
-                          <span>
-                            {player.name}
-                            <span className="subtle" style={{ marginLeft: "0.4rem", fontSize: "0.8rem" }}>
-                              {player.role} • Base {formatCurrencyShort(player.basePrice)}
-                            </span>
+                          <PlayerLine card={snapshot.playerCards[player.id]} name={player.name} role={player.role} />
+                          <span className="pill" style={{ marginLeft: "auto", fontSize: "0.75rem" }}>
+                            {formatCurrencyShort(player.basePrice)}
                           </span>
                         </label>
                       ))
@@ -2407,16 +2377,11 @@ export function AuctionRoomClient({
                               }
                               type="checkbox"
                             />
-                            <span>
-                              {player.name}
-                              <span className="subtle" style={{ marginLeft: "0.4rem", fontSize: "0.8rem" }}>
-                                {player.role} • Base {formatCurrencyShort(player.basePrice)}
-                              </span>
+                            <PlayerLine card={snapshot.playerCards[player.id]} name={player.name} role={player.role} />
+                            <span style={{ marginLeft: "auto", display: "grid", gap: "0.25rem", justifyItems: "end" }}>
+                              <span className="pill" style={{ fontSize: "0.75rem" }}>{formatCurrencyShort(player.basePrice)}</span>
                               {hasAssignedTeams && (
-                                <span
-                                  className={`pill${count > 0 ? " highlight" : ""}`}
-                                  style={{ marginLeft: "0.4rem", fontSize: "0.7rem" }}
-                                >
+                                <span className={`pill${count > 0 ? " highlight" : ""}`} style={{ fontSize: "0.7rem" }}>
                                   {count} interested
                                 </span>
                               )}
@@ -2591,6 +2556,7 @@ export function AuctionRoomClient({
               currentUserId={snapshot.user?.id ?? null}
               isAdmin={isAdmin}
               members={snapshot.members}
+              playerCards={snapshot.playerCards}
               players={localPlayers}
               roomCode={snapshot.room.code}
               squads={localSquads}

@@ -3,8 +3,9 @@
 import { memo, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import type { Player, RoomMember, SquadEntry, Team, Trade } from "@/lib/domain/types";
+import type { Player, PlayerCards, RoomMember, SquadEntry, Team, Trade } from "@/lib/domain/types";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import { PlayerLine } from "@/components/room/player-line";
 import { BrushDivider, HankoSeal, KintsugiCorner } from "@/components/wabi-sabi-ornaments";
 import { formatCurrencyShort, toErrorMessage } from "@/lib/utils";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -23,6 +24,7 @@ function TradeOfferCard({
   teams,
   members = [],
   players,
+  playerCards,
   roomCode,
   canAccept,
   canReject,
@@ -31,6 +33,7 @@ function TradeOfferCard({
   teams: Team[];
   members?: RoomMember[];
   players: Player[];
+  playerCards: PlayerCards;
   roomCode: string;
   canAccept: boolean;
   canReject: boolean;
@@ -44,6 +47,14 @@ function TradeOfferCard({
   const ownerA = teamA?.ownerUserId ? members.find((m) => m.userId === teamA.ownerUserId) ?? null : null;
   const ownerB = teamB?.ownerUserId ? members.find((m) => m.userId === teamB.ownerUserId) ?? null : null;
   const playerById = new Map(players.map((p) => [p.id, p]));
+  const playerRow = (id: string) => {
+    const player = playerById.get(id);
+    return (
+      <div key={id} style={{ marginBottom: "0.3rem" }}>
+        <PlayerLine card={playerCards[id]} name={player?.name ?? "Unknown player"} role={player?.role ?? ""} size={30} />
+      </div>
+    );
+  };
 
   async function act(action: "accept" | "reject") {
     setPending(action);
@@ -161,9 +172,7 @@ function TradeOfferCard({
             <span className="subtle">nothing</span>
           ) : (
             <>
-              {trade.playersFromA.map((pid) => (
-                <div key={pid}>{playerById.get(pid)?.name ?? pid}</div>
-              ))}
+              {trade.playersFromA.map(playerRow)}
               {trade.cashFromA > 0 && (
                 <div style={{ color: "var(--success)" }}>
                   + {formatCurrencyShort(trade.cashFromA)} cash
@@ -180,9 +189,7 @@ function TradeOfferCard({
             <span className="subtle">nothing</span>
           ) : (
             <>
-              {trade.playersFromB.map((pid) => (
-                <div key={pid}>{playerById.get(pid)?.name ?? pid}</div>
-              ))}
+              {trade.playersFromB.map(playerRow)}
               {trade.cashFromB > 0 && (
                 <div style={{ color: "var(--success)" }}>
                   + {formatCurrencyShort(trade.cashFromB)} cash
@@ -208,12 +215,14 @@ function ProposeForm({
   roomCode,
   teams,
   players,
+  playerCards,
   squads,
   myTeamId,
 }: {
   roomCode: string;
   teams: Team[];
   players: Player[];
+  playerCards: PlayerCards;
   squads: SquadEntry[];
   myTeamId: string;
 }) {
@@ -322,11 +331,9 @@ function ProposeForm({
                       onChange={() => setPlayersFromA((p) => toggleId(p, entry.playerId))}
                       type="checkbox"
                     />
-                    <span>
-                      {player?.name ?? "Unknown"}{" "}
-                      <span className="subtle" style={{ fontSize: "0.8rem" }}>
-                        ({formatCurrencyShort(entry.purchasePrice)})
-                      </span>
+                    <PlayerLine card={playerCards[entry.playerId]} name={player?.name ?? "Unknown"} role={player?.role ?? ""} size={34} />
+                    <span className="subtle" style={{ fontSize: "0.8rem", marginLeft: "auto" }}>
+                      {formatCurrencyShort(entry.purchasePrice)}
                     </span>
                   </label>
                 );
@@ -371,11 +378,9 @@ function ProposeForm({
                       onChange={() => setPlayersFromB((p) => toggleId(p, entry.playerId))}
                       type="checkbox"
                     />
-                    <span>
-                      {player?.name ?? "Unknown"}{" "}
-                      <span className="subtle" style={{ fontSize: "0.8rem" }}>
-                        ({formatCurrencyShort(entry.purchasePrice)})
-                      </span>
+                    <PlayerLine card={playerCards[entry.playerId]} name={player?.name ?? "Unknown"} role={player?.role ?? ""} size={34} />
+                    <span className="subtle" style={{ fontSize: "0.8rem", marginLeft: "auto" }}>
+                      {formatCurrencyShort(entry.purchasePrice)}
                     </span>
                   </label>
                 );
@@ -422,6 +427,7 @@ function TradePanelView({
   teams,
   members = [],
   players,
+  playerCards,
   squads,
   trades,
   currentUserId,
@@ -431,6 +437,7 @@ function TradePanelView({
   teams: Team[];
   members?: RoomMember[];
   players: Player[];
+  playerCards: PlayerCards;
   squads: SquadEntry[];
   trades: Trade[];
   currentUserId: string | null;
@@ -507,6 +514,7 @@ function TradePanelView({
                     canReject={isAdmin || isIncoming || trade.teamAId === myTeamId}
                     key={trade.id}
                     members={members}
+                    playerCards={playerCards}
                     players={players}
                     roomCode={roomCode}
                     teams={teams}
@@ -520,6 +528,7 @@ function TradePanelView({
                   canReject={false}
                   key={trade.id}
                   members={members}
+                  playerCards={playerCards}
                   players={players}
                   roomCode={roomCode}
                   teams={teams}
@@ -540,6 +549,7 @@ function TradePanelView({
           ) : (
             <ProposeForm
               myTeamId={myTeamId ?? teams[0]!.id}
+              playerCards={playerCards}
               players={players}
               roomCode={roomCode}
               squads={squads}

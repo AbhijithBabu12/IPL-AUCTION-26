@@ -166,18 +166,25 @@ export interface RoomSnapshot {
   currentMember: RoomMember | null;
   squads: SquadEntry[];
   trades: Trade[];
+  playerCards: PlayerCards;
 }
 
-/** Photo and career numbers for the auction card. */
+/** What a room shows of a player besides the name. It comes from the global pool. */
 export interface PlayerCard {
+  /** Our universal player ID, "PL-3F9A21C0". */
+  uid: string;
   photoUrl: string | null;
+  /** The IPL team ("CSK"), the former one ("RR (former)"), or "-". */
+  team: string;
   career: CareerStats | null;
 }
 
+/** By room player ID (Player.id). Sent once with the page, not with live updates. */
+export type PlayerCards = Record<string, PlayerCard>;
+
 export interface AuctionSnapshot {
   room: Room;
-  /** By player name. Sent once with the page, not with live updates. */
-  playerCards: Record<string, PlayerCard>;
+  playerCards: PlayerCards;
   teams: Team[];
   players: Player[];
   auctionState: AuctionState;
@@ -194,6 +201,7 @@ export interface ResultsSnapshot {
   room: Room;
   teams: Team[];
   squads: Array<SquadEntry & { player: Player | null }>;
+  playerCards: PlayerCards;
   trades: Trade[];
   leaderboard: TeamScore[];
   currentMember: RoomMember | null;

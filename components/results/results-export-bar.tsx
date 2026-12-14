@@ -13,8 +13,10 @@ const LEADERBOARD_COLS = [
 
 const PLAYERS_COLS = [
   { key: "playerName", header: "Player" },
-  { key: "team", header: "Team" },
   { key: "role", header: "Role" },
+  { key: "playerId", header: "Player ID" },
+  { key: "iplTeam", header: "IPL Team" },
+  { key: "team", header: "Team" },
   { key: "points", header: "Points" },
 ];
 
@@ -33,8 +35,10 @@ export function ResultsExportBar({ snapshot }: { snapshot: ResultsSnapshot }) {
     return snapshot.squads
       .map((entry) => ({
         playerName: entry.player?.name ?? "Unknown",
-        team: teamById.get(entry.teamId)?.name ?? "",
         role: entry.player?.role ?? "",
+        playerId: snapshot.playerCards[entry.playerId]?.uid ?? "",
+        iplTeam: snapshot.playerCards[entry.playerId]?.team ?? "-",
+        team: teamById.get(entry.teamId)?.name ?? "",
         points: entry.player ? scorePlayer(entry.player) : 0,
       }))
       .sort((left, right) => right.points - left.points || left.playerName.localeCompare(right.playerName));
@@ -48,7 +52,9 @@ export function ResultsExportBar({ snapshot }: { snapshot: ResultsSnapshot }) {
         .filter((entry) => entry.teamId === team.id)
         .map((entry) => ({
           name: entry.player?.name ?? "Unknown player",
-          role: entry.player?.role ?? "Player",
+          role: entry.player?.role ?? "",
+          playerId: snapshot.playerCards[entry.playerId]?.uid ?? "",
+          iplTeam: snapshot.playerCards[entry.playerId]?.team ?? "-",
           points: entry.player ? scorePlayer(entry.player) : 0,
         }))
         .sort((left, right) => right.points - left.points || left.name.localeCompare(right.name));
@@ -61,7 +67,7 @@ export function ResultsExportBar({ snapshot }: { snapshot: ResultsSnapshot }) {
     }).filter(Boolean) as Array<{
       team: (typeof snapshot.teams)[number];
       rank: number;
-      players: Array<{ name: string; role: string; points: number }>;
+      players: Array<{ name: string; role: string; playerId: string; iplTeam: string; points: number }>;
     }>;
   }
 
@@ -131,7 +137,6 @@ export function ResultsExportBar({ snapshot }: { snapshot: ResultsSnapshot }) {
         playerName: entry.player?.name ?? "Unknown player",
         teamName: teamById.get(entry.teamId)?.name ?? "Unknown team",
         points: entry.player ? scorePlayer(entry.player) : 0,
-        role: entry.player?.role ?? "Player",
       }))
       .sort((left, right) => right.points - left.points || left.playerName.localeCompare(right.playerName))
       .slice(0, 15);
@@ -158,15 +163,19 @@ export function ResultsExportBar({ snapshot }: { snapshot: ResultsSnapshot }) {
         startOnNewPage: true,
         columns: [
           { key: "rank", label: "#", width: 36, align: "center" as const },
-          { key: "name", label: "Player", width: 250 },
-          { key: "points", label: "Points", width: 105, align: "center" as const },
-          { key: "role", label: "Position", width: 160 },
+          { key: "name", label: "Player", width: 160 },
+          { key: "role", label: "Role", width: 85 },
+          { key: "playerId", label: "Player ID", width: 85 },
+          { key: "iplTeam", label: "IPL team", width: 85 },
+          { key: "points", label: "Points", width: 64, align: "center" as const },
         ],
         rows: players.map((player, index) => ({
           rank: index + 1,
           name: player.name,
-          points: player.points,
           role: player.role,
+          playerId: player.playerId,
+          iplTeam: player.iplTeam,
+          points: player.points,
         })),
       })),
     ];

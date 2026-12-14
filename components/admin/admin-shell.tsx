@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toErrorMessage } from "@/lib/utils";
-import { auctionPhaseLabel } from "@/lib/domain/types";
+import { call, json } from "@/lib/client/admin-api";
+import { MatchUpdatesPanel } from "@/components/admin/match-updates-panel";
 import { PlayerPoolPanel } from "@/components/admin/player-pool-panel";
-import { UploadTeamsForm } from "@/components/room/upload-teams-form";
 import { DrawerSection } from "@/components/room/drawer-section";
 import { HankoSeal, KintsugiCorner, KintsugiSeam, SumiLandscapeWatermark } from "@/components/wabi-sabi-ornaments";
 
@@ -25,30 +25,14 @@ interface MatchComparison {
   sources: Record<string, MatchSource>;
 }
 
-interface RoomRow {
-  id: string;
-  code: string;
-  name: string;
-  players: number;
-  teams: number;
-  members: number;
-  auctionPhase: string;
-  lastSync: string | null;
-}
-
+/** A pool player with the season's stats (GET /api/admin/player-stats). */
 interface PlayerRow {
   id: string;
+  uid: string;
   name: string;
   role: string;
-  status: string;
-  stats: Record<string, unknown> | null;
-  // enriched fields (returned by GET /api/admin/player-stats)
-  iplTeam?: string | null;
-  totalPoints?: number;
-  basePrice?: number;
-  soldPrice?: number | null;
-  currentTeamId?: string | null;
-  currentTeamName?: string | null;
+  stats: Record<string, unknown>;
+  totalPoints: number;
 }
 
 const STAT_GROUPS: Array<{ label: string; fields: Array<{ key: string; label: string }> }> = [
@@ -114,7 +98,8 @@ function topScorers(pts: Record<string, number>, n = 5): Array<[string, number]>
 // ── Tab: Score Sync ───────────────────────────────────────────────────────────
 
 function ScoreSyncTab() {
-  const [season, setSeason] = useState("2026");
+  // Empty until the pool season is known.
+  const [season, setSeason] = useState("");
   const [selectedProvider, setSelectedProvider] = useState<string | null>(null);
   const [providers, setProviders] = useState<Array<{ id: string; label: string; configured: boolean }>>([]);
   const [fetching, setFetching] = useState(false);
@@ -127,8 +112,13 @@ function ScoreSyncTab() {
   const [fileRef, setFileRef] = useState<HTMLInputElement | null>(null);
   const [syncMode, setSyncMode] = useState<"fetch" | "upload" | "json">("fetch");
 
+  useEffect(() => {
+    call<{ season: string }>("/api/admin/player-pool/settings").then((r) => setSeason(r.season)).catch((err) => setFetchError(toErrorMessage(err)));
+  }, []);
+
   // Load stored comparison on mount / season change
   useEffect(() => {
+    if (!/^\d{4}$/.test(season)) return;
     async function load() {
       try {
         const res = await fetch(`/api/admin/live-sync?season=${season}`);
@@ -257,6 +247,8 @@ function ScoreSyncTab() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+      <MatchUpdatesPanel />
+
       {/* Cricsheet Sync */}
       <div className="panel" style={{ borderColor: "rgba(56,189,248,0.2)", background: "rgba(56,189,248,0.03)" }}>
         <span className="eyebrow">Ball-by-ball data</span>
@@ -420,669 +412,53 @@ function ScoreSyncTab() {
         </div>
       )}
 
-      {/* Points Management */}
-      <PointsManagementPanel />
-    </div>
-  );
-}
-
-// ── Points Management (used inside ScoreSyncTab) ──────────────────────────────
-
-function PointsManagementPanel() {
-  const [rooms, setRooms] = useState<RoomRow[]>([]);
-  const [loadingRooms, setLoadingRooms] = useState(true);
-  const [selectedRoomCode, setSelectedRoomCode] = useState<string>("all");
-  const [resetting, setResetting] = useState(false);
-  const [recalculating, setRecalculating] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [confirmReset, setConfirmReset] = useState(false);
-
-  useEffect(() => {
-    async function load() {
-      try {
-        const res = await fetch("/api/admin/rooms");
-        const data = (await res.json()) as { ok: boolean; rooms?: RoomRow[] };
-        if (data.ok) setRooms(data.rooms ?? []);
-      } catch { /* ignore */ } finally {
-        setLoadingRooms(false);
-      }
-    }
-    void load();
-  }, []);
-
-  const scope = selectedRoomCode === "all" ? null : selectedRoomCode;
-  const scopeLabel =
-    selectedRoomCode === "all"
-      ? "all rooms"
-      : (rooms.find((r) => r.code === selectedRoomCode)?.name ?? selectedRoomCode);
-
-  async function handleReset() {
-    setResetting(true);
-    setConfirmReset(false);
-    setMessage(null);
-    setError(null);
-    try {
-      const res = await fetch("/api/admin/reset-points", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(scope ? { roomCode: scope } : {}),
-      });
-      const data = (await res.json()) as {
-        ok: boolean;
-        error?: string;
-        roomsReset?: number;
-        playersReset?: number;
-      };
-      if (!res.ok || !data.ok) throw new Error(data.error ?? "Reset failed.");
-      setMessage(`Reset ${data.playersReset ?? 0} players across ${data.roomsReset ?? 0} rooms.`);
-    } catch (err) {
-      setError(toErrorMessage(err));
-    } finally {
-      setResetting(false);
-    }
-  }
-
-  async function handleRecalculate() {
-    setRecalculating(true);
-    setMessage(null);
-    setError(null);
-    try {
-      const res = await fetch("/api/admin/recalculate-points", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
-      });
-      const data = (await res.json()) as {
-        ok: boolean;
-        error?: string;
-        roomsRecalculated?: number;
-        playersUpdated?: number;
-      };
-      if (!res.ok || !data.ok) throw new Error(data.error ?? "Recalculate failed.");
-      setMessage(
-        `Recalculated ${data.playersUpdated ?? 0} players across ${data.roomsRecalculated ?? 0} rooms.`,
-      );
-    } catch (err) {
-      setError(toErrorMessage(err));
-    } finally {
-      setRecalculating(false);
-    }
-  }
-
-  const busy = resetting || recalculating;
-
-  return (
-    <div
-      className="panel"
-      style={{ borderColor: "rgba(251,191,36,0.18)", background: "rgba(251,191,36,0.03)" }}
-    >
-      <span className="eyebrow">Maintenance</span>
-      <h2 style={{ marginTop: "0.4rem", marginBottom: "0.5rem" }}>Points Management</h2>
-      <p className="subtle" style={{ marginBottom: "1rem", fontSize: "0.88rem" }}>
-        <strong>Reset points</strong> zeroes player stats but keeps match data — follow with Update Points to rebuild.
-        <br />
-        <strong>Update points</strong> rebuilds the global season stats from all accepted matches and copies them into every room.
-      </p>
-
-      <div className="field" style={{ marginBottom: "1rem", maxWidth: "320px" }}>
-        <label>Scope</label>
-        <select aria-label="Scope"
-          className="select"
-          value={selectedRoomCode}
-          onChange={(e) => {
-            setSelectedRoomCode(e.target.value);
-            setMessage(null);
-            setError(null);
-          }}
-          disabled={loadingRooms || busy}
-        >
-          <option value="all">All rooms</option>
-          {rooms.map((r) => (
-            <option key={r.code} value={r.code}>
-              {r.name} ({r.code})
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {message && (
-        <div className="notice success" style={{ marginBottom: "0.75rem" }}>{message}</div>
-      )}
-      {error && (
-        <div className="notice warning" style={{ marginBottom: "0.75rem" }}>{error}</div>
-      )}
-
-      <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
-        {confirmReset ? (
-          <>
-            <span className="subtle" style={{ fontSize: "0.82rem" }}>
-              Zero all points for {scopeLabel}?
-            </span>
-            <button
-              className="button"
-              onClick={() => void handleReset()}
-              disabled={busy}
-              type="button"
-              style={{ fontSize: "0.82rem", padding: "0.35rem 0.8rem" }}
-            >
-              {resetting ? "Resetting…" : "Confirm reset"}
-            </button>
-            <button
-              className="button ghost"
-              onClick={() => setConfirmReset(false)}
-              type="button"
-              style={{ fontSize: "0.82rem", padding: "0.35rem 0.8rem" }}
-            >
-              Cancel
-            </button>
-          </>
-        ) : (
-          <button
-            className="button ghost"
-            style={{ color: "var(--error, #f87171)" }}
-            onClick={() => setConfirmReset(true)}
-            disabled={busy}
-            type="button"
-          >
-            Reset points — {scopeLabel}
-          </button>
-        )}
-
-        <button
-          className="button secondary"
-          onClick={() => void handleRecalculate()}
-          disabled={busy}
-          type="button"
-        >
-          {recalculating ? "Recalculating…" : "Update points — all rooms"}
-        </button>
-      </div>
-
-    </div>
-  );
-}
-
-// ── Tab: Rooms Overview ───────────────────────────────────────────────────────
-
-function RoomsTab() {
-  const [rooms, setRooms] = useState<RoomRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function load() {
-      try {
-        const res = await fetch("/api/admin/rooms");
-        const data = (await res.json()) as { ok: boolean; rooms?: RoomRow[]; error?: string };
-        if (!res.ok || !data.ok) { setError(data.error ?? "Failed to load rooms."); return; }
-        setRooms(data.rooms ?? []);
-      } catch (err) {
-        setError(toErrorMessage(err));
-      } finally {
-        setLoading(false);
-      }
-    }
-    void load();
-  }, []);
-
-  if (loading) return <p className="subtle">Loading rooms…</p>;
-  if (error) return <div className="notice warning">{error}</div>;
-  if (rooms.length === 0) return <p className="subtle">No rooms found.</p>;
-
-  return (
-    <div className="panel" style={{ padding: 0, overflow: "hidden" }}>
-      <div style={{ overflowX: "auto" }}>
-      <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.88rem", minWidth: "600px" }}>
-        <thead>
-          <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-            {["Code", "Name", "Teams", "Players", "Members", "Phase", "Last Sync", ""].map((h) => (
-              <th key={h} style={{ padding: "0.75rem 1rem", textAlign: "left", color: "var(--subtle, #888)", fontWeight: 600, fontSize: "0.78rem", letterSpacing: "0.05em", textTransform: "uppercase" }}>{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rooms.map((room) => (
-            <tr key={room.id} style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
-              <td style={{ padding: "0.7rem 1rem" }}><code style={{ fontSize: "0.82rem" }}>{room.code}</code></td>
-              <td style={{ padding: "0.7rem 1rem" }}>{room.name}</td>
-              <td style={{ padding: "0.7rem 1rem" }}>{room.teams}</td>
-              <td style={{ padding: "0.7rem 1rem" }}>{room.players}</td>
-              <td style={{ padding: "0.7rem 1rem" }}>{room.members}</td>
-              <td style={{ padding: "0.7rem 1rem" }}>
-                <span className={`pill ${room.auctionPhase === "LIVE" ? "highlight" : ""}`} style={{ fontSize: "0.75rem" }}>{auctionPhaseLabel(room.auctionPhase)}</span>
-              </td>
-              <td style={{ padding: "0.7rem 1rem", color: "var(--subtle, #888)", fontSize: "0.8rem" }}>
-                {room.lastSync ? new Date(room.lastSync).toLocaleDateString() : "Never"}
-              </td>
-              <td style={{ padding: "0.7rem 1rem" }}>
-                <a href={`/room/${room.code}`} target="_blank" rel="noopener noreferrer" className="button ghost" style={{ fontSize: "0.78rem", padding: "0.3rem 0.65rem" }}>
-                  View
-                </a>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      </div>
-    </div>
-  );
-}
-
-// ── Tab: Players & Teams ─────────────────────────────────────────────────────
-
-function PlayersTeamsTab() {
-  const [rooms, setRooms] = useState<RoomRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedRoomCode, setSelectedRoomCode] = useState<string>("");
-
-  useEffect(() => {
-    async function load() {
-      try {
-        const res = await fetch("/api/admin/rooms");
-        const data = (await res.json()) as { ok: boolean; rooms?: RoomRow[] };
-        if (data.ok && data.rooms) {
-          setRooms(data.rooms);
-          if (data.rooms.length > 0) setSelectedRoomCode(data.rooms[0].code);
-        }
-      } catch { /* ignore */ } finally {
-        setLoading(false);
-      }
-    }
-    void load();
-  }, []);
-
-  if (loading) return <p className="subtle">Loading rooms…</p>;
-  // The pool is global: it must show even before any room exists.
-
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-      {/* Global player pool — pushes to all rooms */}
-      <div className="panel" style={{ borderColor: "rgba(212,115,72,0.28)", background: "var(--surface-card)" }}>
-        <span className="eyebrow">Global — affects every room</span>
-        <h2 style={{ marginTop: "0.4rem", marginBottom: "0.5rem" }}>Player Pool</h2>
-        <p className="subtle" style={{ marginBottom: "1rem", fontSize: "0.88rem" }}>
-          The one player list for the whole app. Every new room starts with the players marked
-          &quot;in pool&quot;. Room admins cannot change it. Match stats are summed here once and
-          copied into every room, so each team gets the points of the players it bought.
-        </p>
-        <PlayerPoolPanel />
-      </div>
-
-      {/* Per-room team upload */}
-      <div className="panel" style={{ borderColor: "rgba(212,115,72,0.28)", background: "var(--surface-card)" }}>
-        <span className="eyebrow">Per-room</span>
-        <h2 style={{ marginTop: "0.4rem", marginBottom: "1rem" }}>Team Upload</h2>
-        {rooms.length === 0 ? (
-          <p className="subtle">No rooms yet.</p>
-        ) : (
-          <>
-        <div className="field" style={{ marginBottom: "1rem" }}>
-          <label>Room</label>
-          <select aria-label="Room"
-            className="select"
-            value={selectedRoomCode}
-            onChange={(e) => setSelectedRoomCode(e.target.value)}
-          >
-            {rooms.map((room) => (
-              <option key={room.code} value={room.code}>
-                {room.name} ({room.code})
-              </option>
-            ))}
-          </select>
-        </div>
-        {selectedRoomCode && <UploadTeamsForm roomCode={selectedRoomCode} />}
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ── Tab: Players & Points ─────────────────────────────────────────────────────
-
-type SortKey = "name" | "iplTeam" | "role" | "status" | "currentTeamName" | "totalPoints";
-
-function PlayersPointsTab() {
-  const [rooms, setRooms] = useState<RoomRow[]>([]);
-  const [loadingRooms, setLoadingRooms] = useState(true);
-  const [selectedRoomCode, setSelectedRoomCode] = useState("");
-  const [players, setPlayers] = useState<PlayerRow[]>([]);
-  const [loadingPlayers, setLoadingPlayers] = useState(false);
-  const [search, setSearch] = useState("");
-  const [sortKey, setSortKey] = useState<SortKey>("totalPoints");
-  const [sortAsc, setSortAsc] = useState(false);
-
-  useEffect(() => {
-    async function load() {
-      try {
-        const res = await fetch("/api/admin/rooms");
-        const data = (await res.json()) as { ok: boolean; rooms?: RoomRow[] };
-        if (data.ok && data.rooms?.length) {
-          setRooms(data.rooms);
-          setSelectedRoomCode(data.rooms[0]!.code);
-        }
-      } catch { /* ignore */ } finally {
-        setLoadingRooms(false);
-      }
-    }
-    void load();
-  }, []);
-
-  useEffect(() => {
-    if (!selectedRoomCode) return;
-    setLoadingPlayers(true);
-    setPlayers([]);
-    async function load() {
-      try {
-        const res = await fetch(`/api/admin/player-stats?roomCode=${selectedRoomCode}`);
-        const data = (await res.json()) as { ok: boolean; players?: PlayerRow[] };
-        if (data.ok) setPlayers(data.players ?? []);
-      } catch { /* ignore */ } finally {
-        setLoadingPlayers(false);
-      }
-    }
-    void load();
-  }, [selectedRoomCode]);
-
-  function handleSort(key: SortKey) {
-    if (sortKey === key) {
-      setSortAsc((v) => !v);
-    } else {
-      setSortKey(key);
-      setSortAsc(key !== "totalPoints"); // points default desc, others asc
-    }
-  }
-
-  const filtered = players.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase()) ||
-    (p.iplTeam ?? "").toLowerCase().includes(search.toLowerCase()),
-  );
-
-  const sorted = [...filtered].sort((a, b) => {
-    let cmp = 0;
-    if (sortKey === "totalPoints") {
-      cmp = (a.totalPoints ?? 0) - (b.totalPoints ?? 0);
-    } else if (sortKey === "name") {
-      cmp = a.name.localeCompare(b.name);
-    } else if (sortKey === "iplTeam") {
-      cmp = (a.iplTeam ?? "").localeCompare(b.iplTeam ?? "");
-    } else if (sortKey === "role") {
-      cmp = a.role.localeCompare(b.role);
-    } else if (sortKey === "status") {
-      cmp = a.status.localeCompare(b.status);
-    } else if (sortKey === "currentTeamName") {
-      cmp = (a.currentTeamName ?? "").localeCompare(b.currentTeamName ?? "");
-    }
-    return sortAsc ? cmp : -cmp;
-  });
-
-  const statusColor: Record<string, string> = {
-    SOLD: "rgba(132,165,125,0.16)",
-    UNSOLD: "rgba(201,107,99,0.14)",
-    AVAILABLE: "rgba(212,115,72,0.14)",
-  };
-  const statusText: Record<string, string> = {
-    SOLD: "#b4d1ad",
-    UNSOLD: "#e2a29c",
-    AVAILABLE: "#e28b63",
-  };
-
-  function SortTh({ label, col }: { label: string; col: SortKey }) {
-    const active = sortKey === col;
-    return (
-      <th
-        style={{
-          padding: "0.65rem 0.9rem",
-          textAlign: col === "totalPoints" ? "right" : "left",
-          color: active ? "#d47348" : "var(--subtle, #968d80)",
-          fontWeight: 600,
-          fontSize: "0.75rem",
-          letterSpacing: "0.05em",
-          textTransform: "uppercase",
-          cursor: "pointer",
-          userSelect: "none",
-          whiteSpace: "nowrap",
-        }}
-        onClick={() => handleSort(col)}
-      >
-        {label}{active ? (sortAsc ? " ↑" : " ↓") : ""}
-      </th>
-    );
-  }
-
-  if (loadingRooms) return <p className="subtle">Loading rooms…</p>;
-  if (rooms.length === 0) return <p className="subtle">No rooms found.</p>;
-
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-      {/* Controls */}
-      <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "flex-end" }}>
-        <div className="field" style={{ marginBottom: 0, minWidth: "200px" }}>
-          <label>Room</label>
-          <select aria-label="Room"
-            className="select"
-            value={selectedRoomCode}
-            onChange={(e) => setSelectedRoomCode(e.target.value)}
-            disabled={loadingPlayers}
-          >
-            {rooms.map((r) => (
-              <option key={r.code} value={r.code}>
-                {r.name} ({r.code})
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field" style={{ marginBottom: 0, flex: 1, minWidth: "200px" }}>
-          <label>Search player or IPL team</label>
-          <input aria-label="Search player or IPL team"
-            className="input"
-            type="text"
-            placeholder="e.g. Kohli, RCB…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        {!loadingPlayers && players.length > 0 && (
-          <div className="subtle" style={{ fontSize: "0.82rem", paddingBottom: "0.45rem" }}>
-            {sorted.length} / {players.length} players
-          </div>
-        )}
-      </div>
-
-      {/* Table */}
-      {loadingPlayers ? (
-        <p className="subtle">Loading players…</p>
-      ) : sorted.length === 0 ? (
-        <p className="subtle">{players.length === 0 ? "No players in this room." : "No matches."}</p>
-      ) : (
-        <div className="panel" style={{ padding: 0, overflow: "hidden" }}>
-          <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.85rem" }}>
-              <thead>
-                <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-                  <th style={{ padding: "0.65rem 0.9rem", textAlign: "left", color: "var(--subtle, #888)", fontWeight: 600, fontSize: "0.75rem", letterSpacing: "0.05em", textTransform: "uppercase" }}>#</th>
-                  <SortTh label="Player" col="name" />
-                  <SortTh label="IPL Team" col="iplTeam" />
-                  <SortTh label="Role" col="role" />
-                  <SortTh label="Status" col="status" />
-                  <SortTh label="Fantasy Team" col="currentTeamName" />
-                  <SortTh label="Pts" col="totalPoints" />
-                </tr>
-              </thead>
-              <tbody>
-                {sorted.map((player, idx) => (
-                  <tr
-                    key={player.id}
-                    style={{
-                      borderBottom: "1px solid rgba(255,255,255,0.04)",
-                      background: idx % 2 === 0 ? "transparent" : "rgba(255,255,255,0.015)",
-                    }}
-                  >
-                    <td style={{ padding: "0.6rem 0.9rem", color: "var(--subtle, #888)", fontSize: "0.78rem" }}>
-                      {idx + 1}
-                    </td>
-                    <td style={{ padding: "0.6rem 0.9rem", fontWeight: 600 }}>
-                      {player.name}
-                    </td>
-                    <td style={{ padding: "0.6rem 0.9rem" }}>
-                      {player.iplTeam ? (
-                        <span
-                          className="pill"
-                          style={{
-                            fontSize: "0.75rem",
-                            background: "rgba(212,115,72,0.12)",
-                            color: "#e28b63",
-                            border: "1px solid rgba(212,115,72,0.3)",
-                          }}
-                        >
-                          {player.iplTeam}
-                        </span>
-                      ) : (
-                        <span className="subtle" style={{ fontSize: "0.78rem" }}>—</span>
-                      )}
-                    </td>
-                    <td style={{ padding: "0.6rem 0.9rem", color: "var(--subtle, #888)", textTransform: "capitalize" }}>
-                      {player.role}
-                    </td>
-                    <td style={{ padding: "0.6rem 0.9rem" }}>
-                      <span
-                        className="pill"
-                        style={{
-                          fontSize: "0.75rem",
-                          background: statusColor[player.status] ?? "rgba(255,255,255,0.06)",
-                          color: statusText[player.status] ?? "var(--subtle, #888)",
-                        }}
-                      >
-                        {player.status}
-                      </span>
-                    </td>
-                    <td style={{ padding: "0.6rem 0.9rem" }}>
-                      {player.currentTeamName ? (
-                        <span style={{ fontWeight: 500 }}>{player.currentTeamName}</span>
-                      ) : (
-                        <span className="subtle" style={{ fontSize: "0.78rem" }}>—</span>
-                      )}
-                    </td>
-                    <td style={{ padding: "0.6rem 0.9rem", textAlign: "right" }}>
-                      <span
-                        style={{
-                          fontFamily: "var(--font-display), sans-serif",
-                          fontWeight: 700,
-                          fontSize: "0.9rem",
-                          color: (player.totalPoints ?? 0) > 0 ? "var(--accent, #a5b4fc)" : "var(--subtle, #888)",
-                        }}
-                      >
-                        {player.totalPoints ?? 0}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
 
 // ── Tab: Score Correction ─────────────────────────────────────────────────────
 
+/** Corrects a pool player's points. The correction is the same in every room. */
 function ScoreCorrectionTab() {
-  const [rooms, setRooms] = useState<RoomRow[]>([]);
-  const [loadingRooms, setLoadingRooms] = useState(true);
-  const [selectedRoomCode, setSelectedRoomCode] = useState("");
-  const [players, setPlayers] = useState<PlayerRow[]>([]);
-  const [loadingPlayers, setLoadingPlayers] = useState(false);
+  const [players, setPlayers] = useState<PlayerRow[] | null>(null);
+  const [season, setSeason] = useState("");
+  const [search, setSearch] = useState("");
   const [selectedPlayerId, setSelectedPlayerId] = useState("");
   const [editedStats, setEditedStats] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // Load rooms once
-  useEffect(() => {
-    async function loadRooms() {
-      try {
-        const res = await fetch("/api/admin/rooms");
-        const data = (await res.json()) as { ok: boolean; rooms?: RoomRow[] };
-        if (data.ok && data.rooms?.length) {
-          setRooms(data.rooms);
-          setSelectedRoomCode(data.rooms[0]!.code);
-        }
-      } catch { /* ignore */ } finally {
-        setLoadingRooms(false);
-      }
+  const load = useCallback(async () => {
+    try {
+      const data = await call<{ season: string; players: PlayerRow[] }>("/api/admin/player-stats");
+      setPlayers(data.players);
+      setSeason(data.season);
+    } catch (err) {
+      setError(toErrorMessage(err));
     }
-    void loadRooms();
   }, []);
 
-  // Load players when room changes
-  useEffect(() => {
-    if (!selectedRoomCode) return;
-    setLoadingPlayers(true);
-    setPlayers([]);
-    setSelectedPlayerId("");
-    setEditedStats({});
-    setMessage(null);
-    setError(null);
-    async function loadPlayers() {
-      try {
-        const res = await fetch(`/api/admin/player-stats?roomCode=${selectedRoomCode}`);
-        const data = (await res.json()) as { ok: boolean; players?: PlayerRow[] };
-        if (data.ok) setPlayers(data.players ?? []);
-      } catch { /* ignore */ } finally {
-        setLoadingPlayers(false);
-      }
-    }
-    void loadPlayers();
-  }, [selectedRoomCode]);
+  useEffect(() => { void load(); }, [load]);
 
-  // Populate form when player changes
-  const selectedPlayer = players.find((p) => p.id === selectedPlayerId);
+  const selected = players?.find((p) => p.id === selectedPlayerId);
+
   useEffect(() => {
-    if (!selectedPlayer) { setEditedStats({}); return; }
-    const stats = selectedPlayer.stats ?? {};
-    const initial: Record<string, string> = {};
-    for (const group of STAT_GROUPS) {
-      for (const field of group.fields) {
-        const val = stats[field.key];
-        initial[field.key] = val !== undefined && val !== null ? String(val) : "0";
-      }
-    }
-    setEditedStats(initial);
-    setMessage(null);
-    setError(null);
-  }, [selectedPlayerId]); // eslint-disable-line react-hooks/exhaustive-deps
+    setEditedStats(Object.fromEntries(
+      STAT_GROUPS.flatMap((group) => group.fields).map(({ key }) => [key, String(selected?.stats[key] ?? 0)]),
+    ));
+  }, [selected]);
 
   async function handleSave() {
-    if (!selectedPlayerId || !selectedRoomCode || !selectedPlayer) return;
+    if (!selected) return;
     setSaving(true);
     setMessage(null);
     setError(null);
     try {
-      // Preserve meta fields (ipl_team, cricsheet_name, etc.) and overwrite scoring fields
-      const merged = { ...(selectedPlayer.stats ?? {}) };
-      for (const group of STAT_GROUPS) {
-        for (const field of group.fields) {
-          const n = parseFloat(editedStats[field.key] ?? "0");
-          merged[field.key] = Number.isFinite(n) ? n : 0;
-        }
-      }
-      const res = await fetch("/api/admin/player-stats", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ roomCode: selectedRoomCode, playerId: selectedPlayerId, stats: merged }),
-      });
-      const data = (await res.json()) as { ok: boolean; error?: string; global?: boolean; roomsUpdated?: number };
-      if (!res.ok || !data.ok) throw new Error(data.error ?? "Save failed.");
-      setMessage(data.global
-        ? `Stats saved for every room of the season (${data.roomsUpdated ?? 0} rooms changed).`
-        : "Stats saved for this room only (player is not in the global pool).");
-      setPlayers((prev) =>
-        prev.map((p) => (p.id === selectedPlayerId ? { ...p, stats: merged } : p)),
-      );
+      const stats = Object.fromEntries(Object.entries(editedStats).map(([key, value]) => [key, Number(value) || 0]));
+      await call("/api/admin/player-stats", json("PATCH", { playerId: selected.id, stats }));
+      setMessage("Saved for every room.");
+      await load();
     } catch (err) {
       setError(toErrorMessage(err));
     } finally {
@@ -1090,82 +466,52 @@ function ScoreCorrectionTab() {
     }
   }
 
-  if (loadingRooms) return <p className="subtle">Loading rooms…</p>;
-  if (rooms.length === 0) return <p className="subtle">No rooms found.</p>;
+  if (!players) return error ? <div className="notice warning">{error}</div> : <p className="subtle">Loading players…</p>;
+  const query = search.trim().toLowerCase();
+  const shown = players.filter((p) => p.id === selectedPlayerId || !query || p.name.toLowerCase().includes(query) || p.uid.toLowerCase().includes(query));
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-      {/* Selectors */}
       <div className="panel">
-        <h2 style={{ marginTop: 0 }}>Select Player</h2>
+        <h2 style={{ marginTop: 0 }}>Select player</h2>
+        <p className="subtle" style={{ fontSize: "0.88rem" }}>
+          IPL {season}. A correction changes this player&apos;s points in every room, and new matches still add on top.
+        </p>
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           <div className="field" style={{ flex: 1, minWidth: "180px", marginBottom: 0 }}>
-            <label>Room</label>
-            <select aria-label="Room"
-              className="select"
-              value={selectedRoomCode}
-              onChange={(e) => setSelectedRoomCode(e.target.value)}
-            >
-              {rooms.map((r) => (
-                <option key={r.code} value={r.code}>
-                  {r.name} ({r.code})
-                </option>
-              ))}
-            </select>
+            <label>Search</label>
+            <input aria-label="Search player" className="input" placeholder="Name or player ID" value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
           <div className="field" style={{ flex: 2, minWidth: "220px", marginBottom: 0 }}>
-            <label>
-              Player {loadingPlayers ? "(loading…)" : `(${players.length} in room)`}
-            </label>
+            <label>Player ({shown.length})</label>
             <select
+              aria-label="Player"
               className="select"
               value={selectedPlayerId}
-              onChange={(e) => setSelectedPlayerId(e.target.value)}
-              disabled={loadingPlayers || players.length === 0}
+              onChange={(e) => { setSelectedPlayerId(e.target.value); setMessage(null); setError(null); }}
             >
               <option value="">— Select player —</option>
-              {players.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name} ({p.role}){p.status === "SOLD" ? " · sold" : ""}
-                </option>
+              {shown.map((p) => (
+                <option key={p.id} value={p.id}>{p.name} ({p.role}) · {p.totalPoints} pts</option>
               ))}
             </select>
           </div>
         </div>
       </div>
 
-      {/* Stats editor */}
-      {selectedPlayer && (
+      {selected && (
         <div className="panel">
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-start",
-              flexWrap: "wrap",
-              gap: "0.75rem",
-              marginBottom: "1.25rem",
-            }}
-          >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "0.75rem", marginBottom: "1.25rem" }}>
             <div>
-              <h2 style={{ margin: 0 }}>{selectedPlayer.name}</h2>
+              <h2 style={{ margin: 0 }}>{selected.name}</h2>
               <div className="subtle" style={{ fontSize: "0.85rem", marginTop: "0.2rem" }}>
-                {selectedPlayer.role} · {selectedPlayer.status}
+                {selected.role} · <span className="mono">{selected.uid}</span> · {selected.totalPoints} points
               </div>
             </div>
             <div style={{ display: "flex", gap: "0.65rem", alignItems: "center", flexWrap: "wrap" }}>
-              {message && (
-                <span style={{ fontSize: "0.82rem", color: "var(--success, #4ade80)" }}>{message}</span>
-              )}
-              {error && (
-                <span style={{ fontSize: "0.82rem", color: "var(--error, #f87171)" }}>{error}</span>
-              )}
-              <button
-                className="button"
-                onClick={() => void handleSave()}
-                disabled={saving}
-                type="button"
-              >
+              {message && <span role="status" style={{ fontSize: "0.82rem", color: "var(--success)" }}>{message}</span>}
+              {error && <span role="alert" style={{ fontSize: "0.82rem", color: "var(--danger)" }}>{error}</span>}
+              <button className="button" onClick={() => void handleSave()} disabled={saving} type="button">
                 {saving ? "Saving…" : "Save corrections"}
               </button>
             </div>
@@ -1174,25 +520,17 @@ function ScoreCorrectionTab() {
           {STAT_GROUPS.map((group) => (
             <div key={group.label} style={{ marginBottom: "1.25rem" }}>
               <div className="eyebrow" style={{ marginBottom: "0.65rem" }}>{group.label}</div>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(155px, 1fr))",
-                  gap: "0.65rem",
-                }}
-              >
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(155px, 1fr))", gap: "0.65rem" }}>
                 {group.fields.map((field) => (
                   <div className="field" key={field.key} style={{ marginBottom: 0 }}>
                     <label style={{ fontSize: "0.78rem" }}>{field.label}</label>
-                    <input aria-label={field.label}
+                    <input
+                      aria-label={field.label}
                       className="input"
                       type="number"
-                      min={0}
                       step="any"
                       value={editedStats[field.key] ?? "0"}
-                      onChange={(e) =>
-                        setEditedStats((prev) => ({ ...prev, [field.key]: e.target.value }))
-                      }
+                      onChange={(e) => setEditedStats((prev) => ({ ...prev, [field.key]: e.target.value }))}
                       disabled={saving}
                       style={{ fontSize: "0.88rem" }}
                     />
@@ -1352,157 +690,6 @@ function SuperadminTab() {
   );
 }
 
-// ── Settings Tab ─────────────────────────────────────────────────────────────
-
-// ── Danger Zone panel (used inside SettingsTab) ───────────────────────────────
-
-function DangerZonePanel() {
-  const [rooms, setRooms] = useState<RoomRow[]>([]);
-  const [loadingRooms, setLoadingRooms] = useState(true);
-  const [selectedRoomCode, setSelectedRoomCode] = useState<string>("all");
-  const [dbResetting, setDbResetting] = useState(false);
-  const [confirmDbReset, setConfirmDbReset] = useState(false);
-  const [confirmText, setConfirmText] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function load() {
-      try {
-        const res = await fetch("/api/admin/rooms");
-        const data = (await res.json()) as { ok: boolean; rooms?: RoomRow[] };
-        if (data.ok) setRooms(data.rooms ?? []);
-      } catch { /* ignore */ } finally {
-        setLoadingRooms(false);
-      }
-    }
-    void load();
-  }, []);
-
-  const scope = selectedRoomCode === "all" ? null : selectedRoomCode;
-  const scopeLabel =
-    selectedRoomCode === "all"
-      ? "all rooms"
-      : (rooms.find((r) => r.code === selectedRoomCode)?.name ?? selectedRoomCode);
-
-  async function handleDbReset() {
-    setDbResetting(true);
-    setConfirmDbReset(false);
-    setConfirmText("");
-    setMessage(null);
-    setError(null);
-    try {
-      const res = await fetch("/api/admin/db-reset", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(scope ? { roomCode: scope } : {}),
-      });
-      const data = (await res.json()) as {
-        ok: boolean; error?: string;
-        roomsReset?: number; playersReset?: number; matchRowsDeleted?: number;
-      };
-      if (!res.ok || !data.ok) throw new Error(data.error ?? "DB reset failed.");
-      setMessage(
-        `Done: ${data.playersReset ?? 0} players zeroed, ${data.matchRowsDeleted ?? 0} match rows deleted across ${data.roomsReset ?? 0} rooms.`,
-      );
-    } catch (err) {
-      setError(toErrorMessage(err));
-    } finally {
-      setDbResetting(false);
-    }
-  }
-
-  return (
-    <div
-      className="panel"
-      style={{ borderColor: "rgba(239,68,68,0.25)", background: "rgba(239,68,68,0.04)" }}
-    >
-      <span className="eyebrow" style={{ color: "var(--error, #f87171)" }}>Danger Zone</span>
-      <h2 style={{ marginTop: "0.4rem", marginBottom: "0.5rem" }}>Full DB Reset</h2>
-      <p className="subtle" style={{ marginBottom: "1rem", fontSize: "0.88rem" }}>
-        Zeroes all player stats AND deletes all match rows for the selected scope.
-        Requires a fresh sync afterwards.{" "}
-        <strong style={{ color: "var(--error, #f87171)" }}>Cannot be undone.</strong>
-      </p>
-
-      <div className="field" style={{ marginBottom: "1rem", maxWidth: "320px" }}>
-        <label>Scope</label>
-        <select aria-label="Scope"
-          className="select"
-          value={selectedRoomCode}
-          onChange={(e) => { setSelectedRoomCode(e.target.value); setMessage(null); setError(null); }}
-          disabled={loadingRooms || dbResetting}
-        >
-          <option value="all">All rooms</option>
-          {rooms.map((r) => (
-            <option key={r.code} value={r.code}>{r.name} ({r.code})</option>
-          ))}
-        </select>
-      </div>
-
-      {message && <div className="notice success" style={{ marginBottom: "0.75rem" }}>{message}</div>}
-      {error   && <div className="notice warning" style={{ marginBottom: "0.75rem" }}>{error}</div>}
-
-      {confirmDbReset ? (
-        <div style={{ display: "grid", gap: "0.6rem" }}>
-          <span className="subtle" style={{ fontSize: "0.82rem" }}>
-            Delete ALL match data for <strong>{scopeLabel}</strong>? This cannot be undone.
-            Type <code style={{ padding: "0.1rem 0.35rem", borderRadius: "4px", background: "rgba(239,68,68,0.1)" }}>RESET</code> to confirm.
-          </span>
-          <input
-            className="input"
-            type="text"
-            placeholder="Type RESET to confirm"
-            value={confirmText}
-            onChange={(e) => setConfirmText(e.target.value)}
-            disabled={dbResetting}
-            autoFocus
-            style={{ maxWidth: "280px", fontSize: "0.85rem" }}
-          />
-          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-            <button
-              className="button danger"
-              onClick={() => void handleDbReset()}
-              disabled={dbResetting || confirmText.trim() !== "RESET"}
-              type="button"
-              style={{ fontSize: "0.82rem", padding: "0.35rem 0.8rem" }}
-            >
-              {dbResetting ? "Wiping…" : "Confirm full DB reset"}
-            </button>
-            <button
-              className="button ghost"
-              onClick={() => { setConfirmDbReset(false); setConfirmText(""); }}
-              type="button"
-              style={{ fontSize: "0.82rem", padding: "0.35rem 0.8rem" }}
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
-      ) : (
-        <button
-          className="button danger"
-          onClick={() => setConfirmDbReset(true)}
-          disabled={dbResetting}
-          type="button"
-        >
-          Full DB reset — {scopeLabel}
-        </button>
-      )}
-    </div>
-  );
-}
-
-function SettingsTab() {
-  // The old "User Score Updates" switch is gone: since migration 018 points
-  // update globally (Player Pool tab → daily stats job), never per room.
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-      <DangerZonePanel />
-    </div>
-  );
-}
-
 // ── Main shell ────────────────────────────────────────────────────────────────
 
 export function AdminShell({ adminName }: { adminName: string }) {
@@ -1541,39 +728,29 @@ export function AdminShell({ adminName }: { adminName: string }) {
       <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
         <DrawerSection
           title="Score Sync"
-          eyebrow="Cricsheet & Live data"
+          eyebrow="Match updates & timer"
           accentColor="var(--panel-border)"
         >
           <ScoreSyncTab />
         </DrawerSection>
 
         <DrawerSection
-          title="Rooms"
-          eyebrow="Room overview"
+          title="Player Pool"
+          eyebrow="Players of every room"
           accentColor="var(--panel-border)"
         >
-          <RoomsTab />
-        </DrawerSection>
-
-        <DrawerSection
-          title="Players & Teams"
-          eyebrow="Global player pool"
-          accentColor="var(--panel-border)"
-        >
-          <PlayersTeamsTab />
-        </DrawerSection>
-
-        <DrawerSection
-          title="Players & Points"
-          eyebrow="Per-room stats"
-          accentColor="var(--panel-border)"
-        >
-          <PlayersPointsTab />
+          <div className="panel">
+            <p className="subtle" style={{ marginTop: 0, marginBottom: "1rem", fontSize: "0.88rem" }}>
+              The one player list for the whole app. Every new room starts with the players marked
+              &quot;in pool&quot;. Room admins cannot change it.
+            </p>
+            <PlayerPoolPanel />
+          </div>
         </DrawerSection>
 
         <DrawerSection
           title="Score Correction"
-          eyebrow="Manual stat overrides"
+          eyebrow="Correct a player's points"
           accentColor="var(--panel-border)"
         >
           <ScoreCorrectionTab />
@@ -1585,14 +762,6 @@ export function AdminShell({ adminName }: { adminName: string }) {
           accentColor="var(--panel-border)"
         >
           <SuperadminTab />
-        </DrawerSection>
-
-        <DrawerSection
-          title="Settings"
-          eyebrow="Feature flags & Danger zone"
-          accentColor="rgba(201,107,99,0.25)"
-        >
-          <SettingsTab />
         </DrawerSection>
       </div>
     </main>

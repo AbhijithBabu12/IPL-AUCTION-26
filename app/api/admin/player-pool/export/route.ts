@@ -12,7 +12,8 @@ export async function GET() {
     await requireSuperAdmin();
     const { players, transfer } = await readPoolTransfer();
     const file = await buildPoolWorkbook(players, transfer);
-    return new Response(new Uint8Array(file), {
+    // Streamed: Vercel refuses other replies over 4.5 MB, and the photos can take the file there.
+    return new Response(new Blob([new Uint8Array(file)]).stream(), {
       headers: {
         "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "Content-Disposition": `attachment; filename="player-pool-${transfer.settings.season}.xlsx"`,

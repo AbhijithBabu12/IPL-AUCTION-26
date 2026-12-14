@@ -44,3 +44,10 @@ export function buildPlayerStatChips(
 
   return chips;
 }
+
+/** The same numbers in one line for a list: "IPL · Mat 86 · Runs 1712 · Avg 23.5 · SR 131.3". A label never parts from its number. */
+export function careerLine(role: string, career: CareerStats | null | undefined): string {
+  const chips = buildPlayerStatChips(role, career);
+  if (chips.length === 0) return "No career stats";
+  return [career?.statScope ?? "IPL", ...chips.map((chip) => `${chip.label}\u00a0${chip.value}`)].join(" · ");
+}

@@ -2,7 +2,7 @@
  * POST /api/admin/player-pool/sync-stats — { mode: "fetch" | "recompute" }
  *
  * Superadmin only.
- *   fetch     — what the daily job does: new Cricbuzz scorecards, then rebuild (uses API calls)
+ *   fetch     — match updates now, the same as the daily timer: new Cricbuzz scorecards and their points (uses API calls)
  *   recompute — rebuild the season from stored accepted matches only (no API calls)
  */
 import { NextResponse } from "next/server";
