@@ -35,6 +35,8 @@ export interface Player {
   orderIndex: number;
   currentTeamId: string | null;
   soldPrice: number | null;
+  /** When the status last changed; the app's auction feed shows "Unsold" with it. */
+  statusChangedAt?: string | null;
 }
 
 export interface AuctionState {

@@ -31,6 +31,7 @@ interface PoolPlayer {
   nationality: string | null;
   basePrice: number | null;
   photoUrl: string | null;
+  photoLink: string | null;
   uid: string;
   providerIds: Record<string, string>;
   career: { mat?: number } | null;
@@ -61,10 +62,11 @@ interface Draft {
   formerTeam: string;
   nationality: string;
   basePrice: string;
+  photoLink: string;
   isActive: boolean;
 }
 
-const EMPTY_DRAFT: Draft = { name: "", role: "Batsman", iplTeam: "", formerTeam: "", nationality: "", basePrice: "", isActive: true };
+const EMPTY_DRAFT: Draft = { name: "", role: "Batsman", iplTeam: "", formerTeam: "", nationality: "", basePrice: "", photoLink: "", isActive: true };
 
 function toDraft(player: PoolPlayer): Draft {
   return {
@@ -74,8 +76,17 @@ function toDraft(player: PoolPlayer): Draft {
     formerTeam: player.formerTeam ?? "",
     nationality: player.nationality ?? "",
     basePrice: player.basePrice == null ? "" : formatAmountInput(player.basePrice),
+    photoLink: player.photoLink ?? "",
     isActive: player.isActive,
   };
+}
+
+/** What happened to a photo link given in the form. */
+function linkNote(player: PoolPlayer) {
+  if (!player.photoLink) return "";
+  return player.photoUrl
+    ? " The photo was copied into our storage; the link is kept too."
+    : " The photo could not be copied (not a JPG or PNG of 100 KB or less), so the player shows it from the link.";
 }
 
 function fromDraft(draft: Draft) {
@@ -86,6 +97,7 @@ function fromDraft(draft: Draft) {
     formerTeam: draft.formerTeam || null,
     nationality: draft.nationality || null,
     basePrice: draft.basePrice.trim() ? parseAmountInput(draft.basePrice) : null,
+    photoLink: draft.photoLink.trim(),
     isActive: draft.isActive,
   };
 }
@@ -121,6 +133,10 @@ function PlayerFields({ draft, onChange, disabled }: { draft: Draft; onChange: (
       <div className="field" style={{ marginBottom: 0 }}>
         <label>Base price</label>
         <input aria-label="Base price" className="input" value={draft.basePrice} disabled={disabled} placeholder="Room increment" onChange={(e) => set({ basePrice: e.target.value })} />
+      </div>
+      <div className="field" style={{ marginBottom: 0 }}>
+        <label>Photo link</label>
+        <input aria-label="Photo link" className="input" type="url" value={draft.photoLink} disabled={disabled} placeholder="https://… (we keep a copy)" onChange={(e) => set({ photoLink: e.target.value })} />
       </div>
       <label style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.85rem" }}>
         <input type="checkbox" checked={draft.isActive} disabled={disabled} onChange={(e) => set({ isActive: e.target.checked })} />
@@ -199,15 +215,15 @@ export function PlayerPoolPanel() {
       if (newPhoto) await uploadPhoto(player.uid, newPhoto);
       setNewPlayer(EMPTY_DRAFT);
       setNewPhoto(null);
-      return `${player.name} added to the pool. Use "Push pool to rooms" to add him to rooms that have not started.`;
+      return `${player.name} added to the pool.${newPhoto ? "" : linkNote(player)} Use "Push pool to rooms" to add him to rooms that have not started.`;
     });
   }
 
   function onSaveEdit(player: PoolPlayer) {
     void run("edit", async () => {
-      await call(`/api/admin/player-pool/${player.id}`, json("PATCH", fromDraft(editDraft)));
+      const { player: saved } = await call<{ player: PoolPlayer }>(`/api/admin/player-pool/${player.id}`, json("PATCH", fromDraft(editDraft)));
       setEditingId(null);
-      return `${editDraft.name} saved.`;
+      return `${editDraft.name} saved.${saved.photoLink !== player.photoLink ? linkNote(saved) : ""}`;
     });
   }
 
@@ -225,6 +241,7 @@ export function PlayerPoolPanel() {
       for (let i = 0; i < photos.length; i += PHOTOS_PER_REQUEST) {
         setProgress(`Photos ${i} of ${photos.length}…`);
         const form = new FormData();
+        form.append("keepLink", "1");
         for (const photo of photos.slice(i, i + PHOTOS_PER_REQUEST)) form.append(photo.uid, photo.file, "photo.jpg");
         saved += (await call<{ saved: number }>("/api/admin/player-pool/photos", { method: "POST", body: form })).saved;
       }
@@ -372,7 +389,7 @@ export function PlayerPoolPanel() {
                     <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                       <button className="button" type="button" disabled={!!busy} onClick={() => onSaveEdit(player)}>Save</button>
                       <button className="button ghost" type="button" onClick={() => setEditingId(null)}>Cancel</button>
-                      {player.photoUrl ? (
+                      {player.photoUrl || player.photoLink ? (
                         <button className="button ghost" type="button" disabled={!!busy} style={{ color: "var(--danger)" }}
                           onClick={() => void run("photo", async () => {
                             await call(`/api/admin/player-pool/${player.id}/photo`, { method: "DELETE" });

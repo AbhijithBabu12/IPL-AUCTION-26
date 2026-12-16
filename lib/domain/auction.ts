@@ -12,6 +12,9 @@ export const BID_INCREMENTS = [1_000_000, 2_500_000, 5_000_000, 10_000_000] as c
 
 export const MAX_AUCTION_ROUNDS = 3;
 
+/** last_event of an auction that was started and waits for the admin's "Start timer". */
+export const AUCTION_READY_EVENT = "AUCTION_READY";
+
 export function shuffleItems<T>(items: T[]) {
   const shuffled = [...items];
 
@@ -93,7 +96,6 @@ export function canAuctionComplete(teams: Team[], squads: SquadEntry[]) {
 export function buildStartingAuctionState({
   room,
   players,
-  now,
 }: BuildAuctionStateInput) {
   const firstPlayer = getNextPlayerInRound(players, 1);
 
@@ -105,14 +107,18 @@ export function buildStartingAuctionState({
     );
   }
 
+  // Two steps: "Start auction" brings everyone into the auction room with the first
+  // player on the block and the clock stopped at the full time. The clock runs when the
+  // admin presses "Start timer", which is the normal resume of a paused auction.
   return {
-    phase: "LIVE" as AuctionPhase,
+    phase: "PAUSED" as AuctionPhase,
     currentRound: 1,
     currentPlayerId: firstPlayer.id,
     currentBid: null,
     currentTeamId: null,
-    expiresAt: new Date(now.getTime() + room.timerSeconds * 1000).toISOString(),
-    lastEvent: "AUCTION_STARTED",
+    expiresAt: null,
+    pausedRemainingMs: room.timerSeconds * 1000,
+    lastEvent: AUCTION_READY_EVENT,
   };
 }
 

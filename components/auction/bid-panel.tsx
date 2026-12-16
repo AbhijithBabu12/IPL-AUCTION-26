@@ -43,7 +43,7 @@ function BidButton({
   const reduced = useReducedMotion();
   return (
     <motion.button
-      className="button"
+      className="button motion-owned"
       disabled={disabled}
       onClick={onClick}
       style={{

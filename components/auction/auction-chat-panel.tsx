@@ -67,7 +67,7 @@ export function AuctionChatPanel({
         {quickChatEmojis.map((emoji) => (
           <motion.button
             key={emoji}
-            className="button ghost"
+            className="button ghost motion-owned"
             onClick={() => void onSendEmoji(emoji)}
             type="button"
             whileHover={reduced ? undefined : { scale: 1.2, y: -2 }}
@@ -135,7 +135,7 @@ export function AuctionChatPanel({
           value={messageInput}
         />
         <motion.button
-          className="button secondary"
+          className="button secondary motion-owned"
           disabled={sending || messageInput.trim().length === 0}
           onClick={() => void handleSubmit()}
           type="button"

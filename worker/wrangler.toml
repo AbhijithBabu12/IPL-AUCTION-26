@@ -10,3 +10,8 @@ bindings = [
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["AuctionRoomDO"]
+
+# Workers Logs: keep each request and console line, so a slow command (such as the
+# pause lag of December 2026, which left no trace) can be found afterwards.
+[observability]
+enabled = true

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 type ColorBendsProps = {
   colors: string[];
@@ -105,8 +106,15 @@ export default function ColorBends({
   transparent = true,
 }: ColorBendsProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // The bidding page has its own busy screen: no background there.
+  const hidden = usePathname()?.startsWith("/auction/") ?? false;
+  // The layout passes a new `colors` array on every server refresh. Keying the
+  // effect on the values (not the array identity) stops a refresh from
+  // throwing away the WebGL context and restarting the animation.
+  const settings = JSON.stringify([colors, rotation, speed, scale, frequency, warpStrength, mouseInfluence, noise, parallax, iterations, intensity, bandWidth, transparent]);
 
   useEffect(() => {
+    if (hidden) return;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true });
     if (!canvas || !gl) return;
@@ -150,11 +158,17 @@ export default function ColorBends({
       gl.uniform1f(uniform("uBand"), bandWidth);
       gl.uniform1f(uniform("uTransparent"), transparent ? 1 : 0);
 
+      const uTime = uniform("uTime");
+      const uPointer = uniform("uPointer");
+      // The pointer eases toward the mouse instead of jumping to it.
+      const target = [0, 0];
       const pointer = [0, 0];
       let raf = 0;
-      let start = performance.now();
+      const start = performance.now();
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const resize = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // A soft gradient looks the same at 1x; 2x costs four times the pixels.
+        const dpr = Math.min(window.devicePixelRatio || 1, 1);
         const w = Math.max(1, Math.floor(window.innerWidth * dpr));
         const h = Math.max(1, Math.floor(window.innerHeight * dpr));
         if (canvas.width !== w || canvas.height !== h) {
@@ -165,33 +179,56 @@ export default function ColorBends({
         gl.uniform2f(uniform("uSize"), w, h);
       };
       const move = (event: PointerEvent) => {
-        pointer[0] = (event.clientX / window.innerWidth) * 2 - 1;
-        pointer[1] = 1 - (event.clientY / window.innerHeight) * 2;
+        target[0] = (event.clientX / window.innerWidth) * 2 - 1;
+        target[1] = 1 - (event.clientY / window.innerHeight) * 2;
       };
-      const draw = (now: number) => {
-        resize();
-        gl.uniform1f(uniform("uTime"), (now - start) / 1000);
-        gl.uniform2f(uniform("uPointer"), pointer[0], pointer[1]);
+      const render = (now: number) => {
+        pointer[0] += (target[0] - pointer[0]) * 0.08;
+        pointer[1] += (target[1] - pointer[1]) * 0.08;
+        gl.uniform1f(uTime, (now - start) / 1000);
+        gl.uniform2f(uPointer, pointer[0], pointer[1]);
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
+      };
+      const draw = (now: number) => {
+        render(now);
         raf = requestAnimationFrame(draw);
       };
-      window.addEventListener("resize", resize);
-      window.addEventListener("pointermove", move, { passive: true });
+      // No frames while the tab is in the background.
+      const visibility = () => {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        if (!document.hidden) raf = requestAnimationFrame(draw);
+      };
+      const onResize = () => {
+        resize();
+        if (still) render(start);
+      };
+      window.addEventListener("resize", onResize);
       resize();
-      raf = requestAnimationFrame(draw);
+      if (still) {
+        render(start);
+      } else {
+        window.addEventListener("pointermove", move, { passive: true });
+        document.addEventListener("visibilitychange", visibility);
+        visibility();
+      }
       return () => {
         cancelAnimationFrame(raf);
-        window.removeEventListener("resize", resize);
+        window.removeEventListener("resize", onResize);
         window.removeEventListener("pointermove", move);
+        document.removeEventListener("visibilitychange", visibility);
         gl.deleteBuffer(buffer);
         gl.deleteProgram(program);
       };
     } catch {
       return;
     }
-  }, [colors, rotation, speed, scale, frequency, warpStrength, mouseInfluence, noise, parallax, iterations, intensity, bandWidth, transparent]);
+    // `settings` carries every prop value; see the note above.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settings, hidden]);
 
+  if (hidden) return null;
   return <canvas ref={canvasRef} className="color-bends-layer" aria-hidden="true" />;
 }

@@ -3096,6 +3096,8 @@ html {
 
 /* A player in the rooms: photo or avatar, name, IPL team, player ID and stats. */
 .player-photo {
+  /* Holds the two racing images of PlayerPhoto inside its own box. */
+  position: relative;
   display: inline-block;
   flex-shrink: 0;
   overflow: hidden;
@@ -3679,6 +3681,7 @@ html {
   background: radial-gradient(circle, rgba(212,115,72,0.16), transparent 70%);
   filter: blur(14px);
   z-index: -1;
+  animation: sfl-loader-glow-pulse 2.6s ease-in-out infinite;
 }
 
 .sfl-loader-logo {
@@ -3758,23 +3761,16 @@ html {
   }
 }
 
+/* Scale only: a box-shadow keyframe repaints the whole logo every frame.
+   The glow "breathes" through the opacity of ::after instead. */
 @keyframes sfl-loader-logo-pulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow:
-      inset 0 1px 0 rgba(237,230,219,0.08),
-      0 0 0 1px rgba(212,115,72,0.14),
-      0 18px 34px rgba(0,0,0,0.48),
-      0 0 36px rgba(212,115,72,0.14);
-  }
-  50% {
-    transform: scale(1.03);
-    box-shadow:
-      inset 0 1px 0 rgba(237,230,219,0.12),
-      0 0 0 1px rgba(212,115,72,0.24),
-      0 22px 40px rgba(0,0,0,0.52),
-      0 0 52px rgba(212,115,72,0.22);
-  }
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.03); }
+}
+
+@keyframes sfl-loader-glow-pulse {
+  0%, 100% { opacity: 0.65; }
+  50%      { opacity: 1; }
 }
 
 @keyframes sfl-loader-spin {
@@ -4124,9 +4120,11 @@ html {
   100% { opacity: 1; transform: translateY(0) scaleY(1); filter: blur(0); }
 }
 
+/* transform, not top: top re-runs layout on every frame. The intro is
+   position: fixed with inset 0, so 105vh is the old "top: 105%". */
 @keyframes sfl-intro-scanline-sweep {
-  0%   { top: 0%; opacity: 1; }
-  100% { top: 105%; opacity: 0; }
+  0%   { transform: translateY(2px); opacity: 1; }
+  100% { transform: translateY(calc(105vh + 2px)); opacity: 0; }
 }
 
 @keyframes sfl-intro-tagline-wipe {
@@ -5674,4 +5672,12 @@ input[type="radio"] {
   width: 1.25rem;
   height: 1.25rem;
   flex-shrink: 0;
+}
+
+/* framer-motion writes transform (and some colors) every frame on these
+   elements. A CSS transition on transform replays each of those frames
+   0.15-0.2 s late, so springs feel soft and laggy. Keep CSS transitions
+   for the color changes only. */
+.motion-owned {
+  transition-property: background-color, border-color, color, box-shadow !important;
 }

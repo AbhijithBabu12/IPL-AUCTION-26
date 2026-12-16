@@ -9,7 +9,7 @@ import { z } from "zod";
 
 import { AppError } from "@/lib/domain/errors";
 import type { CareerStats } from "@/lib/domain/career-stats";
-import { copyCricbuzzPhotos, isStoredPhoto, removeStoredPhoto } from "@/lib/server/player-photos";
+import { copyCricbuzzPhotos, isStoredPhoto, removeStoredPhoto, setPhotoFromLink } from "@/lib/server/player-photos";
 import { careerOf, getStaticPlayerProfile } from "@/lib/server/player-profiles";
 import { invalidateRoomCache } from "@/lib/server/room";
 import { normalizeName } from "@/lib/server/score-push";
@@ -128,7 +128,10 @@ export interface CatalogPlayer {
   formerTeam: string | null;
   nationality: string | null;
   basePrice: number | null;
+  /** Our own copy in Storage. */
   photoUrl: string | null;
+  /** Where that copy came from. The browser shows whichever of the two loads first. */
+  photoLink: string | null;
   aliases: string[];
   battingStyle: string | null;
   bowlingStyle: string | null;
@@ -154,6 +157,7 @@ export function mapCatalogRow(row: Record<string, unknown>): CatalogPlayer {
     nationality: text(row.nationality),
     basePrice: row.base_price == null ? null : Number(row.base_price),
     photoUrl: text(row.photo_url),
+    photoLink: text(row.photo_link),
     aliases: Array.isArray(row.aliases) ? row.aliases.map(String) : [],
     battingStyle: text(row.batting_style),
     bowlingStyle: text(row.bowling_style),
@@ -191,6 +195,14 @@ export const catalogPlayerSchema = z.object({
   battingStyle: optionalText,
   bowlingStyle: optionalText,
   isActive: z.boolean().optional().default(true),
+  /** Address of a picture: copied into our storage and kept as photo_link. "" removes the link. */
+  photoLink: z
+    .string()
+    .trim()
+    .max(500)
+    .refine((v) => v === "" || /^https:\/\/[^\s]+$/.test(v), "The photo link must start with https://.")
+    .nullish()
+    .transform((v) => (v === undefined ? undefined : v || null)),
 });
 export type CatalogPlayerInput = z.input<typeof catalogPlayerSchema>;
 type CatalogPlayerValues = z.output<typeof catalogPlayerSchema>;
@@ -206,12 +218,12 @@ const COLUMNS = {
   battingStyle: "batting_style",
   bowlingStyle: "bowling_style",
   isActive: "is_active",
-} as const satisfies Record<keyof CatalogPlayerValues, string>;
+} as const satisfies Record<Exclude<keyof CatalogPlayerValues, "photoLink">, string>;
 
 /** Only the fields that were sent: changing a team must not clear the aliases that the match updates need. */
 function toRow(values: Partial<CatalogPlayerValues>) {
   return Object.fromEntries(
-    (Object.keys(COLUMNS) as Array<keyof CatalogPlayerValues>)
+    (Object.keys(COLUMNS) as Array<keyof typeof COLUMNS>)
       .filter((field) => values[field] !== undefined)
       .map((field) => [COLUMNS[field], values[field]]),
   );
@@ -237,6 +249,15 @@ export async function createCatalogPlayer(input: CatalogPlayerInput): Promise<Ca
   const admin = getSupabaseAdminClient();
   const { data, error } = await admin.from("player_catalog").insert({ ...toRow(values), source: "manual" }).select("*").single();
   if (error) throw new AppError(error.message, 500, "CATALOG_SAVE_FAILED");
+  return withPhotoLink(mapCatalogRow(data as Record<string, unknown>), values.photoLink);
+}
+
+/** Apply a photo link that came with the player's details, and return the player as saved. */
+async function withPhotoLink(player: CatalogPlayer, link: string | null | undefined): Promise<CatalogPlayer> {
+  if (link === undefined || link === player.photoLink) return player;
+  await setPhotoFromLink(player, link);
+  const { data, error } = await getSupabaseAdminClient().from("player_catalog").select("*").eq("id", player.id).single();
+  if (error) throw new AppError(error.message, 500, "CATALOG_FETCH_FAILED");
   return mapCatalogRow(data as Record<string, unknown>);
 }
 
@@ -244,10 +265,15 @@ export async function updateCatalogPlayer(id: string, input: Partial<CatalogPlay
   const values = catalogPlayerSchema.partial().parse(input);
   await requirePoolSchema();
   const admin = getSupabaseAdminClient();
-  const { data, error } = await admin.from("player_catalog").update(toRow(values)).eq("id", id).select("*").maybeSingle();
+  const row = toRow(values);
+  // Only a photo link sent: nothing to update in this row; the link is applied below.
+  const table = admin.from("player_catalog");
+  const { data, error } = Object.keys(row).length
+    ? await table.update(row).eq("id", id).select("*").maybeSingle()
+    : await table.select("*").eq("id", id).maybeSingle();
   if (error) throw new AppError(error.message, 500, "CATALOG_SAVE_FAILED");
   if (!data) throw new AppError("Player not found.", 404, "NOT_FOUND");
-  return mapCatalogRow(data as Record<string, unknown>);
+  return withPhotoLink(mapCatalogRow(data as Record<string, unknown>), values.photoLink);
 }
 
 /** Lots already in rooms keep their data; they only lose the link. */

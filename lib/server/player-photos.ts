@@ -1,7 +1,8 @@
 /**
- * Player photos. Every photo is a small file in our own Supabase Storage (public
- * bucket "player-photos"). The pool never links to another website: such a link can
- * be slow, and the photo is gone when that site moves or removes it.
+ * Player photos. A photo is a small file in our own Supabase Storage (public bucket
+ * "player-photos"), and photo_link is the public address that file came from. The
+ * browser uses whichever of the two is faster for it (PlayerPhoto). The copy stays
+ * when the other site moves or removes the picture.
  */
 import { createHash } from "node:crypto";
 
@@ -49,14 +50,22 @@ interface PhotoOwner {
   photoUrl: string | null;
 }
 
-async function setPhotoUrl(id: string, url: string | null) {
-  const { data, error } = await getSupabaseAdminClient().from("player_catalog").update({ photo_url: url }).eq("id", id).select("id");
+async function setPhotoUrl(id: string, url: string | null, link: string | null) {
+  const { data, error } = await getSupabaseAdminClient()
+    .from("player_catalog")
+    .update({ photo_url: url, photo_link: link })
+    .eq("id", id)
+    .select("id");
   if (error) throw new AppError(error.message, 500, "CATALOG_SAVE_FAILED");
   if (!data?.length) throw new AppError("Player not found.", 404, "NOT_FOUND");
 }
 
-/** Store the file, point the player to it and delete the player's old file. Returns the address. */
-export async function savePlayerPhoto(player: PhotoOwner, bytes: Buffer): Promise<string> {
+/**
+ * Store the file, point the player to it and delete the player's old file. Returns the address.
+ * `link` is the public address the file came from, or null for an upload: a new picture
+ * replaces the old link, which would show a different photo.
+ */
+export async function savePlayerPhoto(player: PhotoOwner, bytes: Buffer, link: string | null = null): Promise<string> {
   const type = photoType(bytes);
   if (!type) throw new AppError("Use a JPG or PNG photo.", 400, "BAD_PHOTO_TYPE");
   if (bytes.length > MAX_BYTES) throw new AppError("The photo must be 100 KB or smaller.", 400, "PHOTO_TOO_LARGE");
@@ -75,14 +84,43 @@ export async function savePlayerPhoto(player: PhotoOwner, bytes: Buffer): Promis
     .storage.from(BUCKET)
     .upload(path, bytes, { contentType: type.mime, cacheControl: "31536000", upsert: true });
   if (error) throw new AppError(error.message, 500, "PHOTO_UPLOAD_FAILED");
-  await setPhotoUrl(player.id, url);
+  await setPhotoUrl(player.id, url, link);
   await removeStoredPhoto(player.photoUrl);
   return url;
 }
 
 export async function removePlayerPhoto(player: PhotoOwner) {
-  await setPhotoUrl(player.id, null);
+  await setPhotoUrl(player.id, null, null);
   await removeStoredPhoto(player.photoUrl);
+}
+
+/**
+ * The superadmin gives a picture's address. Copy it into our storage and keep the
+ * address as photo_link. A picture we cannot copy (no answer, not JPG or PNG, over
+ * 100 KB) stays a link only, and the old copy goes, as it shows another picture.
+ * An empty address removes the link and keeps the copy.
+ */
+export async function setPhotoFromLink(player: PhotoOwner & { photoLink: string | null }, link: string | null) {
+  if (link === player.photoLink) return { copied: isStoredPhoto(player.photoUrl) };
+  if (!link) {
+    await setPhotoUrl(player.id, player.photoUrl, null);
+    return { copied: isStoredPhoto(player.photoUrl) };
+  }
+  let bytes: Buffer | null = null;
+  try {
+    // No "image/webp" in Accept: sites that resize send JPG or PNG then, which Excel shows.
+    const res = await fetch(link, { headers: { Accept: "image/png,image/jpeg,image/*;q=0.8" }, signal: AbortSignal.timeout(8_000) });
+    if (res.ok) bytes = Buffer.from(await res.arrayBuffer());
+  } catch (error) {
+    console.warn("[player-photos] link download failed:", player.uid, error instanceof Error ? error.message : error);
+  }
+  if (bytes && photoType(bytes) && bytes.length <= MAX_BYTES) {
+    await savePlayerPhoto(player, bytes, link);
+    return { copied: true };
+  }
+  await setPhotoUrl(player.id, null, link);
+  await removeStoredPhoto(player.photoUrl);
+  return { copied: false };
 }
 
 /** Run `work` for every item, at most `limit` at a time. */
@@ -105,9 +143,10 @@ export async function copyCricbuzzPhotos(jobs: Array<{ player: PhotoOwner; sourc
     if (Date.now() > deadline || !source.startsWith("https://static.cricbuzz.com/")) return;
     try {
       // The size is part of the address; 240 px is what the screens and the Excel file need.
-      const res = await fetch(source.replace(/\/img\/v1\/\d+x\d+\//, "/img/v1/240x240/"), { signal: AbortSignal.timeout(8_000) });
+      const link = source.replace(/\/img\/v1\/\d+x\d+\//, "/img/v1/240x240/");
+      const res = await fetch(link, { signal: AbortSignal.timeout(8_000) });
       if (!res.ok) return;
-      await savePlayerPhoto(player, Buffer.from(await res.arrayBuffer()));
+      await savePlayerPhoto(player, Buffer.from(await res.arrayBuffer()), link);
       copied += 1;
     } catch (error) {
       console.warn("[player-photos] copy failed:", player.uid, error instanceof Error ? error.message : error);

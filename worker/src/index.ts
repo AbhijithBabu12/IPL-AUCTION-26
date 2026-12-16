@@ -666,7 +666,7 @@ export class AuctionRoomDO extends DurableObject<Env> {
         if (resolution.sold && winningTeamId && winningBid !== null) {
           bundle.players = bundle.players.map((p) =>
             p.id === resolution.currentPlayer.id
-              ? { ...p, status: "SOLD", currentTeamId: winningTeamId, soldPrice: winningBid }
+              ? { ...p, status: "SOLD", currentTeamId: winningTeamId, soldPrice: winningBid, statusChangedAt: new Date().toISOString() }
               : p,
           );
           bundle.teams = bundle.teams.map((t) =>
@@ -687,7 +687,7 @@ export class AuctionRoomDO extends DurableObject<Env> {
         } else {
           bundle.players = bundle.players.map((p) =>
             p.id === resolution.currentPlayer.id
-              ? { ...p, status: "UNSOLD", currentTeamId: null, soldPrice: null }
+              ? { ...p, status: "UNSOLD", currentTeamId: null, soldPrice: null, statusChangedAt: new Date().toISOString() }
               : p,
           );
         }

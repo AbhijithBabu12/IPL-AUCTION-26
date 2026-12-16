@@ -15,13 +15,29 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 export function RoomLiveSync({
   roomId,
   roomCode,
+  auctionPhase = null,
 }: {
   roomId: string;
   roomCode: string;
+  /** The auction phase this render of the page shows. */
+  auctionPhase?: string | null;
 }) {
   const router = useRouter();
   const timerRef = useRef<number | null>(null);
   const lastRefreshAtRef = useRef(0);
+  const shownPhaseRef = useRef(auctionPhase);
+
+  // When the admin starts the auction (or the next round), everyone on this page goes into
+  // the auction room. A pause or resume during the auction moves nobody: the phase was
+  // already running. Someone who opens this page later stays here and uses "Open auction".
+  useEffect(() => {
+    const before = shownPhaseRef.current;
+    shownPhaseRef.current = auctionPhase;
+    const running = (phase: string | null) => phase === "LIVE" || phase === "PAUSED";
+    if (before !== auctionPhase && !running(before) && running(auctionPhase)) {
+      router.push(`/auction/${roomCode}`);
+    }
+  }, [auctionPhase, roomCode, router]);
 
   useEffect(() => {
     const triggerRefresh = () => {

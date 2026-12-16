@@ -160,6 +160,7 @@ async function getPlayerCards(roomId: string): Promise<PlayerCards> {
           {
             uid: p.uid,
             photoUrl: p.photoUrl,
+            photoLink: p.photoLink,
             team: p.iplTeam ?? (p.formerTeam ? `${p.formerTeam} (former)` : "-"),
             career: p.career,
           },

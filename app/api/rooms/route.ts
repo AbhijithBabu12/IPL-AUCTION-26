@@ -5,7 +5,7 @@ import { createRoomSchema } from "@/lib/domain/schemas";
 import { AppError } from "@/lib/domain/errors";
 import { readJson, handleRouteError } from "@/lib/server/api";
 import { requireApiUser, syncUserProfileFromAuthUser } from "@/lib/server/auth";
-import { getPoolSettings, syncRoomFromCatalog } from "@/lib/server/player-pool";
+import { getPoolSettings } from "@/lib/server/player-pool";
 import { mapRoom } from "@/lib/server/room";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { generateRoomCode } from "@/lib/utils";
@@ -42,6 +42,8 @@ export async function POST(request: Request) {
           continue;
         }
 
+        // Also the error of the pool fill, which runs inside this insert.
+        console.error("[rooms] room insert failed", error);
         throw new AppError(error.message, 500, "ROOM_CREATE_FAILED");
       }
 
@@ -84,34 +86,21 @@ export async function POST(request: Request) {
       throw new AppError(auctionError.message, 500, "AUCTION_INIT_FAILED");
     }
 
-    // Every new room starts with the global player pool. A room whose fill failed was
-    // left empty and could never start, with no error shown. Try twice; then remove the
-    // room and say so, so a room always exists with its players or not at all.
-    let playersAdded = 0;
-    let fillError: unknown = null;
-    for (let attempt = 0; attempt < 2; attempt += 1) {
-      try {
-        playersAdded = (await syncRoomFromCatalog(room.id, room.code)).added;
-        fillError = null;
-        break;
-      } catch (poolError) {
-        fillError = poolError;
-        console.error(`[rooms] player pool fill failed (attempt ${attempt + 1})`, poolError);
-      }
-    }
-    if (fillError) {
-      await admin.from("rooms").delete().eq("id", room.id);
-      throw new AppError(
-        "The player list could not be loaded, so the room was not created. Try again.",
-        503,
-        "ROOM_NOT_FILLED",
-      );
+    // The database filled the room from the global player pool in the same
+    // transaction as the room insert (trigger rooms_fill_from_catalog, migration 022).
+    // A failed fill fails the insert above, so no empty room is ever left behind.
+    const { count: playersAdded, error: countError } = await admin
+      .from("players")
+      .select("id", { count: "exact", head: true })
+      .eq("room_id", room.id);
+    if (countError) {
+      throw new AppError(countError.message, 500, "DB_QUERY_FAILED");
     }
 
     revalidatePath("/lobby");
     revalidatePath(`/room/${room.code}`);
 
-    return NextResponse.json({ room, playersAdded });
+    return NextResponse.json({ room, playersAdded: playersAdded ?? 0 });
   } catch (error) {
     return handleRouteError(error);
   }

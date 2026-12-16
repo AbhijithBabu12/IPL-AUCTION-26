@@ -3,7 +3,8 @@
  * export carries these records, and the import of another installation reads
  * them. The universal player ID is what makes the two pools match afterwards.
  * The photos are pictures in the same file; they arrive after the records
- * (POST /api/admin/player-pool/photos).
+ * (POST /api/admin/player-pool/photos). Each record also carries the public
+ * address its photo came from (photoLink), never an address in our storage.
  */
 import { z } from "zod";
 
@@ -26,6 +27,8 @@ export const poolRecordSchema = z.object({
   nationality: text,
   basePrice: z.number().int().min(0).max(1_000_000_000).nullable(),
   cricbuzzImageId: text,
+  /** The public source of the photo. Not in files made before 16 December 2026. */
+  photoLink: z.string().trim().max(500).regex(/^https:\/\/\S+$/).nullable().optional(),
   aliases: z.array(z.string().max(120)).max(20),
   battingStyle: text,
   bowlingStyle: text,
@@ -82,7 +85,7 @@ export async function readPoolTransfer(): Promise<{ transfer: PoolTransfer; play
       },
       players: players.map((p) => ({
         uid: p.uid, name: p.name, role: p.role, iplTeam: p.iplTeam, formerTeam: p.formerTeam, nationality: p.nationality, basePrice: p.basePrice,
-        cricbuzzImageId: p.cricbuzzImageId, aliases: p.aliases, battingStyle: p.battingStyle,
+        cricbuzzImageId: p.cricbuzzImageId, photoLink: p.photoLink, aliases: p.aliases, battingStyle: p.battingStyle,
         bowlingStyle: p.bowlingStyle, providerIds: p.providerIds, career: p.career as Record<string, string | number> | null,
         isActive: p.isActive, source: p.source, seasons: seasons.get(p.id) ?? {},
       })),
@@ -127,9 +130,10 @@ export async function importPoolTransfer({ settings, players }: PoolTransfer) {
   });
   const updates = players.flatMap((r, i) => {
     const old = matched.get(i);
-    return old ? [{ id: old.id, ...toRow(r), photo_url: isStoredPhoto(old.photoUrl) ? old.photoUrl : null }] : [];
+    // A file made before photoLink existed keeps the link this pool has.
+    return old ? [{ id: old.id, ...toRow(r), photo_url: isStoredPhoto(old.photoUrl) ? old.photoUrl : null, photo_link: r.photoLink === undefined ? old.photoLink : r.photoLink }] : [];
   });
-  const inserts = players.filter((_, i) => !matched.has(i)).map(toRow);
+  const inserts = players.filter((_, i) => !matched.has(i)).map((r) => ({ ...toRow(r), photo_link: r.photoLink ?? null }));
   // A corrected ID can move from one player to another (Cricbuzz 8257 did). An ID belongs to one
   // player only, so the old owner must lose it before the new owner is saved.
   const moved = players.flatMap((r, i) =>

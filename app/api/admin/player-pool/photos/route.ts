@@ -20,7 +20,11 @@ const MAX_FILES = 50;
 export async function POST(request: Request) {
   try {
     await requireSuperAdmin();
-    const files = [...(await request.formData()).entries()].flatMap(([uid, file]) =>
+    const form = await request.formData();
+    // The pool file's photos are copies of its records' links: keep the links. A photo
+    // uploaded by hand is another picture: its old link goes.
+    const keepLink = form.get("keepLink") === "1";
+    const files = [...form.entries()].flatMap(([uid, file]) =>
       file instanceof File ? [{ uid, file }] : [],
     );
     if (files.length === 0) throw new AppError("Choose a photo first.", 400, "NO_FILE");
@@ -28,7 +32,7 @@ export async function POST(request: Request) {
 
     const { data, error } = await getSupabaseAdminClient()
       .from("player_catalog")
-      .select("id, player_uid, photo_url")
+      .select("id, player_uid, photo_url, photo_link")
       .in("player_uid", files.map((f) => f.uid));
     if (error) throw new AppError(error.message, 500, "CATALOG_FETCH_FAILED");
     const players = new Map((data ?? []).map((row) => [String(row.player_uid), row]));
@@ -40,6 +44,7 @@ export async function POST(request: Request) {
         await savePlayerPhoto(
           { id: String(row.id), uid, photoUrl: row.photo_url ? String(row.photo_url) : null },
           Buffer.from(await file.arrayBuffer()),
+          keepLink && row.photo_link ? String(row.photo_link) : null,
         );
       }),
     );

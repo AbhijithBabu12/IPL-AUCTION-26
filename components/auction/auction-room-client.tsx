@@ -32,7 +32,7 @@ import {
 } from "@/components/wabi-sabi-ornaments";
 import { connectLiveSocket, type LiveSocket } from "@/lib/client/live-socket";
 import { appConfig, hasBrowserSupabaseEnv } from "@/lib/config";
-import { getAllowedIncrements, getNextBidAmount, MAX_AUCTION_ROUNDS } from "@/lib/domain/auction";
+import { AUCTION_READY_EVENT, getAllowedIncrements, getNextBidAmount, MAX_AUCTION_ROUNDS } from "@/lib/domain/auction";
 import { buildPlayerStatChips } from "@/lib/domain/career-stats";
 import { autoAdvanceDelayMs, mergeAuctionState } from "@/lib/domain/auction-sync";
 import {
@@ -187,6 +187,8 @@ export function AuctionRoomClient({
   const isAdmin = Boolean(snapshot.currentMember?.isAdmin);
   const isLive = effectivePhase === "LIVE";
   const isPaused = effectivePhase === "PAUSED";
+  // Started, everyone is in the room, and the clock waits for the admin's "Start timer".
+  const isReady = isPaused && localAuctionState.lastEvent === AUCTION_READY_EVENT;
   const isBiddingOpen = isLive && remainingSeconds > 0;
   const currentBid = localAuctionState.currentBid;
   const allowedIncrements = getAllowedIncrements(currentBid);
@@ -447,7 +449,11 @@ export function AuctionRoomClient({
         ticks += 1;
         // Occasionally take a full snapshot when not on the live socket, for changes that do not
         // bump the version (purse edits, renames) in case an event was missed.
-        await syncNow(!liveOpenRef.current && ticks % (realtimeUpRef.current ? 15 : 8) === 0);
+        // Between rounds with neither channel open, every tick is full: a ballot does not
+        // bump the version, so a version check would hide it for up to 8 ticks (64 s).
+        const ballotsByPollOnly =
+          localAuctionStateRef.current.phase === "ROUND_END" && !liveOpenRef.current && !realtimeUpRef.current;
+        await syncNow(ballotsByPollOnly || (!liveOpenRef.current && ticks % (realtimeUpRef.current ? 15 : 8) === 0));
       }
       if (stopped) return;
       const live = localAuctionStateRef.current.phase === "LIVE";
@@ -604,6 +610,7 @@ export function AuctionRoomClient({
                   currentTeamId:
                     next.previousPlayerStatus === "SOLD" ? next.winningTeamId : null,
                   soldPrice: next.previousPlayerStatus === "SOLD" ? next.winningBid : null,
+                  statusChangedAt: new Date().toISOString(),
                 }
               : player,
           ),
@@ -1118,6 +1125,7 @@ export function AuctionRoomClient({
                     status: "SOLD",
                     currentTeamId: winningTeamId,
                     soldPrice: winningBid,
+                    statusChangedAt: resolvedAt,
                   }
                 : player,
             ),
@@ -1145,7 +1153,7 @@ export function AuctionRoomClient({
           setLocalPlayers((curr) =>
             curr.map((player) =>
               player.id === previousPlayer.id
-                ? { ...player, status: "UNSOLD", currentTeamId: null, soldPrice: null }
+                ? { ...player, status: "UNSOLD", currentTeamId: null, soldPrice: null, statusChangedAt: resolvedAt }
                 : player,
             ),
           );
@@ -1663,10 +1671,16 @@ export function AuctionRoomClient({
         ...localSquads.map((sq) => ({
           type: "SOLD" as const, id: `sq-${sq.id}`, createdAt: sq.createdAt, teamId: sq.teamId, playerId: sq.playerId, amount: sq.purchasePrice,
         })),
+        // An unsold lot has no bid or squad row; its status time places it in the feed.
+        ...localPlayers.flatMap((p) =>
+          p.status === "UNSOLD" && p.statusChangedAt
+            ? [{ type: "UNSOLD" as const, id: `un-${p.id}`, createdAt: p.statusChangedAt, teamId: null, playerId: p.id, amount: null }]
+            : [],
+        ),
       ]
         .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
         .slice(0, 12),
-    [localBids, localSquads],
+    [localBids, localPlayers, localSquads],
   );
   // Must stay stable between timer ticks so the memoized ticker does not re-render.
   const soldTickerItems = useMemo(() => {
@@ -1864,7 +1878,7 @@ export function AuctionRoomClient({
             setLocalPlayers((curr) =>
               curr.map((player) =>
                 player.id === info.playerId
-                  ? { ...player, status: "AVAILABLE", currentTeamId: null, soldPrice: null }
+                  ? { ...player, status: "AVAILABLE", currentTeamId: null, soldPrice: null, statusChangedAt: new Date().toISOString() }
                   : player,
               ),
             );
@@ -1926,7 +1940,7 @@ export function AuctionRoomClient({
             <span className="pill">
               {soldCount}/{localPlayers.length} sold
             </span>
-            <span className="pill highlight">{auctionPhaseLabel(effectivePhase)}</span>
+            <span className="pill highlight">{isReady ? "Ready" : auctionPhaseLabel(effectivePhase)}</span>
             {myOwnedTeam && (
               <span className="my-team-chip">
                 <UserAvatar
@@ -2010,7 +2024,7 @@ export function AuctionRoomClient({
                   }
                   type="button"
                 >
-                  {resumePending ? "Resuming..." : "Resume"}
+                  {resumePending ? (isReady ? "Starting..." : "Resuming...") : isReady ? "Start timer" : "Resume"}
                 </button>
                 <button
                   className="button"
@@ -2188,6 +2202,7 @@ export function AuctionRoomClient({
             <div className="panel wabi-surface-warm">
               <TimerBar
                 isPaused={isPaused}
+                pausedLabel={isReady ? "Waiting for the admin to start the timer" : undefined}
                 remainingSeconds={remainingSeconds}
                 totalSeconds={localTimerSeconds}
               />
@@ -2516,6 +2531,14 @@ export function AuctionRoomClient({
                       />
                     ) : null;
                     
+                    if (item.type === "UNSOLD") {
+                      return (
+                        <div className="bid-row" key={item.id} style={{ background: "rgba(201, 107, 99, 0.1)", borderLeft: "3px solid var(--danger)", paddingLeft: "0.5rem" }}>
+                          Unsold: <strong>{player?.name ?? "Unknown player"}</strong>
+                        </div>
+                      );
+                    }
+
                     if (item.type === "SOLD") {
                       return (
                         <div className="bid-row" key={item.id} style={{ background: "rgba(34, 152, 92, 0.1)", borderLeft: "3px solid var(--success)", paddingLeft: "0.5rem", display: "flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>

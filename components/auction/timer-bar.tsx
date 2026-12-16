@@ -6,10 +6,12 @@ export function TimerBar({
   remainingSeconds,
   totalSeconds,
   isPaused,
+  pausedLabel = "Paused",
 }: {
   remainingSeconds: number;
   totalSeconds: number;
   isPaused: boolean;
+  pausedLabel?: string;
 }) {
   const reduced = useReducedMotion();
   const ratio = totalSeconds === 0 ? 0 : Math.max(0, remainingSeconds) / totalSeconds;
@@ -66,7 +68,7 @@ export function TimerBar({
         </div>
       </div>
       <div className="timer-meta">
-        <span>{isPaused ? "Paused" : "Live timer"}</span>
+        <span>{isPaused ? pausedLabel : "Live timer"}</span>
         <motion.strong
           key={remainingSeconds}
           animate={

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { careerLine } from "@/lib/domain/career-stats";
 import type { PlayerCard } from "@/lib/domain/types";
@@ -35,38 +35,143 @@ function Avatar({ name, seed }: { name: string; seed: string }) {
   );
 }
 
-/** The player's photo from our own storage, or the avatar when there is none or it does not load. */
-export function PlayerPhoto({
-  name,
-  card,
-  size = 38,
-  eager = false,
-}: {
+type Source = "copy" | "link";
+
+/** Which source won for each link host, in this browser, and when. */
+const CHOICE_KEY = "sfl-photo-source";
+/** Networks change: race a host again after a day. */
+const CHOICE_TTL_MS = 24 * 60 * 60 * 1000;
+let choices: Record<string, { pick: Source; at: number }> | null = null;
+/** Host -> the player whose photo is racing for it. One race per host at a time. */
+const racing = new Map<string, string>();
+
+function readChoices() {
+  if (choices) return choices;
+  try {
+    choices = JSON.parse(window.localStorage.getItem(CHOICE_KEY) ?? "{}") ?? {};
+  } catch {
+    choices = {};
+  }
+  return choices!;
+}
+
+function decided(host: string): Source | undefined {
+  const choice = readChoices()[host];
+  return choice && Date.now() - choice.at < CHOICE_TTL_MS ? choice.pick : undefined;
+}
+
+function remember(host: string, pick: Source) {
+  readChoices()[host] = { pick, at: Date.now() };
+  try {
+    window.localStorage.setItem(CHOICE_KEY, JSON.stringify(choices));
+  } catch {
+    // Private mode: the choice lasts for this page only.
+  }
+}
+
+const noSubscribe = () => () => {};
+
+type PhotoProps = {
   name: string;
-  card: Pick<PlayerCard, "uid" | "photoUrl"> | undefined;
+  /** photoLink: the public source of the photo, used when it loads faster than our copy. */
+  card: (Pick<PlayerCard, "uid" | "photoUrl"> & { photoLink?: string | null }) | undefined;
   size?: number | string;
   /** For the player on the block: load the photo before anything else. */
   eager?: boolean;
-}) {
-  const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  const url = card?.photoUrl;
+};
+
+/**
+ * The player's photo, or the avatar when there is none or none loads.
+ *
+ * A player can have two sources of the same picture: our copy in Storage and the public
+ * link it came from. Which one is faster depends on the viewer's network. Loading both
+ * every time would make each photo cost two downloads, so the browser races them once
+ * per link host, remembers the winner for a day and then loads only the winner. The
+ * other source is the fallback when the winner fails.
+ */
+export function PlayerPhoto(props: PhotoProps) {
+  const { card, name } = props;
+  // A new player or a new picture starts afresh.
+  return <SourcedPhoto key={`${card?.uid ?? name}|${card?.photoUrl ?? ""}|${card?.photoLink ?? ""}`} {...props} />;
+}
+
+function SourcedPhoto({ name, card, size = 38, eager = false }: PhotoProps) {
+  const id = card?.uid || name;
+  const copy = card?.photoUrl || null;
+  const link = card?.photoLink || null;
+  // False while the server renders and while the browser hydrates that HTML: browser
+  // storage is not readable then, and both renders must agree. Our copy goes first there.
+  const onClient = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const [plan] = useState(() => {
+    const host = copy && link ? hostOf(link) : null;
+    if (!onClient || !host) return { order: [copy, link], host, race: false };
+    const pick = decided(host);
+    if (pick === "link") return { order: [link, copy], host, race: false };
+    if (pick === "copy") return { order: [copy, link], host, race: false };
+    const free = !racing.has(host) || racing.get(host) === id;
+    if (free) racing.set(host, id);
+    return { order: [copy, link], host, race: free };
+  });
+  const [shown, setShown] = useState<string | null>(null);
+  const [failed, setFailed] = useState<string[]>([]);
+
+  // A photo that leaves the screen mid-race frees the host for the next one.
+  useEffect(() => () => {
+    if (plan.host && racing.get(plan.host) === id) racing.delete(plan.host);
+  }, [plan.host, id]);
+
+  const candidates = plan.order.filter((s): s is string => Boolean(s) && !failed.includes(s!));
+  const loading = shown ? [shown] : plan.race ? candidates : candidates.slice(0, 1);
+
   return (
     <span className="player-photo" style={{ width: size, height: size }}>
-      {url && url !== failedUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          alt={name}
-          decoding="async"
-          fetchPriority={eager ? "high" : undefined}
-          loading={eager ? "eager" : "lazy"}
-          onError={() => setFailedUrl(url)}
-          src={url}
-        />
-      ) : (
+      {loading.length === 0 ? (
         <Avatar name={name} seed={card?.uid ?? name} />
+      ) : (
+        loading.map((src) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            // While two race, both are hidden: only the one that stays gets the name.
+            alt={loading.length === 1 ? name : ""}
+            decoding="async"
+            fetchPriority={eager ? "high" : undefined}
+            key={src}
+            loading={eager ? "eager" : "lazy"}
+            onError={() => {
+              setShown((current) => (current === src ? null : current));
+              setFailed((list) => [...list, src]);
+              // A failed file says nothing about which host is faster: no winner.
+              if (plan.race && plan.host && racing.get(plan.host) === id) racing.delete(plan.host);
+            }}
+            onLoad={(event) => {
+              if (shown) return;
+              if (loading.length > 1 && plan.host) {
+                remember(plan.host, src === link ? "link" : "copy");
+                racing.delete(plan.host);
+                // Removing an <img> does not stop its download in Chrome; clearing src does.
+                event.currentTarget.parentElement?.querySelectorAll("img").forEach((img) => {
+                  if (img !== event.currentTarget) img.removeAttribute("src");
+                });
+              }
+              setShown(src);
+            }}
+            // Some photo sites refuse pictures shown on other sites; without a referrer they serve them.
+            referrerPolicy="no-referrer"
+            src={src}
+            style={loading.length > 1 ? { position: "absolute", opacity: 0 } : undefined}
+          />
+        ))
       )}
     </span>
   );
+}
+
+function hostOf(url: string) {
+  try {
+    return new URL(url).host;
+  } catch {
+    return null;
+  }
 }
 
 /** Role, IPL team and our player ID: "Bowler · CSK · PL-3F9A21C0". */

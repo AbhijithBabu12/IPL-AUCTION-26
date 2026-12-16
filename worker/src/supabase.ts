@@ -115,6 +115,7 @@ function mapPlayer(row: Record<string, unknown>): Player {
     orderIndex: Number(row.order_index),
     currentTeamId: (row.current_team_id as string | null | undefined) ?? null,
     soldPrice: (row.sold_price as number | null | undefined) ?? null,
+    statusChangedAt: (row.status_changed_at as string | null | undefined) ?? null,
   };
 }
 

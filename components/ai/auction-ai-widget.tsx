@@ -582,7 +582,9 @@ export default function AuctionAIWidget({ defaultOpen = false }: { defaultOpen?:
                     justifyContent: "center",
                     color: message.trim() ? "var(--ink-on-primary)" : "var(--disabled)",
                     cursor: message.trim() ? "pointer" : "default",
-                    transition: "all 0.2s"
+                    // Not "all": whileTap animates transform, and a CSS
+                    // transform transition would delay every frame of it.
+                    transition: "background 0.2s, color 0.2s"
                   }}
                   type="button"
                 >

@@ -143,7 +143,7 @@ export function ResultsBoard({ snapshot }: { snapshot: ResultsSnapshot }) {
           >
             {rankedTeams.map((teamScore) => (
               <motion.div
-                className="leader-row results-leader-row"
+                className="leader-row results-leader-row motion-owned"
                 key={teamScore.teamId}
                 variants={reduced ? undefined : slideRight}
                 transition={spring.smooth}

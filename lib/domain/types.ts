@@ -75,6 +75,8 @@ export interface Player {
   orderIndex: number;
   currentTeamId: string | null;
   soldPrice: number | null;
+  /** When the status last changed (sold, unsold, back in the auction); for the auction feed. */
+  statusChangedAt?: string | null;
 }
 
 export interface AuctionState {
@@ -173,7 +175,10 @@ export interface RoomSnapshot {
 export interface PlayerCard {
   /** Our universal player ID, "PL-3F9A21C0". */
   uid: string;
+  /** Our own copy of the photo. */
   photoUrl: string | null;
+  /** The source the copy came from; the browser shows whichever loads first. */
+  photoLink: string | null;
   /** The IPL team ("CSK"), the former one ("RR (former)"), or "-". */
   team: string;
   career: CareerStats | null;
