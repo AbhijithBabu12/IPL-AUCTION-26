@@ -3163,6 +3163,8 @@ html {
 
 /* A player in the rooms: photo or avatar, name, IPL team, player ID and stats. */
 .player-photo {
+  /* Holds the two racing images of PlayerPhoto inside its own box. */
+  position: relative;
   display: inline-block;
   flex-shrink: 0;
   overflow: hidden;
@@ -5499,4 +5501,8 @@ input[type="radio"] {
   width: 1.25rem;
   height: 1.25rem;
   flex-shrink: 0;
+}
+
+.motion-owned {
+  transition-property: background-color, border-color, color, box-shadow !important;
 }
