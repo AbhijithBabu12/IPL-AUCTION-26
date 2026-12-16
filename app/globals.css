@@ -3950,11 +3950,12 @@ html[data-theme="light"] .bid-display-amount {
   }
 }
 /* ==================================================================
-   EXPANDING HERO REVEAL (Phase 0..5 -> dismiss)
-   Stage 1: Slow organic logo entrance & breathing glow
-   Stage 2: Compact squircle frame appears around logo with "SFL"
-   Stage 3: Small frame slowly expands open to reveal live HomeHero
-   Stage 4: Frame dissolves softly
+   EXPANDING HERO REVEAL (Phase 0..6 -> dismiss)
+   Stage 1: Logo enters alone with breathing glow
+   Stage 2: Tight squircle frame forms around the logo
+   Stage 3: Frame expands modestly & "SFL" rises below the logo (holds cleanly)
+   Stage 4: Logo clears & frame slowly expands open to reveal live HomeHero
+   Stage 5: Frame dissolves softly
    ================================================================== */
 
 .sfl-reveal {
@@ -3975,18 +3976,20 @@ html[data-theme="light"] .bid-display-amount {
 
 .sfl-reveal[data-phase="0"],
 .sfl-reveal[data-phase="1"],
-.sfl-reveal[data-phase="2"] {
+.sfl-reveal[data-phase="2"],
+.sfl-reveal[data-phase="3"] {
   background: #05070e;
 }
 
 html[data-theme="light"] .sfl-reveal[data-phase="0"],
 html[data-theme="light"] .sfl-reveal[data-phase="1"],
-html[data-theme="light"] .sfl-reveal[data-phase="2"] {
+html[data-theme="light"] .sfl-reveal[data-phase="2"],
+html[data-theme="light"] .sfl-reveal[data-phase="3"] {
   background: #eef2fb;
 }
 
-.sfl-reveal[data-phase="4"],
-.sfl-reveal[data-phase="5"] {
+.sfl-reveal[data-phase="5"],
+.sfl-reveal[data-phase="6"] {
   opacity: 0;
   pointer-events: none;
 }
@@ -3994,9 +3997,9 @@ html[data-theme="light"] .sfl-reveal[data-phase="2"] {
 .sfl-reveal-frame {
   position: relative;
   flex-shrink: 0;
-  width: 138px;
-  height: 152px;
-  border-radius: 28px;
+  width: 116px;
+  height: 116px;
+  border-radius: 26px;
   display: grid;
   place-items: center;
   border: 1.5px solid transparent;
@@ -4004,9 +4007,9 @@ html[data-theme="light"] .sfl-reveal[data-phase="2"] {
   box-shadow: 0 0 0 110vmax #05070e;
   opacity: 1;
   transition:
-    width 1300ms cubic-bezier(0.25, 1, 0.35, 1),
-    height 1300ms cubic-bezier(0.25, 1, 0.35, 1),
-    border-radius 1300ms cubic-bezier(0.25, 1, 0.35, 1),
+    width 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 850ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 260ms ease,
     box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -4023,7 +4026,7 @@ html[data-theme="light"] .sfl-reveal[data-phase="2"] {
   opacity: 1;
   pointer-events: none;
   transition:
-    opacity 540ms 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 620ms 240ms cubic-bezier(0.22, 1, 0.36, 1),
     background 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -4036,20 +4039,20 @@ html[data-theme="light"] .sfl-reveal-frame::before {
   background: #eef2fb;
 }
 
-/* Phase 2: small frame forms around logo & SFL label (100% opaque inner backdrop + border cover) */
+/* Phase 2: tight frame forms around logo alone */
 .sfl-reveal[data-phase="2"] .sfl-reveal-frame {
-  border-color: rgba(245, 184, 65, 0.62);
-  background: #0a0e18;
+  border-color: rgba(245, 184, 65, 0.58);
+  background: #080c16;
   box-shadow:
     0 0 0 110vmax #05070e,
-    0 0 46px rgba(245, 184, 65, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    0 0 34px rgba(245, 184, 65, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .sfl-reveal[data-phase="2"] .sfl-reveal-frame::before {
   background:
-    radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.16), transparent 68%),
-    #0a0e18;
+    radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.12), transparent 68%),
+    #080c16;
   opacity: 1;
 }
 
@@ -4057,19 +4060,53 @@ html[data-theme="light"] .sfl-reveal[data-phase="2"] .sfl-reveal-frame {
   background: #eef2fb;
   box-shadow:
     0 0 0 110vmax #eef2fb,
-    0 0 38px rgba(14, 165, 233, 0.18),
+    0 0 30px rgba(14, 165, 233, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 html[data-theme="light"] .sfl-reveal[data-phase="2"] .sfl-reveal-frame::before {
   background:
+    radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.14), transparent 68%),
+    #eef2fb;
+}
+
+/* Phase 3: frame grows organically & "SFL" rises at bottom, holding cleanly before full expand */
+.sfl-reveal[data-phase="3"] .sfl-reveal-frame {
+  width: 186px;
+  height: 210px;
+  border-radius: 34px;
+  border-color: rgba(245, 184, 65, 0.72);
+  background: #0a0e18;
+  box-shadow:
+    0 0 0 110vmax #05070e,
+    0 0 54px rgba(245, 184, 65, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.sfl-reveal[data-phase="3"] .sfl-reveal-frame::before {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.18), transparent 68%),
+    #0a0e18;
+  opacity: 1;
+}
+
+html[data-theme="light"] .sfl-reveal[data-phase="3"] .sfl-reveal-frame {
+  background: #eef2fb;
+  box-shadow:
+    0 0 0 110vmax #eef2fb,
+    0 0 42px rgba(14, 165, 233, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html[data-theme="light"] .sfl-reveal[data-phase="3"] .sfl-reveal-frame::before {
+  background:
     radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.16), transparent 68%),
     #eef2fb;
 }
 
-/* Phase 3..4: logo clears cleanly first, then veil opens as frame expands symmetrically */
-.sfl-reveal[data-phase="3"] .sfl-reveal-frame,
-.sfl-reveal[data-phase="4"] .sfl-reveal-frame {
+/* Phase 4..5: logo clears cleanly first, then veil opens as frame expands symmetrically to hero */
+.sfl-reveal[data-phase="4"] .sfl-reveal-frame,
+.sfl-reveal[data-phase="5"] .sfl-reveal-frame {
   width: 114vw;
   height: 114dvh;
   border-radius: 38px;
@@ -4078,15 +4115,22 @@ html[data-theme="light"] .sfl-reveal[data-phase="2"] .sfl-reveal-frame::before {
   box-shadow:
     0 0 0 110vmax #05070e,
     0 0 60px rgba(56, 189, 248, 0.14);
+  transition:
+    width 1500ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 1500ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 1500ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease,
+    box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sfl-reveal[data-phase="3"] .sfl-reveal-frame::before,
-.sfl-reveal[data-phase="4"] .sfl-reveal-frame::before {
+.sfl-reveal[data-phase="4"] .sfl-reveal-frame::before,
+.sfl-reveal[data-phase="5"] .sfl-reveal-frame::before {
   opacity: 0;
 }
 
-html[data-theme="light"] .sfl-reveal[data-phase="3"] .sfl-reveal-frame,
-html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
+html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame,
+html[data-theme="light"] .sfl-reveal[data-phase="5"] .sfl-reveal-frame {
   background: transparent;
   box-shadow:
     0 0 0 110vmax #eef2fb,
@@ -4099,7 +4143,7 @@ html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
   display: grid;
   justify-items: center;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0;
   opacity: 0;
   transform: scale(0.84);
   transition:
@@ -4108,24 +4152,26 @@ html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
 }
 
 .sfl-reveal[data-phase="1"] .sfl-reveal-logo,
-.sfl-reveal[data-phase="2"] .sfl-reveal-logo {
+.sfl-reveal[data-phase="2"] .sfl-reveal-logo,
+.sfl-reveal[data-phase="3"] .sfl-reveal-logo {
   opacity: 1;
   transform: scale(1);
 }
 
 .sfl-reveal[data-phase="1"] .sfl-reveal-emblem {
-  animation: sfl-logo-organic 1150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sfl-logo-organic 1050ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.sfl-reveal[data-phase="2"] .sfl-reveal-emblem {
+.sfl-reveal[data-phase="2"] .sfl-reveal-emblem,
+.sfl-reveal[data-phase="3"] .sfl-reveal-emblem {
   animation: sfl-logo-breathe 1.6s ease-in-out infinite alternate;
 }
 
-.sfl-reveal[data-phase="3"] .sfl-reveal-logo,
-.sfl-reveal[data-phase="4"] .sfl-reveal-logo {
+.sfl-reveal[data-phase="4"] .sfl-reveal-logo,
+.sfl-reveal[data-phase="5"] .sfl-reveal-logo {
   opacity: 0;
   transform: scale(0.9);
-  transition-duration: 300ms;
+  transition-duration: 280ms;
 }
 
 .sfl-reveal-aura {
@@ -4140,7 +4186,8 @@ html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
 }
 
 .sfl-reveal[data-phase="1"] .sfl-reveal-aura,
-.sfl-reveal[data-phase="2"] .sfl-reveal-aura {
+.sfl-reveal[data-phase="2"] .sfl-reveal-aura,
+.sfl-reveal[data-phase="3"] .sfl-reveal-aura {
   opacity: 1;
   animation: sfl-aura-breathe 2.2s ease-in-out infinite alternate;
 }
@@ -4155,7 +4202,7 @@ html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
 }
 
 .sfl-reveal[data-phase="1"] .sfl-reveal-ring {
-  animation: sfl-ring-pulse 1200ms 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sfl-ring-pulse 1100ms 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .sfl-reveal-emblem {
@@ -4180,19 +4227,26 @@ html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
   position: relative;
   z-index: 1;
   font-family: var(--font-display), sans-serif;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 800;
   letter-spacing: 0.34em;
   text-indent: 0.34em;
   color: var(--primary);
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(10px);
   transition:
-    opacity 620ms 120ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms 120ms cubic-bezier(0.22, 1, 0.36, 1);
+    max-height 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 620ms 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sfl-reveal[data-phase="2"] .sfl-reveal-mark {
+.sfl-reveal[data-phase="3"] .sfl-reveal-mark {
+  max-height: 2rem;
+  margin-top: 0.72rem;
   opacity: 1;
   transform: translateY(0);
 }
@@ -4235,9 +4289,15 @@ html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
 
 @media (max-width: 640px) {
   .sfl-reveal-frame {
-    width: 118px;
-    height: 132px;
+    width: 102px;
+    height: 102px;
     border-radius: 24px;
+  }
+
+  .sfl-reveal[data-phase="3"] .sfl-reveal-frame {
+    width: 158px;
+    height: 182px;
+    border-radius: 28px;
   }
 
   .sfl-reveal-emblem {
@@ -4251,7 +4311,7 @@ html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
   }
 
   .sfl-reveal-mark {
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     letter-spacing: 0.28em;
     text-indent: 0.28em;
   }
