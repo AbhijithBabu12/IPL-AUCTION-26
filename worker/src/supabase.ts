@@ -560,16 +560,37 @@ export async function commitStartNextRoundToSupabase(
   const selectedPlayerIds = shuffled.map((p) => p.id);
   const expiresAt = new Date(Date.now() + room.timerSeconds * 1000).toISOString();
 
-  const res = await sbFetch<Array<Record<string, unknown>>>(env, "rpc/start_next_round", {
+  let expectedVersion = auctionState.version;
+  let res = await sbFetch<Array<Record<string, unknown>>>(env, "rpc/start_next_round", {
     method: "POST",
     body: JSON.stringify({
       p_room_id: room.id,
-      p_expected_version: auctionState.version,
+      p_expected_version: expectedVersion,
       p_player_ids: selectedPlayerIds,
       p_expires_at: expiresAt,
     }),
   });
-  const row = res.data?.[0];
+  let row = res.data?.[0];
+  if (!row) {
+    const curRes = await sbFetch<Array<{ version: number }>>(
+      env,
+      `auction_state?room_id=eq.${room.id}&select=version`,
+    );
+    const dbVersion = Number(curRes.data?.[0]?.version ?? 0);
+    if (dbVersion > 0 && dbVersion !== expectedVersion) {
+      expectedVersion = dbVersion;
+      res = await sbFetch<Array<Record<string, unknown>>>(env, "rpc/start_next_round", {
+        method: "POST",
+        body: JSON.stringify({
+          p_room_id: room.id,
+          p_expected_version: expectedVersion,
+          p_player_ids: selectedPlayerIds,
+          p_expires_at: expiresAt,
+        }),
+      });
+      row = res.data?.[0];
+    }
+  }
   if (!row) {
     throw new WorkerError("Auction state changed. Refresh and retry.", 409, "VERSION_CONFLICT");
   }
