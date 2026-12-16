@@ -2121,13 +2121,15 @@ export function AuctionRoomClient({
               }
             >
               <div
+                className="player-spotlight-row"
                 style={{
                   display: "flex",
-                  gap: "1.25rem",
+                  gap: "1rem",
                   alignItems: "flex-start",
                   flexWrap: "wrap",
                   position: "relative",
                   zIndex: 1,
+                  minWidth: 0,
                 }}
               >
                 <div className={`player-avatar${currentPlayer ? " player-avatar--photo" : ""}`}>
@@ -2138,7 +2140,7 @@ export function AuctionRoomClient({
                   )}
                 </div>
 
-                <div style={{ flex: 1, minWidth: "160px" }}>
+                <div style={{ flex: "1 1 180px", minWidth: 0, maxWidth: "100%" }}>
                   <div
                     style={{
                       display: "flex",

@@ -283,11 +283,15 @@ html[data-theme="light"] {
 html {
   scroll-behavior: smooth;
   background: var(--bg);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* ── Body — transparent over obsidian canvas + route-scoped background ── */
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   overflow-x: clip;
   color: var(--text);
@@ -307,8 +311,8 @@ body {
   inset: 0;
   z-index: -1;
   display: block;
-  width: 100vw !important;
-  height: 100vh !important;
+  width: 100% !important;
+  height: 100% !important;
   pointer-events: none;
 }
 
@@ -395,6 +399,9 @@ html[data-theme="light"] .aurora-bid-vignette {
 .site-content-layer {
   position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* Subtle deep-space starlight sheen */
@@ -489,7 +496,8 @@ code, kbd, samp, pre {
    LAYOUT
 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .shell {
-  width: min(1180px, calc(100vw - 2rem));
+  width: min(1180px, calc(100% - 2rem));
+  max-width: 100%;
   margin: 0 auto;
   padding: 2rem 0 4rem;
 }
@@ -509,11 +517,11 @@ code, kbd, samp, pre {
 
 @keyframes blink {
   0%, 80%, 100% { opacity: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .dot { animation: none; opacity: 1; }
+  40% { opacity: 1; }
 }
 
-  40% { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; opacity: 1; }
 }
 
 .nav {
@@ -674,6 +682,9 @@ code, kbd, samp, pre {
   display: grid;
   gap: 0;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .hero-stroke-heading .stroke-text {
@@ -916,6 +927,7 @@ code, kbd, samp, pre {
    GRID
 ───────────────────────────────────────────── */
 .grid { display: grid; gap: 1rem; }
+.grid > *, .split > *, .form-grid > *, .stats-strip > * { min-width: 0; max-width: 100%; }
 .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
@@ -2046,19 +2058,23 @@ html[data-theme="light"] .pill.highlight {
    RESPONSIVE
 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 900px) {
-  .grid.two, .grid.three, .form-grid.two, .split, .auction-grid {
+  .grid.two, .grid.three, .form-grid.two, .split, .auction-grid, .profile-page-grid {
     grid-template-columns: 1fr;
+  }
+  .input, .select, .textarea {
+    max-width: 100%;
+    min-width: 0;
   }
   /* Generic leader-row collapses, but results variant keeps structure */
   .leader-row:not(.results-leader-row) { grid-template-columns: 1fr; }
   /* Results leaderboard: compact 3-column at tablet */
   .results-leader-row {
-    grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
     gap: 0.65rem;
     padding: 0.75rem 0.85rem;
   }
   .results-leader-row .results-leader-stat:last-child { display: none; }
-  .shell { width: min(100vw - 1.25rem, 1180px); }
+  .shell { width: min(calc(100% - 1.25rem), 1180px); }
   .hero, .panel { padding: 1rem; }
 }
 
@@ -3404,19 +3420,20 @@ html[data-theme="light"] .bid-display-amount {
    SMALL SCREENS  (â‰¤ 600 px)
 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 600px) {
-  /* Auction chrome — fit spotlight + timer + bid row on mobile screen */
-  .auction-topbar  { padding: 0.45rem 0.75rem; gap: 0.32rem; min-height: auto; flex-wrap: wrap; align-items: flex-start; }
+  /* Auction chrome — fit spotlight + timer + bid row cleanly on mobile */
+  .auction-topbar  { padding: 0.45rem 0.65rem; gap: 0.3rem; min-height: auto; flex-wrap: wrap; align-items: flex-start; max-width: 100%; overflow-x: clip; }
   .auction-room-btn { min-height: 30px; padding: 0.22rem 0.55rem; font-size: 0.74rem; }
-  .auction-body    { padding: 0.6rem 1.35rem 4rem; }
-  .auction-content { gap: 0.65rem; }
-  .auction-content .panel { padding: 0.8rem; }
-  .auction-content .player-avatar { width: 74px; height: 74px; font-size: 1.5rem; border-radius: 16px; }
-  .auction-content .bid-display { padding: 0.65rem 0.9rem; width: 100%; }
-  .auction-bottom-bar { padding: 0.45rem 58px calc(0.5rem + env(safe-area-inset-bottom)) 64px; gap: 0.35rem; flex-wrap: wrap; }
-  .auction-bid-btn-row { grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 0.35rem; flex: 1 1 100%; }
-  .auction-bid-btn-row .bid-button-lg { min-width: 0; font-size: 0.78rem; min-height: 40px; padding: 0.38rem 0.2rem; border-radius: 10px; white-space: nowrap; }
+  .auction-body    { padding: 0.6rem 1.7rem 2.5rem; }
+  .auction-content { gap: 0.6rem; }
+  .auction-content .panel,
+  .auction-content .spotlight-card.panel { padding: 0.85rem !important; border-radius: 18px !important; }
+  .auction-content .player-avatar { width: 68px; height: 68px; font-size: 1.4rem; border-radius: 14px; }
+  .auction-content .bid-display { padding: 0.65rem 0.85rem; width: 100%; min-width: 0; }
+  .auction-bottom-bar { padding: 0.42rem 54px calc(0.45rem + env(safe-area-inset-bottom)) 58px; gap: 0.32rem; flex-wrap: wrap; }
+  .auction-bid-btn-row { grid-template-columns: repeat(auto-fit, minmax(46px, 1fr)); gap: 0.32rem; flex: 1 1 100%; }
+  .auction-bid-btn-row .bid-button-lg { min-width: 0; font-size: 0.76rem; min-height: 40px; padding: 0.36rem 0.2rem; border-radius: 10px; white-space: nowrap; }
   .auction-user-pill { display: none; }
-  .drawer-tab { padding: 0.68rem 0.34rem; font-size: 0.62rem; letter-spacing: 0.08em; }
+  .drawer-tab { padding: 0.56rem 0.24rem; font-size: 0.58rem; letter-spacing: 0.08em; }
   .my-team-chip {
     display: inline-flex;
     width: auto;
@@ -3482,11 +3499,12 @@ html[data-theme="light"] .bid-display-amount {
     flex-shrink: 0;
   }
 
-  /* Shell aligned cleanly on phone without sidebar push */
+  /* Shell aligned cleanly on phone without sidebar push or 100vw bleed */
   .shell {
-    width: calc(100vw - 1.5rem);
+    width: calc(100% - 1.25rem);
+    max-width: 100%;
     margin: 0 auto;
-    padding: 1.15rem 0 5.5rem;
+    padding: 1rem 0 5rem;
   }
 
   /* Nav — align brand and buttons cleanly edge-to-edge */
@@ -3604,19 +3622,23 @@ html[data-theme="light"] .bid-display-amount {
    EXTRA SMALL  (â‰¤ 400 px)
 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 400px) {
-  .shell { width: calc(100vw - 0.75rem); }
+  .shell { width: calc(100% - 0.75rem); }
 
-  .hero h1, .page-title { font-size: clamp(1.5rem, 8vw, 2.2rem); }
+  .hero h1, .page-title { font-size: clamp(1.45rem, 7.5vw, 2.1rem); }
+  .hero.hero-home { padding: 1rem 0.85rem; }
+  .panel { padding: 0.85rem; }
+  .auction-body { padding: 0.5rem 1.5rem 2rem; }
+  .auction-bottom-bar { padding: 0.38rem 50px calc(0.42rem + env(safe-area-inset-bottom)) 54px; }
 
-  /* Stats 1-column on tiny screens */
+  /* Stats 2-column compact on tiny screens */
   .stats-strip { grid-template-columns: 1fr 1fr; }
 
-  .invite-code { letter-spacing: 0.1em; font-size: 1.1rem; }
+  .invite-code { letter-spacing: 0.08em; font-size: 1.05rem; }
 
   /* Bottom bid bar — keep increments on one crisp compact row */
   .auction-bottom-bar { flex-wrap: wrap; }
-  .auction-bid-btn-row { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 0.3rem; }
-  .auction-bid-btn-row .bid-button-lg { min-width: 0; font-size: 0.74rem; min-height: 38px; padding: 0.3rem 0.15rem; }
+  .auction-bid-btn-row { grid-template-columns: repeat(auto-fit, minmax(42px, 1fr)); gap: 0.28rem; }
+  .auction-bid-btn-row .bid-button-lg { min-width: 0; font-size: 0.72rem; min-height: 38px; padding: 0.3rem 0.15rem; }
 
   /* My-team player row: stack price + drop button below name on tiny screens */
   .my-team-player-row {
@@ -3939,19 +3961,27 @@ html[data-theme="light"] .bid-display-amount {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   cursor: pointer;
   pointer-events: auto;
-  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: transparent;
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease;
 }
 
-.sfl-reveal[data-phase="0"] {
+.sfl-reveal[data-phase="0"],
+.sfl-reveal[data-phase="1"],
+.sfl-reveal[data-phase="2"] {
   background: #05070e;
 }
 
-html[data-theme="light"] .sfl-reveal[data-phase="0"] {
+html[data-theme="light"] .sfl-reveal[data-phase="0"],
+html[data-theme="light"] .sfl-reveal[data-phase="1"],
+html[data-theme="light"] .sfl-reveal[data-phase="2"] {
   background: #eef2fb;
 }
 
@@ -3963,13 +3993,14 @@ html[data-theme="light"] .sfl-reveal[data-phase="0"] {
 
 .sfl-reveal-frame {
   position: relative;
+  flex-shrink: 0;
   width: 138px;
   height: 152px;
   border-radius: 28px;
   display: grid;
   place-items: center;
   border: 1.5px solid transparent;
-  background: transparent;
+  background: #05070e;
   box-shadow: 0 0 0 110vmax #05070e;
   opacity: 1;
   transition:
@@ -3977,6 +4008,7 @@ html[data-theme="light"] .sfl-reveal[data-phase="0"] {
     height 1300ms cubic-bezier(0.25, 1, 0.35, 1),
     border-radius 1300ms cubic-bezier(0.25, 1, 0.35, 1),
     border-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease,
     box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: width, height, border-radius, opacity;
 }
@@ -3984,15 +4016,19 @@ html[data-theme="light"] .sfl-reveal[data-phase="0"] {
 .sfl-reveal-frame::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -2px;
+  z-index: 0;
   border-radius: inherit;
   background: #05070e;
   opacity: 1;
   pointer-events: none;
-  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), background 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 540ms 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-theme="light"] .sfl-reveal-frame {
+  background: #eef2fb;
   box-shadow: 0 0 0 110vmax #eef2fb;
 }
 
@@ -4000,9 +4036,10 @@ html[data-theme="light"] .sfl-reveal-frame::before {
   background: #eef2fb;
 }
 
-/* Phase 2: small frame forms around logo & SFL label (100% opaque inner backdrop) */
+/* Phase 2: small frame forms around logo & SFL label (100% opaque inner backdrop + border cover) */
 .sfl-reveal[data-phase="2"] .sfl-reveal-frame {
   border-color: rgba(245, 184, 65, 0.62);
+  background: #0a0e18;
   box-shadow:
     0 0 0 110vmax #05070e,
     0 0 46px rgba(245, 184, 65, 0.22),
@@ -4017,6 +4054,7 @@ html[data-theme="light"] .sfl-reveal-frame::before {
 }
 
 html[data-theme="light"] .sfl-reveal[data-phase="2"] .sfl-reveal-frame {
+  background: #eef2fb;
   box-shadow:
     0 0 0 110vmax #eef2fb,
     0 0 38px rgba(14, 165, 233, 0.18),
@@ -4029,13 +4067,14 @@ html[data-theme="light"] .sfl-reveal[data-phase="2"] .sfl-reveal-frame::before {
     #eef2fb;
 }
 
-/* Phase 3..4: small frame grows organically and fades inner veil open */
+/* Phase 3..4: logo clears cleanly first, then veil opens as frame expands symmetrically */
 .sfl-reveal[data-phase="3"] .sfl-reveal-frame,
 .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
   width: 114vw;
   height: 114dvh;
   border-radius: 38px;
   border-color: rgba(56, 189, 248, 0.38);
+  background: transparent;
   box-shadow:
     0 0 0 110vmax #05070e,
     0 0 60px rgba(56, 189, 248, 0.14);
@@ -4048,6 +4087,7 @@ html[data-theme="light"] .sfl-reveal[data-phase="2"] .sfl-reveal-frame::before {
 
 html[data-theme="light"] .sfl-reveal[data-phase="3"] .sfl-reveal-frame,
 html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
+  background: transparent;
   box-shadow:
     0 0 0 110vmax #eef2fb,
     0 0 48px rgba(14, 165, 233, 0.16);
@@ -4085,6 +4125,7 @@ html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
 .sfl-reveal[data-phase="4"] .sfl-reveal-logo {
   opacity: 0;
   transform: scale(0.9);
+  transition-duration: 300ms;
 }
 
 .sfl-reveal-aura {
@@ -4337,6 +4378,23 @@ html[data-theme="light"] .sfl-reveal[data-phase="4"] .sfl-reveal-frame {
 ───────────────────────────────────────────────────── */
 
 /* Touch active feedback — feels native on mobile */
+/* Touch active feedback & speed optimizations for mobile GPUs */
+@media (hover: none) and (pointer: coarse) {
+  button, a, select, input, .bid-button-lg, .drawer-tab, .room-card {
+    touch-action: manipulation;
+  }
+  .panel:hover,
+  .room-card:hover {
+    transform: none;
+  }
+  .star-border__light,
+  .spotlight-card__grain,
+  .spotlight-card__light,
+  .spotlight-card__edge {
+    display: none !important;
+  }
+}
+
 @media (hover: none) {
   .button:active:not(:disabled) {
     transform: scale(0.97) translateY(0);
@@ -5118,6 +5176,53 @@ body[data-sidebar="collapsed"] .auction-full {
    RESPONSIVE — MOBILE  (≤ 768px)
 ══════════════════════════════════════════ */
 @media (max-width: 768px) {
+  /* Mobile GPU & Auction speed optimizations: eliminate heavy animated blur layers and stacked backdrop-filters */
+  :root {
+    --glass-blur: none;
+    --glass-blur-modal: blur(6px);
+    --surface-panel: linear-gradient(165deg, rgba(16, 19, 32, 0.9) 0%, rgba(10, 12, 22, 0.86) 100%);
+    --surface-topbar: rgba(10, 13, 22, 0.94);
+  }
+
+  html[data-theme="light"] {
+    --glass-blur: none;
+    --glass-blur-modal: blur(6px);
+    --surface-panel: rgba(255, 255, 255, 0.92);
+    --surface-topbar: rgba(255, 255, 255, 0.95);
+  }
+
+  .aurora-bid-layer {
+    background:
+      radial-gradient(ellipse 85% 45% at 88% 8%, rgba(245, 184, 65, 0.14), transparent 62%),
+      radial-gradient(ellipse 90% 55% at 10% 35%, rgba(56, 189, 248, 0.14), transparent 65%),
+      radial-gradient(ellipse 80% 45% at 75% 92%, rgba(37, 99, 235, 0.12), transparent 65%),
+      var(--bg);
+  }
+
+  html[data-theme="light"] .aurora-bid-layer {
+    background:
+      radial-gradient(ellipse 85% 45% at 88% 8%, rgba(245, 184, 65, 0.12), transparent 62%),
+      radial-gradient(ellipse 90% 55% at 10% 35%, rgba(14, 165, 233, 0.1), transparent 65%),
+      var(--bg);
+  }
+
+  .aurora-bid-blob {
+    display: none;
+    animation: none;
+    filter: none;
+  }
+
+  .drawer-panel {
+    width: min(360px, 88vw);
+    max-width: 100%;
+  }
+
+  .drawer-panel-admin {
+    width: 100%;
+    max-width: 100%;
+    padding: 1rem;
+  }
+
   /* Show floating navigation button on mobile */
   .sidebar-hamburger { display: flex; }
   .sidebar-mobile-close { display: inline-flex; }
@@ -5156,9 +5261,10 @@ body[data-sidebar="collapsed"] .auction-full {
 
   body[data-sidebar="on"] .shell,
   body[data-sidebar="collapsed"] .shell {
-    width: calc(100vw - 1.5rem);
+    width: calc(100% - 1.25rem);
+    max-width: 100%;
     margin: 0 auto;
-    padding: 1.15rem 0 5.5rem;
+    padding: 1rem 0 5rem;
     padding-left: 0;
   }
 
@@ -5185,7 +5291,7 @@ body[data-sidebar="collapsed"] .auction-full {
   .auction-body {
     flex: none;
     overflow: visible;
-    padding: 0.65rem 1.35rem 4rem;
+    padding: 0.65rem 1.7rem 3rem;
   }
 
   .auction-body.has-bottom-bar {
@@ -5196,9 +5302,10 @@ body[data-sidebar="collapsed"] .auction-full {
     position: sticky;
     bottom: 0;
     z-index: 40;
-    padding: 0.45rem 58px calc(0.5rem + env(safe-area-inset-bottom)) 64px;
+    padding: 0.42rem 54px calc(0.45rem + env(safe-area-inset-bottom)) 58px;
     background: var(--surface-topbar);
-    backdrop-filter: blur(12px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .auction-team-select {

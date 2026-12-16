@@ -185,7 +185,8 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
     useEffect(() => {
       const root = rootRef.current;
       const layer = layerRef.current;
-      if (!root || !layer) return;
+      const isCoarseTouch = window.matchMedia?.('(hover: none) and (pointer: coarse)').matches ?? false;
+      if (!root || !layer || isCoarseTouch) return;
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const bursts: Burst[] = [];

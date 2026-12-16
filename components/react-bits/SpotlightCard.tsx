@@ -130,7 +130,9 @@ const SpotlightCard = ({
     const light = lightRef.current;
     const noise = grainRef.current;
     const edge = edgeRef.current;
+    const isCoarseTouch = window.matchMedia?.('(hover: none) and (pointer: coarse)').matches ?? false;
     if (!root || !light || !noise || !edge) return undefined;
+    if (isCoarseTouch && !settingsRef.current.ambient) return undefined;
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const state = { x: 0, y: 0, presence: 0, flare: 0, time: Math.random() * 60, pressed: false, visible: true };

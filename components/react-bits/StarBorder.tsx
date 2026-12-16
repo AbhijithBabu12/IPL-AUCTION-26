@@ -242,6 +242,8 @@ const StarBorder = <T extends React.ElementType = 'button'>({
   useEffect(() => {
     const root = rootRef.current;
     const canvas = canvasRef.current;
+    const isCoarseTouch = window.matchMedia?.('(hover: none) and (pointer: coarse)').matches ?? false;
+    if (isCoarseTouch) return undefined;
     const ctx = canvas?.getContext('2d');
     if (!root || !canvas || !ctx) return undefined;
 
