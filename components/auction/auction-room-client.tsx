@@ -1059,13 +1059,13 @@ export function AuctionRoomClient({
       const currentTargetPlayerId = localAuctionStateRef.current.currentPlayerId;
       const requestBody: {
         expectedPlayerId: string | null;
-        expectedVersion?: number;
+        expectedVersion: number;
         auto?: boolean;
       } = {
         expectedPlayerId: currentTargetPlayerId,
+        expectedVersion: localAuctionStateRef.current.version,
       };
       if (auto) {
-        requestBody.expectedVersion = localAuctionStateRef.current.version;
         requestBody.auto = true;
       }
 
@@ -1093,10 +1093,17 @@ export function AuctionRoomClient({
         ({ response, payload } = await attempt());
       }
       if (response.ok && payload.noop) {
-        // Another tab resolved it first, or our state is stale. Fetch the
-        // truth; no broadcast, the winning tab already sent one.
+        // Another tab resolved it first, or a late bid arrived right before click.
         requestFullSync();
-        if (auto) retryAutoAdvance();
+        if (auto) {
+          retryAutoAdvance();
+        } else {
+          setActionError(
+            payload.phase === "LIVE" && payload.playerId === currentTargetPlayerId
+              ? "A new bid arrived right before you clicked. Check the latest price and click Sell / next again."
+              : "This player was already resolved — synced to the latest state.",
+          );
+        }
         return;
       }
       if (response.status === 409) {
