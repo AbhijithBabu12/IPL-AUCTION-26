@@ -171,7 +171,7 @@ export interface RoomSnapshot {
   playerCards: PlayerCards;
 }
 
-/** What a room shows of a player besides the name. It comes from the global pool. */
+/** What a room shows of a player besides the name. Backed by prebuilt profiles and the global pool. */
 export interface PlayerCard {
   /** Our universal player ID, "PL-3F9A21C0". */
   uid: string;
@@ -181,6 +181,18 @@ export interface PlayerCard {
   photoLink: string | null;
   /** The IPL team ("CSK"), the former one ("RR (former)"), or "-". */
   team: string;
+  country?: string | null;
+  domesticTeam?: string | null;
+  smat?: {
+    team?: string;
+    mat?: number;
+    runs?: number;
+    avg?: number;
+    sr?: number;
+    hs?: number;
+    wkts?: number;
+    econ?: number;
+  } | string | null;
   career: CareerStats | null;
 }
 

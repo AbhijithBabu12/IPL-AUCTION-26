@@ -174,11 +174,19 @@ function hostOf(url: string) {
   }
 }
 
-/** Role, IPL team and our player ID: "Bowler · CSK · PL-3F9A21C0". */
+/** Role, IPL team and country/domestic origin: "Bowler · CSK · India · Tamil Nadu". */
 export function PlayerTeamAndId({ card, role }: { card: PlayerCard | undefined; role?: string }) {
+  const origin = [
+    card?.country,
+    card?.domesticTeam && card.domesticTeam !== card.country ? card.domesticTeam : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <>
-      {role ? `${role} · ` : ""}{card?.team ?? "-"} · <span className="mono player-id">{card?.uid ?? "-"}</span>
+      {role ? `${role} · ` : ""}
+      {card?.team ?? "-"}
+      {origin ? ` · ${origin}` : ""}
     </>
   );
 }

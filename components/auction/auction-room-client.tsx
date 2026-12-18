@@ -2174,7 +2174,11 @@ export function AuctionRoomClient({
                   </h2>
                   {currentPlayer ? (
                     <div className="subtle" style={{ fontSize: "0.9rem" }}>
-                      IPL team: {currentCard?.team ?? "-"} · ID: <span className="mono player-id">{currentCard?.uid ?? "-"}</span>
+                      IPL team: {currentCard?.team ?? "-"}
+                      {currentCard?.country ? ` · ${currentCard.country}` : ""}
+                      {currentCard?.domesticTeam && currentCard.domesticTeam !== currentCard.country
+                        ? ` · Domestic: ${currentCard.domesticTeam}`
+                        : ""}
                     </div>
                   ) : null}
                   {currentCareerChips.length > 0 ? (
@@ -2191,6 +2195,20 @@ export function AuctionRoomClient({
                     </div>
                   ) : currentPlayer ? (
                     <div className="subtle" style={{ fontSize: "0.82rem", marginTop: "0.45rem" }}>No career stats</div>
+                  ) : null}
+                  {currentPlayer &&
+                  currentCard?.smat &&
+                  typeof currentCard.smat === "object" &&
+                  currentCard.smat.mat &&
+                  currentCard.career?.statScope !== "SMAT" ? (
+                    <div className="subtle" style={{ fontSize: "0.78rem", marginTop: "0.35rem" }}>
+                      SMAT{currentCard.smat.team ? ` (${currentCard.smat.team})` : ""}:{" "}
+                      Mat {currentCard.smat.mat}
+                      {currentCard.smat.runs !== undefined ? ` · Runs ${currentCard.smat.runs}` : ""}
+                      {currentCard.smat.sr !== undefined ? ` · SR ${currentCard.smat.sr}` : ""}
+                      {currentCard.smat.wkts !== undefined ? ` · Wkts ${currentCard.smat.wkts}` : ""}
+                      {currentCard.smat.econ !== undefined ? ` · Econ ${currentCard.smat.econ}` : ""}
+                    </div>
                   ) : null}
                 </div>
 

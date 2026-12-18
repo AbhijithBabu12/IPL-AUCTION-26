@@ -38,14 +38,17 @@ export function ImportResultsForm({ roomCode }: { roomCode: string }) {
     <div className="form-grid">
       <ol className="subtle" style={{ margin: 0, paddingLeft: "1.2rem", display: "grid", gap: "0.35rem" }}>
         <li>
-          <a href={`/api/rooms/${roomCode}/auction-sheet`}>Download the player list</a>: player names and IDs, and
-          who each team has.
+          <strong>Exported room list:</strong>{" "}
+          <a href={`/api/rooms/${roomCode}/auction-sheet`}>Download the player list</a>, fill in{" "}
+          <span className="mono">Sold To</span> and <span className="mono">Sold Price (Rs.L)</span> (plus optional{" "}
+          <span className="mono">Teams</span> short codes), and upload it.
         </li>
         <li>
-          For each player your offline auction sold, fill in <span className="mono">Sold To</span> (team name) and{" "}
-          <span className="mono">Sold Price (Rs.L)</span>. Team short codes go on the <span className="mono">Teams</span> sheet.
+          <strong>Premade retention / unsold Excel:</strong> Upload a multi-sheet <span className="mono">.xlsx</span> with
+          one sheet per team (<span className="mono">Player</span>, <span className="mono">Price</span> /{" "}
+          <span className="mono">Price (Rs.L)</span>) and an <span className="mono">Unsold Players</span> sheet.
         </li>
-        <li>Upload the file. It replaces every team and squad in this room. Players not sold stay in the auction.</li>
+        <li>It sets every team&apos;s squad and remaining purse while keeping unsold players ready for auction.</li>
       </ol>
 
       <div className="field">

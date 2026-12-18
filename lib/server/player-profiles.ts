@@ -7,9 +7,25 @@
 import playerProfilesJson from "@/data/player-profiles.json";
 import type { CareerStats } from "@/lib/domain/career-stats";
 
+export interface StaticSmatInfo {
+  team?: string;
+  mat?: number;
+  runs?: number;
+  avg?: number;
+  sr?: number;
+  hs?: number;
+  wkts?: number;
+  econ?: number;
+}
+
 export interface StaticPlayerProfile extends CareerStats {
   imageUrl?: string;
   team?: string;
+  iplTeam?: string;
+  role?: string;
+  country?: string;
+  domesticTeam?: string;
+  smat?: string | StaticSmatInfo | null;
   cricsheetId?: string;
   cricinfoId?: string;
   /** The name Cricsheet scorecards use, e.g. "RD Gaikwad". */
@@ -21,7 +37,8 @@ const PROFILES = playerProfilesJson as Record<string, StaticPlayerProfile>;
 const PLAYER_NAME_ALIASES: Record<string, string> = {
   "auqib nabi": "auqib nabi dar",
   "digvesh rathi": "digvesh singh rathi",
-  "r sai kishore": "ravisrinivasan sai kishore",
+  "r sai kishore": "sai kishore",
+  "ravisrinivasan sai kishore": "sai kishore",
   "rasikh dar": "rasikh salam dar",
   "raj angad bawa": "raj bawa",
   "allah mohammad ghazanfar": "am ghazanfar",
@@ -29,20 +46,40 @@ const PLAYER_NAME_ALIASES: Record<string, string> = {
   "ajay mandal": "ajay jadav mandal",
   "pravin dubey": "praveen dubey",
   "yudhvir charak": "yudhvir singh charak",
+  "yudhvir singh": "yudhvir singh charak",
   "onkar tarmale": "onkar tukaram tarmale",
   "mohammed izhar": "mohammed salahuddin izhar",
   "akash singh": "akash maharaj singh",
   "phil salt": "philip salt",
+  "mitchell santner": "mitch santner",
+  "mohammed shami": "mohammad shami",
+  "t natarajan": "thangarasu natarajan",
+  "smaran ravichandran": "ravichandran smaran",
+  "aman rao perala": "aman rao",
+  "emanjot singh chahal": "emanjot chahal",
 };
 
-function normalizePlayerName(name: string): string {
-  const normalized = name.toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim();
+export function normalizePlayerName(name: string): string {
+  const normalized = name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\./g, "")
+    .replace(/\s+/g, " ")
+    .trim();
   return PLAYER_NAME_ALIASES[normalized] ?? normalized;
 }
 
 export function getStaticPlayerProfile(name: string | null | undefined): StaticPlayerProfile | null {
   if (!name) return null;
-  return PROFILES[normalizePlayerName(name)] ?? null;
+  const rawKey = name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\./g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return PROFILES[rawKey] ?? PROFILES[normalizePlayerName(name)] ?? null;
 }
 
 export function careerOf(profile: StaticPlayerProfile | null): CareerStats | null {

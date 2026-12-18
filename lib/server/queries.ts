@@ -20,6 +20,7 @@ import {
 } from "@/lib/server/room";
 import { getAuctionLiveSnapshot } from "@/lib/server/auction-live";
 import { listCatalog } from "@/lib/server/player-pool";
+import { careerOf, getStaticPlayerProfile } from "@/lib/server/player-profiles";
 import { TTL, withCache } from "@/lib/server/redis";
 
 export async function getLobbySnapshot(
@@ -145,33 +146,49 @@ export async function getRoomSnapshot(
   };
 }
 
-/** Photo, IPL team, player ID and career stats of the room's players, from the global pool. */
+/** Photo, IPL team, player ID, domestic/country info, and career stats of the room's players. */
 async function getPlayerCards(roomId: string): Promise<PlayerCards> {
   try {
     return await withCache(roomCardsKey(roomId), TTL.LEADERBOARD, async () => {
       const [lots, pool] = await Promise.all([
-        getSupabaseAdminClient().from("players").select("id, catalog_player_id").eq("room_id", roomId),
+        getSupabaseAdminClient().from("players").select("id, name, catalog_player_id").eq("room_id", roomId),
         listCatalog(),
       ]);
       if (lots.error) throw new Error(lots.error.message);
-      const cards = new Map(
-        pool.map((p) => [
-          p.id,
+      const catalogById = new Map(pool.map((p) => [p.id, p]));
+      const entries: Array<[string, PlayerCards[string]]> = [];
+      for (const lot of lots.data ?? []) {
+        const lotId = String(lot.id);
+        const lotName = String(lot.name ?? "");
+        const cat = lot.catalog_player_id ? catalogById.get(String(lot.catalog_player_id)) : undefined;
+        const profile = getStaticPlayerProfile(lotName);
+        if (!cat && !profile) continue;
+
+        const uid = cat?.uid || (profile?.cricinfoId ? `CI-${profile.cricinfoId}` : `PL-${lotId.slice(0, 8).toUpperCase()}`);
+        const photoUrl = cat?.photoUrl ?? null;
+        const photoLink = cat?.photoLink ?? profile?.imageUrl ?? null;
+        const team =
+          profile?.iplTeam ??
+          cat?.iplTeam ??
+          (cat?.formerTeam ? `${cat.formerTeam} (former)` : null) ??
+          "-";
+        const career = careerOf(profile) ?? cat?.career ?? null;
+
+        entries.push([
+          lotId,
           {
-            uid: p.uid,
-            photoUrl: p.photoUrl,
-            photoLink: p.photoLink,
-            team: p.iplTeam ?? (p.formerTeam ? `${p.formerTeam} (former)` : "-"),
-            career: p.career,
+            uid,
+            photoUrl,
+            photoLink,
+            team,
+            country: profile?.country ?? cat?.nationality ?? null,
+            domesticTeam: profile?.domesticTeam ?? null,
+            smat: profile?.smat ?? null,
+            career,
           },
-        ]),
-      );
-      return Object.fromEntries(
-        (lots.data ?? []).flatMap((lot) => {
-          const card = cards.get(String(lot.catalog_player_id));
-          return card ? [[String(lot.id), card]] : [];
-        }),
-      );
+        ]);
+      }
+      return Object.fromEntries(entries);
     });
   } catch (error) {
     // A missing photo must not keep anyone out of the room.

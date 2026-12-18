@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ActionLink } from "@/components/ui/action-link";
 import { SiteLogo } from "@/components/site-logo";
 
+import { ImportPlayersPanel } from "@/components/room/import-players-panel";
 import { ImportResultsForm } from "@/components/room/import-results-form";
 import { ResetRoomPanel } from "@/components/room/reset-room-panel";
 import { MyTeamPanel } from "@/components/room/my-team-panel";
@@ -363,11 +364,33 @@ export default async function RoomPage({
       {snapshot.currentMember.isAdmin && (
         <div style={{ marginTop: "1rem" }}>
           <DrawerSection
+            title="Import players (no teams)"
+            eyebrow="IPL 2027 Pool"
+            summary={
+              <span className="subtle" style={{ fontSize: "0.82rem" }}>
+                Import all 249 combined players (232 unsold + 17 retained from the 9 teams at base price) while keeping
+                your room&apos;s teams intact.
+              </span>
+            }
+            accentColor="rgba(56, 189, 248, 0.24)"
+            width="min(600px, 100vw)"
+          >
+            <ImportPlayersPanel
+              disabled={!["WAITING", "COMPLETED"].includes(snapshot.auctionState?.phase ?? "WAITING")}
+              roomCode={snapshot.room.code}
+            />
+          </DrawerSection>
+        </div>
+      )}
+
+      {snapshot.currentMember.isAdmin && (
+        <div style={{ marginTop: "1rem" }}>
+          <DrawerSection
             title="Upload offline auction"
             eyebrow="Excel"
             summary={
               <span className="subtle" style={{ fontSize: "0.82rem" }}>
-                Fill the player list with your offline auction&apos;s sales and upload it to set every team and squad.
+                Upload the filled room list or a multi-sheet retention + unsold Excel file to set teams, purses, and squads.
               </span>
             }
             accentColor="rgba(235, 226, 212, 0.14)"
