@@ -85,7 +85,11 @@ export default async function RoomPage({
 
   return (
     <main className="shell">
-      <RoomLiveSync roomId={snapshot.room.id} roomCode={snapshot.room.code} />
+      <RoomLiveSync
+        auctionPhase={snapshot.auctionState?.phase ?? null}
+        roomId={snapshot.room.id}
+        roomCode={snapshot.room.code}
+      />
       <div className="nav">
         <div>
           <div className="brand"><SiteLogo suffix="Room" /></div>

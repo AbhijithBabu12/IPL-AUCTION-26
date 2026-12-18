@@ -2046,7 +2046,7 @@ export function AuctionRoomClient({
                   {pausePending ? "Pausing..." : "Pause"}
                 </button>
                 <button
-                  className="button secondary"
+                  className={isReady ? "button" : "button secondary"}
                   style={{ minHeight: "34px", padding: "0.35rem 0.8rem", fontSize: "0.82rem" }}
                   disabled={resumePending || effectivePhase !== "PAUSED"}
                   onClick={() =>
@@ -2058,7 +2058,7 @@ export function AuctionRoomClient({
                   }
                   type="button"
                 >
-                  {resumePending ? (isReady ? "Starting..." : "Resuming...") : isReady ? "Start timer" : "Resume"}
+                  {resumePending ? (isReady ? "Starting..." : "Resuming...") : isReady ? "Start auction" : "Resume"}
                 </button>
                 <button
                   className="button"
@@ -2261,9 +2261,48 @@ export function AuctionRoomClient({
 
             {/* Timer */}
             <div className="panel">
+              {isReady && (
+                <div
+                  className="notice"
+                  style={{
+                    marginBottom: "0.85rem",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "0.75rem",
+                    flexWrap: "wrap",
+                    borderColor: "rgba(56, 189, 248, 0.32)",
+                    background: "rgba(56, 189, 248, 0.08)",
+                  }}
+                >
+                  <div style={{ display: "grid", gap: "0.2rem" }}>
+                    <strong style={{ fontSize: "0.94rem" }}>
+                      {isAdmin
+                        ? "Auction room ready — timer paused"
+                        : "Waiting for the admin to start the auction"}
+                    </strong>
+                    <span className="subtle" style={{ fontSize: "0.8rem" }}>
+                      {isAdmin
+                        ? "Give everyone a moment to enter the auction page, then click Start auction to begin the countdown."
+                        : "You're in the auction room. Bidding and the countdown will start when the admin clicks Start auction."}
+                    </span>
+                  </div>
+                  {isAdmin && (
+                    <button
+                      className="button"
+                      disabled={resumePending}
+                      onClick={() => void runControlAction("resume", null, setResumePending)}
+                      style={{ flexShrink: 0 }}
+                      type="button"
+                    >
+                      {resumePending ? "Starting auction..." : "Start auction"}
+                    </button>
+                  )}
+                </div>
+              )}
               <TimerBar
                 isPaused={isPaused}
-                pausedLabel={isReady ? "Waiting for the admin to start the timer" : undefined}
+                pausedLabel={isReady ? "Waiting for admin to start auction" : undefined}
                 remainingSeconds={remainingSeconds}
                 totalSeconds={localTimerSeconds}
               />
